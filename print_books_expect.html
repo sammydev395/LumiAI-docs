@@ -152,6 +152,12 @@ wall 50; Prime tower 50; Support 50</td>
 id="h2s-4-04-unproven---shell-y---y--head-ring-fan-stops---h2s-s2-asa-black">H2S
 4: 04 UNPROVEN - Shell +Y + -Y + head ring, fan stops - H2S S2 ASA
 black</h3>
+<p><strong>NOT READY (break-away audit 2026-11-28, LumiAI CTO rule): the
+−Y shell's fan-slot block (face z 16.90) stands on a ledge of the part;
+its side contact cannot be measured (the block runs into the body), its
+base reads 17.5 mm². The +Y shell's identical block is proven clean by
+the H2S 32 flip proof; the −Y one is not.</strong> The CTO rules on it
+(proof by the +Y analogue, or a coupon) before this plate prints.</p>
 <table>
 <tbody>
 <tr>
@@ -957,11 +963,9 @@ tower 50; Support 50</td>
 id="h2s-25-25-unproven---bay-v3-fence-back-desk-ultra-clamp-blocks---h2s-s2-asa-black">H2S
 25: 25 UNPROVEN - Bay v3 fence back DESK (Ultra), clamp blocks - H2S S2
 ASA black</h3>
-<p><strong>NOT READY (LumiAI CTO 2026-11-28): bar-pad gussets welded:
-being redesigned; do not print</strong> until 3dPrint/CAD rebooks this
-plate and the CTO releases it (audit: rooted pad gussets, 80–82 mm²
-welded to the pads; the 11-27 H2S 25 copy failed when they were cut
-off).</p>
+<p>Released by the LumiAI CTO 2026-11-28 (UNPROVEN) on CAD fdcfda7c: the
+pad gussets now stand on 3 snap tabs each (the 11-27 copy's gussets were
+welded on an 80 mm² root and could not be broken off).</p>
 <table>
 <tbody>
 <tr>
@@ -970,7 +974,7 @@ off).</p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>8h 1m 57s total, 463.0 min model; 182.59 g</td>
+<td>8h 2m 32s; 183.05 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -982,9 +986,8 @@ off).</p>
 </tr>
 <tr>
 <td><code>lumi_baseplate_fence_HV_desk_back_half-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ 80d6fee6
-2026-11-27 1322; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
+<td>supports painted only; brim outer_and_inner 10; source @ fdcfda7c
+2026-11-28 1201; no Print_Log row for this revision</td>
 </tr>
 <tr>
 <td>Supports</td>
@@ -992,28 +995,75 @@ prints unrecorded)</td>
 </tr>
 <tr>
 <td>EXPECTED</td>
-<td>No trees. Six clamp-slot break-away blocks (block tops z 3.07, slot
-roofs from z 3.40; gate_breakaway_grid 6/6 with exactly one empty
-layer): pull each block out through its clamp slot. CAD 80d6fee6,
-UNPROVEN. Note: the copy printing on 11-27 from ~08:50 is the PREVIOUS
-book (painted trees under the base lip), not this one. <strong>Under
-each of the 4 battery-bar pads: a triangular gusset. On the current book
-it is FUSED and must be cut off with a Dremel at the wall, leaving the
-pad face flat; CAD is re-gridding it to break away (rebook to
-follow).</strong> (CAD 30eda168 gusset; the operator found on the 11-27
-H2S 25 print that it does not snap off.)</td>
+<td>Two clamp-slot blocks (lift out through the slot) and four bar-pad
+gussets (snap with pliers: each held by 3 small tabs). No other
+break-aways. One empty layer over every block (block 3.08 / face 3.72;
+gussets 44.04 / 44.68).</td>
 </tr>
 <tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 50; Inner wall 50; Outer wall 50; Prime
-tower 50</td>
+<td>Removal map</td>
+<td><img src="images/hardware/fence_h2s25_removal_map_2026-11-28.png"
+alt="H2S 25 removal map" /></td>
+</tr>
+<tr>
+<td>Picture</td>
+<td><img src="images/print_expect/h2s_25.png"
+alt="H2S 25 layer 1" /></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>what</th>
+<th>layer</th>
+<th>gap</th>
+<th>attached</th>
+<th>how it comes off</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>clamp-slot block, front</td>
+<td>0.32</td>
+<td>1 empty</td>
+<td>7.4 mm²</td>
+<td>lift out</td>
+<td>PASS (≤ 20)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>clamp-slot block, back</td>
+<td>0.32</td>
+<td>1 empty</td>
+<td>0.0 mm² (free)</td>
+<td>lift out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>3–6</td>
+<td>pad gussets (4)</td>
+<td>0.32</td>
+<td>1 empty</td>
+<td>4.3 / 4.3 / 5.7 / 5.7 mm²</td>
+<td>pliers snap (3 tabs)</td>
+<td>PASS (was 80 each, welded)</td>
+</tr>
+</tbody>
+</table>
+<p>REVIEW (CAD's to rule, not break-aways): two 0.3 slits at z
+27.65–27.95, G-code (272.7, 131.9) / (272.7, 191.9); Studio fills them.
+Attachment = mm² as measured by gate_breakaway_audit (calibrated: ≤ 20
+snapped clean on H2S 32 / H2S 26; ~80 welded on the 11-27 H2S 25).</p>
 <h3
 id="h2s-26-26-unproven---bay-v3-fence-front-desk-ultra-clamp-block---h2s-s2-asa-black">H2S
 26: 26 UNPROVEN - Bay v3 fence front DESK (Ultra), clamp block - H2S S2
 ASA black</h3>
+<p>Released by the LumiAI CTO 2026-11-28 (UNPROVEN) on CAD fdcfda7c
+(clamp-slot ends opened 0.35 → 0.8).</p>
 <table>
 <tbody>
 <tr>
@@ -1022,7 +1072,7 @@ ASA black</h3>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>2h 52m 41s total, 153.7 min model; 69.96 g</td>
+<td>2h 52m 16s; 69.94 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -1034,9 +1084,8 @@ ASA black</h3>
 </tr>
 <tr>
 <td><code>lumi_baseplate_fence_HV_desk_front_half-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ 80d6fee6
-2026-11-27 1322; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
+<td>supports painted only; brim outer_and_inner 10; source @ fdcfda7c
+2026-11-28 1201</td>
 </tr>
 <tr>
 <td>Supports</td>
@@ -1044,15 +1093,14 @@ prints unrecorded)</td>
 </tr>
 <tr>
 <td>EXPECTED</td>
-<td>No trees. One clamp-slot break-away block (gate_breakaway_grid 1/1):
-pull it out through the slot. CAD 80d6fee6, UNPROVEN. No battery-bar pad
-gussets on this half: CAD 30eda168 puts all 4 on the back half's print
-copy.</td>
+<td>One clamp-slot block (lift out through the slot): one empty layer
+(3.08 / 3.72), attached 0.0 mm² (free-standing), PASS. No pad gussets on
+this half.</td>
 </tr>
 <tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 50; Gap infill 50; Inner wall 50; Outer
-wall 50; Prime tower 50</td>
+<td>Picture</td>
+<td><img src="images/print_expect/h2s_26.png"
+alt="H2S 26 layer 1" /></td>
 </tr>
 </tbody>
 </table>
@@ -1707,6 +1755,11 @@ Print_Log row (the log starts 2026-11-19; older prints unrecorded)</td>
 </table>
 <h3 id="x1c-11-11-cradle-grip-post---x1c-s2-red-hs-petg">X1C 11: 11
 Cradle grip post - X1C S2 red HS PETG</h3>
+<p><strong>NOT READY (break-away audit 2026-11-28, LumiAI CTO rule): the
+grip post's break-away block (face z 34.98) rests on the part with no
+base gap: 43 mm² attached as measured, inside the 20–60 mm² UNPROVEN
+band and never printed.</strong> A hand-snap coupon (or CAD giving it a
+base gap) clears it; the CTO releases.</p>
 <table>
 <tbody>
 <tr>
@@ -2562,6 +2615,11 @@ Print_Log row (the log starts 2026-11-19; older prints unrecorded)</td>
 </table>
 <h3 id="h2s-22-22-cradle-grip-post---h2s-s4-petg">H2S 22: 22 Cradle grip
 post - H2S S4 PETG</h3>
+<p><strong>NOT READY (break-away audit 2026-11-28, LumiAI CTO rule): the
+grip post's break-away block (face z 34.98) rests on the part with no
+base gap: 43 mm² attached as measured, inside the 20–60 mm² UNPROVEN
+band and never printed.</strong> A hand-snap coupon (or CAD giving it a
+base gap) clears it; the CTO releases.</p>
 <table>
 <tbody>
 <tr>
@@ -2773,6 +2831,8 @@ Outer wall 50; Prime tower 50</td>
 id="h2s-30-30-unproven---bay-v3-fence-front-ceiling-halo-clamp-block---h2s-s2-asa-black">H2S
 30: 30 UNPROVEN - Bay v3 fence front CEILING (Halo), clamp block - H2S
 S2 ASA black</h3>
+<p>Released by the LumiAI CTO 2026-11-28 (UNPROVEN) on CAD 3dd805a0
+(clamp-slot ends 0.8).</p>
 <table>
 <tbody>
 <tr>
@@ -2781,7 +2841,7 @@ S2 ASA black</h3>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>3h 21m 37s total, 182.7 min model; 75.20 g</td>
+<td>3h 21m 38s; 75.18 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2793,41 +2853,24 @@ S2 ASA black</h3>
 </tr>
 <tr>
 <td><code>lumi_baseplate_fence_HV_ceiling_front_half-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ 80d6fee6
-2026-11-27 1322; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
+<td>supports painted only; brim outer_and_inner 10; source @ 3dd805a0
+2026-11-28 1208</td>
 </tr>
 <tr>
 <td>Supports</td>
-<td>7215 mm³ (Support 6860, Support transition 145, Support interface
-210); top of support z 68.36; interface z bands 66.76–68.36; footprint X
-91–247, Y 155–194</td>
-</tr>
-<tr>
-<td>Support cluster 1</td>
-<td>X 91–128, Y 155–192; top z 68.36; interface z 66.76–68.36</td>
-</tr>
-<tr>
-<td>Support cluster 2</td>
-<td>X 211–247, Y 156–194; top z 68.36; interface z 66.76–68.36</td>
+<td>trees only under the two R1 PIR roofs (top z 68.36), as before</td>
 </tr>
 <tr>
 <td>EXPECTED</td>
-<td>Trees only under the two R1 PIR roofs (interface z 66.76–68.36,
-7,215 mm³); pull them out through the PIR mouths. One clamp-slot
-break-away block (1/1): pull it out through the slot. CAD 80d6fee6,
-UNPROVEN. No battery-bar pad gussets on this half: CAD 30eda168 puts all
-4 on the back half's print copy.</td>
+<td>Trees under the two PIR roofs: pull them out through the PIR mouths.
+One clamp-slot block (lift out through the slot): one empty layer,
+attached 0.0 mm² (free-standing), PASS. No pad gussets on this
+half.</td>
 </tr>
 <tr>
 <td>Picture</td>
 <td><img src="images/print_expect/h2s_30.png"
-alt="H2S 30 supports" /></td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 50; Gap infill 50; Inner wall 50; Outer
-wall 50; Prime tower 50; Support 50</td>
+alt="H2S 30 layer 1 + supports" /></td>
 </tr>
 </tbody>
 </table>
@@ -2835,11 +2878,8 @@ wall 50; Prime tower 50; Support 50</td>
 id="h2s-31-31-unproven---bay-v3-fence-back-ceiling-halo-clamp-blocks---h2s-s2-asa-black">H2S
 31: 31 UNPROVEN - Bay v3 fence back CEILING (Halo), clamp blocks - H2S
 S2 ASA black</h3>
-<p><strong>NOT READY (LumiAI CTO 2026-11-28): bar-pad gussets welded:
-being redesigned; do not print</strong> until 3dPrint/CAD rebooks this
-plate and the CTO releases it (audit: rooted pad gussets, 80–82 mm²
-welded to the pads; the 11-27 H2S 25 copy failed when they were cut
-off).</p>
+<p>Released by the LumiAI CTO 2026-11-28 (UNPROVEN) on CAD 3dd805a0: the
+pad gussets on 3 snap tabs each (were welded, as the 11-27 H2S 25).</p>
 <table>
 <tbody>
 <tr>
@@ -2848,7 +2888,7 @@ off).</p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>8h 5m 4s total, 466.1 min model; 181.10 g</td>
+<td>8h 7m 19s; 181.56 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2860,9 +2900,8 @@ off).</p>
 </tr>
 <tr>
 <td><code>lumi_baseplate_fence_HV_ceiling_back_half-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ 80d6fee6
-2026-11-27 1322; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
+<td>supports painted only; brim outer_and_inner 10; source @ 3dd805a0
+2026-11-28 1208</td>
 </tr>
 <tr>
 <td>Supports</td>
@@ -2870,25 +2909,63 @@ prints unrecorded)</td>
 </tr>
 <tr>
 <td>EXPECTED</td>
-<td>No trees. Six clamp-slot break-away blocks (6/6): pull each out
-through its slot. <strong>STANDING WAIVER (read before printing): PIR
-mouth outer loops, z 80.84, 76.5 mm of line ≥ 1.5 over air (worst
-cantilever 6.13 mm), UNPROVEN</strong>; gate_gcode_ledge LEDGE_WAIVERS +
-verify_3mf REACH_OK, re-bound from 30eda168 to rev 80d6fee6 (CTO
-decision). CAD 80d6fee6. <strong>Under each of the 4 battery-bar pads: a
-triangular gusset. On the current book it is FUSED and must be cut off
-with a Dremel at the wall, leaving the pad face flat; CAD is re-gridding
-it to break away (rebook to follow).</strong> (CAD 30eda168 gusset; the
-operator found on the 11-27 H2S 25 print that it does not snap
-off.)</td>
+<td>Two clamp-slot blocks (lift out through the slot) and four bar-pad
+gussets (snap with pliers: 3 small tabs each). One empty layer over
+every block. <strong>STANDING WAIVER (read before printing): PIR mouth
+outer loops, z 80.84, 76.5 mm of line ≥ 1.5 over air (worst cantilever
+6.13 mm), PROVISIONAL / UNPROVEN</strong> (LumiAI CTO; re-bound 11-28 to
+3dd805a0: the PIR region is triangle-identical to the waived
+revision).</td>
 </tr>
 <tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 50; Inner wall 50; Outer wall 50; Prime
-tower 50</td>
+<td>Removal map</td>
+<td><img src="images/hardware/fence_h2s31_removal_map_2026-11-28.png"
+alt="H2S 31 removal map" /></td>
+</tr>
+<tr>
+<td>Picture</td>
+<td><img src="images/print_expect/h2s_31.png"
+alt="H2S 31 layer 1" /></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>what</th>
+<th>layer</th>
+<th>gap</th>
+<th>attached</th>
+<th>how it comes off</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>clamp-slot blocks (2)</td>
+<td>0.32</td>
+<td>1 empty</td>
+<td>0.0 / 0.0 mm² (free)</td>
+<td>lift out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>3–6</td>
+<td>pad gussets (4)</td>
+<td>0.32</td>
+<td>1 empty</td>
+<td>4.3 mm² each</td>
+<td>pliers snap (3 tabs)</td>
+<td>PASS (was 80–82 each, welded)</td>
+</tr>
+</tbody>
+</table>
+<p>REVIEW (CAD's to rule): two 0.3 slits at z 27.65–27.95, G-code
+(272.7, 132.2) / (272.7, 192.2). Attachment = mm² as measured by
+gate_breakaway_audit (calibrated: ≤ 20 snapped clean on H2S 32 / H2S 26;
+~80 welded on the 11-27 H2S 25).</p>
 <h3
 id="h2s-33-33-test-nylonx-adhesion-nozzle-285---glue-one-side---h2s-s5-nylonx">H2S
 33: 33 TEST NYLONX ADHESION nozzle 285 - glue one side - H2S S5
