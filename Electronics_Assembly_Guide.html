@@ -1982,7 +1982,7 @@ runs under them are tied: the breakout + G469, INA226-MAIN, INA226-BATT
 and the HL-PBB (anchors F5 / F14 / F15 / F19 sit under them);</li>
 <li><strong>the ZK-SJ20</strong> goes on after its bench gate (E9);</li>
 <li><strong>the IP6518</strong> goes on after PHONE-IN is soldered to
-its pads (E5).</li>
+its DC jack's legs (E5).</li>
 <li>Two screws must go in before their neighbours: <strong>the carrier's
 left ear screw before the G469</strong>, and <strong>the carrier → bar
 screws before the mains</strong> (D2–D3).</li>
@@ -2348,7 +2348,7 @@ forks, ring.</li>
 rocker flags.</li>
 <li><strong>PEBA crimper</strong>: the 2.54 mm I²C contacts.</li>
 <li><strong>Soldering iron</strong>: XT30, Deans, F1 pigtail joints, fan
-splices, Mus-14 pads, IP6518 VIN pads.</li>
+splices, Mus-14 pads, IP6518 DC jack legs.</li>
 <li><strong>Hot-air gun</strong>: heat-shrink.</li>
 <li><strong>Strippers</strong>: the automatic stripper (AWG 24–10) for
 16 / 18 / 22. Strip <strong>26 AWG by hand</strong>.</li>
@@ -2706,9 +2706,11 @@ G469 (operator 2026-11-18). Free: no hold on the map</td>
 <td><strong>280</strong></td>
 <td>HL-PBB <strong>A6: E0508</strong> (+); <strong>B6: E7508 with
 LAMP</strong> (−)</td>
-<td>IP6518 VIN pads (iron), on the bench, before the IP6518 is
-mounted</td>
-<td><strong>No fuse.</strong> Meter polarity before first power</td>
+<td>IP6518 DC jack's rear legs (iron), on the bench, before the IP6518
+is mounted</td>
+<td><strong>No fuse.</strong> Meter polarity before first power. Cover
+the empty jack's mouth with stock VHB 5952; nothing may ever be plugged
+into it (live 12 V)</td>
 </tr>
 <tr>
 <td><strong>#14 USB-C</strong></td>
@@ -2935,10 +2937,13 @@ rocker; LAMP into B6's E7508.</li>
 <li>then <strong>F7 / F8</strong>, running at Y 17, 1.9 clear of the
 buck's IN-end edge, so the buck still drops in afterwards. <strong>F4
 must be tied before the buck.</strong></li>
-<li>Then the IP6518: solder PHONE-IN to its VIN pads (polarity metered),
-mount it on the wall (M2.5 × 8 ×2), then <strong>PHONE-C</strong> (#16)
-up off the plug and round the buck's front at Z 80 to the lid
-window.</li>
+<li>Then the IP6518: solder PHONE-IN to its DC jack's rear legs
+(polarity metered: + = the centre-pin leg); the jack stays fitted and
+empty: cover its mouth with one ~12 × 12 square of the stock 3M VHB 5952
+foam tape, pressed onto the jack body (the jack is live with bay 12 V:
+nothing may ever be plugged into it), mount it on the wall (M2.5 × 8
+×2), then <strong>PHONE-C</strong> (#16) up off the plug and round the
+buck's front at Z 80 to the lid window.</li>
 </ul></li>
 <li><strong>The rest of the deck:</strong>
 <ul>
@@ -3004,7 +3009,8 @@ cap.</li>
 <li>HL-PBB A bus ↔︎ B bus: open;</li>
 <li>PSU +V ↔︎ −V: open (beyond the PSU's own load);</li>
 <li>BATT + ↔︎ − at the XT30: open;</li>
-<li>PHONE-IN at the IP6518 pads: + is the A6 side.</li>
+<li>PHONE-IN at the IP6518 jack legs: + (centre-pin leg) is the A6
+side.</li>
 </ul></li>
 <li><strong>Nets:</strong>
 <ul>

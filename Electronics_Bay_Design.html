@@ -1234,11 +1234,13 @@ not a replacement of the Mus-14 (Electronics, 2026-10-27).</p>
 <code>IP6518_A1V1.0</code> (Amazon, ~$4.50; buy 2, one spare). Listing
 claims (⏳ unverified): 4.5–36 V in, PD 3.0 + PPS + QC4.0 / SCP / AFC /
 Apple 2.4 A, 45 W peak, 1 × USB-C + 1 × USB-A, &lt; 100 µA quiescent,
-OVP / OCP / OTP, <strong>no reverse-polarity protection</strong>, input
-on 2 corner solder pads. The listing prints no PDO list and no ambient
-rating. <strong>Measured (operator's caliper, 2026-10-28): PCB 56 ×
-22.5, 4 × Ø3.0 holes on 34.5 × 16.3 c-c, caps 14 tall, USB-C on the
-underside 4.5 proud</strong> (<a href="Power_Bay_Design.html">Power_Bay
+OVP / OCP / OTP, <strong>no reverse-polarity protection</strong>.
+<strong>The only input is the DC5521 jack</strong> (5.5 × 2.1); the 2
+gold corner pads are not connected to anything (operator's meter,
+2026-11-28). The listing prints no PDO list and no ambient rating.
+<strong>Measured (operator's caliper, 2026-10-28): PCB 56 × 22.5, 4 ×
+Ø3.0 holes on 34.5 × 16.3 c-c, caps 14 tall, USB-C on the underside 4.5
+proud</strong> (<a href="Power_Bay_Design.html">Power_Bay
 §11.3.9</a>).</td>
 </tr>
 <tr>
@@ -1251,10 +1253,13 @@ checks below.</td>
 <td>From block <strong>A6 / B6</strong> (PHONE-IN, Power_Bay §16c row
 15a; B6 shared with the DC rocker LAMP in one E7508). <strong>22 AWG
 twisted pair SOLDERED (~3.6 A at 13.8 V; 22 AWG silicone ~7 A) to the
-two corner VIN pads</strong> (operator: solder, not the DC5521 jack).
-<strong>Meter polarity at the pads before first power</strong> (the
-board has no reverse protection). Strain-relieve the pair in
-<strong>CAD's post tie groove</strong>.</td>
+DC5521 jack's rear legs</strong> (operator: solder, no plug): <strong>+
+= the centre-pin leg, − = the sleeve leg; meter it before first
+power</strong> (the board has no reverse protection). <strong>The jack
+stays fitted, empty and covered:</strong> one ~12 × 12 square of the
+stock 3M VHB 5952 foam tape over its mouth, pressed onto the jack body.
+It is live with bay 12 V, so nothing may ever be plugged into it.
+Strain-relieve the pair in <strong>CAD's post tie groove</strong>.</td>
 </tr>
 <tr>
 <td><strong>Fuse</strong></td>

@@ -3374,19 +3374,19 @@ the block↔︎G469 signal runs</td>
 </tr>
 <tr>
 <td><strong>D19</strong></td>
-<td>HL-PBB <strong>A6</strong> → IP6518 <strong>VIN+</strong> corner pad
-(Creator builds)</td>
+<td>HL-PBB <strong>A6</strong> → IP6518 DC jack <strong>+</strong> leg
+(centre pin; Creator builds)</td>
 <td>22 AWG silicone, twisted with D20</td>
-<td><strong>E0508 ferrule</strong> at A6; solder at the pad; meter
+<td><strong>E0508 ferrule</strong> at A6; solder at the jack leg; meter
 polarity before first power</td>
 </tr>
 <tr>
 <td><strong>D20</strong></td>
 <td>HL-PBB <strong>B6</strong> (<strong>shared with D8a LAMP</strong>) →
-IP6518 <strong>VIN−</strong> corner pad (Creator builds)</td>
+IP6518 DC jack <strong>−</strong> leg (sleeve; Creator builds)</td>
 <td>22 AWG silicone</td>
 <td><strong>One E7508 ferrule holding D20 (22) + D8a LAMP (22)</strong>,
-~0.65 mm² total; solder at the pad</td>
+~0.65 mm² total; solder at the jack leg</td>
 </tr>
 <tr>
 <td><strong>D18</strong></td>
@@ -4489,8 +4489,9 @@ G469 <strong>9</strong> (GND-logic) → wand 6-pin 1 / 2 / 6</td>
 <td>2</td>
 <td>22</td>
 <td>Block <strong>A6</strong> (V+, E0508) / <strong>B6</strong> (GND,
-doubled with LAMP in one E7508) → IP6518 corner VIN pads, soldered,
-twisted, <strong>unfused</strong></td>
+doubled with LAMP in one E7508) → IP6518 DC jack's rear legs, soldered,
+twisted, <strong>unfused</strong>; the jack stays empty, its mouth
+covered with stock VHB 5952</td>
 </tr>
 <tr>
 <td>PHONE-USB</td>
@@ -5915,15 +5916,17 @@ bounds; string-run on Halo before crimping)</td>
 <td>15a</td>
 <td><strong>PHONE-IN</strong> <em>(Creator builds)</em></td>
 <td>2 × 22, twisted</td>
-<td>233.6: IP6518 VIN pads → riser to the deck → along the +X strip (X
-279.5) → over the buck along Y 17 → up HV5's lane (X 245) → under the
+<td>233.6: IP6518 DC jack legs → riser to the deck → along the +X strip
+(X 279.5) → over the buck along Y 17 → up HV5's lane (X 245) → under the
 HL-PBB along Y 50 → A6 / B6, all on the deck, tied to its anchors</td>
 <td><strong>280</strong></td>
 <td>HL-PBB <strong>A6: E0508</strong> (V+); <strong>B6: one E7508 shared
 with the LAMP 22 AWG</strong> (row 3)</td>
-<td><strong>Soldered</strong> to the IP6518's two corner VIN pads;
-<strong>meter polarity before first power</strong> (no reverse
-protection)</td>
+<td><strong>Soldered</strong> to the IP6518's DC jack rear legs (+ =
+centre pin, − = sleeve; the corner pads are unconnected); <strong>meter
+polarity before first power</strong> (no reverse protection); cover the
+empty jack's mouth with stock VHB 5952 (it is live: nothing may ever be
+plugged into it)</td>
 <td><strong>No fuse.</strong> Leave a service loop if the wall lifts
 with the carrier</td>
 </tr>
