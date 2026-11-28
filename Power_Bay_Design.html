@@ -127,12 +127,15 @@ multimeter against known rails on the header is deterministic and takes
 2026-11-24).</strong> One carrier (the former HV carrier), one
 distribution block (HL-PBB) and one servo-rail buck (ZK-SJ20: 7.50 V LV,
 12.0 V HV) on every robot. <strong>The only difference is the
-PSU:</strong> Ultra and Halo use the <strong>PSC-100-12</strong> (129
-mm) on their existing base plates; Nova and Halo HV use the
-<strong>PSC-150-12</strong> (159 mm) on the new base plates. The
-terminal strip is the same on both. Halo v1 as built keeps its modified
-APIELE strip until its bay is rebuilt. Only the HV differences live in
-<a href="HV_Bay_Design.html"><code>HV_Bay_Design.md</code></a>. Board
+PSU:</strong> Ultra, Halo and <strong>Nova</strong> use the
+<strong>PSC-100-12</strong> (129 mm): Ultra and Halo on their existing
+base plates, Nova on its new base plate
+(<code>LumiAI_Base_Plate_Nova.nc</code>, front PSU hole hand-drilled);
+<strong>Halo HV</strong> uses the <strong>PSC-150-12</strong> (159 mm)
+on its new base plate. The terminal strip is the same on both. Halo v1
+as built keeps its modified APIELE strip until its bay is rebuilt. Only
+the HV differences live in <a
+href="HV_Bay_Design.html"><code>HV_Bay_Design.md</code></a>. Board
 positions are in the carrier's CAD frame (§11.3.9):</p>
 <table>
 <thead>
@@ -3093,8 +3096,8 @@ needed for a same-board jumper.</li>
 <li><strong>Earth bond (A5) at the PSU ⏚ terminal:</strong> ring lug
 (fully enclosed), so it can't slip out from under a loosened screw.</li>
 </ul>
-<p><strong>PSU terminal reference — PSC-100-12 (Ultra, Halo; vendor
-images). The PSC-150-12 (Nova, Halo HV) has the same strip and
+<p><strong>PSU terminal reference — PSC-100-12 (Ultra, Halo, Nova;
+vendor images). The PSC-150-12 (Halo HV) has the same strip and
 terminals, in a 159 mm case.</strong> Where the A-rows and D1/D3
 actually land: the screw-terminal strip reads, left to right,
 <strong><code>L</code> · <code>N</code> · <code>⏚</code> (chassis

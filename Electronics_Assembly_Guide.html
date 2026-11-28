@@ -1744,10 +1744,10 @@ id="16b-power-bay-carrier-build--where-it-lives-pointer-2026-10-23">16b.
 Power-bay carrier build — where it lives (pointer, 2026-10-23)</h2>
 <p>The power-bay <strong>carrier</strong> goes on every robot (one
 carrier for LV and HV) and replaces mounting boards on the PSU cover.
-The only per-robot difference is the PSU: Ultra and Halo keep their
-PSC-100-12s (129 mm) on their existing base plates; Nova and Halo HV
-take the PSC-150-12 on the new base plates. Everything for building it
-lives in Power_Bay_Design, not here:</p>
+The only per-robot difference is the PSU: Ultra, Halo and Nova take the
+PSC-100-12 (129 mm; Ultra and Halo on their existing base plates, Nova
+on its new one); Halo HV takes the PSC-150-12 on its new base plate.
+Everything for building it lives in Power_Bay_Design, not here:</p>
 <ul>
 <li><p><strong>Layout, mounting and rules:</strong> <a
 href="Power_Bay_Design.html#1139-power-bay-carrier--layout-requirements-in-design-2026-10-22">Power_Bay
@@ -3717,7 +3717,7 @@ V</td>
 <td>Needs the PSU + mains</td>
 <td>❌ At the swap. <strong>Optional</strong> (CTO): the PSC-150 on hand
 can stand in on the bench for the mains + CH1 terminations and the AC
-rocker lamp. It's Nova's unit: bench use only, back in its box
+rocker lamp. It's Halo HV's unit: bench use only, back in its box
 unmodified. The earth check is redone on Halo's real PSU at the
 swap</td>
 </tr>
@@ -4284,12 +4284,10 @@ family max, equal to the bus. Acceptance per Power_Bay §11.2.0a.</p>
 W)</td>
 <td>1</td>
 <td>Mains → bay</td>
-<td>🟡 <strong>1 on hand</strong> (arrived 2026-11-23); Nova and Halo HV
-each take one: count with Purchasing. Every robot gets the new carrier
-and the PSU is the only difference: Ultra and Halo keep their
-PSC-100-12s (129 mm) on their existing base plates; Nova and Halo HV
-take the PSC-150-12 on the new base plates (operator 2026-11-24); the
-PSC-100 ordered 2026-10-22 for Nova is a spare</td>
+<td>🟢 <strong>1 on hand</strong> (arrived 2026-11-23): <strong>Halo
+HV's</strong>. Not on Nova: Nova takes the PSC-100-12 ordered
+2026-10-22, on its new base plate (front PSU hole hand-drilled). Every
+robot gets the new carrier and the PSU is the only difference</td>
 </tr>
 <tr>
 <td><strong>ALEAIVY LiFePO4 32700 4S1P</strong> 12.8 V 10 Ah (BMS, 5.5 ×
@@ -5060,8 +5058,8 @@ Halo. Production replacement not chosen.</strong></li>
 </ul>
 <p><strong>Power:</strong></p>
 <ul>
-<li>🟢 MZMW PSC-100-12: ordered 2026-10-22 (§17.10a); a spare now that
-Nova takes the PSC-150 (§17.4)</li>
+<li>🟢 MZMW PSC-100-12: ordered 2026-10-22 (§17.10a): <strong>Nova's
+PSU</strong></li>
 <li>🟢 HL-PBB-2-6-MINI: 3 on hand (Ultra, Halo, Nova)</li>
 <li>🟢 Power-bay carrier self-taps <strong>M1.7 × 6</strong>: XunLiu
 stainless button head with washer, <strong>1 × 100 pcs, arrived
@@ -5137,7 +5135,7 @@ a CC/CV buck ≥ 8 A continuous. Caliper every board's holes for CAD.</p>
 <td>1</td>
 <td>$25.95</td>
 <td>confirmed</td>
-<td>Spare: Nova takes the PSC-150 (§17.4)</td>
+<td>Nova's PSU</td>
 </tr>
 <tr>
 <td><strong>32700 4S1P 12 V 10 Ah LiFePO4</strong> pack, <strong>XT30 +
