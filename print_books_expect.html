@@ -152,12 +152,126 @@ wall 50; Prime tower 50; Support 50</td>
 id="h2s-4-04-unproven---shell-y---y--head-ring-fan-stops---h2s-s2-asa-black">H2S
 4: 04 UNPROVEN - Shell +Y + -Y + head ring, fan stops - H2S S2 ASA
 black</h3>
-<p><strong>NOT READY (break-away audit 2026-11-28, LumiAI CTO rule): the
-−Y shell's fan-slot block (face z 16.90) stands on a ledge of the part;
-its side contact cannot be measured (the block runs into the body), its
-base reads 17.5 mm². The +Y shell's identical block is proven clean by
-the H2S 32 flip proof; the −Y one is not.</strong> The CTO rules on it
-(proof by the +Y analogue, or a coupon) before this plate prints.</p>
+<p>Released by the LumiAI CTO 2026-11-28 (UNPROVEN; the operator moved
+the shells to next week). The −Y shell's break-away blocks now stand 0.8
+off the shell (wand CAD 14c440b7); the +Y keeps the 0.3 the H2S 32 flip
+proof proved.</p>
+<p><strong>EXPECTED (break-away):</strong> 16 break-away blocks, all
+free-standing on the bed (numbers on the removal map), each one empty
+layer under the face it holds (0.16 layers): pull each out (forks, keys,
+fan-slot blocks, wedge, fan stops, L-tab, notch, JST U) once the brim is
+cut at its gap. Nothing on the head ring.</p>
+<p><img src="images/print_expect/h2s_04_removal_map.png"
+alt="H2S 4 removal map" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>shell</th>
+<th>block</th>
+<th>gap</th>
+<th>side contact (real meshes)</th>
+<th>comes off</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>+Y</td>
+<td>end-skirt notch</td>
+<td>1 empty</td>
+<td>0.0 mm²</td>
+<td>pull out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>+Y</td>
+<td>JST-XH cradle U</td>
+<td>1 empty</td>
+<td>0.0</td>
+<td>pull out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td>+Y</td>
+<td>end-plate keys 30 / 150</td>
+<td>1 empty</td>
+<td>0.0</td>
+<td>pull out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>5, 8</td>
+<td>+Y</td>
+<td>fork ±X</td>
+<td>1 empty</td>
+<td>0.0</td>
+<td>pull out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>6, 7</td>
+<td>+Y</td>
+<td>fan slot ±X</td>
+<td>1 empty (top + bottom)</td>
+<td>0.0</td>
+<td>pull out inward</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>9, 12</td>
+<td>−Y</td>
+<td>fork ±X</td>
+<td>1 empty</td>
+<td>0.0</td>
+<td>pull out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>10, 11</td>
+<td>−Y</td>
+<td>fan slot ±X</td>
+<td>1 empty (top + bottom)</td>
+<td>0.0</td>
+<td>pull out inward</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>13</td>
+<td>−Y</td>
+<td>PCA wedge 270</td>
+<td>1 empty</td>
+<td>0.0</td>
+<td>pull out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>14, 15</td>
+<td>−Y</td>
+<td>fan stops</td>
+<td>1 empty</td>
+<td>0.4 / 0.5</td>
+<td>pull out</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>16</td>
+<td>−Y</td>
+<td>L-tab 270</td>
+<td>1 empty</td>
+<td>0.0</td>
+<td>pull out</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>Attachment as measured by gate_breakaway_audit (side contact on the
+real meshes, within 0.25 of the part; calibrated on H2S 32 / H2S 26 /
+the 11-27 H2S 25). REVIEW (CAD): the fan towers' thin wedges, Studio
+fills them.</p>
 <table>
 <tbody>
 <tr>
@@ -1758,11 +1872,6 @@ Print_Log row (the log starts 2026-11-19; older prints unrecorded)</td>
 </table>
 <h3 id="x1c-11-11-cradle-grip-post---x1c-s2-red-hs-petg">X1C 11: 11
 Cradle grip post - X1C S2 red HS PETG</h3>
-<p><strong>NOT READY (break-away audit 2026-11-28, LumiAI CTO rule): the
-grip post's break-away block (face z 34.98) rests on the part with no
-base gap: 43 mm² attached as measured, inside the 20–60 mm² UNPROVEN
-band and never printed.</strong> A hand-snap coupon (or CAD giving it a
-base gap) clears it; the CTO releases.</p>
 <table>
 <tbody>
 <tr>
@@ -2618,11 +2727,6 @@ Print_Log row (the log starts 2026-11-19; older prints unrecorded)</td>
 </table>
 <h3 id="h2s-22-22-cradle-grip-post---h2s-s4-petg">H2S 22: 22 Cradle grip
 post - H2S S4 PETG</h3>
-<p><strong>NOT READY (break-away audit 2026-11-28, LumiAI CTO rule): the
-grip post's break-away block (face z 34.98) rests on the part with no
-base gap: 43 mm² attached as measured, inside the 20–60 mm² UNPROVEN
-band and never printed.</strong> A hand-snap coupon (or CAD giving it a
-base gap) clears it; the CTO releases.</p>
 <table>
 <tbody>
 <tr>
