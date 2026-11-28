@@ -56,8 +56,8 @@ in the END PLATE</strong> — pin 1 = 13.8 V, 2 = <code>GND-power</code>,
 spare</strong>. At the bay end the power and signal legs remain two
 separate runs that meet only at the wand's 6-pin.</li>
 <li>Total weight ~310-335 g, total length ~145 mm</li>
-<li>Powered <strong>13.8 V direct from the PSC-100-12 PSU</strong>
-(§5.1)</li>
+<li>Powered <strong>13.8 V direct from the PSC-100-12 / PSC-150-12
+PSU</strong> (§5.1)</li>
 </ul>
 <h2 id="2-product-tiers">2. Product Tiers</h2>
 <p>Two tiers (entry-tier with Arducam CSI dropped):</p>
@@ -639,7 +639,7 @@ href="Power_Bay_Design.html#113-bay-138-v-distribution--hl-pbb-2-6-mini-dual-bus
 href="Electronics_Assembly_Guide.html#14-available-but-not-in-current-design-alternates"><code>Electronics_Assembly_Guide.md</code>
 §1.4</a>.</p>
 </blockquote>
-<pre><code>AC Mains → MZMW PSC-100-12 UPS → 13.8 V DC
+<pre><code>AC Mains → MZMW PSC-100-12 / PSC-150-12 UPS → 13.8 V DC
                                      │
                                      ├─► Bay distribution block, V+ bus pos A1 ────────────┐
                                      │      │                                        │
@@ -785,6 +785,7 @@ owed:</strong> the all-12 total measured at once, as confirmation.</p>
 <th>Driver heat (handle)</th>
 <th>Total</th>
 <th>PSU load % (100 W PSC-100-12)</th>
+<th>PSU load % (PSC-150-12 CH1, 7.5 A nameplate ≈ 104 W at 13.8 V)</th>
 </tr>
 </thead>
 <tbody>
@@ -794,12 +795,14 @@ owed:</strong> the all-12 total measured at once, as confirmation.</p>
 <td>&lt;0.5 W (PCA9685)</td>
 <td>&lt;0.5 W</td>
 <td>&lt;1%</td>
+<td>&lt;1%</td>
 </tr>
 <tr>
 <td>1 LED, white 50%</td>
 <td>5 W</td>
 <td>~0.4 W</td>
 <td>~6 W</td>
+<td>6%</td>
 <td>6%</td>
 </tr>
 <tr>
@@ -808,6 +811,7 @@ owed:</strong> the all-12 total measured at once, as confirmation.</p>
 <td>~1 W</td>
 <td>~17 W</td>
 <td>17%</td>
+<td>16%</td>
 </tr>
 <tr>
 <td>3 LEDs, full brightness</td>
@@ -815,6 +819,7 @@ owed:</strong> the all-12 total measured at once, as confirmation.</p>
 <td>4.2 W</td>
 <td>34 W</td>
 <td>34%</td>
+<td>33%</td>
 </tr>
 </tbody>
 </table>
@@ -869,10 +874,14 @@ href="Power_Bay_Design.html#1133-distribution-module-port-assignments-a-bus--v-b
 A nameplate and past its bench limit (holds ~7.7 A, ~104 W; cuts out at
 8 A), so <strong>the PSC-100-12 cannot carry this variant</strong>, even
 as a peak at simultaneous wand-full-white <strong>and</strong>
-arm-heavy-load. The HV version's PSC-150-12 (150 W total, shared with
-charging) carries it only while the battery isn't charging hard: check
-the peak against the load-plus-charge total before this variant ships on
-either PSU.</p>
+arm-heavy-load. <strong>On the PSC-150-12 (Nova / Halo HV) the ~9.9 A
+peak is past its CH1 rating of 7.5 A</strong> (nameplate, not
+bench-tested; its trip is set by total power, a hiccup at 105–115 % of
+150 W: <a href="HV_Bay_Design.html">HV_Bay_Design.md</a> l.61). Under B13
+(operator 2026-11-24, HV_Bay l.23) the pack carries the excess on peaks,
+and it drains under a sustained load. So the variant runs on the
+PSC-150-12 only as a peak with the battery connected; a sustained
+full-white-plus-arm load, or no battery, is past the PSU.</p>
 <p><strong>Thermal is the real constraint, not amps.</strong> Driver
 dissipation in the handle roughly doubles, ~4.2 W → **~7.6 W**, on top
 of double the LED heat. Diameter growth buys heatsink area <em>and</em>
@@ -5252,7 +5261,7 @@ from the Pi5 GPIO via the G469.</p>
     │   wall exhaust fans. Cuts AC before it reaches the PSU (kills the
     │   whole bay including battery charge circuit).
     ▼
-  PSC-100-12 UPS / 4S LiFePO4
+  PSC-100-12 / PSC-150-12 UPS / 4S LiFePO4
     │
     └─ CH1 (13.8 V AC / 12 V batt)
          │
