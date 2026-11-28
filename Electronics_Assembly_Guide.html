@@ -3907,10 +3907,14 @@ connector's metal, stiffener out; close the latches. Never routed across
 a moving joint.</li>
 <li><strong>12 V feed (E9), by build</strong> (EBD §3.7):
 <ul>
-<li><strong>Halo HV:</strong> land a 22 AWG twisted pair from the HV
-servo-rail buck's 12.0 V output to the core's 12 V terminal (polarity
-metered first), then the bench hum check (12 V on vs off, servos
-moving).</li>
+<li><strong>Halo HV:</strong> cut a 22 AWG twisted pair
+<strong>~600</strong> (CAD route ≈ 510; measure the climb at fit, like
+BUCK-OUT). Route it from the HV servo-rail buck's 12.0 V output beside
+HV6 to the lid window, up the climb, through the back oval, over the
+STM32 core, up the cover opening and out the shroud's +Y slot into the
+core's 12 V terminal. <strong>Wire the terminal before the shroud goes
+on</strong> (caliper its height and X position first). Polarity metered
+first, then the bench hum check (12 V on vs off, servos moving).</li>
 <li><strong>LV builds (Halo, Ultra, Nova): E9 stays unlanded (USB power
 only) until this bench test passes (~15 min):</strong>
 <ol type="1">
