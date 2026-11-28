@@ -341,16 +341,22 @@ CALIPER</td>
 <td>reSpeaker core <strong>USB-C</strong> → <strong>HAT USB-A
 2</strong>, A exit toward +Y (HAT USB-A 1 is covered; USB-A 4 stays
 free)</td>
-<td><strong>GELRHONR 90° USB-A → USB-C, 25 cm, "Black-Right"</strong>
-(B0B8N8DDPW; <a
-href="images/electronics_bay/gelrhonr_usb_a_to_c_0_25m_black_right_18w.png">listing
-image</a>): <strong>angled at both ends</strong>, the A end bending
-sideways like the camera cable's (why it fits Ultra's HAT today, on the
-WonderEcho; free once the reSpeaker replaces it). Route ~150–170, so
-~80–100 slack. ⏳ <strong>Open: the C end.</strong> Its sideways exit
-can't make an R 12 (3 × OD) turn down into the vendor cover opening in
-CAD's model; the operator's bench test with the real cable decides</td>
-<td>OD 4.0 TYPICAL, bodies TO CALIPER</td>
+<td><strong>In the cart, 2 (operator 2026-11-28; arrives ~Dec
+6–11):</strong> AliExpress flat-ribbon USB-A → USB-C, variant
+<strong>"NO.11", 30 cm</strong>: USB-A right-angle <strong>sideways,
+"right" hand</strong> (exit +Y, the mirror of the camera's Black-Left),
+overmould 6 off the port face; <strong>USB-C 90° up/down</strong>, 7 out
+from the port face, 11.1 wide. CAD ran NO.11 in the model and accepted
+it (spec b603211f, <a
+href="images/hardware/respeaker_e6_usb_options_2026-11-28.png">render</a>):
+route ~167 (down the cover opening, over the breakout PCB, along the HAT
+to port 2), the 30 cm length takes a fold. <strong>⏳ On arrival:
+caliper the C cable exit below the plug's centre line, ≤ 14.7</strong>
+(not dimensioned by the seller, ~13 estimated). No stock cable fits:
+every angled C end on hand exits in-plane, and the GELRHONR 25 cm
+Black-Right is in service on Ultra's WonderEcho</td>
+<td>Flat ribbon (width / thickness TO CALIPER); C exit ≤ 14.7 TO
+CALIPER</td>
 <td>3.7</td>
 </tr>
 <tr>
@@ -383,11 +389,17 @@ differs.</strong> <strong>Halo HV:</strong> the HV servo-rail buck's
 <strong>LV builds (Halo, Ultra, Nova):</strong> not landed (board on USB
 power) until the 12-min bench test at 13.8 V passes (EBD §3.7)</td>
 <td>22 AWG twisted pair, no fuse of its own (F1 only)</td>
-<td><strong>Halo HV: route ≈ 510 (CAD estimate: bay ~160 beside HV6 to
-the lid window, climb ~150 like #14's, e-bay ~200 over the STM32 core,
-up the cover opening, out the shroud's +Y slot, U-turn into the terminal
-from +Y); cut ~600, measure the climb at fit.</strong> Terminal height +
-X position: TO CALIPER before the shroud</td>
+<td><strong>Halo HV: CAD-gated route ≈ 500 (d81c4513, 39 gates PASS; bay
+~160 beside HV6 to the lid window, climb ~150 like #14's; 189 modelled
+in the e-bay: the back panel's central oval on the −X side beside the
+camera, resting on the GPIO FFC, under the slanted back panel, over the
+STM32 core and the breakout PCB under the cover, up the cover opening at
+y ≈ 75, along the top plate under the core board, out the shroud slot's
+foot, U-turn up into the terminal from +Y); cut 600, measure the climb
+at fit.</strong> Bends ≥ R 8.7 for the pair, R 4.2 per conductor at the
+split. Tie it along the D18 USB-C slack loop over the STM32 core (shared
+soft reserve). Terminal height + X position: TO CALIPER before the
+shroud</td>
 <td>3.7</td>
 </tr>
 <tr>
@@ -1259,7 +1271,9 @@ power</strong> (the board has no reverse protection). <strong>The jack
 stays fitted, empty and covered:</strong> one ~12 × 12 square of the
 stock 3M VHB 5952 foam tape over its mouth, pressed onto the jack body.
 It is live with bay 12 V, so nothing may ever be plugged into it.
-Strain-relieve the pair in <strong>CAD's post tie groove</strong>.</td>
+Strain-relieve the pair with a tie at the tie point CAD names in its
+next fence / route rev (it leaves the jack legs on the underside, over
+or under the DC-end post, round the +Y edge to the riser).</td>
 </tr>
 <tr>
 <td><strong>Fuse</strong></td>

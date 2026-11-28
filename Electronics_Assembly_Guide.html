@@ -3914,11 +3914,14 @@ a moving joint.</li>
 <li><strong>12 V feed (E9), by build</strong> (EBD §3.7):
 <ul>
 <li><strong>Halo HV:</strong> cut a 22 AWG twisted pair
-<strong>~600</strong> (CAD route ≈ 510; measure the climb at fit, like
-BUCK-OUT). Route it from the HV servo-rail buck's 12.0 V output beside
-HV6 to the lid window, up the climb, through the back oval, over the
-STM32 core, up the cover opening and out the shroud's +Y slot into the
-core's 12 V terminal. <strong>Wire the terminal before the shroud goes
+<strong>600</strong> (CAD-gated route ≈ 500, d81c4513; measure the climb
+at fit, like BUCK-OUT). Route it from the HV servo-rail buck's 12.0 V
+output beside HV6 to the lid window, up the climb, through the back
+oval's −X side beside the camera, under the slanted back panel, over the
+STM32 core (tied along the D18 USB-C slack loop), up the cover opening,
+along the top plate under the core board and out the shroud slot's foot,
+U-turning up into the core's 12 V terminal from +Y. No bend tighter than
+R 8.7 for the pair. <strong>Wire the terminal before the shroud goes
 on</strong> (caliper its height and X position first). Polarity metered
 first, then the bench hum check (12 V on vs off, servos moving).</li>
 <li><strong>LV builds (Halo, Ultra, Nova): E9 stays unlanded (USB power
@@ -4470,8 +4473,8 @@ service, operator 2026-11-02)</td>
 <td>1</td>
 <td>STM32 5 V USB-C OUT → Pi 5 USB-C PWR</td>
 <td>right-angle, both ends</td>
-<td>🟡 <strong>SPARE</strong> (1 left of the 3-pack if Ultra + Halo each
-used one): <strong>COUNT</strong></td>
+<td>🟢 <strong>SPARE ×3 on hand</strong> (operator, 2026-11-28): nothing
+to buy</td>
 </tr>
 <tr>
 <td>U3</td>
