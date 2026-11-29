@@ -151,8 +151,10 @@ from a 200 × 300 sheet.</p>
 <tbody>
 <tr>
 <td>T1 Milwaukee 1/8" cobalt twist drill</td>
-<td>18 holes through (2 PSU, 8 POST, 8 carriage; no strap holes), G83
-Q1.0, F60, S12000, Z−4.00</td>
+<td>HV file: 18 holes through (2 PSU, 8 POST, 8 carriage; no strap
+holes), G83 Q1.0, F60, S12000, Z−4.00; Nova file: 17 through (front PSU
+hole skipped). Both also spot-mark the 2 tray holes (G81 Z−0.6,
+F60).</td>
 <td>1/8" OZ8</td>
 </tr>
 <tr>
@@ -229,6 +231,63 @@ carry the finished part.</li>
 <li>The four holes are the Ø3.175 pilots OP1 just drilled; M3 × 15 SHCS
 self-tapping into the spoilboard.</li>
 </ul>
+<h2 id="tray-hold-down-holes-2--m3-tapped">Tray hold-down holes (2 × M3,
+tapped)</h2>
+<p>The HV battery tray is screwed down with 2 × GB2672 M3 × 8 Torx pan
+screws from above, through the tray floor into <strong>tapped M3 holes
+in the plate</strong> (Ø2.5 tap drill, through). Both NC files
+(<code>LumiAI_Base_Plate_HV.nc</code> and
+<code>LumiAI_Base_Plate_Nova.nc</code>) carry them as
+<code>TRAY.1</code> and <code>TRAY.2</code>. Source:
+<code>lumi_battery_strap.py</code> <code>TRAY_M4_XY</code> with
+<code>TRAY_SEAT</code> "B" (<code>TRAY_B</code> tap_d 2.5); the
+generator reads that line and stops if its own copy differs.</p>
+<table>
+<thead>
+<tr>
+<th>Hole</th>
+<th>FILE X, Y</th>
+<th>Machine X, Y (toolB)</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TRAY.1</td>
+<td>213.5, 56.0</td>
+<td>16.939, 54.457</td>
+<td>49.6 forward of the left rear stud (POST.5), 71.8 from it</td>
+</tr>
+<tr>
+<td>TRAY.2</td>
+<td>247.0, 108.0</td>
+<td>−16.561, 106.457</td>
+<td>2.6 behind the right rear stud (POST.6), 52.8 from it</td>
+</tr>
+</tbody>
+</table>
+<p>Neither hole is in the MGN15H carriage footprint under the plate
+(FILE X 271 to 303, Y 42 to 101); both clear every other hole by more
+than 40 mm.</p>
+<p><strong>How the thread is made: the machine spot-marks, you finish by
+hand.</strong> The Stepcraft cannot drill Ø2.5: the only collets on hand
+are 1/8" and 1/4", and the smallest tool that fits is T1 (Ø3.175). A
+Ø3.175 hole would be bigger than the M3 major diameter, so there would
+be no thread at all. So in OP1, T1 makes only a <strong>0.6 mm deep spot
+mark</strong> at each position (G81 Z−0.6; the 135° split point leaves a
+Ø2.9 dimple on the face). It never goes through. No thread mill and no
+extra tool change.</p>
+<p>Off the machine, per hole:</p>
+<ol type="1">
+<li>Hand-drill <strong>Ø2.5 straight through</strong> (Accusize 2.5 mm
+bit, drill press or hand drill, start in the dimple, cutting
+fluid).</li>
+<li>Tap <strong>M3 × 0.5</strong> from the mount face (taper tap, then
+plug, from the HSS set). The plate is 3 mm, so about 6 threads. Back the
+tap out every half turn.</li>
+<li>De-burr both faces, then a trial fit with a GB2672 M3 × 8 before the
+tray goes on.</li>
+</ol>
 <h2
 id="drill-check-at-the-m0-operators-yellow-petg-drill-template">Drill
 check at the M0 (operator's yellow PETG drill template)</h2>
