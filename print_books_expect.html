@@ -475,9 +475,12 @@ there. The G1 E1 gives that back (net 0), and Studio labels it 'Support'
 only because the strip was the last feature. It is an ordinary layer
 seam on the pawl's inner wall: nothing to flick off, no blocker or paint
 needed (3dPrint/CAD, from the G-code).</em></p>
-<h3
-id="x1c-18-18-unproven---cradle-t-knob-caps--fit-coupon---x1c-s2-red-petg">X1C
-18: 18 UNPROVEN - Cradle T knob caps + fit coupon - X1C S2 red PETG</h3>
+<h3 id="x1c-18-18-cradle-t-knob-caps--fit-coupon---x1c-s2-red-petg">X1C
+18: 18 Cradle T knob caps + fit coupon - X1C S2 red PETG</h3>
+<p><strong>PROVEN IN USE 2026-11-28</strong> (operator via LumiAI CTO:
+"very usable"): the 4.70 socket (2 notches) took; the caps are heat-set
+onto the screw heads at ~220 °C (3D_Printing_Guide 3.5). UNPROVEN
+dropped from the title at this rebook; plate content unchanged.</p>
 <p>Slide-on Ø14 knobs for the cradle's three T-ledge thumb screws
 (MECCANIXITY M2 × 8, Ø5 × 5 knurled head). The operator approved the
 design 2026-11-27. Print the <strong>fit coupon first</strong>: press
@@ -837,8 +840,16 @@ source @ a278da8b 2026-11-24 0713; Print_Log 11-28: stopped at L4</td>
 </tr>
 </tbody>
 </table>
-<h3 id="x1c-16-16-ina226-main-adapter---x1c-s3-grey-petg">X1C 16: 16
-INA226 MAIN adapter - X1C S3 grey PETG</h3>
+<h3 id="x1c-16-16-unproven---ina226-main-adapter---x1c-s3-grey-petg">X1C
+16: 16 UNPROVEN - INA226 MAIN adapter - X1C S3 grey PETG</h3>
+<p><strong>Rebooked 2026-11-28 on CAD cc192063</strong> (READY TO BOOK,
+macro PASS 30/30): &gt;= 2.0 walls round every hole (CTO order after the
+operator's photo of the 11-26 copy's thin hole walls), stepped post
+bosses, Ø5.3 pockets in the boss undersides for BATT's screw heads
+(operator waiver 11-28: 1.35 post clearance toward them, heads calipered
+Ø4.7–4.85), blind 5.0 pilots, live-pad reliefs as U-slots. Mesh, size
+and supports differ from the 11-26 print: UNPROVEN until printed and
+fitted. The 11-26 copy (f8b5c850) is superseded.</p>
 <p><strong>NOT READY (LumiAI CTO 2026-11-28): old adapter: rebook on CAD
 cc192063 coming.</strong> The installed plate holds the 11-26 adapter
 (f8b5c850) with hole walls under 2 mm; wait for the rebook.</p>
@@ -850,7 +861,7 @@ cc192063 coming.</strong> The installed plate holds the 11-26 adapter
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>48m 46s total, 40.8 min model; 8.95 g</td>
+<td>47m 32s; 9.35 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -861,18 +872,22 @@ cc192063 coming.</strong> The installed plate holds the 11-26 adapter
 <td>FlashForge glue stick (X1C house glue)</td>
 </tr>
 <tr>
-<td><code>lumi_ina226_adapter_MAIN.stl</code></td>
-<td>supports off; brim outer_only 10; source @ f8b5c850 2026-11-26 1011;
-proven 2026-11-26 (ok, same STL 07f33de6da5e5cd7)</td>
+<td><code>lumi_ina226_adapter_MAIN.stl</code> × 2 (one a spare)</td>
+<td>seat face down as exported, supports off; brim outer_only 10 (was 5;
+the book rule); hole compensation 0; 0.16 layers, 4 walls, 40 %; source
+@ cc192063 2026-11-28 1737; no Print_Log row for this revision</td>
 </tr>
 <tr>
 <td>Supports</td>
 <td>none in the G-code</td>
 </tr>
 <tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 30; Gap infill 30; Inner wall 30; Outer
-wall 30</td>
+<td>EXPECTED (checked against the G-code)</td>
+<td>Two adapters, one merged brim round both. Per adapter: the two Ø5.3
+head pockets open on the bed face, z 0.20–2.60, roofed above (a narrower
+clearance hole continues up); one pilot open z 0.20–5.00 with a blind
+end; the second pilot open z 0.20 to the top (9.96) -- CAD to confirm
+that one is meant to run through.</td>
 </tr>
 </tbody>
 </table>
