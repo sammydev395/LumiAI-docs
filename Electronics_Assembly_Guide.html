@@ -2067,7 +2067,9 @@ unchanged</td>
 <tr>
 <td>Fence front + back half, desk (no PIRs)</td>
 <td>1 + 1</td>
-<td>On the 6 posts, as before</td>
+<td>On the 6 posts, as before. Ultra's rear studs are 3 brass standoffs
+joined to reach 90 mm (works for now; a 90 mm aluminium standoff is the
+eventual part, Purchasing looking, nothing bought)</td>
 </tr>
 <tr>
 <td>C14 inlet (locking)</td>
@@ -2535,6 +2537,12 @@ under INA226-MAIN's adapter, ~10 below the board with no angled access,
 so it must be in before E3. To reach it later, MAIN and its adapter come
 off (2 + 2 screws).</li>
 </ol>
+<p><img
+src="images/hardware/ultra_build/ultra_bay_carrier_on_straps_top_2026-11-29_a.png"
+alt="Ultra&#39;s carrier sitting on the battery straps and short tray, top view, before any board goes on (photo turned: fans on the LEFT, PSU end on the right)." /></p>
+<p><img
+src="images/hardware/ultra_build/ultra_bay_carrier_on_straps_top_2026-11-29_b.png"
+alt="The same, second angle (fans on the LEFT)." /></p>
 <p><strong>The exception to "components first", plainly:</strong>
 <strong>four boards go on during wiring (E3), not before:</strong> the
 breakout + G469, INA226-MAIN, INA226-BATT and the HL-PBB.</p>
@@ -2958,8 +2966,8 @@ HL-PBB).</li>
 </ul>
 <p><strong>E. Runs, in this order</strong></p>
 <ol type="1">
-<li><strong>Mains</strong> (#1, #2), first, while the right lane and the
-terminal slot are clear. The bar screws must already be in (D3).
+<li><p><strong>Mains</strong> (#1, #2), first, while the right lane and
+the terminal slot are clear. The bar screws must already be in (D3).</p>
 <ul>
 <li>Fastons on the C14 and the AC rocker, A2 / A4a jumpers.</li>
 <li>The L leg (#1) on the fence lugs <strong>F26 (Z 30, strain
@@ -2970,8 +2978,8 @@ F13</strong>, one tie each, mains only.</li>
 <li>Forks and ring on PSU <strong>L / N / ⏚</strong> through the
 slot.</li>
 </ul></li>
-<li><strong>The under-board runs: lay and tie before their
-boards</strong> (board ends left free, flagged):
+<li><p><strong>The under-board runs: lay and tie before their
+boards</strong> (board ends left free, flagged):</p>
 <ul>
 <li><strong>F5:</strong> #20 FAN-SIG.</li>
 <li><strong>F19</strong> (211.2, 102.0): #7 and #8 BATT, #18 FAN1 and
@@ -2981,7 +2989,10 @@ boards</strong> (board ends left free, flagged):
 <li><strong>F15</strong> (224.0, 56.1): #3 CH1, #8, #9, #12 MUS-IN, #13
 FAN-P.</li>
 </ul></li>
-<li><strong>Now the four boards:</strong>
+<li><p><strong>Now the four boards:</strong></p>
+<p><img
+src="images/hardware/ultra_build/ultra_bay_boards_placed_top_2026-11-29.png"
+alt="Ultra&#39;s boards placed on the carrier, NOT yet screwed down, top view (fans away, PSU end toward you)." /></p>
 <ul>
 <li><strong>breakout + G469</strong> (M3 × 8 ×2, then the G469, 3V3/5V
 corner over silk-1, + M2 × 8 ×2);</li>
@@ -3004,14 +3015,14 @@ one E2508);</li>
 E7508).</li>
 </ul></li>
 </ul></li>
-<li><strong>I²C chain</strong> (#21–24), plugging its housings onto each
-board: #21 at <strong>F9</strong>; #23 already tied; #24 on the Z 64
-stretch posts <strong>F6</strong> and <strong>F1</strong>.</li>
-<li><strong>CH1</strong> (#3, also at <strong>F10</strong>): forks on
+<li><p><strong>I²C chain</strong> (#21–24), plugging its housings onto
+each board: #21 at <strong>F9</strong>; #23 already tied; #24 on the Z
+64 stretch posts <strong>F6</strong> and <strong>F1</strong>.</p></li>
+<li><p><strong>CH1</strong> (#3, also at <strong>F10</strong>): forks on
 PSU +V / −V. <strong>ROCKER</strong> (#4) on the DC rocker's retain
 tower tie <strong>F22</strong>. ROCKER + BLK-IN (#5) flags on the DC
-rocker; LAMP into B6's E7508.</li>
-<li><strong>PHONE-IN</strong> (#15):
+rocker; LAMP into B6's E7508.</p></li>
+<li><p><strong>PHONE-IN</strong> (#15):</p>
 <ul>
 <li>ties at <strong>F11 / F12</strong>, then along the +X strip at
 <strong>F4</strong>;</li>
@@ -3026,7 +3037,7 @@ nothing may ever be plugged into it), mount it on the wall (M2.5 × 8
 ×2), then <strong>PHONE-C</strong> (#16) up off the plug and round the
 buck's front at Z 80 to the lid window.</li>
 </ul></li>
-<li><strong>The rest of the deck:</strong>
+<li><p><strong>The rest of the deck:</strong></p>
 <ul>
 <li><strong>MUS-IN</strong> (#12): F15 → F10 → F9 → up to the stretch
 posts <strong>F6</strong> and <strong>F1</strong> → the Mus-14
@@ -3037,7 +3048,7 @@ Splices FAN-P to the stock leads, Ø3 each, staggered.</li>
 <li><strong>FAN-SIG</strong> (#20): from F5 up to the stretch post
 <strong>F6</strong>, then to G469 29 / 31 / 32 / 17.</li>
 </ul></li>
-<li><strong>BATT:</strong>
+<li><p><strong>BATT:</strong></p>
 <ul>
 <li>measure the pack's factory pigtail, then cut and solder the XT30
 (stub ≤ 150);</li>
@@ -3047,14 +3058,14 @@ Splices FAN-P to the stock leads, Ø3 each, staggered.</li>
 <li><strong>meter the whole lead end-to-end for polarity before the XT30
 ever mates.</strong></li>
 </ul></li>
-<li><strong>Buck</strong>, after its §5c gate:
+<li><p><strong>Buck</strong>, after its §5c gate:</p>
 <ul>
 <li>drop it on the seat, <strong>M3 × 12 ×4</strong>;</li>
 <li>land #9 HV5 at IN (held at F14 / F15 / <strong>F11</strong>), #11
 HV6a OUT+ → INA3 IN+ (tie <strong>F2</strong>, from the side), #10 HV6
 OUT− and INA3 IN−.</li>
 </ul></li>
-<li><strong>Up through the opening:</strong>
+<li><p><strong>Up through the opening:</strong></p>
 <ul>
 <li><strong>BUCK-OUT</strong> (#10): tied at the stretch post
 <strong>F3</strong> with USB-C, climb measured, Deans soldered, STM32
