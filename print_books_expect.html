@@ -1608,9 +1608,12 @@ the cradle rebook.</strong> Layer-1 picture and edge runs: 3DPrinter's
 audit of the 150b35ef slice (support-only runs at X 51.7-59.6,
 61.4-67.9, 79.1-91.2, 95.7-111.1; the brim stops in a ring round each
 tree base).</p>
-<p><strong>UNPROVEN: the L now prints with an outer brim 10
-(gate_brimrisk: long L/W 10.4, tall H/W 2.6; auto_brim gave it none),
-which differs from the copies printed so far. 2h 6m 23s; 36.43 g
+<p><strong>UNPROVEN: the L prints with an outer brim 10, and its trees'
+feet are held 10.5 off it on layer 1 (support_object_first_layer_gap),
+so the brim runs unbroken on every edge (gate_brim_support_break PASS:
++Y 92.7 / −Y 92.5 mm of brim, 0.5 broken). The trees start from layer 2
+standing on the brim (210.9 mm² of feet on the brim, none on bare bed).
+Both differ from the copies printed so far. 2h 6m 12s; 36.45 g
 (3dPrint/CAD's prepush slice).</strong></p>
 <table>
 <tbody>
