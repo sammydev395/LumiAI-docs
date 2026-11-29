@@ -1121,8 +1121,8 @@ coupon and spring ≤30 mΩ (M1.2 screws in hand)</td>
 plate 21 = "21 RETIRED - do not print" (3dPrint 77a452e1)</strong></td>
 <td>The bay's one carrier is the BAY v3 carrier above
 (<code>lumi_powerbay_carrier.py</code>, <code>main_hv</code>; CAD
-8638bb4e). The LV PSU strap + tab cap stay printable (X1C 22) from
-<code>lumi_powerbay_psu_strap.py</code>.</td>
+8638bb4e). LV PSU strap + tab cap: not in any book, no build uses them;
+exports kept (<code>lumi_powerbay_psu_strap.py</code>).</td>
 <td></td>
 </tr>
 <tr>
@@ -1585,11 +1585,10 @@ slot 4, full 10 brim, no supports; 4 h 50 / 74.0 g); <strong>X1C
 21</strong> the battery TRAY + front and back BARS + both carrier STUBS
 (grey PETG+ slot 3, the battery-part rule; flat, no supports; tray no
 brim, stubs solid with brim 10; 2 h 57 / 64.8 g) -- the merged bay uses
-tray + bars, NOT straps (X1C 22 / 36 stay as spares for robots on the
-old bay). The old LV fence plates (H2S 09 / 10, X1C 11 / 12) are
-superseded for new builds but stay until the operator retires them. The
-H2S book is at Studio's 36-plate cap. Both books verify PASS and
-slice-all clean on the GMKtec (Studio 2.9.1.70; only plate 5 / 6's
+tray + bars, NOT straps. The old LV fence plates (H2S 09 / 10, X1C 11 /
+12) are superseded for new builds but stay until the operator retires
+them. The H2S book is at Studio's 36-plate cap. Both books verify PASS
+and slice-all clean on the GMKtec (Studio 2.9.1.70; only plate 5 / 6's
 waived EBC specks); 3DPrinter's DELL gate next. <strong>H2S 25 desk
 fence back RELEASED</strong> (LumiAI CTO 2026-11-25: unaffected by the
 charger; f0105c7a mesh, 8 h 08 / 185.0 g, 0 floating starts); the IP6518
@@ -1849,11 +1848,10 @@ internal 45° flank slices as "Bridge" layer by layer -- watch it for
 droop). <strong>The LV power-bay carrier is DROPPED</strong> (operator
 2026-11-24: one carrier for LV and HV; CAD <code>8638bb4e</code> deleted
 its exports); X1C 21 now holds the bay v3 battery parts (above), numbers
-22-36 unchanged; X1C 22 (PSU strap + tab cap + tabbed straps L/R) and 36
-stay as spares / reprints for Halo and Ultra; the PSU strap and tab cap
-build from <code>lumi_powerbay_psu_strap.py</code>. verify FAILS an
-empty plate (an empty plate breaks Studio's CLI slice-all, rc -50); a
-retired plate carries the RETIRED tag
+22-36 unchanged; LV PSU strap + tab cap: not in any book, no build uses
+them; exports kept (<code>lumi_powerbay_psu_strap.py</code>). verify
+FAILS an empty plate (an empty plate breaks Studio's CLI slice-all, rc
+-50); a retired plate carries the RETIRED tag
 (<code>cad/print/gen_retired_tag.py</code>). <strong>H2S 34 = TEST, the
 LENS-PLATE MEMBRANE</strong> (CAD <code>ba1fcf25</code>, operator "Go
 with the membrane" 2026-11-24, via LumiAI CTO): ONE uxcell lens plate
@@ -4549,13 +4547,12 @@ times, and was never wired. Its build path was removed from
 <code>lumi_powerbay_carrier.py</code> (4,743 → 1,710 lines; the HV deck
 rebuilds identical). <code>lumi_powerbay_carrier</code> exports (step /
 stl / _ASSY / output DRAFT) were git rm'd. <strong>X1C 21 = "21 RETIRED
-- do not print"</strong> (3dPrint). The <strong>LV PSU strap + tab cap
-stay</strong> (Halo / Ultra spares, X1C 22 unchanged, byte-identical
-blobs). They moved to the new <code>lumi_powerbay_psu_strap.py</code>,
-which is gate-only by default (rebuild == committed export) and
-re-exports only with <code>LUMI_EXPORT=1</code>.
-<code>check_assembly_fit</code> lost checks 3–4 (carrier holes).
-Electronics: <code>gen_carrier_figures.py</code> /
+- do not print"</strong> (3dPrint). <strong>LV PSU strap + tab cap: not
+in any book, no build uses them; exports kept.</strong> They moved to
+the new <code>lumi_powerbay_psu_strap.py</code>, which is gate-only by
+default (rebuild == committed export) and re-exports only with
+<code>LUMI_EXPORT=1</code>. <code>check_assembly_fit</code> lost checks
+3–4 (carrier holes). Electronics: <code>gen_carrier_figures.py</code> /
 <code>check_figures_match_docs.py</code> read the deleted DRAFT layout
 and need re-pointing; the D-1459 text in the docs is theirs. <strong>Sum
 rule</strong> on every bay volume probe (<code>lumi_probe</code>,
