@@ -1385,14 +1385,15 @@ between battery and BMS.</li>
 <li><strong>Mount the INA226 on the carrier</strong> through the board's
 <strong>two small corner holes at the header end</strong> (dead), never
 the live shunt pads (§11.3.9): INA3 straight onto its posts (M1.7 × 6
-×2); INA226-BATT straight onto its own posts too; INA226-MAIN on
-<strong>a printed adapter</strong> over its two posts, which re-places
-it (X 165.5–186.5 / Y 40–65, seat 58.0) so both headers seat and take
-housings: adapter (CAD 72f391d2, X1C plate 12, released, UNPROVEN):
-<strong>M1.7 × 6 ×2</strong> adapter → MAIN's two printed posts (183.75
-/ 201.25, 73.5) through Ø2.0, heads in counterbores; <strong>M1.7 × 6
-×2</strong> board → the adapter's pilots. Bar screw (174.6, 62.5) first,
-then the adapter, then the board.</li>
+×2); INA226-BATT straight onto its own posts too; INA226-MAIN on the
+carrier's <strong>native raised posts</strong> (X 165.5–186.5 / Y 40–65,
+seat 58.0, header −Y, terminals +Y), <strong>M1.7 × 6 ×2</strong>; no
+adapter on new builds. <strong>Ultra only:</strong> its b6a53ce7 carrier
+predates those posts, so MAIN sits on Ultra's own printed adapter (its 2
+head holes drilled out by hand), fastened to MAIN's two printed posts
+with <strong>HanTof M2 × 8 Phillips pan self-tap ×2</strong>, the board
+onto the adapter with M1.7 × 6 ×2. Bar screw (174.6, 62.5) first, then
+MAIN (and on Ultra its adapter first).</li>
 <li><strong>Wire the 4 screw terminals</strong> (keep leads short — the
 2 mΩ shunt is on-board, no external shunt or long sense-lead runs):
 <ul>
