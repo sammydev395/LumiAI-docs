@@ -148,26 +148,40 @@ wall 50; Prime tower 50; Support 50</td>
 </tr>
 </tbody>
 </table>
-<h3
-id="h2s-4-04-unproven---shell-y---y--head-ring-fan-stops---h2s-s2-asa-black">H2S
-4: 04 UNPROVEN - Shell +Y + -Y + head ring, fan stops - H2S S2 ASA
-black</h3>
-<p>Released by the LumiAI CTO 2026-11-28 (UNPROVEN; the operator moved
-the shells to next week). The −Y shell's break-away blocks now stand 0.8
-off the shell (wand CAD 14c440b7); the +Y keeps the 0.3 the H2S 32 flip
-proof proved.</p>
-<p><strong>EXPECTED (break-away):</strong> 16 break-away blocks, all
-free-standing on the bed (numbers on the removal map), each one empty
-layer under the face it holds (0.16 layers): pull each out (forks, keys,
-fan-slot blocks, wedge, fan stops, L-tab, notch, JST U) once the brim is
-cut at its gap. Nothing on the head ring.</p>
+<h3 id="h2s-4-04-unproven---shell-y--ear---h2s-s2-asa-black">H2S 4: 04
+UNPROVEN - Shell +Y + ear - H2S S2 ASA black</h3>
+<p><strong>Rebooked 2026-11-28 night: the wand ear + rail MATCHED PAIR
+(wand CAD 9b351fc1, LumiAI CTO option (a)). This plate is the +Y HALF
+and the EAR ONLY.</strong> The operator replaces the scratched +Y half
+and the broken ear; his −Y half and head ring are good and stay in use.
+<strong>Full shell set: rebook on request (−Y + head ring):</strong>
+they wait, HELD, on H2S 34. <strong>Ear alone</strong> (a spare without
+the 10 h shell): rebook on request.</p>
+<p>The printed ear jammed 2–3 mm short of its stop and split a lip under
+a hammer: its dovetail had no running clearance (flanks 0.073, saddle
+0.000, roof 0.200). The pair:</p>
+<ul>
+<li>0.30 / 0.30 / 0.50 sliding gaps, so it slides on BY HAND (no hammer,
+ever).</li>
+<li>A deeper 75° rail (neck 9.54), lips 5.41, 1.0 entry chamfers.</li>
+<li>An M3 × 8 retention screw (was M3 × 6).</li>
+<li>A 2.4 inner strip under the rail.</li>
+<li>An ear track land below Z 12.</li>
+</ul>
+<p>Print them as a pair: an old ear does not fit the new rail, nor a new
+ear the old rail. UNPROVEN until slid on, screwed and gripped.</p>
+<p><strong>EXPECTED (break-away):</strong> 9 break-away blocks, all
+free-standing on the bed, each one empty layer under the face it holds
+(0.16 layers): the +Y half's 8 (forks, keys, fan-slot blocks, notch, JST
+U) + #9, the ear's catch-groove block. Pull each out once the brim is
+cut at its gap.</p>
 <p><img src="images/print_expect/h2s_04_removal_map.png"
 alt="H2S 4 removal map" /></p>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>shell</th>
+<th>part</th>
 <th>block</th>
 <th>gap</th>
 <th>side contact (real meshes)</th>
@@ -177,20 +191,11 @@ alt="H2S 4 removal map" /></p>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
+<td>1, 2</td>
 <td>+Y</td>
-<td>end-skirt notch</td>
+<td>end-skirt notch / JST-XH cradle U</td>
 <td>1 empty</td>
 <td>0.0 mm²</td>
-<td>pull out</td>
-<td>PASS</td>
-</tr>
-<tr>
-<td>2</td>
-<td>+Y</td>
-<td>JST-XH cradle U</td>
-<td>1 empty</td>
-<td>0.0</td>
 <td>pull out</td>
 <td>PASS</td>
 </tr>
@@ -222,56 +227,16 @@ alt="H2S 4 removal map" /></p>
 <td>PASS</td>
 </tr>
 <tr>
-<td>9, 12</td>
-<td>−Y</td>
-<td>fork ±X</td>
+<td>9</td>
+<td>ear</td>
+<td>catch-groove block (top 13.48 under the groove floor 13.80)</td>
 <td>1 empty</td>
 <td>0.0</td>
-<td>pull out</td>
-<td>PASS</td>
-</tr>
-<tr>
-<td>10, 11</td>
-<td>−Y</td>
-<td>fan slot ±X</td>
-<td>1 empty (top + bottom)</td>
-<td>0.0</td>
-<td>pull out inward</td>
-<td>PASS</td>
-</tr>
-<tr>
-<td>13</td>
-<td>−Y</td>
-<td>PCA wedge 270</td>
-<td>1 empty</td>
-<td>0.0</td>
-<td>pull out</td>
-<td>PASS</td>
-</tr>
-<tr>
-<td>14, 15</td>
-<td>−Y</td>
-<td>fan stops</td>
-<td>1 empty</td>
-<td>0.4 / 0.5</td>
-<td>pull out</td>
-<td>PASS</td>
-</tr>
-<tr>
-<td>16</td>
-<td>−Y</td>
-<td>L-tab 270</td>
-<td>1 empty</td>
-<td>0.0</td>
-<td>pull out</td>
+<td>pull out of the groove's mouth</td>
 <td>PASS</td>
 </tr>
 </tbody>
 </table>
-<p>Attachment as measured by gate_breakaway_audit (side contact on the
-real meshes, within 0.25 of the part; calibrated on H2S 32 / H2S 26 /
-the 11-27 H2S 25). REVIEW (CAD): the fan towers' thin wedges, Studio
-fills them.</p>
 <table>
 <tbody>
 <tr>
@@ -280,8 +245,7 @@ fills them.</p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>8h 15m 25s; 141.51 g (3dPrint/CAD's prepush slice, Studio 2.9.1 CLI,
-wand CAD 8098299e: the fan stops at 1.0)</td>
+<td>5h 25m 5s; 84.31 g (3dPrint/CAD's prepush slice, +Y + ear)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -293,50 +257,37 @@ wand CAD 8098299e: the fan stops at 1.0)</td>
 </tr>
 <tr>
 <td><code>lumi_wand_cyl_half_plus-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ d756a8c7
-2026-11-26 1109; differs: export STL changed since the 2026-11-24 print
-(log 94b18daefa47e705, now 1ed7ccbe1f45fe29)</td>
+<td>supports painted only: the bottom PCA wedge + the top wedge's inside
+face. The skirt-notch tree is GONE: the ear track land removed that
+overhang, and floating + ledge gates PASS without it. brim
+outer_and_inner 10; source @ 9b351fc1 (the matched pair's rail); no
+Print_Log row for this revision</td>
 </tr>
 <tr>
-<td><code>lumi_wand_cyl_half_minus-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ 8098299e
-2026-11-27 1544; differs: export STL changed since the 2026-11-24 print
-(log 3c9bc83161c15ec5, now f28bf7b1519f987f)</td>
-</tr>
-<tr>
-<td><code>lumi_wand_cyl_head_ring.stl</code></td>
-<td>supports off; brim outer_only 12; source @ 8b00f5e0 2026-11-24 1830;
-differs: export STL changed since the 2026-11-24 print (log
-0ade23996e05c3c3, now 1b0b1ae17d53d5ea)</td>
+<td><code>lumi_wand_cyl_ear.stl</code> (its print copy
+<code>lumi_wand_cyl_ear_print</code>)</td>
+<td>on its outer end as on H2S 3 before; supports off; a break-away
+block in its catch groove (#9); brim outer_only 10; source @ 9b351fc1;
+no Print_Log row for this revision</td>
 </tr>
 <tr>
 <td>Supports</td>
-<td>footprint X 169–304, Y 129–181 (G-code of the fan-stop slice); top
-of support z 84.68; interface z 3.40–84.68</td>
+<td><strong>3,784 mm³ = 6.4 % of the +Y half</strong>
+(gate_support_budget), all inside it at the PCA wedges (picture: top of
+support z 84.68); the ear 0</td>
 </tr>
 <tr>
-<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>NEW (fan stops at 1.0, the operator 11-27): the −Y shell's two fan
-stops (+X and −X) each print on a break-away block, one empty layer
-under the stop's face (gate_breakaway_grid PASS); snap both blocks off
-after the print. Notch-chord block on each shell (as 32, z 3.08–3.72);
-+Y bottom PCA wedge underside (interface z 22.92–23.56, painted, pull
-down through the open middle); both top PCA wedges' inside faces (z
-84.04–84.68, documented leftovers, knife pass per Build Plan §4.1); two
-thin trunks beside the −Y cut-face ends (X 264–271) feeding the −Y top
-wedge; head ring BARE. 3dPrint/CAD's total 7,532 mm³; my G-code count of
-all support moves is 9,944 mm³ (support body 9,365); the methods differ.
-gate_mating_faces PASS (3 named faces).</td>
+<td>EXPECTED (checked against the G-code)</td>
+<td>Two pieces, each in its own brim (brim-risk reads both). The +Y
+half's painted trees stand only in its middle, under the bottom PCA
+wedge (pull down through the open middle) and at the top wedge's inside
+face (documented leftover, knife pass per Build Plan §4.1). The ear
+prints bare, block in its groove.</td>
 </tr>
 <tr>
 <td>Picture</td>
 <td><img src="images/print_expect/h2s_04.png"
 alt="H2S 4 supports" /></td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 30/50; Gap infill 50; Inner wall 50; Outer
-wall 50; Prime tower 50; Support 50</td>
 </tr>
 </tbody>
 </table>
@@ -2181,6 +2132,11 @@ tower 50</td>
 <h3
 id="h2s-3-03-unproven---end-plates-break-away-blocks---h2s-s2-asa-black">H2S
 3: 03 UNPROVEN - End plates, break-away blocks - H2S S2 ASA black</h3>
+<p><strong>2026-11-28 night: the EAR left this plate.</strong> It prints
+on H2S 4 with the +Y half it slides on (the matched pair, wand CAD
+fba6ccd9). <strong>Ear alone</strong> (a spare or a reprint without the
+10 h shell): rebook on request. The end plate and tail plate are
+unchanged.</p>
 <table>
 <tbody>
 <tr>
@@ -2189,8 +2145,8 @@ id="h2s-3-03-unproven---end-plates-break-away-blocks---h2s-s2-asa-black">H2S
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>2h 26m 41s; 35.51 g (3dPrint/CAD's prepush slice, Studio 2.9.1
-CLI)</td>
+<td>1h 12m 7s; 18.51 g (3dPrint/CAD's prepush slice, without the
+ear)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2213,28 +2169,24 @@ row</td>
 source @ 8b00f5e0 2026-11-24 1830; no Print_Log row</td>
 </tr>
 <tr>
-<td><code>lumi_wand_cyl_ear.stl</code> (its print copy
-<code>lumi_wand_cyl_ear_print</code>)</td>
-<td>supports off: a break-away block in its catch groove; brim
-outer_only 10; source @ a8a1209a 2026-11-27 0851; no Print_Log row</td>
-</tr>
-<tr>
 <td>Supports</td>
 <td>none in the G-code (0 support moves)</td>
 </tr>
 <tr>
 <td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>NO TREES. Two free-standing break-away blocks print with the parts,
-each one empty layer under the face it holds (gate_breakaway_grid
-credits both): (1) END PLATE: a U-shaped block in its 1.5-deep
-JST-holder recess (around the plug's through-hole), top print z 1.31
-under the recess floor at 1.50 -- slide it out through the recess's open
-rim end; (2) EAR: a block in its catch groove, top 13.47 under the
-groove's floor at 13.70 (2.0 behind the catch tongue's back, not a
-mating face) -- pull it out of the groove's mouth in the ear's end face.
-Neither touches a mating face (both 0.3 off the walls). The old plate
-failed gate_gcode_floating on the ear (32.9 mm over air at z 13.80):
-fixed. The ear's provisional ledge waiver is retired</td>
+<td>NO TREES. One free-standing break-away block (gate_breakaway_audit
+PASS, 1 interface): the END PLATE's U-shaped block in its 1.5-deep
+JST-holder recess (around the plug's through-hole), top print z 1.32
+under the recess floor at 1.64 (one empty layer); slide it out through
+the recess's open rim end. 0.3 off the walls, no mating face. ⚠ H2S 3
+printed 11-28 showed this end-plate tab came off HARD (a 1.3-tall wafer
+on a hot bed): a two-empty-layer fix is coming with its own gate row
+(CTO).</td>
+</tr>
+<tr>
+<td>Removal map</td>
+<td><img src="images/print_expect/h2s_03_removal_map.png"
+alt="H2S 3 removal map" /></td>
 </tr>
 <tr>
 <td>Picture</td>
@@ -2242,6 +2194,15 @@ fixed. The ear's provisional ledge waiver is retired</td>
 </tr>
 </tbody>
 </table>
+<h3
+id="h2s-34-34-hold-do-not-print---shell--y--head-ring---h2s-s2-asa-black">H2S
+34: 34 HOLD do not print - Shell -Y + head ring - H2S S2 ASA black</h3>
+<p><strong>HELD (2026-11-28 night): the rest of the full shell set,
+printed only on request.</strong> The −Y half and the head ring (flange
+down) as they stood on H2S 4 before it became +Y + ear only; the
+operator's own are good. The same meshes as on the installed H2S 4
+(book_diff: unchanged); 4h 50m 49s, 75.30 g in the prepush slice; gates
+PASS. Not part of the matched pair: the −Y half has no rail.</p>
 <h3 id="h2s-5-05-ebc-covers-lr---h2s-s2-asa-black">H2S 5: 05 EBC covers
 L+R - H2S S2 ASA black</h3>
 <p><strong>NOT READY for a new copy (LumiAI CTO 2026-11-28, CAD
