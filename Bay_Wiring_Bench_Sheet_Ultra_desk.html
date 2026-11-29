@@ -26,8 +26,9 @@ it).</li>
 the PSU ends.</li>
 <li>A top photo of the ZK-SJ20 for CAD, before the buck goes in.</li>
 <li>Pi cooler lead length to the G469.</li>
-<li>INA226-MAIN's printed adapter is being reworked by CAD (thin wall,
-shallow counterbore, still M1.7 × 6): use the new print.</li>
+<li>INA226-MAIN's printed adapter is CAD's rebuild 0c5cd468 (full wall
+round the post holes): print and use that one. Its M1.7 × 6 screw head
+size is still to caliper.</li>
 </ul>
 <h2 id="1-wiring-order-shortest-path-to-a-powered-bay">1. Wiring order:
 shortest path to a powered bay</h2>
@@ -54,8 +55,11 @@ on the 6 mains tie caps, forks and ring on PSU L / N / ⏚.</li>
 (board ends free, flagged): F5 (#20), F19 (#7, #8, #18, #19, #23), F14
 (#8, #9, #18, #19, #23), F15 (#3, #8, #9, #12, #13).</li>
 <li><strong>The four late boards:</strong> breakout + G469, INA-MAIN on
-its adapter, INA-BATT on its posts, HL-PBB. Land their ends from
-above.</li>
+its adapter, INA-BATT on its posts, HL-PBB. Land their ends from above.
+<strong>Beside INA-MAIN's right post: battery, fan and I²C leads flat on
+the deck, at least 1 mm off the post, none over its top (the rebuilt
+adapter's boss, CAD 0c5cd468, covers the post top
+exactly).</strong></li>
 <li><strong>I²C chain</strong> (#21–#24), housings onto each board.</li>
 <li><strong>CH1</strong> (#3), <strong>ROCKER</strong> (#4),
 <strong>BLK-IN</strong> (#5), LAMP into B6.</li>
