@@ -46,9 +46,9 @@ carrier's slot (lumi_ze15co_carrier.py).</p>
 <h2 id="1-wiring-order-shortest-path-to-a-powered-bay">1. Wiring order:
 shortest path to a powered bay</h2>
 <ol type="1">
-<li><strong>Base:</strong> PSU moved back and screwed down (2 new
+<li><p><strong>Base:</strong> PSU moved back and screwed down (2 new
 holes). Pack about 3.8 mm (3.3–4.3) from the PSU's back face; below 3.0,
-stop and tell CAD.
+stop and tell CAD.</p>
 <ul>
 <li><strong>Short battery tray (operator order 2026-11-28, CAD; replaces
 the full-width tray):</strong> 2 new plate holes, <strong>Ø2.5 drill,
@@ -83,52 +83,59 @@ right end face (pack turned so they come out at the top). Run them up
 the right end to Y ≥ 64 (behind the right tab), then up between the
 front and back bars.</li>
 </ul></li>
-<li><strong>Fence:</strong> halves on, C14, AC rocker, DC rocker, both
-fans. Bars: back bar first, then the front bar (its L tabs go down past
-the pack's ends; lower it 10.5 behind its place, then slide it forward
-under its pads). On Ultra (salvaged fence) the bars are on with
+<li><p><strong>Fence:</strong> halves on, C14, AC rocker, DC rocker,
+both fans. Bars: back bar first, then the front bar (its L tabs go down
+past the pack's ends; lower it 10.5 behind its place, then slide it
+forward under its pads). On Ultra (salvaged fence) the bars are on with
 <strong>M3 × 10</strong> and the 4 pad gussets are already off. Leave
-the IP6518 off.</li>
-<li><strong>Bench, boards loose:</strong> solder MUS-IN (#12) to the
+the IP6518 off.</p></li>
+<li><p><strong>Bench, boards loose:</strong> solder MUS-IN (#12) to the
 Mus-14's IN pads, the I²C hops (#23 / #24) to the TMP102, the cooler
 pigtails. Then screw on INA3, the Mus-14, the TMP102 and F1's holder.
 Dry-fit the buck (all 4 M3 × 12 and a 2.5–3 mm driver on all 4 terminal
-screws), then take it off for its bench gate.</li>
-<li><strong>Carrier into the bay:</strong> left ear screw, right ear,
-then the 4 bar-tab screws (M3 × 8, slim driver), the right pair before
-any mains. <strong>The bar screw at (174.6, 62.5) goes in now:</strong>
-INA-MAIN covers it.</li>
-<li><strong>Mains first</strong> (#1, #2): Fastons on the C14 and AC
+screws), then take it off for its bench gate.</p></li>
+<li><p><strong>Carrier into the bay:</strong> left ear screw, right ear,
+then the 4 bar-tab screws (<strong>M3 × 6</strong>, never M3 × 8: it
+bottoms onto the battery; slim driver), the right pair before any mains.
+<strong>The bar screw at (174.6, 62.5) goes in now:</strong> INA-MAIN
+covers it.</p></li>
+<li><p><strong>Mains first</strong> (#1, #2): Fastons on the C14 and AC
 rocker, A2 / A4a jumpers, the L leg on F26 / F27, the L / N / E bundle
-on the 6 mains tie caps, forks and ring on PSU L / N / ⏚.</li>
-<li><strong>Lay and tie the runs under the four late boards</strong>
+on the 6 mains tie caps, forks and ring on PSU L / N / ⏚. <strong>Cut
+long (both G469 pin-1 cases); trim at fit:</strong> #20 FAN-SIG
+<strong>225</strong>, #21 I²C hop 1 <strong>160</strong>, #23 I²C hop 3
+(INA-BATT → TMP102) <strong>140</strong>, #17 SPS30 and ZE15
+<strong>210</strong> each (+ the sensor drop at fit). Every other cut as
+Assembly §16f.3.</p></li>
+<li><p><strong>Lay and tie the runs under the four late boards</strong>
 (board ends free, flagged): F5 (#20), F19 (#7, #8, #18, #19, #23), F14
-(#8, #9, #18, #19, #23), F15 (#3, #8, #9, #12, #13).</li>
-<li><strong>The four late boards:</strong> breakout + G469, INA-MAIN on
-its adapter, INA-BATT on its posts, HL-PBB. Land their ends from above.
-<strong>Beside INA-MAIN's right post: battery, fan and I²C leads flat on
-the deck, at least 1 mm off the post, none over its top (the adapter's
-boss covers the post top exactly).</strong></li>
-<li><strong>I²C chain</strong> (#21–#24), housings onto each board.</li>
-<li><strong>CH1</strong> (#3), <strong>ROCKER</strong> (#4),
-<strong>BLK-IN</strong> (#5), LAMP into B6.</li>
-<li><strong>PHONE-IN</strong> (#15): tie F4 before the buck. Solder to
-the IP6518's DC jack rear legs (+ = centre-pin leg), cover the jack's
+(#8, #9, #18, #19, #23), F15 (#3, #8, #9, #12, #13).</p></li>
+<li><p><strong>The four late boards:</strong> breakout + G469, INA-MAIN
+on its adapter, INA-BATT on its posts, HL-PBB. Land their ends from
+above. <strong>Beside INA-MAIN's right post: battery, fan and I²C leads
+flat on the deck, at least 1 mm off the post, none over its top (the
+adapter's boss covers the post top exactly).</strong></p></li>
+<li><p><strong>I²C chain</strong> (#21–#24), housings onto each
+board.</p></li>
+<li><p><strong>CH1</strong> (#3), <strong>ROCKER</strong> (#4),
+<strong>BLK-IN</strong> (#5), LAMP into B6.</p></li>
+<li><p><strong>PHONE-IN</strong> (#15): tie F4 before the buck. Solder
+to the IP6518's DC jack rear legs (+ = centre-pin leg), cover the jack's
 mouth with stock VHB 5952 (it is live: nothing may ever be plugged into
 it), mount the IP6518 (M2.5 × 8 ×2), then PHONE-C (#16) up to the lid
-window.</li>
-<li><strong>Rest of the deck:</strong> MUS-IN, fan leads and splices (Ø3
-heat-shrink, staggered), FAN-SIG.</li>
-<li><strong>BATT:</strong> XT30 on the pack lead (stub ≤ 150), F1 joints
-(Ø5), #6. <strong>Meter the whole lead end to end for polarity before
-the XT30 ever mates.</strong></li>
-<li><strong>Buck</strong>, only after its bench gate: M3 × 12 ×4, HV5 to
-IN, HV6a OUT+ to INA3 IN+ (tie F2 from the side), HV6 OUT− and INA3
-IN−.</li>
-<li><strong>Up through the opening:</strong> BUCK-OUT (#10, Deans
+window.</p></li>
+<li><p><strong>Rest of the deck:</strong> MUS-IN, fan leads and splices
+(Ø3 heat-shrink, staggered), FAN-SIG.</p></li>
+<li><p><strong>BATT:</strong> XT30 on the pack lead (stub ≤ 150), F1
+joints (Ø5), #6. <strong>Meter the whole lead end to end for polarity
+before the XT30 ever mates.</strong></p></li>
+<li><p><strong>Buck</strong>, only after its bench gate: M3 × 12 ×4, HV5
+to IN, HV6a OUT+ to INA3 IN+ (tie F2 from the side), HV6 OUT− and INA3
+IN−.</p></li>
+<li><p><strong>Up through the opening:</strong> BUCK-OUT (#10, Deans
 soldered, left unmated), USB-C (#14, one flat loop over the STM32 board,
 never over the Pi cooler), FFC (blue stripe up, ≥ 30 slack each end),
-SPS30 / ZE15 (#17), cooler lead. Land all on the G469.</li>
+SPS30 / ZE15 (#17), cooler lead. Land all on the G469.</p></li>
 </ol>
 <h2 id="2-ina226-addresses-godiymodules-board">2. INA226 addresses
 (GODIYMODULES board)</h2>

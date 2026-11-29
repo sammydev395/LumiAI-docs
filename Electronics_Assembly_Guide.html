@@ -2092,8 +2092,10 @@ PHONE-IN is soldered)</td>
 <td>Carrier (b6a53ce7)</td>
 <td>1</td>
 <td><strong>M3 × 10 pan self-tap ×2</strong> through the front ears into
-the fence's front pads + <strong>M3 × 8 pan self-tap ×4</strong> through
-the bar tabs into the bars (Ø2.5 pilots), slim driver ≤ 6 mm</td>
+the fence's front pads + <strong>M3 × 6 pan self-tap ×4</strong>
+(HanTof, stock) through the bar tabs into the bars (Ø2.5 pilots), slim
+driver ≤ 6 mm. <strong>Never M3 × 8 here:</strong> it bottoms 0.3
+through the bar's pilot floor onto the battery's top</td>
 </tr>
 </tbody>
 </table>
@@ -2281,13 +2283,14 @@ pre-built without it, and the swap waits for it (§16g)</strong></td>
 </table>
 <p><strong>Screw total, carrier + bay:</strong> M1.7 × 6 ×12 (Ultra:
 ×10) · M2 × 8 ×2 (Ultra: ×4, +2 for the adapter → posts) · M2.5 × 8 ×6 ·
-<strong>M3 × 8 ×8</strong> (block 2, breakout 2, bar tabs 4) ·
-<strong>M3 × 8 90° flat head (DIN 7991) ×2</strong> (tray) · M3 × 10 ×2
-· M3 × 12 ×8 (Ultra: 4 of them are M3 × 10, its bars) · M3 pan self-tap
-×2 (C14) · Noctua fan screws ×8 (fans, from the fan boxes).
-<strong>Torque (all self-taps into print):</strong> drive until the head
-seats, then stop. M1.7 / M2 at fingertip torque. If a screw spins, stop:
-never re-drive a stripped pilot.</p>
+<strong>M3 × 8 ×4</strong> (block 2, breakout 2) · <strong>M3 × 6
+×4</strong> (bar tabs; never M3 × 8) · <strong>M3 × 8 90° flat head (DIN
+7991) ×2</strong> (tray) · M3 × 10 ×2 · M3 × 12 ×8 (Ultra: 4 of them are
+M3 × 10, its bars) · M3 pan self-tap ×2 (C14) · Noctua fan screws ×8
+(fans, from the fan boxes). <strong>Torque (all self-taps into
+print):</strong> drive until the head seats, then stop. M1.7 / M2 at
+fingertip torque. If a screw spins, stop: never re-drive a stripped
+pilot.</p>
 <p><strong>Consumables:</strong></p>
 <table>
 <thead>
@@ -2513,13 +2516,15 @@ closed first; CAD tie-closure probe on the desk map):</p>
 <li>Lower the carrier onto the bars and the fence's front pads.</li>
 <li><strong>Left ear screw first</strong> (M3 × 10, slim driver), then
 the right ear.</li>
-<li><strong>Carrier → bars: M3 × 8 pan self-tap ×4</strong> at the 4 bar
-tabs, <strong>slim driver ≤ 6 mm</strong>: a fat handle meets the mains
-towers at the right pair. <strong>Drive the right pair before any mains
-goes in.</strong> The left-front one (<strong>174.6, 62.5</strong>) sits
-under INA226-MAIN's adapter, ~10 below the board with no angled access,
-so it must be in before E3. To reach it later, MAIN and its adapter come
-off (2 + 2 screws).</li>
+<li><strong>Carrier → bars: M3 × 6 pan self-tap ×4</strong> (HanTof;
+<strong>never M3 × 8</strong>, it bottoms through the bar's pilot floor
+onto the battery) at the 4 bar tabs, <strong>slim driver ≤ 6
+mm</strong>: a fat handle meets the mains towers at the right pair.
+<strong>Drive the right pair before any mains goes in.</strong> The
+left-front one (<strong>174.6, 62.5</strong>) sits under INA226-MAIN's
+adapter, ~10 below the board with no angled access, so it must be in
+before E3. To reach it later, MAIN and its adapter come off (2 + 2
+screws).</li>
 </ol>
 <p><strong>The exception to "components first", plainly:</strong>
 <strong>four boards go on during wiring (E3), not before:</strong> the
@@ -2698,7 +2703,8 @@ pigtail first</strong></td>
 <tr>
 <td><strong>#20 FAN-SIG</strong></td>
 <td>4 × 26</td>
-<td><strong>155</strong></td>
+<td><strong>225</strong> · cut long (both G469 pin-1 cases); trim at
+fit</td>
 <td>Splices to the fan leads (iron, Ø3, staggered)</td>
 <td>G469: <strong>PWM ×2 → 32</strong> in one AIRIC violet;
 <strong>TACH1 → 29</strong>, <strong>TACH2 → 31</strong>, each in one
@@ -2709,7 +2715,8 @@ leads → <strong>17</strong> in one AIRIC violet</td>
 <tr>
 <td><strong>#21 I²C hop 1</strong></td>
 <td>4 × 26</td>
-<td><strong>105</strong></td>
+<td><strong>160</strong> · cut long (both G469 pin-1 cases); trim at
+fit</td>
 <td>G469 <strong>3 SDA / 5 SCL / 1 3V3 / 9 GND: E0208</strong> each (the
 wand is gone, one conductor per pin)</td>
 <td>INA-MAIN housing (PEBA)</td>
@@ -2719,7 +2726,8 @@ out), by net</td>
 <tr>
 <td><strong>#22–24 I²C hops 2 / 3 / 4</strong></td>
 <td>4 × 26 each</td>
-<td><strong>105 / 120 / 205</strong></td>
+<td><strong>105 / 140 / 205</strong> (hop 3 cut long: its end moved to
+the TMP102's header edge; trim at fit)</td>
 <td>INA-MAIN → INA-BATT → TMP102 → <strong>INA3</strong> (chain end,
 single-crimped)</td>
 <td>—</td>
@@ -2728,7 +2736,8 @@ single-crimped)</td>
 <tr>
 <td><strong>#17 SPS30</strong></td>
 <td>4 × 26 + vendor ZH1.5 pigtail</td>
-<td><strong>125</strong> · sensor end LONG</td>
+<td><strong>210</strong> · sensor end LONG · cut long (both G469 pin-1
+cases); trim at fit</td>
 <td>Vendor pigtail: staggered splices (iron, Ø3)</td>
 <td>G469 <strong>4</strong> (violet, see below) / <strong>8 / 10 / 20:
 E0208</strong></td>
@@ -2739,7 +2748,8 @@ at fit</td>
 <tr>
 <td><strong>#17 ZE15</strong></td>
 <td>4 × 26</td>
-<td><strong>125</strong> · sensor end LONG</td>
+<td><strong>210</strong> · sensor end LONG · cut long (both G469 pin-1
+cases); trim at fit</td>
 <td>Header pins (iron, Ø3)</td>
 <td>G469 <strong>4</strong> (violet) / <strong>25 / 24 / 21:
 E0208</strong></td>
@@ -2844,8 +2854,8 @@ and a bad crimp):</strong></p>
 </tr>
 <tr>
 <td><strong>26 AWG</strong></td>
-<td><strong>~3.76 m</strong> + the two sensor drops</td>
-<td>FAN-SIG 0.62, I²C 2.14, SPS30 + ZE15 1.00</td>
+<td><strong>~5.02 m</strong> + the two sensor drops</td>
+<td>FAN-SIG 0.90, I²C 2.44, SPS30 + ZE15 1.68</td>
 </tr>
 </tbody>
 </table>
@@ -3459,8 +3469,8 @@ crimped</td>
 <tr>
 <td><strong>#15 TETHER-S</strong></td>
 <td><strong>1 × 22 GND-logic</strong> + 3 × 26</td>
-<td><strong>1.05 m</strong> (22) · <strong>1.03 m</strong> (26) · wand
-end LONG</td>
+<td><strong>1.13 m</strong> (22) · <strong>1.11 m</strong> (26) · wand
+end LONG · cut long (both G469 pin-1 cases); trim at fit</td>
 <td>GND-logic → G469 <strong>9</strong>; SIG → G469 <strong>3 / 5 /
 1</strong>; each in an <strong>AIRIC violet</strong> with its chain
 conductor</td>
@@ -3472,35 +3482,39 @@ TETHER-P until the shell</td>
 <tr>
 <td><strong>#18 PIR-BL</strong></td>
 <td>3 × 26, lightly twisted</td>
-<td><strong>80</strong></td>
+<td><strong>145</strong> · cut long (both G469 pin-1 cases); trim at
+fit</td>
 <td>PIR: <strong>Dupont 3-way female</strong> by net (PEBA; read the
 HC-SR501 silk)</td>
 <td>G469 OUT <strong>38: E0208</strong></td>
-<td>Routed 50</td>
+<td>Routed 66–124 (by G469 pin-1 end)</td>
 </tr>
 <tr>
 <td><strong>#19 PIR-BR</strong></td>
 <td>3 × 26</td>
-<td><strong>280</strong> (was 265)</td>
+<td><strong>330</strong> · cut long (both G469 pin-1 cases); trim at
+fit</td>
 <td>Same</td>
 <td>G469 OUT <strong>40: E0208</strong></td>
-<td>Routed 244</td>
+<td>Routed 253–308</td>
 </tr>
 <tr>
 <td><strong>#20 PIR-FL</strong></td>
 <td>3 × 26</td>
-<td><strong>270</strong> (was 260)</td>
+<td><strong>325</strong> · cut long (both G469 pin-1 cases); trim at
+fit</td>
 <td>Same</td>
 <td>G469 OUT <strong>36: E0208</strong></td>
-<td>Routed 237</td>
+<td>Routed 244–304</td>
 </tr>
 <tr>
 <td><strong>#21 PIR-FR</strong></td>
 <td>3 × 26</td>
-<td><strong>320</strong> (was 310)</td>
+<td><strong>375</strong> · cut long (both G469 pin-1 cases); trim at
+fit</td>
 <td>Same</td>
 <td>G469 OUT <strong>11: E0208</strong></td>
-<td>Routed 285</td>
+<td>Routed 295–352</td>
 </tr>
 <tr>
 <td>PIR 5 V / GND (all 4)</td>
@@ -3514,7 +3528,8 @@ HC-SR501 silk)</td>
 <tr>
 <td><strong>#25 I²C hop 1</strong></td>
 <td>4 × 26</td>
-<td><strong>105</strong></td>
+<td><strong>160</strong> · cut long (both G469 pin-1 cases); trim at
+fit</td>
 <td>G469 <strong>3 / 5 / 1 / 9: AIRIC violet</strong>, shared with the
 tether conductors</td>
 <td>INA-MAIN housing</td>
@@ -3649,7 +3664,8 @@ C1):
 first, slid 25.5 back, then the front bar 10.5 forward; <strong>M3 × 12
 ×4</strong> through the pads), then the carrier: 2 front-ear screws (M3
 × 10, <strong>left first</strong>) and the <strong>4 carrier → bar M3 ×
-8</strong> (slim driver, right pair before the mains).</li>
+6</strong> (never M3 × 8; slim driver, right pair before the
+mains).</li>
 <li><strong>Mains on the carrier and fence</strong> (#1, #2), PSU end
 left long:
 <ul>
@@ -4956,22 +4972,22 @@ one TMP102 (+ 2 for the IP6518 on the mains-side wall, Creator builds);
 <strong>M2 × 8 pan self-tap ×2</strong> for the G469's 2 support posts
 (Ø1.6 pilots; posts stop 0.1–0.5 under the seated board, shim at fit);
 <strong>M3 × 8 pan self-tap ×4</strong> (the block: HL-PBB ×2, breakout
-×2); carrier → bars: 4 more M3 × 8 pan self-taps through the bar tabs'
-Ø3.4 holes (slim driver ≤ 6 mm); <strong>M3 × 12 pan self-tap
-×4</strong> for the battery hold-down pads (from above, Ø2.5 blind
-pilots). <strong>M3 × 12 pan self-tap ×4</strong> for the ZK-SJ20 (into
-the seat's end bars + deck, no shims) and <strong>M3 × 10 pan self-tap
-×2</strong> for the carrier's front ears (into the fence's front pads,
-Ø2.5 pilots) (carrier release b6a53ce7; both in stock). The PSU is
-screwed to the base plate, not strapped. G469 stacked on the breakout
-header <strong>plus 2 carrier posts</strong> (operator: header-only was
-wobbly).</td>
+×2); carrier → bars: <strong>M3 × 6 pan self-tap ×4</strong> through the
+bar tabs' Ø3.4 holes (never M3 × 8: it bottoms onto the battery; slim
+driver ≤ 6 mm); <strong>M3 × 12 pan self-tap ×4</strong> for the battery
+hold-down pads (from above, Ø2.5 blind pilots). <strong>M3 × 12 pan
+self-tap ×4</strong> for the ZK-SJ20 (into the seat's end bars + deck,
+no shims) and <strong>M3 × 10 pan self-tap ×2</strong> for the carrier's
+front ears (into the fence's front pads, Ø2.5 pilots) (carrier release
+b6a53ce7; both in stock). The PSU is screwed to the base plate, not
+strapped. G469 stacked on the breakout header <strong>plus 2 carrier
+posts</strong> (operator: header-only was wobbly).</td>
 <td>per robot</td>
 <td>Power-bay carrier</td>
 <td>M1.7 × 6 (XunLiu stainless, button head with washer, 100 pcs) and
 M2.5 × 8 (CLAHJQX 304 stainless, Phillips pan, 100 pcs): ✅
-<strong>Stock</strong>, both arrived 2026-10-29. <strong>M2 × 8 and M3 ×
-8 pan self-taps: Stock</strong> (HanTof kit, §1.2)</td>
+<strong>Stock</strong>, both arrived 2026-10-29. <strong>M2 × 8, M3 × 6
+and M3 × 8 pan self-taps: Stock</strong> (HanTof kit, §1.2)</td>
 </tr>
 <tr>
 <td>3/4″ M4 F standoff + M4 SHCS + M4 fender washer ≥ Ø15</td>
