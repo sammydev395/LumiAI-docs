@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bay_Wiring_Bench_Sheet_Ultra_desk</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="bay-wiring-bench-sheet-ultra-desk-build">Bay Wiring Bench Sheet:
+Ultra (desk build)</h1>
+<p>One page for the wiring bench. It takes nothing new: the full steps
+are <a
+href="Electronics_Assembly_Guide.html#16f-creator-desk-build-pack-ultra-carrier-b6a53ce7--desk-fence-bench-order">Assembly
+Guide §16f</a>, the INA226 pad work is <a
+href="Electronics_Soldering_Guide.html">Soldering Guide §5</a> and <a
+href="Power_Bay_Design.html">Power_Bay §5b</a>. Route numbers (#n) and
+holds (Fn) are the desk wiring map's (<a
+href="images/power_bay/carrier_routing_desk.html">carrier_routing_desk.html</a>).
+The Halo ceiling build differs (<a
+href="Electronics_Assembly_Guide.html#16g-halo-ceiling-build-pack-pre-build-off-the-robot-then-a-half-day-swap-halos-own-carrier--ceiling-fence">§16g</a>).</p>
+<h2 id="not-settled-yet-close-at-the-bench-assembly-16f6">Not settled
+yet (close at the bench, Assembly §16f.6)</h2>
+<ul>
+<li>ZK-SJ20 terminals: does an E1508 ferrule on 16 AWG seat? If not,
+bare twisted strands.</li>
+<li>Buck bench gate: the e-load's current / power limits, and a meter
+with MIN/MAX (or a scope).</li>
+<li>Battery factory pigtail length (the stub is ≤ 150 including
+it).</li>
+<li>PSC-100 CH2 lead end (connector or bare) and its inline fuse rating
+(≥ 10 A).</li>
+<li>PSU terminal screw size (sets the fork / ring size), before crimping
+the PSU ends.</li>
+<li>A top photo of the ZK-SJ20 for CAD, before the buck goes in.</li>
+<li>Pi cooler lead length to the G469.</li>
+<li>INA226-MAIN's printed adapter is being reworked by CAD (thin wall,
+shallow counterbore, still M1.7 × 6): use the new print.</li>
+</ul>
+<h2 id="1-wiring-order-shortest-path-to-a-powered-bay">1. Wiring order:
+shortest path to a powered bay</h2>
+<ol type="1">
+<li><strong>Base:</strong> PSU moved back and screwed down (2 new
+holes). Pack on its pad, ≥ ~4 mm from the PSU's back face.</li>
+<li><strong>Fence:</strong> halves on, C14, AC rocker, DC rocker, both
+fans. Bars: back bar first, then the front bar. On Ultra (salvaged
+fence) the bars are on with <strong>M3 × 10</strong> and the 4 pad
+gussets are already off. Leave the IP6518 off.</li>
+<li><strong>Bench, boards loose:</strong> solder MUS-IN (#12) to the
+Mus-14's IN pads, the I²C hops (#23 / #24) to the TMP102, the cooler
+pigtails. Then screw on INA3, the Mus-14, the TMP102 and F1's holder.
+Dry-fit the buck (all 4 M3 × 12 and a 2.5–3 mm driver on all 4 terminal
+screws), then take it off for its bench gate.</li>
+<li><strong>Carrier into the bay:</strong> left ear screw, right ear,
+then the 4 bar-tab screws (M3 × 8, slim driver), the right pair before
+any mains. <strong>The bar screw at (174.6, 62.5) goes in now:</strong>
+INA-MAIN covers it.</li>
+<li><strong>Mains first</strong> (#1, #2): Fastons on the C14 and AC
+rocker, A2 / A4a jumpers, the L leg on F26 / F27, the L / N / E bundle
+on the 6 mains tie caps, forks and ring on PSU L / N / ⏚.</li>
+<li><strong>Lay and tie the runs under the four late boards</strong>
+(board ends free, flagged): F5 (#20), F19 (#7, #8, #18, #19, #23), F14
+(#8, #9, #18, #19, #23), F15 (#3, #8, #9, #12, #13).</li>
+<li><strong>The four late boards:</strong> breakout + G469, INA-MAIN on
+its adapter, INA-BATT on its posts, HL-PBB. Land their ends from
+above.</li>
+<li><strong>I²C chain</strong> (#21–#24), housings onto each board.</li>
+<li><strong>CH1</strong> (#3), <strong>ROCKER</strong> (#4),
+<strong>BLK-IN</strong> (#5), LAMP into B6.</li>
+<li><strong>PHONE-IN</strong> (#15): tie F4 before the buck. Solder to
+the IP6518's DC jack rear legs (+ = centre-pin leg), cover the jack's
+mouth with stock VHB 5952 (it is live: nothing may ever be plugged into
+it), mount the IP6518 (M2.5 × 8 ×2), then PHONE-C (#16) up to the lid
+window.</li>
+<li><strong>Rest of the deck:</strong> MUS-IN, fan leads and splices (Ø3
+heat-shrink, staggered), FAN-SIG.</li>
+<li><strong>BATT:</strong> XT30 on the pack lead (stub ≤ 150), F1 joints
+(Ø5), #6. <strong>Meter the whole lead end to end for polarity before
+the XT30 ever mates.</strong></li>
+<li><strong>Buck</strong>, only after its bench gate: M3 × 12 ×4, HV5 to
+IN, HV6a OUT+ to INA3 IN+ (tie F2 from the side), HV6 OUT− and INA3
+IN−.</li>
+<li><strong>Up through the opening:</strong> BUCK-OUT (#10, Deans
+soldered, left unmated), USB-C (#14, one flat loop over the STM32 board,
+never over the Pi cooler), FFC (blue stripe up, ≥ 30 slack each end),
+SPS30 / ZE15 (#17), cooler lead. Land all on the G469.</li>
+</ol>
+<h2 id="2-ina226-addresses-godiymodules-board">2. INA226 addresses
+(GODIYMODULES board)</h2>
+<p><strong>The board:</strong> one edge has two rows of 4 small address
+pads. <strong>Top row = A0, bottom row = A1.</strong> Left to right each
+row reads <strong>G U L A</strong> (G = GND, U = VCC, L = SCL, A = SDA).
+The 4-pin logic header (GND / SCL / SDA / VCC) is on the other edge.</p>
+<p><strong>Every board, first:</strong> the silk is unreliable. Meter on
+continuity: touch each of the 8 pads to each header pin; each pad beeps
+to exactly one. Note it. <strong>Exactly one bridge per row</strong>;
+remove any factory bridge in a row before adding yours.</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Address</th>
+<th>Top row (A0)</th>
+<th>Bottom row (A1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INA-MAIN</td>
+<td><strong>0x44</strong></td>
+<td><strong>G</strong> (A0 → GND)</td>
+<td><strong>U</strong> (A1 → VCC)</td>
+</tr>
+<tr>
+<td>INA-BATT</td>
+<td><strong>0x45</strong></td>
+<td><strong>U</strong> (A0 → VCC)</td>
+<td><strong>U</strong> (A1 → VCC)</td>
+</tr>
+<tr>
+<td>INA3</td>
+<td><strong>0x47</strong></td>
+<td><strong>L</strong> (A0 → SCL)</td>
+<td><strong>U</strong> (A1 → VCC)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>All three: <strong>lift both "01C" pull-ups (R4 / R5).</strong> The
+TMP102 keeps its pull-up (it is the bus pull-up).</li>
+<li>A board already set and read back (MAIN read 0x44 / 13.71 V through
+the full chain): only check it.</li>
+</ul>
+<p><strong>Confirm on the Pi</strong> (after power-up):
+<code>docker exec ArmPiUltra i2cdetect -y 1</code></p>
+<p>Expected on the desk build: <strong>0x40</strong> (HAT INA219),
+<strong>0x44</strong> MAIN, <strong>0x45</strong> BATT,
+<strong>0x47</strong> INA3, <strong>0x48</strong> TMP102. (0x41 / 0x49
+are the wand's; not on the desk build.)</p>
+<table>
+<thead>
+<tr>
+<th>Reads</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x40 in place of 0x44 / 0x45 / 0x47</td>
+<td>that board's bridges didn't take</td>
+</tr>
+<tr>
+<td>0x41 for MAIN</td>
+<td>rows mirrored: redo the continuity map</td>
+</tr>
+<tr>
+<td>0x44 in place of 0x45</td>
+<td>BATT's top bridge went to G</td>
+</tr>
+<tr>
+<td>0x46 in place of 0x47</td>
+<td>INA3's top bridge went to A (SDA), not L</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-meter-checks-before-first-power-system-off">3. Meter checks
+before first power (system off)</h2>
+<ol type="1">
+<li><strong>Mains:</strong> tug-test every mains termination. C14 earth
+↔︎ PSU case <strong>&lt; 0.1 Ω</strong>. L ↔︎ N ↔︎ E open with the rocker
+OFF. Every mains wire <strong>≥ 8 mm</strong> from low-voltage
+wiring.</li>
+<li><strong>No shorts:</strong> HL-PBB A bus ↔︎ B bus open; PSU +V ↔︎ −V
+open; battery + ↔︎ − at the XT30 open. PHONE-IN + (centre-pin leg) is the
+A6 side.</li>
+<li><strong>Nets:</strong> each INA shunt ~2 mΩ; INA-MAIN GND ↔︎ system
+GND beeps; each I²C wire from INA3 back to its G469 pin (3 / 5 / 1 / 9);
+G469 pin 1 ↔︎ Pi GPIO 1 through the FFC.</li>
+</ol>
+<h2 id="first-power-in-this-order-measure-each-stop-at-any-miss">First
+power, in this order (measure each; stop at any miss)</h2>
+<ol type="1">
+<li><strong>AC only</strong> (DC rocker OFF, battery unmated, F1 fuse
+out, Deans unmated): PSU CH1 <strong>13.8 V</strong>.</li>
+<li><strong>DC rocker ON:</strong> HL-PBB A ↔︎ B <strong>13.8 V</strong>;
+Mus-14 USB-C <strong>5.0–5.2 V</strong> before the HAT cable goes in;
+IP6518 no heat; fans spin.</li>
+<li><strong>Buck 7.50 V</strong> at the unmated Deans. Then mate it: the
+STM32 powers, then the Pi.</li>
+<li><strong>Battery:</strong> fuse into F1, XT30 mated; INA-BATT reads
+positive (charging).</li>
+<li><strong>Pi up:</strong> G469 pin 1 = 3.3 V, pins 2 / 4 = 5 V; the
+i2cdetect map above; INA3 reads positive with the arm powered.</li>
+</ol></body></html>
