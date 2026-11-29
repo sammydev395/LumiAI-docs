@@ -2505,6 +2505,14 @@ fit was PLA-on-PLA.</p>
 <h2 id="yellow_circle-open-design-questions">🟡 Open design
 questions</h2>
 <ul>
+<li><p>🔴 <strong>HV battery TRAY rim row FAILS (CAD, OPEN for
+2026-11-29, CTO: not tonight).</strong>
+<code>lumi_battery_strap.py</code> (LUMI_BAY_HV=1): "tray RIMS ≥ 1.8
+(named wall-backed back rim): Z 7.0 eroded by 0.89: (3, 0) → (4, 0)". It
+was already failing in the 2026-11-25 13:27 run that exported the
+341d7307 tray (that run's only FAIL), and that tray was printed and
+fit-tested 11-28. Next: a print-history check, then find the splitting
+rim and send the finding to the CTO.</p></li>
 <li><p>⏸️ <strong>WAND CATCH LOCK PIN, lying print — DEFERRED (operator
 via CTO, 2026-11-25): "low priority, strong enough, not
 load-bearing".</strong> The pin stays as released (standing, head down).
@@ -4487,6 +4495,18 @@ session already made it.</p>
 </blockquote>
 <h2 id="recently-decided">Recently decided</h2>
 <ul>
+<li>2026-11-28 (operator ORDER via CTO, show stopper; CAD, a5a39de9):
+<strong>the HV BACK battery bar's corners are notched round the two rear
+fence studs.</strong> The rear posts stop above the bars, but the brass
+studs run plate to fence top, straight through the 341d7307 bar ends
+(671 mm³ inside a Ø11.1 envelope; operator's screenshot
+<code>docs/images/hardware/review/rear_battery_strap_blocks_fence_studs_operator_2026-11-28.png</code>).
+Notch = Ø11.1 + 1.05 a side over the full stud height; new REAR STUDS
+row (≥ 1.0, Z 0..90: 1.05) bites on 341d7307; end-section strength 3.1
+MPa; review <code>rear_battery_bar_studs_notch_rev_2026-11-28.png</code>
++ <code>.step</code>. Rebooked on X1C 16 (3dPrint/CAD). ⏳ The pack's
+real width is owed by the operator's caliper: the Ø5.4 studs leave 132.7
+between them against the never-calipered 135 model width.</li>
 <li>2026-11-24 (operator via Electronics-Assembly + CTO; CAD):
 <strong>Ultra takes the BAY v3 set</strong> (fence, bars + tray,
 carrier) <strong>on its own base plate with its PSC-100.</strong> No
