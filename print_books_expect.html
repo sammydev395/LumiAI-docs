@@ -550,22 +550,22 @@ alt="X1C 18 layer 1" /></td>
 id="x1c-19-19-unproven---respeaker-carrier-c-a-plate--leg---x1c-s4-clear-petg">X1C
 19: 19 UNPROVEN - reSpeaker carrier C A (plate + leg) - X1C S4 clear
 PETG</h3>
-<p><strong>NOT READY (LumiAI CTO 2026-11-28, CAD hole-wall audit): hole
-walls under 2 mm: being fixed. Wait for the fixed rebook (soon); don't
-print this plate.</strong> (Audit, class 1, ≥ 2.0 round every hole:
-carrier plate 1.03, leg 1.12, grille 1.80.) The CTO's release earlier
-today is withdrawn. Order: X1C 19 first (3 h 37), then X1C 20 (2 h). Bed
-temperature per S4's PETG profile. reSpeaker carrier option C (leg B),
-booked on the X1C (operator: carriers print on the X1C).</p>
+<p><strong>Rebooked 2026-11-28 night on CAD 59c33bae: ≥ 2.0 wall round
+every hole (the CTO's hole-wall audit; was plate 1.03, leg 1.12, grille
+1.80). RELEASED by the LumiAI CTO (11-28); UNPROVEN until printed and
+fitted.</strong> "NOT RELEASED" is gone from the titles. The 2d59d0b6
+meshes (44d39d0f) are superseded; don't print an older copy. Order: X1C
+19 first, then X1C 20. Bed temperature per S4's PETG profile.</p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 4 clear/white PETG (PolyLite PETG @BBL X1C)</td>
+<td>slot 4 PETG, the clear spool (PolyLite PETG @BBL X1C): every carrier
+prints in it (operator 11-28)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>3h 36m 39s; 85.3 g (my gate slice of 44d39d0f, Studio CLI)</td>
+<td>3h 39m 1s; 86.46 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -576,148 +576,35 @@ booked on the X1C (operator: carriers print on the X1C).</p>
 <td>FlashForge glue stick (X1C house glue)</td>
 </tr>
 <tr>
-<td><code>lumi_respeaker_carrier_plate.stl</code></td>
-<td>supports off; brim outer_only 10, gap 0; hole compensation 0; 0.20
-layers, 40 % gyroid, 4 walls; no Print_Log row (new)</td>
-</tr>
-<tr>
-<td><code>lumi_respeaker_carrier_leg.stl</code></td>
-<td>supports off; brim outer_only 10, gap 0; hole compensation 0; 0.20
-layers, 40 % gyroid, 4 walls; no Print_Log row (new)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Brim</td>
-<td>layer 1 has 2 brim blocks (one per part); brimrisk clean</td>
-</tr>
-<tr>
-<td>Gates @ 44d39d0f</td>
-<td>name_slot, gate_slots, verify_3mf PASS; 0 floating (G-code + book);
-flat-ledge PASS; break-away grid PASS (no interfaces); mating faces not
-judged (none named)</td>
-</tr>
-<tr>
-<td>EXPECTED</td>
-<td>two separate parts, each in its own 10 mm brim, nothing under
-them</td>
-</tr>
-</tbody>
-</table>
-<h3
-id="x1c-20-20-unproven---respeaker-carrier-c-b-shroud--grille---x1c-s4-clear-petg">X1C
-20: 20 UNPROVEN - reSpeaker carrier C B (shroud + grille) - X1C S4 clear
-PETG</h3>
-<p><strong>NOT READY (LumiAI CTO 2026-11-28, CAD hole-wall audit): hole
-walls under 2 mm: being fixed. Wait for the fixed rebook (soon); don't
-print this plate.</strong> (Audit, class 1, ≥ 2.0 round every hole:
-carrier plate 1.03, leg 1.12, grille 1.80.) The CTO's release earlier
-today is withdrawn. Order: X1C 19 first (3 h 37), then X1C 20 (2 h). Bed
-temperature per S4's PETG profile. reSpeaker carrier option C (leg B),
-booked on the X1C (operator: carriers print on the X1C).</p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 4 clear/white PETG (PolyLite PETG @BBL X1C)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 59m 35s; 44.15 g (my gate slice of 44d39d0f, Studio CLI)</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_respeaker_carrier_shroud.stl</code></td>
-<td>supports off; brim outer_only 10, gap 0; hole compensation 0; 0.20
-layers, 40 % gyroid, 4 walls; no Print_Log row (new)</td>
-</tr>
-<tr>
-<td><code>lumi_respeaker_carrier_grille.stl</code></td>
-<td>supports off; brim outer_only 10, gap 0; hole compensation 0; 0.20
-layers, 40 % gyroid, 4 walls; no Print_Log row (new)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Brim</td>
-<td>layer 1 has 2 brim blocks (one per part); brimrisk clean</td>
-</tr>
-<tr>
-<td>Gates @ 44d39d0f</td>
-<td>name_slot, gate_slots, verify_3mf PASS; 0 floating (G-code + book);
-flat-ledge PASS; break-away grid PASS (no interfaces); mating faces not
-judged (none named)</td>
-</tr>
-<tr>
-<td>EXPECTED</td>
-<td>two separate parts, each in its own 10 mm brim, nothing under them;
-the shroud carries the re-exported 12 V-terminal slot. Expect a few brim
-loops inside the shroud's 12 V-slot notch; they peel out with the brim
-(CTO)</td>
-</tr>
-</tbody>
-</table>
-<h3
-id="x1c-19-19-unproven---respeaker-carrier-c-a-plate--leg---x1c-s4-clear-petg-1">X1C
-19: 19 UNPROVEN - reSpeaker carrier C A (plate + leg) - X1C S4 clear
-PETG</h3>
-<p><strong>NOT RELEASED: booked so the gates run; do not print until the
-LumiAI CTO releases it to the operator.</strong></p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 4 PETG, the clear spool (PolyLite PETG @BBL X1C, #DDE6EA;
-nozzle 240, bed 70 smooth / 85 textured): every carrier prints in it
-(operator 11-28)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>3h 36m 41s; 85.30 g (3dPrint/CAD's prepush slice, Studio 2.9.1
-CLI)</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
+<td>Hole walls (lumi_hole_walls.py on the exports)</td>
+<td>plate thinnest 2.09 (18 holes), leg 2.08 (6 holes): all ≥ 2.0</td>
 </tr>
 <tr>
 <td><code>lumi_respeaker_carrier_plate.stl</code></td>
 <td>supports off; brim outer_only 10; hole compensation 0 (the M3 pilots
-true size); 4 walls, 40 % gyroid, 0.2; source @ 2d59d0b6 2026-11-28
-0927; no Print_Log row (new)</td>
+true size); 4 walls, 40 % gyroid, 0.2; source @ 59c33bae 2026-11-28
+1753; no Print_Log row (new)</td>
 </tr>
 <tr>
 <td><code>lumi_respeaker_carrier_leg.stl</code></td>
-<td>the same settings, turned 90° on the bed; source @ 2d59d0b6
-2026-11-28 0927; no Print_Log row (new)</td>
+<td>the same settings, turned 90° on the bed; source @ 59c33bae
+2026-11-28 1753; no Print_Log row (new)</td>
 </tr>
 <tr>
 <td>Supports</td>
 <td>none in the G-code</td>
 </tr>
 <tr>
+<td>Gates</td>
+<td>prepush PASS 46 / 46 on 19 + 20 (brim-risk reads a brim on all four
+objects from the G-code, break-away audit 0 interfaces, void probe: the
+leg's 4 post pilots open 100 % at their 59c33bae centres)</td>
+</tr>
+<tr>
 <td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>two loose pieces, 21.5 mm apart brim to brim, nothing under them.
-The plate's two joint T-tongues end in a 45° chamfer (the flat underside
-1.4 mm). The leg: <strong>two short bridges over the tongue
-pockets</strong> (each at most 4.2 mm of line over air, anchored both
-ends, z 3.2); no cantilevers. The leg's 4 M3 post pilots (Ø2.5, the
-speaker ear pattern 75.0 × 40.0) are open in the slice.</td>
+<td>two loose pieces, each in its own brim, nothing under them. The
+leg's 4 M3 post pilots (Ø2.5, the speaker ear pattern 75.0 × 40.0) are
+open, z 15.1 to the top.</td>
 </tr>
 <tr>
 <td>Not printed (bench stock)</td>
@@ -732,11 +619,13 @@ alt="X1C 19 layer 1" /></td>
 </tbody>
 </table>
 <h3
-id="x1c-20-20-unproven---respeaker-carrier-c-b-shroud--grille---x1c-s4-clear-petg-1">X1C
+id="x1c-20-20-unproven---respeaker-carrier-c-b-shroud--grille---x1c-s4-clear-petg">X1C
 20: 20 UNPROVEN - reSpeaker carrier C B (shroud + grille) - X1C S4 clear
 PETG</h3>
-<p><strong>NOT RELEASED: booked so the gates run; do not print until the
-LumiAI CTO releases it to the operator.</strong></p>
+<p><strong>Rebooked 2026-11-28 night: the grille on CAD 59c33bae (≥ 2.0
+wall round its 4 ear-screw holes); the shroud unchanged (e50c7af0).
+RELEASED by the LumiAI CTO (11-28); UNPROVEN until printed and
+fitted.</strong></p>
 <table>
 <tbody>
 <tr>
@@ -745,7 +634,7 @@ LumiAI CTO releases it to the operator.</strong></p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>1h 59m 23s; 44.15 g (3dPrint/CAD's prepush slice)</td>
+<td>2h 0m 13s; 44.31 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -756,15 +645,19 @@ LumiAI CTO releases it to the operator.</strong></p>
 <td>FlashForge glue stick (X1C house glue)</td>
 </tr>
 <tr>
+<td>Hole walls</td>
+<td>shroud thinnest 7.38, grille 2.10: all ≥ 2.0</td>
+</tr>
+<tr>
 <td><code>lumi_respeaker_carrier_shroud.stl</code></td>
 <td>supports off; brim outer_only 10; hole compensation 0; 4 walls, 40 %
-gyroid, 0.2; top face down; source @ e50c7af0 2026-11-28 0949 (the slot
-over the core's 12 V terminal); no Print_Log row (new)</td>
+gyroid, 0.2; top face down; source @ e50c7af0 2026-11-28 0949; no
+Print_Log row (new)</td>
 </tr>
 <tr>
 <td><code>lumi_respeaker_carrier_grille.stl</code></td>
-<td>the same settings, face down, turned 90°; the brim is needed (first
-layer W 4.9: gate_brimrisk); source @ 2d59d0b6 2026-11-28 0927; no
+<td>the same settings, face down, turned 90°; the brim is needed (narrow
+first layer: gate_brimrisk); source @ 59c33bae 2026-11-28 1753; no
 Print_Log row (new)</td>
 </tr>
 <tr>
@@ -773,9 +666,10 @@ Print_Log row (new)</td>
 </tr>
 <tr>
 <td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>two loose pieces, 21.5 mm apart brim to brim, nothing under or over
-air. The grille's 4 Ø3.4 ear-screw holes (75.0 × 40.0) are clear in the
-slice.</td>
+<td>two loose pieces, each in its own brim, nothing under or over air.
+The grille's 4 Ø3.4 ear-screw holes (75.0 × 40.0) are clear in the
+slice. A few brim loops may sit inside the shroud's 12 V-slot notch;
+they peel out with the brim (CTO).</td>
 </tr>
 <tr>
 <td>Not printed (bench stock)</td>
