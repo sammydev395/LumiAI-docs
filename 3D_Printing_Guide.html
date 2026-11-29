@@ -4073,39 +4073,72 @@ with its own orientation. Printing flat (cavity-side down) instead
 buries the whole inside of the shell in tree supports that tangle around
 the internal driver pads / L-tabs / PCA wedges and mangle on
 removal.</p>
-<h4 id="the-detachable-gripper-ear-b4165922">The detachable gripper ear
-(<code>b4165922</code>)</h4>
-<p>The BigClaw's jaw block is no longer part of the shell.
-<code>lumi_wand_cyl_ear</code> is <strong>its own print</strong>: the
-<strong>25.4 × 25 jaw block</strong> (<code>EAR_TANG</code> ×
-<code>EAR_AXIAL</code>, the clamp itself unchanged) on a <strong>50 mm
-saddle</strong> that slides onto the +Y half's dovetail rail against a
-stop, held by <strong>ONE set-C M3 × 6 Torx pan</strong>, thread-formed
-into the rail behind a <strong>Ø7 counterbore</strong>.</p>
-<p>⛔ <strong>It is an M3 × 6, not an M3 × 8</strong>
-(<code>d716e9ec</code>). <strong>An × 8 runs past the pilot toward the
-bore</strong> — so the longer screw from the same set-C kit is not a
-substitute, and CAD's gate now checks the screw tip.
-<code>b4165922</code> built this with an × 8; that was wrong and is
-superseded.</p>
+<h4
+id="the-detachable-gripper-ear-and-its-rail-matched-pair-2026-11-28">The
+detachable gripper ear and its rail (matched pair, 2026-11-28)</h4>
+<p>The BigClaw's jaw block is its own print,
+<code>lumi_wand_cyl_ear</code>: the <strong>25.4 × 25 jaw block</strong>
+(<code>EAR_TANG</code> × <code>EAR_AXIAL</code>, the clamp unchanged) on
+a <strong>50 mm saddle</strong> that slides onto the <strong>+Y half's
+dovetail rail</strong> against a stop at the head end. <strong>One set-C
+M3 × 8 Torx pan</strong> goes through the saddle's roof and thread-forms
+4.5 mm into the rail.</p>
+<p><strong>The ear and the +Y half are a matched pair: print and use
+them together.</strong> An ear from before 2026-11-28 does not fit the
+new rail, and the new ear does not fit an old rail. Both print in
+<strong>black ASA on the H2S</strong>.</p>
 <ul>
-<li><strong>Orientation: on its OUTER END</strong> — the catch groove's
-end — and <strong>support-free</strong>. The groove's floor corner is
-filled at 50° over a 10.4 span so it carries itself.</li>
-<li><strong>Material: ASA or PETG+ on the H2S</strong>, and ⚠️
-<strong>the default printgate limits apply (bridge 10.5 / ledge
-1.5)</strong> — unlike H2S PLA+ and X1C PETG+, this combination has
-<strong>no field proof</strong> yet to loosen them. See <a
-href="#field-results">the gate limits</a>.</li>
-<li>The operator chose <strong>option B</strong> for its look: an
-18-wide spine with 50° flanks and an <strong>R10 concave</strong>
-sweeping the block into the saddle's ends, R3 softened.</li>
-<li>The catch parts ride on it <strong>unchanged</strong> — broad lobe +
-ramp, 5.2 pin slot, and a <strong>TPU 85A groove spring</strong>
-(<code>lumi_bigclaw_catch_wand_groove_spring_TPU</code>, flat). 🛑 That
-spring is <strong>TPU, so it is held</strong> with all the other
-TPU.</li>
+<li><strong>The rail:</strong> 4.0 tall, 9.54 wide where it leaves the
+shell, flanks at 75°, a 1 mm lead-in chamfer at its end-cap end. The
+shell wall under it is 2.4 thicker on the inside (clear of the wiring by
+1.1 or more).</li>
+<li><strong>The ear's channel</strong> has real running clearance: 0.30
+on the flanks, 0.50 over the rail's top, 0.30 between the saddle and the
+shell. Its leading end has a 1 mm lead-in chamfer. The lips beside the
+channel are 5.4 thick.</li>
+<li><strong>By the screw</strong> (the first 11 mm of the saddle, beside
+the BigClaw's finger pivots) the ear is narrower and the channel is a
+plain slot with no lips. That is deliberate; the dovetail holds over the
+rest of its length.</li>
+<li><strong>Orientation: on its OUTER END</strong> (the catch groove's
+end), support-free; the catch groove's break-away block comes out by
+hand. Default printgate limits apply (bridge 10.5 / ledge 1.5).</li>
+<li>The catch parts ride on it unchanged: broad lobe + ramp, 5.2 pin
+slot, and a <strong>TPU 85A groove spring</strong>
+(<code>lumi_bigclaw_catch_wand_groove_spring_TPU</code>). 🛑 That spring
+is <strong>TPU, so it is held</strong> with all the other TPU.</li>
 </ul>
+<p><strong>Fitting the ear (by hand, never a hammer):</strong></p>
+<ol type="1">
+<li>Start the ear's channel on the rail's end-cap end (the lead-ins line
+it up) and slide it toward the head end <strong>by hand</strong> until
+it stops against the rail's stop. It should run free all the way. If it
+binds, stop: do not tap it on. Look for a print blob or stringing on the
+rail or in the channel and clean it off.</li>
+<li>Drive the M3 × 8 through the saddle's roof into the rail's pilot
+until the head seats. The screw pulls the saddle down onto the shell;
+that is what holds the ear firm, not a tight slide.</li>
+</ol>
+<p>🔧 <strong>The ear slides on from the end-cap end, across the bottom
+thread.</strong> The bottom thread's crests stand <strong>1.0 mm above
+the shell's surface</strong> (Z 0–10). Halves printed from the current
+export carry the <strong>ear track</strong>: a flat strip of the shell's
+surface through the thread, the ear's width. <strong>On a +Y half
+printed without it, file the track in by hand:</strong></p>
+<ol type="1">
+<li>Lay the ear against the bottom of the rail and mark its two sides on
+the thread: the track is <strong>26 mm wide</strong> (13 mm each side of
+the rail's centre line) and runs the <strong>10 mm</strong> of the
+thread band, from the bottom edge to the plain shell.</li>
+<li>With a flat file, take the thread crests down <strong>flush with the
+plain shell above them</strong> (at most <strong>1.2 mm</strong>), only
+between the marks. Do not file into the rail or the plain shell.</li>
+<li>Slide the ear on to check it, then thread the end ring or the
+retaining ring on to the bottom thread. They still run and seat on the
+rest of the thread.</li>
+</ol>
+<p>Do not file the ear: its saddle has to bear on the shell for the ear
+to hold.</p>
 <p>⚠️ <strong>An export whose screw pilot stops inside the rail is
 stale.</strong> The M3's teardrop pilot is now cut <strong>on through
 the shell wall</strong> under the rail; before <code>b4165922</code> it
@@ -8775,11 +8808,10 @@ href="Lumi_Wand_Integration.html#44-v9-threaded-modular-revision-landed-in-cad-2
 <td><strong>The jaw closes on the ear, not the barrel.</strong> BigClaw
 86 mm opening onto a <strong>25.4 mm</strong> ear
 (<code>EAR_TANG</code>), with a 32 × 22 × 4 mm cradle in each tangential
-face. Since <code>b4165922</code> the ear is a <strong>separate printed
-part</strong> that slides onto a 12-wide dovetail rail on the +Y half
-and is held by <strong>one set-C M3 × 6 Torx pan</strong> (⛔
-<strong>not an × 8 — it runs past the pilot toward the bore</strong>) —
-the clamp geometry is unchanged.</td>
+face. The ear is a <strong>separate printed part</strong> that slides
+onto a 4.0-deep, 75° dovetail rail on the +Y half (a matched pair: print
+them together) and is held by <strong>one set-C M3 × 8 Torx pan</strong>
+— the clamp geometry is unchanged.</td>
 </tr>
 <tr>
 <td>Cap retention</td>
@@ -8878,11 +8910,12 @@ caliper it at 25.4 mm across the two tangential faces</strong>, and
 faces (8 mm across the floors) is a <strong>pre-2026-09-28
 print</strong> — it will still fit the BigClaw, badly, and the wand will
 rock in the jaws.</label></li>
-<li><label><input type="checkbox" /><strong>The ear slides onto the
-rail, seats against the stop at the head end, and its Ø7 counterbore
-lines up</strong> with the rail's pilot. One <strong>set-C M3 × 6 Torx
-pan</strong> thread-forms into the rail — ⛔ <strong>not an ×
-8</strong>, which runs past the pilot toward the bore.</label></li>
+<li><label><input type="checkbox" /><strong>The ear slides onto the rail
+BY HAND, free all the way to the stop at the head end, and its screw
+hole lines up</strong> with the rail's pilot. One <strong>set-C M3 × 8
+Torx pan</strong> thread-forms into the rail and pulls the saddle down
+onto the shell. If the ear binds, clean the rail and channel; never tap
+it on.</label></li>
 <li><label><input type="checkbox" /><strong>The screw pilot is OPEN
 through the shell wall</strong> under the rail, not just into the rail.
 If it stops in the rail the screw's last <strong>1.5 mm</strong> has
