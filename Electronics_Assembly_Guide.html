@@ -2077,7 +2077,8 @@ ones are retired. Carrier pilots unchanged</td>
 <tr>
 <td>Bay fans (back wall)</td>
 <td>2</td>
-<td>M3 insert + <strong>M3 × 25 machine ×4 each</strong></td>
+<td><strong>The fan's own self-tapping fan screws ×4 each</strong> (in
+the Noctua box), straight into the fence bores, no insert</td>
 </tr>
 <tr>
 <td>IP6518 phone charger (mains-side wall)</td>
@@ -2277,10 +2278,10 @@ pre-built without it, and the swap waits for it (§16g)</strong></td>
 · M2.5 × 8 ×6 · <strong>M3 × 8 ×8</strong> (block 2, breakout 2, bar
 tabs 4) · <strong>M3 × 8 Torx pan machine ×2</strong> (tray) · M3 × 10
 ×2 · M3 × 12 ×8 (Ultra: 4 of them are M3 × 10, its bars) · M3 pan
-self-tap ×2 (C14) · M3 × 25 machine ×8 (fans). <strong>Torque (all
-self-taps into print):</strong> drive until the head seats, then stop.
-M1.7 / M2 at fingertip torque. If a screw spins, stop: never re-drive a
-stripped pilot.</p>
+self-tap ×2 (C14) · Noctua fan screws ×8 (fans, from the fan boxes).
+<strong>Torque (all self-taps into print):</strong> drive until the head
+seats, then stop. M1.7 / M2 at fingertip torque. If a screw spins, stop:
+never re-drive a stripped pilot.</p>
 <p><strong>Consumables:</strong></p>
 <table>
 <thead>
@@ -2427,7 +2428,7 @@ before fitting the bars. (Ultra's are already off.)</li>
 <ol type="1">
 <li>Fence halves onto the posts.</li>
 <li>C14 (M3 self-tap ×2), AC rocker and DC rocker (rear wall), both fans
-(M3 × 25).</li>
+(their own fan screws ×4 each, straight into the fence bores).</li>
 <li>Bars: back bar first, slid 25.5 back. Then the front bar:
 <strong>its 2 L tabs point down past the pack's ends</strong>, so lower
 it 10.5 behind its place and slide it forward under its pads. <strong>M3
@@ -3628,9 +3629,9 @@ bars included.</p>
 <li><strong>Fence on the bench:</strong>
 <ul>
 <li>snap off the 4 pad gussets;</li>
-<li>fit the C14 (M3 self-tap ×2), AC + DC rockers, both fans (M3 inserts
-+ M3 × 25 ×4 each), and 3 of the 4 PIRs (M2 × 10 + nut). The front-left
-PIR waits for F3.</li>
+<li>fit the C14 (M3 self-tap ×2), AC + DC rockers, both fans (their own
+fan screws ×4 each, straight into the bores), and 3 of the 4 PIRs (M2 ×
+10 + nut). The front-left PIR waits for F3.</li>
 </ul></li>
 <li><strong>Carrier on the bench, boards that go on first</strong> (§16f
 C1):
@@ -4093,9 +4094,10 @@ still prints with supports ON (critical-only): Studio flags the left
 cover with them off.</li>
 <li><strong>Production material is ASA</strong> for structural prints
 (§17.6).</li>
-<li><strong>Fence fans mount on self-tapping threaded inserts</strong>
-in the fence's existing Ø4.0 bores (operator 2026-10-20). The fence is
-unchanged and there is no CAD change.</li>
+<li><strong>Fence fans mount with the fan maker's self-tapping fan
+screws</strong>, 4 per fan, driven straight into the fence's existing
+Ø4.0 bores; no insert. The fence is unchanged and there is no CAD
+change.</li>
 <li>Not bought for Nova: the ArmPi hex servo base plate, the arm base
 plate and the STM32 (all come with the HiWonder arm kit), the APIELE,
 WonderEcho, X1001, extra-tall header, the Ultra mecanum
@@ -4317,8 +4319,9 @@ blackout)</td>
 <td><strong>Sunon MC40201V2-Q000-S99</strong>: 4020, 12 V, 4-wire PWM
 (AliExpress, SZYTF, ~$4 each)</td>
 <td>2</td>
-<td>Fence back wall; GPIO12 PWM, tach GPIO5/6. Mount: self-tapping
-inserts in the fence's existing Ø4.0 bores</td>
+<td>Fence back wall; GPIO12 PWM, tach GPIO5/6. Mount: 4 self-tapping fan
+screws per fan straight into the fence's existing Ø4.0 bores (screw
+source: §17.8 fan-screw row)</td>
 <td>🔴 <strong>TO BUY</strong> (operator 2026-10-20: "nova will use the
 new fans we order"). Run each through the Power_Bay §11.2.0a acceptance
 test (no datasheet exists for this P/N; tach ≈ 12 V open-circuit =
@@ -4976,13 +4979,13 @@ M2.5 × 8 (CLAHJQX 304 stainless, Phillips pan, 100 pcs): ✅
 <td>🟡 <strong>COUNT</strong></td>
 </tr>
 <tr>
-<td>M3 self-tapping threaded insert (for the existing Ø4.0 bores) +
-<strong>M3 × 25 machine screw</strong> (through the 20 mm NF-A4x20 frame
-into the insert)</td>
-<td>8 + 8</td>
+<td><strong>Self-tapping fan screws</strong>, 4 per fan, through the 20
+mm frame straight into the fence bores (no insert)</td>
+<td>8</td>
 <td>Fence fans</td>
-<td>🟡 <strong>COUNT</strong> (inserts and screws: both kits stop at M3
-× 20)</td>
+<td>Noctua builds: in each NF-A4x20 box. Sunon builds: ⏳ the Sunon's
+box contents not recorded; no matching screw is in the stock
+records</td>
 </tr>
 <tr>
 <td>M2 × 10 Torx pan machine screw + M2 nut (PIR: through fence wall +
@@ -5096,8 +5099,7 @@ breakouts (female + male), G469.</li>
 counts 2026-11-25):</strong> TMP102 ×4 generic (2026-10-22 order) +
 Halo's mounted bay TMP102; HC-SR501 ×4 + Halo's 4; INA226 ×6 + Halo's 1;
 G469 ×2 + Halo's 1; NF-A4x20 bay fans ×4 + Halo's 2; rocker switches
-~12. Per-bay need vs stock: §16f.1. 🟡 M3 self-tapping threaded inserts
-×8 (fence fans): still to count.</li>
+~12. Per-bay need vs stock: §16f.1.</li>
 <li>🟡 <strong>Power:</strong> ALEAIVY pack, C14 (5 in stock, AC-04C),
 4.8 flag Fastons (in stock, 2026-11-17), C13 cord, barrel pigtail,
 mains-rated 18 AWG.</li>
