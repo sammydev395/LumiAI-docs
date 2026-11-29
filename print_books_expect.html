@@ -788,12 +788,23 @@ alt="X1C 20 layer 1" /></td>
 </tr>
 </tbody>
 </table>
-<h3 id="x1c-5-05-bay-v3-battery-tray--bars---x1c-s3-petg">X1C 5: 05 Bay
-v3 battery tray + bars - X1C S3 PETG</h3>
+<h3 id="x1c-5-05-unproven---bay-v3-battery-tray--bars---x1c-s3-petg">X1C
+5: 05 UNPROVEN - Bay v3 battery tray + bars - X1C S3 PETG</h3>
 <p><strong>NOT READY for a new copy (LumiAI CTO 2026-11-28, CAD
 hole-wall audit): hole walls under 2 mm (the battery bars (straps); the
 tray passes), fix at next rebook.</strong> The copies already printed
 stay in use; no reprint.</p>
+<p><strong>NOT READY: TRAY FIX COMING (LumiAI CTO 2026-11-28
+night).</strong> The operator found the tray's back corners hit both
+rear brass studs. CAD is notching the tray tonight, and this plate is
+rebooked on that hash next. Do not print it until then.</p>
+<p>2026-11-28 night: the back bar is now CAD a5a39de9 (both back corners
+notched round the rear fence studs, the X1C 16 strap; same stem, so this
+plate takes it too; titled UNPROVEN). The bars' 1.78 pad-screw end
+pilots print on the named waiver "pad-screw end pilots, bar end fixed by
+the wall gap (CTO 11-28)", min 1.7; moving them breaks the pad-screw
+mate (CAD). Gates PASS on the rebuilt plate: 3h 1m 16s, 65.32 g, brims
+on both bars in the G-code, supports none.</p>
 <table>
 <tbody>
 <tr>
@@ -828,7 +839,8 @@ source @ a278da8b 2026-11-24 0713; Print_Log 11-28: stopped at L4</td>
 <td><code>lumi_battery_bar_back_HV.stl</code></td>
 <td>supports off; <strong>brim outer_only 10</strong> (the operator
 2026-11-28: the 11-28 print without one "caused a mess", stopped at L4);
-source @ a278da8b 2026-11-24 0713; Print_Log 11-28: stopped at L4</td>
+source @ a5a39de9 2026-11-28 2059 (notched round the rear studs); no
+Print_Log row for this revision</td>
 </tr>
 <tr>
 <td>Supports</td>
@@ -840,31 +852,35 @@ source @ a278da8b 2026-11-24 0713; Print_Log 11-28: stopped at L4</td>
 </tr>
 </tbody>
 </table>
-<h3 id="x1c-16-16-unproven---ina226-main-adapter---x1c-s3-grey-petg">X1C
-16: 16 UNPROVEN - INA226 MAIN adapter - X1C S3 grey PETG</h3>
-<p><strong>Rebooked 2026-11-28 on CAD cc192063</strong> (READY TO BOOK,
-macro PASS 30/30): &gt;= 2.0 walls round every hole (CTO order after the
-operator's photo of the 11-26 copy's thin hole walls), stepped post
-bosses, Ø5.3 pockets in the boss undersides for BATT's screw heads
-(operator waiver 11-28: 1.35 post clearance toward them, heads calipered
-Ø4.7–4.85), blind 5.0 pilots, live-pad reliefs as U-slots. Mesh, size
-and supports differ from the 11-26 print: UNPROVEN until printed and
-fitted. The 11-26 copy (f8b5c850) is superseded.</p>
-<p><strong>RELEASED (LumiAI CTO 2026-11-28), UNPROVEN: rebooked on CAD
-cc192063 (37721971).</strong> 2 × INA226 MAIN adapter, seat face down,
-no supports (0 in the G-code), brim outer 10; my gate slice: 47m 34s,
-9.35 g, zero warnings, 0 floating, ledge PASS, name_slot / gate_slots /
-verify PASS. Installed X1C 715F5157 at 17:49. Both pilot holes are blind
-at 5.0 by design (CAD).</p>
+<h3
+id="x1c-16-16-unproven---ina226-main-adapter--rear-battery-strap---x1c-s3-grey-petg">X1C
+16: 16 UNPROVEN - INA226 MAIN adapter + rear battery strap - X1C S3 grey
+PETG</h3>
+<p><strong>Rebooked 2026-11-28 night (OPERATOR ORDER via LumiAI CTO):
+ONE INA226 MAIN adapter (cc192063, the spare copy removed) + the NEW
+rear battery strap (CAD a5a39de9).</strong> The strap is the HV back
+battery bar (<code>lumi_battery_bar_back_HV</code>) with both back
+corners notched round the rear fence studs. The 341d7307 bar covered
+both rear stud posts, so the fence could not mount on them (operator
+screenshot 9d180565, show stopper). Mesh differs from every print:
+UNPROVEN until printed and fitted.</p>
+<p><strong>Hole walls:</strong> the strap's two pad-screw end pilots (r
+1.25, X ±71.3) read 1.78 (lumi_hole_walls.py on the export). Moving them
+breaks the pad-screw mate (CAD), so they print on the named waiver
+"pad-screw end pilots, bar end fixed by the wall gap (CTO 11-28)", min
+1.7: the geometry is unchanged since 341d7307, which the operator
+fit-tested. The other four holes read 6.70 to 9.49; the pilot-to-notch
+wall is 5.56.</p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 3 PETG (PolyLite PETG @BBL X1C)</td>
+<td>slot 3 PETG (PolyLite PETG @BBL X1C), grey PETG+ (the straps + bars
+rule)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>47m 32s; 9.35 g (3dPrint/CAD's prepush slice)</td>
+<td>1h 18m 52s; 20.74 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -875,22 +891,39 @@ at 5.0 by design (CAD).</p>
 <td>FlashForge glue stick (X1C house glue)</td>
 </tr>
 <tr>
-<td><code>lumi_ina226_adapter_MAIN.stl</code> × 2 (one a spare)</td>
-<td>seat face down as exported, supports off; brim outer_only 10 (was 5;
-the book rule); hole compensation 0; 0.16 layers, 4 walls, 40 %; source
-@ cc192063 2026-11-28 1737; no Print_Log row for this revision</td>
+<td><code>lumi_ina226_adapter_MAIN.stl</code> × 1</td>
+<td>seat face down as exported, supports off; brim outer_only 10; hole
+compensation 0; 0.16 layers, 4 walls, 40 %; source @ cc192063 2026-11-28
+1737; no Print_Log row for this revision</td>
+</tr>
+<tr>
+<td><code>lumi_battery_bar_back_HV.stl</code> (rear strap)</td>
+<td>flat as exported, battery-side face on the bed, pilots up; supports
+off; <strong>brim outer_only 10, present in the G-code</strong> (the X1C
+5 straps came loose without one, 11-28); 0.2 layers, 5 walls, 80 %
+gyroid, 5 / 5 shells; source @ a5a39de9 2026-11-28 2059; no Print_Log
+row for this revision</td>
 </tr>
 <tr>
 <td>Supports</td>
 <td>none in the G-code</td>
 </tr>
 <tr>
+<td>Break-away audit / removal map</td>
+<td>PASS, 0 interfaces; no break-away bodies</td>
+</tr>
+<tr>
 <td>EXPECTED (checked against the G-code)</td>
-<td>Two adapters, one merged brim round both. Per adapter: the two Ø5.3
-head pockets open on the bed face, z 0.20–2.60, roofed above (a narrower
-clearance hole continues up); one pilot open z 0.20–5.00 with a blind
-end; the second pilot open z 0.20 to the top (9.96) -- CAD to confirm
-that one is meant to run through.</td>
+<td>Two loose pieces, each with its own brim (brim-risk reads layer-1
+Brim on both: adapter W 10.8 / L 39.9 / H 10.0; strap W 25.2 / L 145.3 /
+H 4.0). The strap's two back corners show the round notches in layer 1.
+Adapter: the two Ø5.3 head pockets open on the bed face, z 0.20–2.60,
+roofed above; both pilots blind at 5.0 (CAD).</td>
+</tr>
+<tr>
+<td>Picture</td>
+<td><img src="images/print_expect/x1c_16.png"
+alt="X1C 16 layer 1" /></td>
 </tr>
 </tbody>
 </table>
