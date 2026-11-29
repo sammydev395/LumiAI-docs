@@ -26,26 +26,25 @@ it).</li>
 the PSU ends.</li>
 <li>A top photo of the ZK-SJ20 for CAD, before the buck goes in.</li>
 <li>Pi cooler lead length to the G469.</li>
-<li>Rear fence studs (posts #5 / #6, beside the battery's back corners),
-for CAD's battery clearance. On one rear stud: the plate standoff at
-battery height, and the 30 mm M4 brass piece above it. For each: round
-or hex, across the flats, across the corners. CAD's pack-to-brass gate
-passes by only 0.77 bare (0.27 with the wrap), on the recorded
-Ø5.4.</li>
-<li>ZE15-CO header (fitted, single row of 10, 2.0 mm pitch per the
-Winsen manual): the plastic body's width across the row, its height
-below the PCB, and the pin length below the body. CAD models a typical
-2.0 mm body until then.</li>
-<li>INA226-MAIN's printed adapter, CAD's rebuild 0c5cd468 (full wall
-round the post holes): <strong>NOT READY: waiting on the M1.7 × 6 head
-caliper.</strong> It is printed only once the head measures ≤ Ø3.6 and
-CAD gives 3dPrint/CAD its "ready to book".</li>
+<li><em>Only if convenient; nothing waits on it:</em> rear fence studs
+(posts #5 / #6, beside the battery's back corners), for CAD's battery
+clearance. On one rear stud: the plate standoff at battery height, and
+the 30 mm M4 brass piece above it. For each: round or hex, across the
+flats, across the corners. CAD's pack-to-brass gate passes by only 0.77
+bare (0.27 with the wrap), on the recorded Ø5.4.</li>
 </ul>
+<p><strong>Settled, no caliper needed:</strong> the M1.7 × 6 head is
+Ø4.7–4.85 with its washer flange (operator 2026-11-28). INA-MAIN's
+adapter (CAD cc192063) is designed to it, with a thinner wall locally
+(operator waiver), and prints on X1C 16 with the new battery bars and
+tray. The ZE15-CO header's envelope is the printed carrier's slot
+(lumi_ze15co_carrier.py).</p>
 <h2 id="1-wiring-order-shortest-path-to-a-powered-bay">1. Wiring order:
 shortest path to a powered bay</h2>
 <ol type="1">
 <li><strong>Base:</strong> PSU moved back and screwed down (2 new
-holes). Pack on its pad, ≥ ~4 mm from the PSU's back face.
+holes). Pack about 3.8 mm (3.3–4.3) from the PSU's back face; below 3.0,
+stop and tell CAD.
 <ul>
 <li><strong>Short battery tray (operator order 2026-11-28, CAD; replaces
 the full-width tray):</strong> 2 new plate holes, <strong>Ø2.5 drill,
@@ -64,9 +63,10 @@ its counterbores, <strong>before the pack goes in</strong>. The heads
 sit 0.24 under the pack (operator waiver).</li>
 <li>Pack in, centred between the studs. The tray holds it front-to-back;
 the front bar's two L tabs hold it left-right.</li>
-<li><strong>Battery leads:</strong> they leave the pack's right end face
-mid-height. Run them up the right end to Y ≥ 64 (behind the right tab),
-then up between the front and back bars.</li>
+<li><strong>Battery leads:</strong> they leave the middle of the pack's
+right end face (pack turned so they come out at the top). Run them up
+the right end to Y ≥ 64 (behind the right tab), then up between the
+front and back bars.</li>
 </ul></li>
 <li><strong>Fence:</strong> halves on, C14, AC rocker, DC rocker, both
 fans. Bars: back bar first, then the front bar (its L tabs go down past
@@ -92,9 +92,8 @@ on the 6 mains tie caps, forks and ring on PSU L / N / ⏚.</li>
 <li><strong>The four late boards:</strong> breakout + G469, INA-MAIN on
 its adapter, INA-BATT on its posts, HL-PBB. Land their ends from above.
 <strong>Beside INA-MAIN's right post: battery, fan and I²C leads flat on
-the deck, at least 1 mm off the post, none over its top (the rebuilt
-adapter's boss, CAD 0c5cd468, covers the post top
-exactly).</strong></li>
+the deck, at least 1 mm off the post, none over its top (the adapter's
+boss, CAD cc192063, covers the post top exactly).</strong></li>
 <li><strong>I²C chain</strong> (#21–#24), housings onto each board.</li>
 <li><strong>CH1</strong> (#3), <strong>ROCKER</strong> (#4),
 <strong>BLK-IN</strong> (#5), LAMP into B6.</li>
