@@ -269,6 +269,18 @@ generator reads that line and stops if its own copy differs.</p>
 <p>Neither hole is in the MGN15H carriage footprint under the plate
 (FILE X 271 to 303, Y 42 to 101); both clear every other hole by more
 than 40 mm.</p>
+<p><strong>Pictures and left/right wording are TOP view (operator rule,
+2026-11-29):</strong> tray / component face up, back (fans) away, PSU
+end toward him. The NC runs mount face up, which is the mirror image, so
+the machine-frame plot reads left and right swapped.
+<code>plot_baseplate_nc.py</code> writes both: <a
+href="../cad/exports/cnc/LumiAI_Base_Plate_Nova_toolpath_TOP.png"><code>LumiAI_Base_Plate_Nova_toolpath_TOP.png</code></a>
+(titled "TOP VIEW (tray face up, fans away)", mirrored for display only,
+NC unchanged) is the one to show; <a
+href="../cad/exports/cnc/LumiAI_Base_Plate_Nova_toolpath.png"><code>..._toolpath.png</code></a>
+is the machine frame, seen from underneath. In top view TRAY.1 is the
+left hole (60.6 from the left straight edge) and TRAY.2 the right one
+(61.0 from the right straight edge).</p>
 <p><strong>How the thread is made: the machine spot-marks, you finish by
 hand.</strong> The Stepcraft cannot drill Ø2.5: the only collets on hand
 are 1/8" and 1/4", and the smallest tool that fits is T1 (Ø3.175). A
