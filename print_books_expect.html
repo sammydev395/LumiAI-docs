@@ -319,8 +319,25 @@ at 3fbea4c2 (the bite); 4 PASS (both shells).</p>
 <h3
 id="x1c-13-13-hold-do-not-print---qr-twin-pawl-station---x1c-s2-red-petg">X1C
 13: 13 HOLD do not print - QR twin-pawl station - X1C S2 red PETG</h3>
-<p><strong>HOLD: the design failed (operator 2026-11-27). Do not
-print.</strong></p>
+<p><strong>HOLD: the design failed (operator 2026-11-27). Do not print.
+Parked with QR. Known export defects, the starting point when QR reopens
+(3dPrint/CAD, from the exports, 2026-11-29):</strong></p>
+<ul>
+<li><strong>Rack-insert screw pilots (frame, ±y) are filled.</strong>
+Along their length the frame is solid; each pilot survives only as a
+sealed 0.7 mm³ pocket at its tip (z 1.0–1.7, x 25.6–27.4, y −4.2 /
+−26.2; the STL holds 3 bodies, the frame + two negative-volume shells).
+The later rev 2 dovetail fuses (d1dbdc29, 9b8ef2d1) refilled the cut.
+The M2 × 8 would drive into solid.</li>
+<li><strong>The pilot angle does not agree:</strong> gate_void_probe's
+axis is 25° (TW_SCREW), the surviving pocket's axis 30° (0.866, 0, 0.5).
+Settle which is right in the macro before re-cutting.</li>
+<li><strong>Pawl B's U-trough tip prints over air</strong> (pawl_my, x
+4.2–7.4, y −56.2 to −54.3, z 1.4–3.2): 2 % solid under it, no supports,
+so gate_gcode_coverage reads 0 % of 2.01 mm² at z 1.60. Needs geometry
+(tip to the bed, or a break-away block / painted tree), render
+first.</li>
+</ul>
 <p><strong>HOLD - design failed, do not print (operator 11-27):</strong>
 no frame holes for the insert screws; the screws don't stop the parts
 sliding out; the pawl's thin shaft-trough half didn't print; still
