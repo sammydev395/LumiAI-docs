@@ -2137,6 +2137,21 @@ tower 50</td>
 <h3
 id="h2s-3-03-unproven---end-plates-break-away-blocks---h2s-s2-asa-black">H2S
 3: 03 UNPROVEN - End plates, break-away blocks - H2S S2 ASA black</h3>
+<p><strong>2026-11-29: the END-PLATE TAB FIX (wand CAD 8316feed, LumiAI
+CTO-approved render f861fec7).</strong> The 11-28 print's 1.3-tall tab
+wafer (top 1.31 over the bed, one empty layer) came off HARD: bed heat
+plus a peeling wafer. The block now:</p>
+<ul>
+<li>leaves TWO empty layers under the recess floor (top 1.15, floor
+1.50), the LOW-BLOCK rule (a block topping out &lt;= 3.0 over the
+bed);</li>
+<li>is inset 0.8 from the recess walls and the plug hole (was 0.3);</li>
+<li>runs out of the recess's open rim end at its own height to a
+<strong>PULL GRIP</strong> past the rim (12 wide, 8 long, 4 tall, 1.0
+off the plate). <strong>Take the grip and pull the block straight out
+through the rim opening.</strong></li>
+</ul>
+<p>UNPROVEN until printed.</p>
 <p><strong>2026-11-28 night: the EAR left this plate.</strong> It prints
 on H2S 4 with the +Y half it slides on (the matched pair, wand CAD
 fba6ccd9). <strong>Ear alone</strong> (a spare or a reprint without the
@@ -2156,8 +2171,7 @@ stands.</p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>1h 12m 7s; 18.51 g (3dPrint/CAD's prepush slice, without the
-ear)</td>
+<td>1h 13m 19s; 18.73 g (3dPrint/CAD's prepush slice, the tab fix)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2170,9 +2184,9 @@ ear)</td>
 <tr>
 <td><code>lumi_wand_cyl_endcap_plate.stl</code> (its print copy
 <code>lumi_wand_cyl_endcap_plate_print</code>)</td>
-<td>supports OFF: a break-away block under the JST-holder recess floor;
-brim outer_only 10; source @ 0b173950 2026-11-27 0837; no Print_Log
-row</td>
+<td>supports OFF: a break-away block under the JST-holder recess floor,
+TWO empty layers, with its pull grip; brim outer_only 10; source @
+8316feed (the tab fix); no Print_Log row for this revision</td>
 </tr>
 <tr>
 <td><code>lumi_wand_ext_tail_plate-supports.stl</code></td>
@@ -2186,13 +2200,15 @@ source @ 8b00f5e0 2026-11-24 1830; no Print_Log row</td>
 <tr>
 <td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
 <td>NO TREES. One free-standing break-away block (gate_breakaway_audit
-PASS, 1 interface): the END PLATE's U-shaped block in its 1.5-deep
-JST-holder recess (around the plug's through-hole), top print z 1.32
-under the recess floor at 1.64 (one empty layer); slide it out through
-the recess's open rim end. 0.3 off the walls, no mating face. ⚠ H2S 3
-printed 11-28 showed this end-plate tab came off HARD (a 1.3-tall wafer
-on a hot bed): a two-empty-layer fix is coming with its own gate row
-(CTO).</td>
+PASS, 1 interface, nearest side 0.80): the END PLATE's U-shaped block in
+its 1.5-deep JST-holder recess (around the plug's through-hole), top
+print z 1.16 under the recess floor at 1.64: TWO empty layers (1.32 /
+1.48; gate_breakaway_grid credits 322 mm of line, as named), the plug
+hole's wall loops hanging ~1 mm past the block edge (flat-ledge PASS).
+The block's strip runs out under the rim edge to the PULL GRIP (4 tall)
+past the rim, inside the plate's brim: cut the brim at the grip, then
+pull the grip straight out through the rim opening. Layer-1 gap
+block-to-plate 0.95 (gate_brim_blocks PASS).</td>
 </tr>
 <tr>
 <td>Removal map</td>
