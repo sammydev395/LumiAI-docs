@@ -1369,4 +1369,46 @@ empty clean bed, no purge line. Replaced by X1C 16 @ 2da4221f (one
 adapter + both bars + tray).</td>
 </tr>
 </tbody>
+</table>
+<h2 id="book-install-log-3dprinter">Book install log (3DPrinter)</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Time</th>
+<th>Book</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-29</td>
+<td>07:04:xx</td>
+<td>X1C <code>lumiAi_Complete.3mf</code></td>
+<td>Hand-installed 4133407e (C6D854D3) with a raw
+<code>git checkout</code> while the book was the open Studio project
+(PID 38216, "* lumiAi_Complete", unsaved). The command printed the open
+title but did not stop: a check that could not fail.</td>
+</tr>
+<tr>
+<td>2026-11-29</td>
+<td>07:04:46</td>
+<td>X1C</td>
+<td>Restored the previous installed book 8a97007f (1AB10371). The
+operator's Studio session and its unsaved edits were in memory and not
+touched.</td>
+</tr>
+<tr>
+<td>2026-11-29</td>
+<td>07:2x</td>
+<td>installer</td>
+<td>Cause fixed: <code>install_books.ps1</code> is the only writer
+(<code>-Book X1C/H2S</code> for one book); the open title is re-read
+just before each write and an open book is never written. Bite:
+<code>-Book X1C -NoWait</code> against the open book printed "REFUSED
+X1C, nothing written (... PID 38216 ... '* lumiAi_Complete -
+BambuStudio')", exit 2, hash and write time unchanged. Both 4133407e
+books now go in through the installer's wait.</td>
+</tr>
+</tbody>
 </table></body></html>
