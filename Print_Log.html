@@ -24,7 +24,16 @@ or one-off prints from a renamed copy, hash the export it came
 from.</li>
 <li><strong>Source</strong>: the book and plate (<code>X1C 33</code>,
 <code>H2S 32 @ f7431ee7</code>) or the one-off folder in
-<code>cad/3dPrint/</code>.</li>
+<code>cad/3dPrint/</code>. <strong>Plate numbers are the book's at that
+commit.</strong> On 2026-11-29 the books were renumbered (operator via
+LumiAI CTO: coupon plates moved to
+<code>cad/print/lumiAi_Coupons_{H2S,X1C}.3mf</code>, placeholders
+dropped): H2S 27, 28, 33 out (28 → <code>lumiAi_Coupons_H2S.3mf</code>
+1), 29→27, 30→28, 31→29, 32→30, 34→31; X1C 5, 6, 7, 12 out (6 →
+<code>lumiAi_Coupons_X1C.3mf</code> 1, 7 → 2, 12 → 3), 8→5, 9→6, 10→7,
+11→8, 13→9, 14→10, 15→11, 16→12, 17→13, 18→14, 19→15, 20→16. Rows before
+that keep the old numbers; a coupon-book print is
+<code>Coupons_H2S 1 @ &lt;hash&gt;</code>.</li>
 <li><strong>Result</strong>: <code>ok</code>, <code>failed</code>
 (didn't finish), or <code>broke</code> (finished, failed in use). Say
 what happened in Notes. Failed and broken copies count as printed but
