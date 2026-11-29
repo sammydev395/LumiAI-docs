@@ -278,7 +278,7 @@ function up(ev) {
   pts.delete(ev.pointerId);
   if (!drag) return;
   stage.classList.remove("drag");
-  if (!moved && pts.size === 0) { const i = routeOf(ev.target); if (i !== null) setFocus(i); else if (focus !== null) { focus = null; apply(); } }
+  if (!moved && pts.size === 0) { const i = routeOf(document.elementFromPoint(ev.clientX, ev.clientY)); if (i !== null) setFocus(i); else if (focus !== null) { focus = null; apply(); } }
   drag = pts.size ? { x: [...pts.values()][0][0], y: [...pts.values()][0][1], vb: vb.slice(), d: 0 } : null;
 }
 stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
