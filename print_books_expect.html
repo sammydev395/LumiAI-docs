@@ -720,20 +720,21 @@ alt="X1C 20 layer 1" /></td>
 id="x1c-12-12-unproven---battery-bars--short-tray---x1c-s3-grey-petg">X1C
 12: 12 UNPROVEN - Battery bars + short tray - X1C S3 grey PETG</h3>
 <p><strong>Rebooked 2026-11-29 evening on bar rev (b) (CAD 23d6ef15, CTO
-order; install awaits the CTO's OK):</strong> both HV bars' pad-screw
-end pilots now go THROUGH the 4.0 bar (the M3 × 16 tip runs 2.7 under
-it); over the front bar's right L tab the pilot runs 3.0 into the tab
-(blind floor 0.3 under the tip). The short tray stays on CAD 50dd1ef6
-(90° countersinks, mouth Ø7.0, for M3 × 8 DIN 7991). The INA-MAIN
-adapter is off this plate (retired for new builds). Every gate PASS
-(27/27): 2h 37m 8s; 49.78 g; no supports; brims on all three, unbroken
-(brim-break gate PASS); zero Studio warnings. UNPROVEN: both bars'
-meshes differ from every print.</p>
-<p><strong>Rebooked 2026-11-28 night (OPERATOR ORDER via LumiAI CTO):
-the INA226 MAIN adapter and ALL the HV battery parts, one plate, one
-push.</strong></p>
+order; installed 2026-11-29 16:04:45 at 46970cc9, X1C book
+<code>F1B801A47BF6B831</code>):</strong> both HV bars' pad-screw end
+pilots now go THROUGH the 4.0 bar (the M3 × 16 tip runs 2.7 under it);
+over the front bar's right L tab the pilot runs 3.0 into the tab (blind
+floor 0.3 under the tip). The short tray stays on CAD 50dd1ef6 (90°
+countersinks, mouth Ø7.0, for M3 × 8 DIN 7991). The INA-MAIN adapter is
+off this plate (retired for new builds). Every gate PASS (27/27): 2h 37m
+8s; 49.78 g; no supports; brims on all three, unbroken (brim-break gate
+PASS); zero Studio warnings. UNPROVEN: both bars' meshes differ from
+every print. 3DPrinter's gates PASS: slice clean, 49.78 g, 100 layers,
+layer-1 brim on all three pieces, 0 mm broken by support, no supports, 0
+floating.</p>
+<p><strong>The HV battery parts, one plate (operator order 11-28, via
+LumiAI CTO):</strong></p>
 <ul>
-<li>ONE INA226 MAIN adapter (cc192063; the spare copy removed).</li>
 <li>The NOTCHED rear bar (<code>lumi_battery_bar_back_HV</code>, CAD
 a5a39de9): both back corners notched round the rear fence studs. The
 341d7307 bar covered both rear stud posts, so the fence could not mount
@@ -749,12 +750,6 @@ the rear studs (c4e39738).</li>
 </ul>
 <p>Every mesh differs from every print: UNPROVEN until printed and
 fitted.</p>
-<p><strong>RELEASED (LumiAI CTO 2026-11-28), UNPROVEN: gated and
-installed (2da4221f).</strong> My gate slice: 2h 48m model, 54.53 g,
-zero warnings, 100 layers, layer-1 brim on all four objects, 0 supports,
-0 floating, ledge / break-away / mating faces PASS; name_slot /
-gate_slots / verify / brim-risk PASS. Installed X1C 9938A3AC at
-21:41.</p>
 <p><strong>Hole walls (lumi_hole_walls.py on the exports):</strong> both
 bars' two pad-screw end pilots (r 1.25, X ±71.3) read 1.78. They print
 on the named waiver "pad-screw end pilots, bar end fixed by the wall gap
@@ -770,7 +765,7 @@ rule)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>2h 56m 6s; 54.53 g (3dPrint/CAD's prepush slice)</td>
+<td>2h 37m 8s; 49.78 g (3dPrint/CAD's prepush slice, 46970cc9)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -783,26 +778,21 @@ rule)</td>
 <tr>
 <td>Layout</td>
 <td>Both bars turned 90° about Z, standing along Y on the left; the tray
-back right; the adapter front right. Layer 1 spans Y 47–219: ≥ 30 off
-the back edge, ≥ 20 brim to brim (verify).</td>
-</tr>
-<tr>
-<td><code>lumi_ina226_adapter_MAIN.stl</code> × 1</td>
-<td>seat face down as exported, supports off; brim outer_only 10; hole
-compensation 0; 0.16 layers, 4 walls, 40 %; source @ cc192063; no
-Print_Log row for this revision</td>
+back right. Layer 1 spans Y 47–219: ≥ 30 off the back edge, ≥ 20 brim to
+brim (verify).</td>
 </tr>
 <tr>
 <td><code>lumi_battery_bar_back_HV.stl</code> (rear bar)</td>
 <td>flat as exported, battery-side face down, pilots up; supports off;
 <strong>brim outer_only 10</strong>; 0.2, 5 walls, 80 % gyroid, 5 / 5
-shells; source @ a5a39de9; no Print_Log row for this revision</td>
+shells; source @ 23d6ef15 (rev b); no Print_Log row for this
+revision</td>
 </tr>
 <tr>
 <td><code>lumi_battery_bar_front_HV.stl</code> (front bar)</td>
 <td>TOP FACE DOWN as exported, tabs up (plain vertical walls); supports
 off; <strong>brim outer_only 10</strong>; settings as the rear bar;
-source @ 78d15566; no Print_Log row for this revision</td>
+source @ 23d6ef15 (rev b); no Print_Log row for this revision</td>
 </tr>
 <tr>
 <td><code>lumi_battery_tray_HV.stl</code> (short tray)</td>
@@ -821,8 +811,8 @@ no Print_Log row for this revision</td>
 </tr>
 <tr>
 <td>EXPECTED (checked against the G-code)</td>
-<td>Four loose pieces, each with its own brim (brim-risk reads layer-1
-Brim on all four). The rear bar shows both corner notches in layer 1.
+<td>Three loose pieces, each with its own brim (brim-risk reads layer-1
+Brim on all three). The rear bar shows both corner notches in layer 1.
 The front bar's four pilots are open at the bed. The tray's two holes
 are open at the bed. Adapter: the two Ø5.3 head pockets open on the bed
 face, z 0.20–2.60; both pilots blind at 5.0 (CAD).</td>
