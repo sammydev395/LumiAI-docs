@@ -278,9 +278,10 @@ E.7).</li>
 </ul>
 <p>Four sensors on the four slanted fence facets give <strong>~347°
 coverage at the datasheet's 110° cone</strong> (~357° at the 120°
-bound). The one gap is a <strong>13° wedge straight out from the FRONT
-wall</strong> (~0.8 m wide at 3 m). The coverage geometry, facet
-normals, and per-pair overlap math are detailed in Appendix E.2.</p>
+bound). The one gap is a <strong>13° wedge straight out from the
+fan-side wall</strong> (~0.8 m wide at 3 m). The coverage geometry,
+facet normals, and per-pair overlap math are detailed in Appendix
+E.2.</p>
 <h3 id="pir-sensor-specs">PIR sensor specs</h3>
 <table>
 <thead>
@@ -1146,24 +1147,24 @@ both already commit these four PIR signal pins):</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>BL</strong> (back-left)</td>
+<td><strong>BL</strong> (fan-side left)</td>
 <td><strong>GPIO 16</strong></td>
-<td>bitmask bit 0</td>
-</tr>
-<tr>
-<td><strong>BR</strong> (back-right)</td>
-<td><strong>GPIO 17</strong></td>
-<td>bitmask bit 1</td>
-</tr>
-<tr>
-<td><strong>FL</strong> (front-left)</td>
-<td><strong>GPIO 20</strong></td>
 <td>bitmask bit 2</td>
 </tr>
 <tr>
-<td><strong>FR</strong> (front-right)</td>
-<td><strong>GPIO 21</strong></td>
+<td><strong>BR</strong> (fan-side right)</td>
+<td><strong>GPIO 17</strong></td>
 <td>bitmask bit 3</td>
+</tr>
+<tr>
+<td><strong>FL</strong> (PSU-end left)</td>
+<td><strong>GPIO 20</strong></td>
+<td>bitmask bit 0</td>
+</tr>
+<tr>
+<td><strong>FR</strong> (PSU-end right)</td>
+<td><strong>GPIO 21</strong></td>
+<td>bitmask bit 1</td>
 </tr>
 <tr>
 <td>5 V</td>
@@ -1178,20 +1179,12 @@ both already commit these four PIR signal pins):</p>
 </tbody>
 </table>
 <blockquote>
-<p><strong>PIR IDs follow front = the PSU end</strong> (operator top
-view, 2026-11-30): FL / FR = the PSU-end pair, BL / BR = the fan-side
-pair. Each GPIO stays on its physical sensor (no wire moved); the rest
-of this plan's PIR prose (baffles, quadrant bits, the macro's E31 / E36
-notes) still uses the older frame (FRONT = the fan wall) until it is
-reworked.</p>
-</blockquote>
-<blockquote>
 <p><strong>GPIO map — reconciled 2026-05-18:</strong> an early PIR
 mapping (in the now-retired <code>PIR_Sensor_Integration.md</code> §6.1,
 dated 2026-05-06) listed <strong>GPIO 17/27/22/23</strong>. It has been
-<strong>reconciled to the committed map 16/17/20/21</strong>
-(FL/FR/BL/BR) — see Appendix E.5 for the authoritative wiring table.
-<strong>Pin 17 = PIR-FR everywhere.</strong> Wire to 16/17/20/21.</p>
+<strong>reconciled to the committed map 16/17/20/21</strong> (BL / BR /
+FL / FR) — see Appendix E.5 for the authoritative wiring table.
+<strong>GPIO 17 = PIR-BR everywhere.</strong> Wire to 16/17/20/21.</p>
 </blockquote>
 <p>Bench jumper/pot settings (one-time, before fence assembly, identical
 for all 4): repeat-trigger jumper <strong>H (retriggerable)</strong>,
@@ -3207,36 +3200,37 @@ mount on the <strong>4 slanted corner facets of the base-plate
 fence</strong>, integrated into the parametric fence (printed-in-place
 retention, no aftermarket brackets) — full cutout/baffle/macro spec is
 in Appendix F and <code>lumi_baseplate_fence.py</code>.</p>
-<p><strong>The PIRs go on the slants, deliberately NOT the louvered
-front/back walls.</strong> PIRs detect IR temperature differentials, and
-a <strong>fan-driven plume of warm air</strong> sweeping past louvers
-(or out the back-wall fan cutouts) reads as a moving thermal target →
-false wake. The 4 slanted facets carry <strong>no louvers</strong> —
-they are smooth wall between the louvered front face and the
-fan-equipped back wall, the quietest thermal real-estate on the
-fence.</p>
+<p><strong>The PIRs go on the slants, deliberately NOT the flat
+walls.</strong> PIRs detect IR temperature differentials, and a
+<strong>fan-driven plume of warm air</strong> sweeping past louvers (or
+out the fan cutouts) reads as a moving thermal target → false wake. The
+4 slanted facets carry <strong>no louvers</strong> — they are smooth
+wall between the walls, away from the fan-side wall's exhaust, the
+quietest thermal real-estate on the fence.</p>
 <p><strong>Current/correct thermal-false-trigger mitigations</strong>
 (the ones that are accurate today — see §12 for a stale-source
 note):</p>
 <ol type="1">
 <li><strong>Slant placement (no louvers there)</strong> — primary
 mitigation; addressed purely by mounting choice.</li>
-<li><strong>Raised thermal baffle ring around each lens</strong> —
-<strong>5 mm tall on the front slants (FL, FR)</strong>, <strong>8 mm
-tall on the back slants (BL, BR)</strong> (back slants sit next to the
-back-wall fan exhaust jets; the extra height shields the Fresnel dome
-from the plume's lateral edge). Ring OD/ID and macro constants in
-Appendix F.2.</li>
-<li><strong>Downward-tilted back-wall fan cutouts</strong> — fan cutout
-normals tilted <strong>5–10° below horizontal</strong> so the exhaust
-jets angle down, away from the nominally-horizontal PIR FOV.</li>
-<li><strong>Continuous-PWM bay-fan control</strong> — both back-wall
-Noctua NF-A4x20 PWM fans run <strong>always-spinning, duty slewed on
-temperature</strong> (25 kHz PWM from the Pi5), so there is <strong>no
-on/off air-mass transient</strong> to trigger the PIRs. This is why the
-<strong>old Phase-9 fan-status software interlock is NOT needed by
-default</strong> — it is kept only as a scoped fallback if a specific
-deployment shows residual PIR sensitivity to fan-duty changes.</li>
+<li><strong>Raised thermal baffle ring around each lens</strong>:
+<strong>4.0 mm tall at the fan-side PIRs (BL, BR)</strong>, right beside
+the exhaust jets, and <strong>2.5 mm at the PSU-end PIRs (FL,
+FR)</strong> (CTO ruling 2026-11-30; from the next ceiling-fence print;
+heights halved 2026-07-31 because 5 / 8 clipped the cone edges). Ring
+OD/ID and macro constants in Appendix F.2.</li>
+<li><strong>Downward-tilted fan cutouts</strong> (fan-side wall) — fan
+cutout normals tilted <strong>5–10° below horizontal</strong> so the
+exhaust jets angle down, away from the nominally-horizontal PIR
+FOV.</li>
+<li><strong>Continuous-PWM bay-fan control</strong> — both fan-side
+4-wire PWM fans (Noctua on Halo, Sunon on Ultra / Nova) run
+<strong>always-spinning, duty slewed on temperature</strong> (25 kHz PWM
+from the Pi5), so there is <strong>no on/off air-mass transient</strong>
+to trigger the PIRs. This is why the <strong>old Phase-9 fan-status
+software interlock is NOT needed by default</strong> — it is kept only
+as a scoped fallback if a specific deployment shows residual PIR
+sensitivity to fan-duty changes.</li>
 </ol>
 <p>(The fence/baffle macro detail and the slant-facet geometry are in
 Appendices E.3 (thermal mitigations) + F (CAD spec) and
@@ -3427,8 +3421,8 @@ and no node code lands until that sign-off (identical deferred gate as
 <code>hazard_health_node</code>, see header + §12).</p>
 <ul>
 <li><strong>Reads:</strong> the 4 PIR OUT lines on <strong>GPIO
-16/17/20/21</strong> (FL/FR/BL/BR — committed map, §2). No bus driver —
-digital-in poll.</li>
+16/17/20/21</strong> (BL / BR / FL / FR — committed map, §2). No bus
+driver — digital-in poll.</li>
 <li><strong>Lives in:</strong>
 <code>hiwonder_ros2_control/scripts/pir_sensor_node.py</code> — same "no
 separate L4 package until ≥4 shared-dep L4 nodes" placement rationale as
@@ -3460,8 +3454,8 @@ FL/FR/BL/BR); <code>false</code> when all low</td>
 <td><code>/presence/pir/quadrant</code></td>
 <td><code>std_msgs/UInt8</code></td>
 <td>on change</td>
-<td>Bitmask: bit0=FL, bit1=FR, bit2=BL, bit3=BR — the cheap direction
-prior</td>
+<td>Bitmask: bit0=FL, bit1=FR, bit2=BL, bit3=BR (FL / FR = the PSU-end
+pair, BL / BR = the fan-side pair) — the cheap direction prior</td>
 </tr>
 <tr>
 <td><code>/presence/pir/raw_{fl,fr,bl,br}</code></td>
@@ -3783,7 +3777,7 @@ servo loads — confirm 5 V rail headroom.</li>
 <p><em>4 sensors on the base-plate fence slants. The as-built harness is
 <strong>repurposed RC servo leads — zero solder</strong>: per-PIR F-F
 extension leads into <strong>2 modified servo Y-cables</strong> (Y1 =
-FL+FR, Y2 = BL+BR), each Y ending in a 2-pin power connector + a 2-pin
+BL+BR, Y2 = FL+FR), each Y ending in a 2-pin power connector + a 2-pin
 OUT connector, landing on the G469. Fence cutout + cable-slot geometry:
 Appendix F.1. Bench procedure: <a
 href="Power_Bay_Design.html#133-wire-to-g469"><code>Power_Bay_Design.md</code>
@@ -3886,22 +3880,22 @@ is 3.3 V regardless.</td>
 <td>2 conductors, one ferrule</td>
 </tr>
 <tr>
-<td>Y1 red — <strong>FL</strong></td>
+<td>Y1 red — <strong>BL</strong></td>
 <td><strong>GPIO 16</strong> (pin 36)</td>
 <td></td>
 </tr>
 <tr>
-<td>Y1 red — <strong>FR</strong></td>
+<td>Y1 red — <strong>BR</strong></td>
 <td><strong>GPIO 17</strong> (pin 11)</td>
 <td></td>
 </tr>
 <tr>
-<td>Y2 red — <strong>BL</strong></td>
+<td>Y2 red — <strong>FL</strong></td>
 <td><strong>GPIO 20</strong> (pin 38)</td>
 <td></td>
 </tr>
 <tr>
-<td>Y2 red — <strong>BR</strong></td>
+<td>Y2 red — <strong>FR</strong></td>
 <td><strong>GPIO 21</strong> (pin 40)</td>
 <td></td>
 </tr>
@@ -4085,8 +4079,8 @@ runtime tell.</li>
 <code>PIR_Sensor_Integration.md</code> §6.1, dated 2026-05-06) listed
 GPIO 17/27/22/23. Reconciled to the committed authoritative map
 <strong>16/17/20/21</strong> in Appendix E.5 (and
-<code>memory/project_bay_thermal_acoustic_design.md</code>). Pin 17 =
-PIR-FR everywhere.</li>
+<code>memory/project_bay_thermal_acoustic_design.md</code>). GPIO 17 =
+PIR-BR everywhere.</li>
 <li><strong>Stale thermal-fan source line — RESOLVED 2026-05-18 (now
 folded in)</strong> — the stale "PSU top fan's role is now backup"
 clause that lived in the old PIR doc §3 has been removed; Appendix E.3
@@ -4591,14 +4585,12 @@ path</strong> for future range+angle. Camera/voice would burn a CPU core
 for the same wake; PIR doesn't.</td>
 </tr>
 <tr>
-<td><strong>4 PIRs on the fence slants, NOT the front/back
-walls</strong></td>
-<td>The slants carry <strong>no louvers</strong>; the louvered
-front/back walls and back-wall fan cutouts emit fan-driven warm-air
-plumes that a thermal-differential PIR reads as a moving target → random
-false wakes. The slants are the quietest thermal real-estate on the
-fence. (Continuous-PWM fans remove the on/off transient too — see
-§3.)</td>
+<td><strong>4 PIRs on the fence slants, NOT the flat walls</strong></td>
+<td>The slants carry <strong>no louvers or fans</strong>; louvers and
+the fan cutouts emit fan-driven warm-air plumes that a
+thermal-differential PIR reads as a moving target → random false wakes.
+The slants are the quietest thermal real-estate on the fence.
+(Continuous-PWM fans remove the on/off transient too — see §3.)</td>
 </tr>
 <tr>
 <td><strong><code>pir_sensor_node</code> as a peer L4 node, not part of
@@ -4656,57 +4648,63 @@ an updated STL with all 4 PIR cutouts pre-cut.</li>
 <h4 id="e2-coverage-geometry--4-pirs-on-the-4-slanted-corner-facets">E.2
 Coverage geometry — 4 PIRs on the 4 slanted corner facets</h4>
 <p>The base plate (and therefore the fence) has four slanted corner
-facets — two long ones at the front (~55.7 mm wide each, angled ~47° to
-the front edge) and two shorter ones at the back (~29.4 mm wide each,
-angled ~28° to the back edge). Each slant points its outward normal into
-a different quadrant of the room. <strong>Mounting one PIR per slant
-gives near-360° coverage with no significant blind zones at
-human-walking height.</strong></p>
-<p><strong>Note on naming:</strong> the macro and this doc use the
-USER's installed-orientation convention — <code>FRONT</code> is the wall
-facing the user (with the LCD viewport and fan vent), <code>BACK</code>
-is the wall opposite (with the AC inlet). In the base-plate's native CAD
-frame those map to Y &gt; 0 = user FRONT and Y &lt; 0 = user BACK. Slant
-labels FL / FR / BL / BR follow user convention.</p>
-<p>Outward normals of the four slanted facets (base-plate frame):</p>
+facets: two long ones at the <strong>PSU end</strong> (~55.7 mm each)
+and two shorter ones at the <strong>fan side</strong> (~29.4 mm each).
+Each slant points its outward normal into a different quadrant of the
+room. <strong>Mounting one PIR per slant gives near-360° coverage with
+no significant blind zones at human-walking height.</strong></p>
+<p><strong>Frame:</strong> top view, the operator at the PSU end, left =
+−X; +Y = the fan side (the carrier / route frame). The PIR IDs follow
+it: FL / FR = the PSU-end pair, BL / BR = the fan-side pair. The fence
+macro's own slant keys (<code>SLANT_INDICES</code>) still carry older
+names (its "back_right" is today's PSU-end left); go by the edge numbers
+below.</p>
+<p>Outward normals of the four slanted facets (today's top view; CAD
+2026-11-30, from <code>lumi_baseplate_fence.py</code>, the macro's
+legacy X mirrored):</p>
 <table>
 <thead>
 <tr>
-<th>Slant</th>
-<th>Outline edge</th>
+<th>PIR</th>
+<th>Corner</th>
+<th>Outline edge (macro key)</th>
+<th>Slant length</th>
 <th>Outward direction (XY)</th>
-<th>User-frame label</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>FL (front-left)</td>
-<td>E31</td>
-<td>(-0.879, +0.477)</td>
-<td>left-front quadrant</td>
+<td><strong>FL</strong></td>
+<td>PSU end, left</td>
+<td>E12 ("back_right")</td>
+<td>55.67</td>
+<td>(−0.736, −0.677)</td>
 </tr>
 <tr>
-<td>FR (front-right)</td>
-<td>E36</td>
+<td><strong>FR</strong></td>
+<td>PSU end, right</td>
+<td>E17 ("back_left")</td>
+<td>55.67</td>
+<td>(+0.736, −0.677)</td>
+</tr>
+<tr>
+<td><strong>BL</strong></td>
+<td>fan side, left</td>
+<td>E36 ("front_right")</td>
+<td>29.36</td>
+<td>(−0.879, +0.477)</td>
+</tr>
+<tr>
+<td><strong>BR</strong></td>
+<td>fan side, right</td>
+<td>E31 ("front_left")</td>
+<td>29.36</td>
 <td>(+0.879, +0.477)</td>
-<td>right-front quadrant</td>
-</tr>
-<tr>
-<td>BL (back-left)</td>
-<td>E17</td>
-<td>(-0.736, -0.677)</td>
-<td>left-back quadrant</td>
-</tr>
-<tr>
-<td>BR (back-right)</td>
-<td>E12</td>
-<td>(+0.736, -0.677)</td>
-<td>right-back quadrant</td>
 </tr>
 </tbody>
 </table>
-<p>The four normals are spaced roughly 90° apart in pairs — front pair
-and back pair, both symmetric across the X axis.</p>
+<p>The four normals come in two symmetric pairs (PSU-end pair, fan-side
+pair), each mirrored across the bay's centre line.</p>
 <p><strong>Cone (datasheet, <a
 href="SR501%20Motion%20Sensor.pdf"><code>SR501 Motion Sensor.pdf</code></a>):</strong>
 <strong>110° cone, 3–7 m range</strong> (p. 3, "Device Area of
@@ -4714,18 +4712,19 @@ Detection" figure). The p. 1 spec list gives "&lt; 120° within 7 m" as
 the upper bound. Our pots are set fully CW, so the range is ≈ 3 m
 (Power_Bay §13.1).</p>
 <p><strong>Axis azimuths</strong> (from the normals above; 0° = +X, 90°
-= +Y = user FRONT): <strong>FR 28.5°, FL 151.5°, BL 222.6°, BR
+= +Y = the fan side): <strong>BR 28.5°, BL 151.5°, FL 222.6°, FR
 317.4°.</strong> Angle between neighbouring axes, and overlap at
 110°:</p>
 <ul>
-<li><strong>FR ↔︎ FL (front): 123° apart, a 13° GAP</strong>, centred
-straight out from the front wall (azimuth 84–96°). The two cones start
-~140 mm apart, so the blind lane is **~0.14 m wide at the wall and ~0.8
-m wide at 3 m**. At the p. 1 120° bound it shrinks to 3° (~0.3 m wide at
-3 m).</li>
-<li>FL ↔︎ BL (left side): 71° apart, 39° overlap.</li>
-<li>BL ↔︎ BR (back): 95° apart, 15° overlap.</li>
-<li>BR ↔︎ FR (right side): 71° apart, 39° overlap.</li>
+<li><strong>BR ↔︎ BL (fan side): 123° apart, a 13° GAP</strong>, centred
+straight out from the fan-side wall (azimuth 84–96°). The two cones
+start ~140 mm apart, so the blind lane is **~0.14 m wide at the wall and
+~0.8 m wide at 3 m**. At the p. 1 120° bound it shrinks to 3° (~0.3 m
+wide at 3 m).</li>
+<li>BL ↔︎ FL (left side): 71° apart, 39° overlap.</li>
+<li>FL ↔︎ FR (PSU end): 95° apart, 15° overlap; no gap straight ahead of
+the PSU end.</li>
+<li>FR ↔︎ BR (right side): 71° apart, 39° overlap.</li>
 </ul>
 <p><strong>Clipping check, PIR centre Z 30 → Z 25 (CAD cdebe39;
 Electronics, 2026-10-24).</strong> Each PIR's full cone was ray-traced
@@ -4737,8 +4736,9 @@ Result:</p>
 <ul>
 <li><strong>0.00 % of every cone is blocked, at both Z 30 and Z 25, for
 all four PIRs.</strong></li>
-<li>The trimmed plate is flush with the front slant faces and 4 mm inset
-at the back ones, so it cannot reach into an outward cone.</li>
+<li>The trimmed plate is flush with the fan-side (short) slant faces and
+4 mm inset at the PSU-end (long) ones, so it cannot reach into an
+outward cone.</li>
 <li>The tracer is non-vacuous: rays aimed back past the wall hit the
 fence at 1.2 mm, and a ray aimed down at the wall base hits the plate or
 fence at ~12 mm.</li>
@@ -4746,10 +4746,11 @@ fence at ~12 mm.</li>
 <li><strong>Not modelled:</strong> the Hiwonder plate (lid) outline and
 the hanging arm. The 5 mm move takes the PIRs 5 mm <em>further</em> from
 the lid side, so it can only reduce any clipping there.</li>
-<li>If an UNTRIMMED plate were ever fitted (40 mm overhang at the front
-slants, 56 at the back), the plate-side cone edge would clip at about
-32° (front) / 24° (back) at Z 25, versus 37° / 28° at Z 30. That side
-faces the ceiling when hung, so it covers no floor area either way.</li>
+<li>If an UNTRIMMED plate were ever fitted (40 mm overhang at the
+fan-side slants, 56 at the PSU end), the plate-side cone edge would clip
+at about 32° (fan side) / 24° (PSU end) at Z 25, versus 37° / 28° at Z
+30. That side faces the ceiling when hung, so it covers no floor area
+either way.</li>
 </ul>
 <p><strong>Hung install (plate to the ceiling):</strong> the plate-side
 half of each cone looks at the ceiling, and the floor-facing half is
@@ -4800,20 +4801,18 @@ cheap (~$8 in PIRs total).</p>
 <h4 id="e3-thermal-noise-concern--design-mitigations">E.3 Thermal noise
 concern + design mitigations</h4>
 <p><strong>Bay thermal architecture (current):</strong> the bay is
-cooled by <strong>two 40 mm Noctua NF-A4x20 PWM fans on the back
-wall</strong> running as exhaust, with passive intake louvers on the
-front wall and (where present) the battery-tray slope walls. There is
-<strong>no per-component PSU or DROK fan</strong> — cooling is bay-level
-only. <strong>PIR sensors detect IR temperature differentials</strong> —
-a fan-driven plume of warm air sweeping past louvers (or directly out
-the back-wall fan cutouts) shows up as a moving thermal target and
-<strong>triggers a false positive.</strong> This will randomly wake the
-arm whenever the fans modulate, which is unacceptable without
-mitigation.</p>
-<p><strong>The 4 slanted corner facets carry NO louvers — they are
-smooth wall sections between the louvered front face and the
-now-fan-equipped back wall.</strong> That's why the PIRs go on the
-slants and not on the front/back walls. The slants are the quietest
+cooled by <strong>two 40 mm fans on the fan-side wall</strong> running
+as exhaust (Noctua NF-A4x20 on Halo; Sunon 4020 on Ultra / Nova), with
+passive intake elsewhere. There is <strong>no per-component PSU or DROK
+fan</strong> — cooling is bay-level only. <strong>PIR sensors detect IR
+temperature differentials</strong> — a fan-driven plume of warm air
+sweeping past louvers (or directly out the fan cutouts) shows up as a
+moving thermal target and <strong>triggers a false positive.</strong>
+This will randomly wake the arm whenever the fans modulate, which is
+unacceptable without mitigation.</p>
+<p><strong>The 4 slanted corner facets carry NO louvers or fans — they
+are smooth wall sections between the walls.</strong> That's why the PIRs
+go on the slants and not on the flat walls. The slants are the quietest
 thermal real estate on the fence.</p>
 <p>Additional mitigations baked into the design:</p>
 <ol type="1">
@@ -4829,53 +4828,56 @@ up high in soak testing.</li>
 <li><strong>Raised thermal baffle ring on the outside of the wall,
 around each lens hole.</strong>
 <ul>
-<li><strong>Front slants (FL, FR):</strong> Ø28 OD × Ø24 ID × <strong>5
-mm tall</strong> hollow ring. Front slants are far from the back-wall
-fan exhaust plume.</li>
-<li><strong>Back slants (BL, BR):</strong> Ø28 OD × Ø24 ID × <strong>8
-mm tall</strong> hollow ring (bumped from 5 mm). Back slants are
-immediately adjacent to the 2× back-wall fan exhaust jets; the extra 3
-mm of ring height shields the PIR Fresnel dome from the lateral edge of
-those plumes.</li>
+<li><strong>Fan-side PIRs (BL, BR):</strong> Ø28 OD × Ø24 ID ×
+<strong>4.0 mm tall</strong> hollow ring: they sit right beside the 2
+fan exhaust jets, and the taller ring shields the Fresnel dome from the
+plumes' lateral edge.</li>
+<li><strong>PSU-end PIRs (FL, FR):</strong> Ø28 OD × Ø24 ID ×
+<strong>2.5 mm tall</strong> hollow ring, away from the exhaust.</li>
+<li>Heights halved 2026-07-31 (5 / 8 clipped the cone edges); assigned
+by physical corner, fan side taller (CTO ruling 2026-11-30, from the
+next ceiling-fence print; no HV ceiling fence has been printed
+yet).</li>
 </ul></li>
-<li><strong>Downward-tilted back-wall fan cutouts.</strong> Tilt the fan
-cutout normals 5–10° below horizontal so the exhaust jets angle downward
-away from the PIR FOV (which is nominally horizontal). Easy in the
-macro; cuts the fan-to-PIR thermal coupling further.</li>
+<li><strong>Downward-tilted fan cutouts.</strong> Tilt the fan cutout
+normals 5–10° below horizontal so the exhaust jets angle downward away
+from the PIR FOV (which is nominally horizontal). Easy in the macro;
+cuts the fan-to-PIR thermal coupling further.</li>
 <li><strong>Continuous-modulation PWM fan control (replaces older Phase
 9 fan-status interlock).</strong> Bang-bang fan on/off control creates
-the air-mass transients that trigger PIRs. With both back-wall fans on
-continuous 25 kHz PWM modulation from the RPi 5 (always spinning, duty
-cycle slewed on temperature), there is no on/off transient — the Phase 9
-software interlock is <strong>not needed by default</strong>. Keep it
-scoped as a fallback if a specific deployment shows residual PIR
-sensitivity.</li>
+the air-mass transients that trigger PIRs. With both fans on continuous
+25 kHz PWM modulation from the RPi 5 (always spinning, duty cycle slewed
+on temperature), there is no on/off transient — the Phase 9 software
+interlock is <strong>not needed by default</strong>. Keep it scoped as a
+fallback if a specific deployment shows residual PIR sensitivity.</li>
 </ol>
-<p><strong>Why baffle OD = 28 mm and not 30 mm:</strong> the back slants
-are only 29.36 mm long. A Ø30 baffle ring crosses the slant/back-wall
-corner and (in initial macro testing) fragmented the wall into two
-solids. Shrinking to Ø28 leaves ~0.68 mm margin on each side of the back
-slants. Same baffle OD used on all four slants for symmetry; only the
-<strong>height</strong> differs (5 mm front, 8 mm back).</p>
+<p><strong>Why baffle OD = 28 mm and not 30 mm:</strong> the fan-side
+slants are only 29.36 mm long. A Ø30 baffle ring crosses the slant /
+wall corner and (in initial macro testing) fragmented the wall into two
+solids. Shrinking to Ø28 leaves ~0.68 mm margin on each side of the
+fan-side slants. Same baffle OD on all four slants for symmetry; only
+the <strong>height</strong> differs (4.0 fan side, 2.5 PSU end).</p>
 <h4 id="e4-aesthetic-placement">E.4 Aesthetic placement</h4>
 <p>The 4-PIR-on-4-slants layout is automatically symmetric. The lens
 domes and baffle rings repeat at four corners, reading as "intentional
 design pair × 2" rather than as ad-hoc add-ons. No tradeoff against the
 LumiAI logo, rocker switches, or power plug — those features stay on the
-FRONT and BACK walls (between the slants), so they don't compete with
-the PIRs visually.</p>
+flat walls (between the slants), so they don't compete with the PIRs
+visually.</p>
 <p>Suggested visual sanity checks once the fence is printed:</p>
 <ul>
 <li>All 4 baffle rings should sit at the same Z height (the macro
 guarantees this — <code>PIR_Z_CENTER</code> is one constant).</li>
-<li>Front slants are wider (55.7 mm) than back slants (29.4 mm). The PIR
-lens + baffle look proportionally smaller-relative-to-facet on the
-front, larger-relative-to-facet on the back. That asymmetry is a
-property of the base plate geometry, not a fix-able design issue.</li>
+<li>The PSU-end slants are wider (55.7 mm) than the fan-side slants
+(29.4 mm). The PIR lens + baffle look proportionally
+smaller-relative-to-facet at the PSU end, larger at the fan side. That
+asymmetry is a property of the base plate geometry, not a fix-able
+design issue.</li>
 </ul>
 <h4 id="e5-wiring--pi-gpio">E.5 Wiring + Pi GPIO</h4>
-<p>User-frame labels (FL / FR / BL / BR) match the macro's
-<code>SLANT_INDICES</code> keys.</p>
+<p>IDs: FL / FR = the PSU-end pair, BL / BR = the fan-side pair (top
+view, left = −X). The macro's <code>SLANT_INDICES</code> keys still
+carry older names: go by the edge numbers.</p>
 <table>
 <thead>
 <tr>
@@ -4891,22 +4893,22 @@ property of the base plate geometry, not a fix-able design issue.</li>
 <td>Pin 2 or 4 (5 V rail), shared</td>
 </tr>
 <tr>
-<td>OUT — FL (E31, front-left)</td>
+<td>OUT — BL (E36, fan side, left)</td>
 <td>yellow</td>
 <td><strong>Pin 36 (GPIO 16)</strong></td>
 </tr>
 <tr>
-<td>OUT — FR (E36, front-right)</td>
+<td>OUT — BR (E31, fan side, right)</td>
 <td>yellow</td>
 <td><strong>Pin 11 (GPIO 17)</strong></td>
 </tr>
 <tr>
-<td>OUT — BL (E17, back-left)</td>
+<td>OUT — FL (E12, PSU end, left)</td>
 <td>yellow</td>
 <td><strong>Pin 38 (GPIO 20)</strong></td>
 </tr>
 <tr>
-<td>OUT — BR (E12, back-right)</td>
+<td>OUT — FR (E17, PSU end, right)</td>
 <td>yellow</td>
 <td><strong>Pin 40 (GPIO 21)</strong></td>
 </tr>
@@ -4920,7 +4922,7 @@ property of the base plate geometry, not a fix-able design issue.</li>
 <blockquote>
 <p><strong>GPIO map reconciled 2026-05-18:</strong> the original
 2026-05-06 PIR mapping listed GPIO 17/27/22/23. The committed
-bay-thermal GPIO map (FL=16, FR=17, BL=20, BR=21) is the authoritative
+bay-thermal GPIO map (BL=16, BR=17, FL=20, FR=21) is the authoritative
 version (also in
 <code>memory/project_bay_thermal_acoustic_design.md</code>). Wire to
 16/17/20/21 only.</p>
@@ -4940,7 +4942,7 @@ href="Power_Bay_Design.html"><code>Power_Bay_Design.md</code></a> §13.1
 (bench prep) — the reader landing here doesn't need to re-render it.</p>
 <p><strong>Harness topology (as-built 2026-08-08):</strong> 5 V + GND
 bussing is done at <strong>2 modified servo Y-cables</strong> (one per
-PIR pair — Y1 = FL+FR, Y2 = BL+BR), NOT at a G469 combiner splice. Each
+PIR pair — Y1 = BL+BR, Y2 = FL+FR), NOT at a G469 combiner splice. Each
 Y-cable's <strong>centre (red) conductors are cut on the shared
 side</strong> — positionally they carry the SR501's centre-pin
 <code>OUT</code>, which would otherwise fight between the 2 push-pull
@@ -4979,28 +4981,28 @@ build recipe + modification procedure.</p>
 <td><code>std_msgs/Bool</code></td>
 <td>publisher (debug)</td>
 <td>on change</td>
-<td>Front-left raw state</td>
+<td>PSU-end left (FL) raw state</td>
 </tr>
 <tr>
 <td><code>/presence/pir/raw_fr</code></td>
 <td><code>std_msgs/Bool</code></td>
 <td>publisher (debug)</td>
 <td>on change</td>
-<td>Front-right raw state</td>
+<td>PSU-end right (FR) raw state</td>
 </tr>
 <tr>
 <td><code>/presence/pir/raw_bl</code></td>
 <td><code>std_msgs/Bool</code></td>
 <td>publisher (debug)</td>
 <td>on change</td>
-<td>Back-left raw state</td>
+<td>Fan-side left (BL) raw state</td>
 </tr>
 <tr>
 <td><code>/presence/pir/raw_br</code></td>
 <td><code>std_msgs/Bool</code></td>
 <td>publisher (debug)</td>
 <td>on change</td>
-<td>Back-right raw state</td>
+<td>Fan-side right (BR) raw state</td>
 </tr>
 <tr>
 <td><code>/presence/pir/quadrant</code></td>
@@ -5199,8 +5201,8 @@ nut through fence + PCB)</td>
 <tr>
 <td><code>PIR_BAFFLE_OD</code></td>
 <td>28.0 mm</td>
-<td>Raised baffle ring outer diameter (must be &lt; shortest slant; back
-slant = 29.36 mm)</td>
+<td>Raised baffle ring outer diameter (must be &lt; shortest slant; the
+fan-side slants = 29.36 mm)</td>
 </tr>
 <tr>
 <td><code>PIR_BAFFLE_ID</code></td>
