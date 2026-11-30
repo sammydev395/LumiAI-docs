@@ -509,7 +509,7 @@ href="../cad/freecad/lumi_wand_cyl_v1.py"><code>cad/freecad/lumi_wand_cyl_v1.py<
 <p><strong>Fan power + control:</strong></p>
 <ul>
 <li>13.8 V reaches the fan from the <strong>rail 30's <code>FAN</code>
-2-pin berg at col 14</strong> (strips 5-6 = <code>GND-power</code> /
+2-pin header at col 14</strong> (strips 5-6 = <code>GND-power</code> /
 <code>13.8 V</code>), fed by that rail's own <strong><code>PWR IN</code>
 pigtail from the end plate</strong> (<a
 href="#1053-the-three-rails--one-board-built-three-times">layout</a>).</li>
@@ -989,8 +989,8 @@ and <a href="#1053-the-three-rails--one-board-built-three-times">the
 rail layout</a> carries over — one net per strip, zero track cuts, zero
 link wires, same end-plate star feeding all three. Six emitters means
 <strong>eight</strong> drivers per rail instead of four, so the rail
-grows along its length (a second 4-pin berg pair, ~4 more columns of the
-31 an ST1 strip offers), <strong>not in count</strong>.</p>
+grows along its length (a second 4-pin header pair, ~4 more columns of
+the 31 an ST1 strip offers), <strong>not in count</strong>.</p>
 <h4 id="541-stripboard--busboard-st1-usa-and-its-ampacity">5.4.1
 Stripboard — BusBoard ST1 (USA) and its ampacity</h4>
 <p><strong>BusBoard Prototype Systems <code>ST1</code> is a geometric
@@ -5857,7 +5857,7 @@ net is ~10 mA, so one contact is plenty.</p>
 <h4 id="1053-the-three-rails--one-board-built-three-times">10.5.3 The
 three rails — one board, built three times</h4>
 <p><img src="images/hardware/rail_v911.png"
-alt="The wand&#39;s three power rails, drawn one board per rail. Each is the same BusBoard ST1 board: 6 strips × 20 columns, one net per strip (SDA, SCL, 3V3, GND-logic, GND-power, 13.8 V), no dead strip, no track cuts. Two M2 holes at columns 4 and 17, centred between strips 3 and 4. Rail 30°: SIG IN at col 7, PCA at 11 and TMP at 13 on strips 1-4; drivers 0°-Lo, 0°-Hi, 60°-Lo, 60°-Hi at cols 7-10, PWR IN (P30) at col 12 and FAN at 14 on strips 5-6; all berg headers. Rail 150°: drivers 120°/180° at cols 7-10 and PWR IN (P150) at col 12, berg headers. Rail 270°: drivers 240°/300° at cols 7-10 and PWR IN (P270) at col 12, no berg, leads soldered into the strip holes." /></p>
+alt="The wand&#39;s three power rails, drawn one board per rail. Each is the same BusBoard ST1 board: 6 strips × 20 columns, one net per strip (SDA, SCL, 3V3, GND-logic, GND-power, 13.8 V), no dead strip, no track cuts. Two M2 holes at columns 4 and 17, centred between strips 3 and 4. Rail 30°: SIG IN at col 7, PCA at 11 and TMP at 13 on strips 1-4; drivers 0°-Lo, 0°-Hi, 60°-Lo, 60°-Hi at cols 7-10, PWR IN (P30) at col 12 and FAN at 14 on strips 5-6; all pin headers. Rail 150°: drivers 120°/180° at cols 7-10 and PWR IN (P150) at col 12, pin headers. Rail 270°: drivers 240°/300° at cols 7-10 and PWR IN (P270) at col 12, no pin header, leads soldered into the strip holes." /></p>
 <p>The wand has <strong>three power rails</strong>, one in each of the
 inter-driver gaps at <strong>30°, 150° and 270°</strong>, axial
 <strong>Z ≈ 28..79 mm</strong>. All three are the <strong>same board
@@ -5973,21 +5973,21 @@ waste. <strong>One ST1 makes all three rails</strong></td>
 <td><code>SIG IN</code> (col 7), <code>PCA</code> (col 11),
 <code>PWR IN</code> P30 (col 12), <code>TMP</code> (col 13),
 <code>FAN</code> (col 14)</td>
-<td>berg headers, Dupont plugs</td>
+<td>pin headers, Dupont plugs</td>
 </tr>
 <tr>
 <td><strong>150°</strong></td>
 <td>120°-Lo · 120°-Hi · 180°-Lo · 180°-Hi</td>
 <td><code>PWR IN</code> P150 (col 12)</td>
-<td>berg headers, Dupont plugs</td>
+<td>pin headers, Dupont plugs</td>
 </tr>
 <tr>
 <td><strong>270°</strong></td>
 <td>240°-Lo · 240°-Hi · 300°-Lo · 300°-Hi</td>
 <td><code>PWR IN</code> P270 (col 12)</td>
-<td><strong>no berg:</strong> P270 and the four driver leads solder
-straight into the strip holes (berg plugs foul the PCA9685's −Y
-edge)</td>
+<td><strong>no pin header:</strong> P270 and the four driver leads
+solder straight into the strip holes (Dupont plugs on pin headers would
+foul the PCA9685's −Y edge)</td>
 </tr>
 </tbody>
 </table>
@@ -6608,9 +6608,9 @@ id="10551-tmp102--noctua-fan-auxiliary-wiring-plug-and-play-no-soldering">10.5.5
 TMP102 + Noctua fan auxiliary wiring (plug-and-play, no soldering)</h4>
 <p>The TMP102 and the Noctua fan are NOT on the power-rail driver
 pin-header buses (they're not driver boards). Each lands on a dedicated
-berg on <strong>rail 30°</strong> — the TMP102's <code>TMP</code> 4-pin
-at <strong>col 13, strips 1-4</strong>, the fan's <code>FAN</code> 2-pin
-at <strong>col 14, strips 5-6</strong> (<a
+pin header on <strong>rail 30°</strong> — the TMP102's <code>TMP</code>
+4-pin at <strong>col 13, strips 1-4</strong>, the fan's <code>FAN</code>
+2-pin at <strong>col 14, strips 5-6</strong> (<a
 href="#1053-the-three-rails--one-board-built-three-times">layout</a>) —
 plug-and-play, no taps on the PCA breakout pads and no split-Y solder
 onto driver-out headers.</p>
@@ -6636,8 +6636,8 @@ previously said "pre-installed header, no soldering" and listed the row
 as <code>VCC, GND, SDA, ALT</code> — both wrong; corrected
 2026-08-28.)</em></p>
 <p>|---|---|---| | TMP102 0.1″ pin (front silk) | Net | Wire | Lands on
-(<code>TMP</code> berg, <strong>col 13</strong>) | |---|---|---|---| |
-<strong>pin 1</strong> <code>GND</code> |
+(<code>TMP</code> pin header, <strong>col 13</strong>) |
+|---|---|---|---| | <strong>pin 1</strong> <code>GND</code> |
 <strong><code>GND-logic</code></strong> — ⚡ <em>not</em>
 <code>GND-power</code> | 26 AWG | <strong>strip 4</strong> (4th
 position) | | <strong>pin 2</strong> <code>3V3</code> | 3V3 | 26 AWG |
@@ -6659,10 +6659,11 @@ number</strong>, and meter each one end to end before the first
 power-up. The 5th <code>ALERT</code> pad on the board is left
 unconnected.</p>
 <p>✅ <strong>One 4-pin cable:</strong> the four nets are adjacent
-strips, so a single 4-pin berg at col 13 takes all of them — cut 130 (<a
+strips, so a single 4-pin header at col 13 takes all of them — cut 130
+(<a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
 TMP row), 4-pin female at the board, 4-pin female onto the rail's male
-berg.</p>
+pin header.</p>
 <p>TMP102 is a parallel I²C slave on the SAME bus as the PCA9685. Rail
 30° carries SDA and SCL on strips 1-2, fed by the S30 logic pigtail at
 col 7, and both devices land on it. Pi5 (or ESP32 in flashlight mode)
@@ -6674,17 +6675,17 @@ href="Electronics_Soldering_Guide.html#71-add0-mod--trace-cut--v-bridge-techniqu
 Guide §7.1</a>).</p>
 <p>Route: the heatsink-to-rail cable runs DOWN through the 5 mm
 heatsink-to-wall annulus alongside the 24-wire LED bundle to rail 30's
-<code>TMP</code> berg at Z 59.85 mm (col 13; CAD 2026-11-05).</p>
+<code>TMP</code> pin header at Z 59.85 mm (col 13; CAD 2026-11-05).</p>
 <p><strong>Noctua NF-A4x10 PWM 4-pin (40 × 40 × 10 mm, mounted at
 Z=1.6..11.6 inside cyl, held by 4 forks at the ±X seam
 0°/180°):</strong></p>
 <p>Noctua ships the NF-A4x10 with a 4-pin connector carrying:
 <strong>+12 V (yellow), GND (black), TACH (green), PWM (blue)</strong>.
 We <strong>cut the stock 4-pin</strong>: yellow + black go to a
-<strong>2-pin Dupont female</strong> on rail 30's <code>FAN</code> berg
-(col 14); <strong>blue (PWM) alone</strong> goes to a <strong>1-pin
-Dupont female on PCA CH13's PWM pin</strong>; green (TACH) is clipped
-and insulated.</p>
+<strong>2-pin Dupont female</strong> on rail 30's <code>FAN</code> pin
+header (col 14); <strong>blue (PWM) alone</strong> goes to a
+<strong>1-pin Dupont female on PCA CH13's PWM pin</strong>; green (TACH)
+is clipped and insulated.</p>
 <table>
 <thead>
 <tr>
@@ -6697,7 +6698,7 @@ and insulated.</p>
 <tr>
 <td>Fan power</td>
 <td>+12 V (yellow) + GND (black)</td>
-<td>2-pin female → rail 30's <strong><code>FAN</code> berg, col
+<td>2-pin female → rail 30's <strong><code>FAN</code> pin header, col
 14</strong> (strips 5-6 = <code>GND-power</code> /
 <code>13.8 V</code>)</td>
 </tr>
@@ -6969,21 +6970,22 @@ cut), 1 strip waste. Jameco / Abra / Circuit-Test / Amazon US (<a
 href="#541-stripboard--busboard-st1-usa-and-its-ampacity">§5.4.1</a>).</td>
 </tr>
 <tr>
-<td><strong>Shekki 40-pin 2.54 mm berg male + female set</strong></td>
+<td><strong>Shekki 40-pin 2.54 mm male pin header + female
+set</strong></td>
 <td><strong>in hand</strong> (5 pairs)</td>
-<td>Snap to length. Supplies every berg landing; there is no JST-XH on
-any rail.</td>
+<td>Snap to length. Supplies every pin header landing; there is no
+JST-XH on any rail.</td>
 </tr>
 <tr>
-<td>4-pin berg male</td>
+<td>4-pin header male</td>
 <td><strong>7</strong></td>
 <td>rail 30°: <code>SIG IN</code> (col 7), 2 driver strips (cols 7-10,
 strips 5 and 6), <code>PCA</code> (col 11), <code>TMP</code> (col 13);
-rail 150°: 2 driver strips. <strong>Rail 270° has no berg</strong>
+rail 150°: 2 driver strips. <strong>Rail 270° has no pin header</strong>
 (leads solder into its holes).</td>
 </tr>
 <tr>
-<td>2-pin berg male</td>
+<td>2-pin header male</td>
 <td><strong>3</strong></td>
 <td><code>PWR IN</code> (col 12) on rails 30° and 150°, <code>FAN</code>
 (col 14) on rail 30°.</td>
@@ -7026,10 +7028,11 @@ wand wall (at 30°, 150° and 270°). Its six copper
 <strong>strips</strong> are, in order: strip 1 SDA · 2 SCL · 3 3V3 · 4
 GND-logic · 5 GND-power · 6 13.8 V. <strong>Col</strong> = a hole column
 across them, numbered 1 to 20.</li>
-<li><strong>Berg strip</strong> = a row of 0.1-inch header pins.
-<strong>Driver</strong> = one LED driver board (12 of them).
-<strong>PCA</strong> = the PCA9685 PWM board; it sits in a printed
-holder (its "forks") in the middle of the wand.</li>
+<li><strong>Pin header</strong> = 2.54 mm male pin strip, cut to length;
+a Dupont female housing plugs onto it. <strong>Driver</strong> = one LED
+driver board (12 of them). <strong>PCA</strong> = the PCA9685 PWM board;
+it sits in a printed holder (its "forks") in the middle of the
+wand.</li>
 <li><strong>DP / DW / DL</strong> = a driver's power pair, its PWM wire
 and its LED pair. <strong>P30 / P150 / P270</strong> = the power leads
 from the cradle board to each rail; <strong>S30</strong> = the signal
@@ -7061,21 +7064,21 @@ each rail (1 strip is waste).</li>
 <li>Meter strips 3 and 4: each continuous end to end. <strong>There is
 nothing else to cut.</strong></li>
 </ul></li>
-<li><strong>Fit the berg strips on rails 30° and 150°</strong>: plastic
+<li><strong>Fit the pin headers on rails 30° and 150°</strong>: plastic
 bodies on the bare face, pins soldered on the copper face (the face that
 ends up toward the wall).
 <ul>
-<li><strong>Rail 30°</strong>, a 4-pin berg across strips 1-4 at each
+<li><strong>Rail 30°</strong>, a 4-pin header across strips 1-4 at each
 of: col 7 (<code>SIG IN</code>), col 11 (<code>PCA</code>), col 13
 (<code>TMP</code>).</li>
-<li><strong>Rail 30°</strong>, strips 5 and 6: one 4-pin berg along
+<li><strong>Rail 30°</strong>, strips 5 and 6: one 4-pin header along
 strip 5 and one along strip 6, both at cols 7-10 (the four driver
-columns, two pins each); a 2-pin berg across strips 5-6 at col 12
+columns, two pins each); a 2-pin header across strips 5-6 at col 12
 (<code>PWR IN</code>) and at col 14 (<code>FAN</code>).</li>
-<li><strong>Rail 150°:</strong> the same two 4-pin driver bergs at cols
-7-10, and the 2-pin <code>PWR IN</code> at col 12. Nothing on strips
-1-4.</li>
-<li><strong>Rail 270°: no berg strip</strong> (its plugs would hit the
+<li><strong>Rail 150°:</strong> the same two 4-pin driver pin headers at
+cols 7-10, and the 2-pin <code>PWR IN</code> at col 12. Nothing on
+strips 1-4.</li>
+<li><strong>Rail 270°: no pin header</strong> (its plugs would hit the
 PCA); its leads solder straight into the holes (step 6).</li>
 <li>Put no solder in cols 3–5 or 16–18 (the mounting posts press the
 copper there).</li>
@@ -7350,7 +7353,7 @@ driver column (col 7–10, strips 6 / 5)</td>
 <td><strong>Soldered</strong> (pad map below)</td>
 <td><strong>Rails 30 / 150: 2-pin Dupont F</strong>, one column per
 driver. <strong>Rail 270 (240° / 300° drivers): SOLDERED into the rail's
-strip holes, no berg</strong> (CAD check 5)</td>
+strip holes, no pin header</strong> (CAD check 5)</td>
 <td>Rail 30 feeds 0° / 60°, rail 150 feeds 120° / 180°, rail 270 feeds
 240° / 300°.</td>
 </tr>
@@ -7754,7 +7757,7 @@ VHB-mount the driver (§13).</li>
 solder the 4-conductor PCA lead (GND / VCC / SDA / SCL). At install,
 <strong>seat each DW 4-pin housing FULLY</strong> on the PWM row.</li>
 <li><strong>Rail 270, on the bench, BEFORE it is mounted</strong>
-(§10.5.8 step 6): fit no berg strips. Solder P270 and the four 240° /
+(§10.5.8 step 6): fit no pin headers. Solder P270 and the four 240° /
 300° DP leads straight into its strip holes (13.8 V strip 6,
 <code>GND-power</code> strip 5) at cols 7–10 and 12: push them in from
 the bare face and solder on the copper face (the face that ends up
@@ -7790,17 +7793,18 @@ toward ±Y (an unproven extra envelope).</em></li>
 <li><strong>PCA PWM housings</strong> (3 × 4-pin on the +X servo row):
 <strong>OK only when fully seated</strong> (1.0 mm to the 0° drivers).
 "Seat fully" is on the DW row and the build card.</li>
-<li><strong>Rail-270 berg plugs FOUL the PCA's −Y edge</strong>, every
-column (3–18 mm³; plug ends at r ≈ 9.4–9.9 vs the edge at r 12.75).
-<strong>Ruling (Electronics): no berg strips on rail 270. P270 and the
-four 240° / 300° DP leads SOLDER straight into rail 270's strip
-holes</strong> (DP, P rows). It needs no printed change and matches the
-soldered drivers. The cost: the 240° / 300° drivers lose their plug-off
-point at the rail, which they never had at the driver either. <em>Not
-chosen: right-angle Duponts along the rail (four adjacent columns can't
-all lie flat without crowding each other), or flipping the PCA's
-terminal side to +Y (re-opens rails 30 / 150 and the 0° clearance).</em>
-Rails 30 and 150 keep their berg + Dupont.</li>
+<li><strong>Rail-270 Dupont plugs (on pin headers) FOUL the PCA's −Y
+edge</strong>, every column (3–18 mm³; plug ends at r ≈ 9.4–9.9 vs the
+edge at r 12.75). <strong>Ruling (Electronics): no pin headers on rail
+270. P270 and the four 240° / 300° DP leads SOLDER straight into rail
+270's strip holes</strong> (DP, P rows). It needs no printed change and
+matches the soldered drivers. The cost: the 240° / 300° drivers lose
+their plug-off point at the rail, which they never had at the driver
+either. <em>Not chosen: right-angle Duponts along the rail (four
+adjacent columns can't all lie flat without crowding each other), or
+flipping the PCA's terminal side to +Y (re-opens rails 30 / 150 and the
+0° clearance).</em> Rails 30 and 150 keep their pin header +
+Dupont.</li>
 <li><strong>Cradle: no room for a 4th row</strong> (it would sit 1.44 mm
 into the fan). <strong>The three rail pigtails per power net land as LAP
 JOINTS on the TOP face of that net's strip</strong> (≥ 5.1 mm headroom);
@@ -7835,7 +7839,7 @@ href="Power_Bay_Design.html"><code>Power_Bay_Design.md</code>
 <tr>
 <td><strong>0x41</strong></td>
 <td><strong>PCA9685</strong> (SunFounder)</td>
-<td>Wand head, <code>PCA</code> 4-pin berg (col 11) on <strong>rail
+<td>Wand head, <code>PCA</code> 4-pin header (col 11) on <strong>rail
 30°</strong></td>
 <td>12-ch PWM (LEDs + fan)</td>
 <td><strong>Pad A0 bridged</strong> (all other address pads OPEN), so it
@@ -7873,7 +7877,7 @@ href="Power_Bay_Design.html#6-tmp102-power-bay--header-solder--mount--wiring">Po
 <tr>
 <td><strong>0x49</strong></td>
 <td><strong>TMP102 (wand)</strong> (SparkFun Qwiic)</td>
-<td>Wand heatsink underside, <code>TMP</code> 4-pin berg (col 13) on
+<td>Wand heatsink underside, <code>TMP</code> 4-pin header (col 13) on
 <strong>rail 30°</strong> (heatsink-bonded with MG 8329TCM)</td>
 <td>LED-heatsink temp source → closed-loop fan PWM ramp via PCA9685
 ch13</td>
@@ -8166,8 +8170,8 @@ opening at <strong>+Y, r ≈ 30</strong>, into the cradle board's B6B-XH-A
 href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>).</li>
 <li><strong>Fan:</strong> lay the 40 × 40 × 10 mm 4-pin PWM fan into the
 ±X side forks (Z = 1.6 .. 11.6, no screws). Power from rail 30's
-<code>FAN</code> berg (col 14), PWM from <strong>PCA9685 ch13</strong>;
-TACH is clipped and insulated.</li>
+<code>FAN</code> pin header (col 14), PWM from <strong>PCA9685
+ch13</strong>; TACH is clipped and insulated.</li>
 <li><strong>Heatsink BEFORE the halves close:</strong> the heatsink (LED
 stars and TMP102 already bonded, Step 3) seats on its 3 L-tab shelves at
 30° / 150° / 270°; the slot in the puck rim keys onto the 30° tab. The
@@ -9009,7 +9013,7 @@ Aluminum substrate sinks heat → 380–400 °C iron + patient dwell required
 NF-A4x10 PWM alternate) | Stock 4-pin lead and connector, pre-installed
 at the fan body. | <strong>NO</strong> soldering: the stock connector is
 cut off and the lead re-crimped into a <strong>2-pin Dupont
-female</strong> (FAN-P, rail 30 <code>FAN</code> berg) and a
+female</strong> (FAN-P, rail 30 <code>FAN</code> pin header) and a
 <strong>1-pin Dupont female</strong> (FAN-W, PCA ch13 PWM pin), both cut
 <strong>110</strong> from the fan body (<a
 href="#24-wand-fan--noctua-nf-a4x10-pwm-40--40--10-mm-connector-re-crimp-bench">§24</a>,
@@ -9018,7 +9022,7 @@ href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>)
 |</p>
 <p><strong>Summary by count (wand):</strong> soldering is needed on the
 wand TMP102 (4-pin header into the bare through-hole row, §20.2), the
-<strong>3</strong> ST1 rails (berg strips only on rails 30° / 150°,
+<strong>3</strong> ST1 rails (pin headers only on rails 30° / 150°,
 leads on rail 270°; no cuts, no link wire), the <strong>12 KESHY
 drivers</strong> (pins clipped to 2 mm stubs, leads soldered to the
 stubs, §10.5.9) and the LED MCPCB stars (wire-to-pad, <a
@@ -9072,7 +9076,8 @@ where it fits; CAD clearance aa2a95ca): top-entry B4B-XH-A type in the
 GND / 3V3 / SDA / SCL holes, ALERT bare, <strong>2.35 mm face toward the
 PCA9685</strong> (§10.5.4.1 a–d). The <code>TMP</code> lead (4 × 26 AWG,
 cut 130, §10.5.9) ends in a plain XHP-4 here, by net; its other end is
-the one 4-pin Dupont on rail 30's <code>TMP</code> berg (col 13).</p>
+the one 4-pin Dupont on rail 30's <code>TMP</code> pin header (col
+13).</p>
 </blockquote>
 <p><strong>Technique:</strong> see <a
 href="Electronics_Soldering_Guide.html"><code>Electronics_Soldering_Guide.md</code></a>
@@ -9108,14 +9113,14 @@ Wipe excess with IPA.</li>
 <li><strong>Cure</strong>: 24 h at room temperature for full strength.
 Don't power up during cure (heat would set the epoxy unevenly).</li>
 </ol>
-<h3 id="204-4-pin-cable-tmp102--the-tmp-berg-col-13">20.4 4-pin cable,
-TMP102 → the <code>TMP</code> berg (col 13)</h3>
+<h3 id="204-4-pin-cable-tmp102--the-tmp-pin-header-col-13">20.4 4-pin
+cable, TMP102 → the <code>TMP</code> pin header (col 13)</h3>
 <p>✅ <strong>One 4-pin cable, cut 130 (<a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
 TMP row).</strong> 4-pin female at the module, 4-pin female onto rail
-30's <code>TMP</code> male berg at <strong>col 13, strips 1-4</strong>.
-⚠️ <strong>It is NOT 1:1</strong> — the module's silk row is
-<code>GND / 3V3 / SDA / SCL</code> and the rail's logic group is
+30's <code>TMP</code> male pin header at <strong>col 13, strips
+1-4</strong>. ⚠️ <strong>It is NOT 1:1</strong> — the module's silk row
+is <code>GND / 3V3 / SDA / SCL</code> and the rail's logic group is
 <code>SDA / SCL / 3V3 / GND-logic</code>, so crimp the rail end in
 module-pin order <strong>3 · 4 · 2 · 1</strong> and label every
 conductor by NET. Table: <a
@@ -9166,7 +9171,7 @@ and lap-solder four 26 AWG leads to <code>GND</code>, <code>VCC</code>,
 <tr>
 <th>Conductor</th>
 <th>PCA pad</th>
-<th>Lands on the <code>PCA</code> 4-pin berg, <strong>col 11</strong>,
+<th>Lands on the <code>PCA</code> 4-pin header, <strong>col 11</strong>,
 rail 30°</th>
 </tr>
 </thead>
@@ -9210,8 +9215,9 @@ Wand Fan — Noctua NF-A4x10 PWM (40 × 40 × 10 mm) connector re-crimp
 (bench)</h2>
 <p><strong>Goal:</strong> the fan's stock 4-pin connector gets cut and
 re-terminated: <strong>FAN-P</strong> (2-pin Dupont) onto rail 30's
-<code>FAN</code> berg at col 14, <strong>FAN-W</strong> (1-pin Dupont)
-onto PCA9685 ch13's PWM pin. TACH is disconnected and insulated.</p>
+<code>FAN</code> pin header at col 14, <strong>FAN-W</strong> (1-pin
+Dupont) onto PCA9685 ch13's PWM pin. TACH is disconnected and
+insulated.</p>
 <p>Per <a
 href="Lumi_Wand_Integration.html"><code>Lumi_Wand_Integration.md</code></a>
 §10.5.5.1 and §6.4 (fan choice — ChaoPu ACP4010-12-PWM primary source /
@@ -9224,10 +9230,10 @@ mm</strong> of lead from the fan body (FAN-P / FAN-W cut, <a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>).</li>
 <li>Separate the 4 wires.</li>
 <li><strong>FAN-P — 2-pin Dupont female</strong> for rail 30's
-<code>FAN</code> berg (col 14): V+ → strip 6 (13.8 V), GND → strip 5
-(<code>GND-power</code>). <strong>The wand fan is the 12 V ChaoPu
+<code>FAN</code> pin header (col 14): V+ → strip 6 (13.8 V), GND → strip
+5 (<code>GND-power</code>). <strong>The wand fan is the 12 V ChaoPu
 ACP4010-12-PWM</strong> (§6.4.1; it runs from rail 30's 13.8 V
-<code>FAN</code> berg). Its lead is the standard 4-pin PWM set
+<code>FAN</code> pin header). Its lead is the standard 4-pin PWM set
 (<code>images/lumi_wand/fan_acp4010_12_pwm.png</code>): <strong>black =
 GND, red = +12 V, yellow = TACH, blue = PWM</strong>. <em>(The 5 V
 ACP4010-B5-PWM in the operator's 2026-11-29 listing has the same lead
@@ -9244,8 +9250,8 @@ add a small piece of heat-shrink over the stub for insulation. Reserved
 for startup-failure detection in a future rev.</li>
 </ol>
 <p>The fan-PWM end is a 1-pin Dupont on ch13's PWM pin; the fan-power
-end is a <strong>2-pin Dupont female on rail 30's <code>FAN</code> berg
-at col 14</strong> (strips 5-6).</p>
+end is a <strong>2-pin Dupont female on rail 30's <code>FAN</code> pin
+header at col 14</strong> (strips 5-6).</p>
 <p><strong>Why TACH stays disconnected</strong>: closing the loop on
 TACH would let the fan node detect blocked-rotor or bearing failures —
 useful for production reliability, but not needed for the current dev

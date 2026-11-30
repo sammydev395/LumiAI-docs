@@ -8,8 +8,8 @@
 <text x="40" y="82" font-size="12" text-anchor="start" font-weight="700"  fill="#111">Row A: 13.8 V (1–12) · SDA (23–27).   Row B: GND-power (1–13) · GND-LOGIC (15–20) · SCL (23–27).   Row C: GND-LOGIC (1–14) · 3V3 (18–27) — and the two M2 holes, in its DEAD segments.</text>
 <text x="40" y="102" font-size="11.5" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">FIVE track cuts per rail: row A col 17 · row B col 14 (the STAR-GROUND cut) · row B col 21 · row C col 17 and col 28. Meter every cut — a partial cut that still conducts is the failure this method invites.</text>
 <text x="40" y="102" font-size="11.5" text-anchor="start" font-weight="700"  fill="#a8410f">FIVE track cuts per rail: row A col 17 · row B col 14 (the STAR-GROUND cut) · row B col 21 · row C col 17 and col 28. Meter every cut — a partial cut that still conducts is the failure this method invites.</text>
-<text x="40" y="152" font-size="15" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">RAIL #1 (PERMANENT, ST1 stripboard)  —  berg headers inside, JST-XH only where it goes through the wall</text>
-<text x="40" y="152" font-size="15" text-anchor="start" font-weight="700"  fill="#111">RAIL #1 (PERMANENT, ST1 stripboard)  —  berg headers inside, JST-XH only where it goes through the wall</text>
+<text x="40" y="152" font-size="15" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">RAIL #1 (PERMANENT, ST1 stripboard)  —  pin headers inside, JST-XH only where it goes through the wall</text>
+<text x="40" y="152" font-size="15" text-anchor="start" font-weight="700"  fill="#111">RAIL #1 (PERMANENT, ST1 stripboard)  —  pin headers inside, JST-XH only where it goes through the wall</text>
 <rect x="190" y="350" width="940" height="254" rx="3" fill="#f3e4cf" stroke="#b08a5a" stroke-width="1.6"/>
 <text x="1156" y="364" font-size="10" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">15.24 × 80 mm</text>
 <text x="1156" y="364" font-size="10" text-anchor="start" font-weight="700"  fill="#8a6a42">15.24 × 80 mm</text>
@@ -276,18 +276,18 @@
 <rect x="197.0" y="399" width="180.0" height="72" rx="4" fill="#e6f0e6" fill-opacity="0.55" stroke="#2d6a4f" stroke-width="2.2"/>
 <text x="197" y="328" font-size="11.5" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">L1-L3 · U1-U3</text>
 <text x="197" y="328" font-size="11.5" text-anchor="start" font-weight="700"  fill="#2d6a4f">L1-L3 · U1-U3</text>
-<text x="197" y="343" font-size="8.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6× driver, two 6-pin berg strips, rows A+B, cols 1-6</text>
-<text x="197" y="343" font-size="8.5" text-anchor="start" font-weight="400"  fill="#5a7a63">6× driver, two 6-pin berg strips, rows A+B, cols 1-6</text>
+<text x="197" y="343" font-size="8.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6× driver, two 6-pin headers, rows A+B, cols 1-6</text>
+<text x="197" y="343" font-size="8.5" text-anchor="start" font-weight="400"  fill="#5a7a63">6× driver, two 6-pin headers, rows A+B, cols 1-6</text>
 <rect x="405.0" y="399" width="30.0" height="114" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="425" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 425 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PWR IN</text>
 <text x="425" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 425 358)" fill="#2d6a4f">PWR IN</text>
-<text x="412" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 412 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin berg → rail #2</text>
-<text x="412" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 412 358)" fill="#6b7a70">body-IN · 3-pin berg → rail #2</text>
+<text x="412" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 412 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin header → rail #2</text>
+<text x="412" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 412 358)" fill="#6b7a70">body-IN · 3-pin header → rail #2</text>
 <rect x="465.0" y="399" width="30.0" height="114" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="485" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 485 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PACK PWR</text>
 <text x="485" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 485 358)" fill="#2d6a4f">PACK PWR</text>
-<text x="472" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 472 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin berg ← pack</text>
-<text x="472" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 472 358)" fill="#6b7a70">body-IN · 3-pin berg ← pack</text>
+<text x="472" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 472 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin header ← pack</text>
+<text x="472" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 472 358)" fill="#6b7a70">body-IN · 3-pin header ← pack</text>
 <rect x="506.0" y="399" width="67.9" height="114" rx="3" fill="#fbe3e0" fill-opacity="0.75" stroke="#c0392b" stroke-width="2.8"/>
 <text x="545" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 545 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PWR OUT</text>
 <text x="545" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 545 358)" fill="#c0392b">PWR OUT</text>
@@ -301,13 +301,13 @@
 <rect x="915.0" y="399" width="30.0" height="114" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="935" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 935 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">SIG IN</text>
 <text x="935" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 935 358)" fill="#2d6a4f">SIG IN</text>
-<text x="922" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 922 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin berg → rail #2</text>
-<text x="922" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 922 358)" fill="#6b7a70">body-IN · 3-pin berg → rail #2</text>
+<text x="922" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 922 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin header → rail #2</text>
+<text x="922" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 922 358)" fill="#6b7a70">body-IN · 3-pin header → rail #2</text>
 <rect x="975.0" y="399" width="30.0" height="114" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="995" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 995 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PACK SIG</text>
 <text x="995" y="358" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 995 358)" fill="#2d6a4f">PACK SIG</text>
-<text x="982" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 982 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin berg ← pack</text>
-<text x="982" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 982 358)" fill="#6b7a70">body-IN · 3-pin berg ← pack</text>
+<text x="982" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 982 358)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin header ← pack</text>
+<text x="982" y="358" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 982 358)" fill="#6b7a70">body-IN · 3-pin header ← pack</text>
 <text x="210" y="622" font-size="8" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">1</text>
 <text x="210" y="622" font-size="8" text-anchor="middle" font-weight="400"  fill="#a09a8b">1</text>
 <text x="240" y="622" font-size="8" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">2</text>
@@ -370,10 +370,10 @@
 <text x="1080" y="622" font-size="8" text-anchor="middle" font-weight="400"  fill="#a09a8b">30</text>
 <text x="1110" y="622" font-size="8" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">31</text>
 <text x="1110" y="622" font-size="8" text-anchor="middle" font-weight="400"  fill="#a09a8b">31</text>
-<text x="40" y="672" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Only TWO connectors on the whole build are JST-XH, and both are on rail #1: they are the ones that penetrate the sidewall. Everything else is 0.1″ berg. PWR OUT / PWR IN / PACK PWR are 3-pin as of 2026-09-23 — the third contact is GND-logic.</text>
-<text x="40" y="672" font-size="10" text-anchor="start" font-weight="400"  fill="#555">Only TWO connectors on the whole build are JST-XH, and both are on rail #1: they are the ones that penetrate the sidewall. Everything else is 0.1″ berg. PWR OUT / PWR IN / PACK PWR are 3-pin as of 2026-09-23 — the third contact is GND-logic.</text>
-<text x="40" y="736" font-size="15" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">RAIL #2 (PERMANENT, ST1 stripboard)  —  same board, same buses, same FIVE cuts, NO outward connectors, all berg</text>
-<text x="40" y="736" font-size="15" text-anchor="start" font-weight="700"  fill="#111">RAIL #2 (PERMANENT, ST1 stripboard)  —  same board, same buses, same FIVE cuts, NO outward connectors, all berg</text>
+<text x="40" y="672" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Only TWO connectors on the whole build are JST-XH, and both are on rail #1: they are the ones that penetrate the sidewall. Everything else is 0.1″ pin header. PWR OUT / PWR IN / PACK PWR are 3-pin as of 2026-09-23 — the third contact is GND-logic.</text>
+<text x="40" y="672" font-size="10" text-anchor="start" font-weight="400"  fill="#555">Only TWO connectors on the whole build are JST-XH, and both are on rail #1: they are the ones that penetrate the sidewall. Everything else is 0.1″ pin header. PWR OUT / PWR IN / PACK PWR are 3-pin as of 2026-09-23 — the third contact is GND-logic.</text>
+<text x="40" y="736" font-size="15" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">RAIL #2 (PERMANENT, ST1 stripboard)  —  same board, same buses, same FIVE cuts, NO outward connectors, all pin header</text>
+<text x="40" y="736" font-size="15" text-anchor="start" font-weight="700"  fill="#111">RAIL #2 (PERMANENT, ST1 stripboard)  —  same board, same buses, same FIVE cuts, NO outward connectors, all pin header</text>
 <rect x="190" y="934" width="940" height="254" rx="3" fill="#f3e4cf" stroke="#b08a5a" stroke-width="1.6"/>
 <text x="1156" y="948" font-size="10" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">15.24 × 80 mm</text>
 <text x="1156" y="948" font-size="10" text-anchor="start" font-weight="700"  fill="#8a6a42">15.24 × 80 mm</text>
@@ -640,43 +640,43 @@
 <rect x="197.0" y="983" width="180.0" height="72" rx="4" fill="#e6f0e6" fill-opacity="0.55" stroke="#2d6a4f" stroke-width="2.2"/>
 <text x="197" y="912" font-size="11.5" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">L4-L6 · U4-U6</text>
 <text x="197" y="912" font-size="11.5" text-anchor="start" font-weight="700"  fill="#2d6a4f">L4-L6 · U4-U6</text>
-<text x="197" y="927" font-size="8.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6× driver, two 6-pin berg strips, rows A+B, cols 1-6</text>
-<text x="197" y="927" font-size="8.5" text-anchor="start" font-weight="400"  fill="#5a7a63">6× driver, two 6-pin berg strips, rows A+B, cols 1-6</text>
+<text x="197" y="927" font-size="8.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6× driver, two 6-pin headers, rows A+B, cols 1-6</text>
+<text x="197" y="927" font-size="8.5" text-anchor="start" font-weight="400"  fill="#5a7a63">6× driver, two 6-pin headers, rows A+B, cols 1-6</text>
 <rect x="405.0" y="983" width="30.0" height="72" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="425" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 425 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">FAN</text>
 <text x="425" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 425 942)" fill="#2d6a4f">FAN</text>
-<text x="412" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 412 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin berg</text>
-<text x="412" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 412 942)" fill="#6b7a70">body-IN · 2-pin berg</text>
+<text x="412" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 412 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin header</text>
+<text x="412" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 412 942)" fill="#6b7a70">body-IN · 2-pin header</text>
 <rect x="465.0" y="983" width="30.0" height="114" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="485" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 485 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PWR IN</text>
 <text x="485" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 485 942)" fill="#2d6a4f">PWR IN</text>
-<text x="472" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 472 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin berg ← rail #1</text>
-<text x="472" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 472 942)" fill="#6b7a70">body-IN · 3-pin berg ← rail #1</text>
+<text x="472" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 472 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin header ← rail #1</text>
+<text x="472" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 472 942)" fill="#6b7a70">body-IN · 3-pin header ← rail #1</text>
 <rect x="705.0" y="1025" width="30.0" height="72" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="725" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 725 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PCA PWR</text>
 <text x="725" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 725 942)" fill="#2d6a4f">PCA PWR</text>
-<text x="712" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 712 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin berg GND-logic/3V3</text>
-<text x="712" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 712 942)" fill="#6b7a70">body-IN · 2-pin berg GND-logic/3V3</text>
+<text x="712" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 712 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin header GND-logic/3V3</text>
+<text x="712" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 712 942)" fill="#6b7a70">body-IN · 2-pin header GND-logic/3V3</text>
 <rect x="765.0" y="1025" width="30.0" height="72" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="785" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 785 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">TMP PWR</text>
 <text x="785" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 785 942)" fill="#2d6a4f">TMP PWR</text>
-<text x="772" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 772 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin berg GND-logic/3V3</text>
-<text x="772" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 772 942)" fill="#6b7a70">body-IN · 2-pin berg GND-logic/3V3</text>
+<text x="772" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 772 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin header GND-logic/3V3</text>
+<text x="772" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 772 942)" fill="#6b7a70">body-IN · 2-pin header GND-logic/3V3</text>
 <rect x="855.0" y="983" width="30.0" height="114" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="875" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 875 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">SIG IN</text>
 <text x="875" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 875 942)" fill="#2d6a4f">SIG IN</text>
-<text x="862" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 862 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin berg ← rail #1</text>
-<text x="862" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 862 942)" fill="#6b7a70">body-IN · 3-pin berg ← rail #1</text>
+<text x="862" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 862 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 3-pin header ← rail #1</text>
+<text x="862" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 862 942)" fill="#6b7a70">body-IN · 3-pin header ← rail #1</text>
 <rect x="915.0" y="983" width="30.0" height="72" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="935" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 935 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PCA I²C</text>
 <text x="935" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 935 942)" fill="#2d6a4f">PCA I²C</text>
-<text x="922" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 922 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin berg SDA/SCL</text>
-<text x="922" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 922 942)" fill="#6b7a70">body-IN · 2-pin berg SDA/SCL</text>
+<text x="922" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 922 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin header SDA/SCL</text>
+<text x="922" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 922 942)" fill="#6b7a70">body-IN · 2-pin header SDA/SCL</text>
 <rect x="975.0" y="983" width="30.0" height="72" rx="3" fill="#e6f0e6" fill-opacity="0.75" stroke="#2d6a4f" stroke-width="1.8"/>
 <text x="995" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 995 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">TMP I²C</text>
 <text x="995" y="942" font-size="10.5" text-anchor="start" font-weight="700" transform="rotate(-90 995 942)" fill="#2d6a4f">TMP I²C</text>
-<text x="982" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 982 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin berg SDA/SCL</text>
-<text x="982" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 982 942)" fill="#6b7a70">body-IN · 2-pin berg SDA/SCL</text>
+<text x="982" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 982 942)" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">body-IN · 2-pin header SDA/SCL</text>
+<text x="982" y="942" font-size="8" text-anchor="start" font-weight="400" transform="rotate(-90 982 942)" fill="#6b7a70">body-IN · 2-pin header SDA/SCL</text>
 <text x="210" y="1206" font-size="8" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">1</text>
 <text x="210" y="1206" font-size="8" text-anchor="middle" font-weight="400"  fill="#a09a8b">1</text>
 <text x="240" y="1206" font-size="8" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">2</text>
@@ -739,8 +739,8 @@
 <text x="1080" y="1206" font-size="8" text-anchor="middle" font-weight="400"  fill="#a09a8b">30</text>
 <text x="1110" y="1206" font-size="8" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">31</text>
 <text x="1110" y="1206" font-size="8" text-anchor="middle" font-weight="400"  fill="#a09a8b">31</text>
-<text x="40" y="1256" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Rail #2 has no sidewall penetration at all, so every connector on it is berg. PCA9685 and TMP102 keep separate power and I²C taps — and they are the ONLY two loads on GND-logic. The 6 drivers and the fan return on GND-power.</text>
-<text x="40" y="1256" font-size="10" text-anchor="start" font-weight="400"  fill="#555">Rail #2 has no sidewall penetration at all, so every connector on it is berg. PCA9685 and TMP102 keep separate power and I²C taps — and they are the ONLY two loads on GND-logic. The 6 drivers and the fan return on GND-power.</text>
+<text x="40" y="1256" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Rail #2 has no sidewall penetration at all, so every connector on it is a pin header. PCA9685 and TMP102 keep separate power and I²C taps — and they are the ONLY two loads on GND-logic. The 6 drivers and the fan return on GND-power.</text>
+<text x="40" y="1256" font-size="10" text-anchor="start" font-weight="400"  fill="#555">Rail #2 has no sidewall penetration at all, so every connector on it is a pin header. PCA9685 and TMP102 keep separate power and I²C taps — and they are the ONLY two loads on GND-logic. The 6 drivers and the fan return on GND-power.</text>
 <text x="40" y="1338" font-size="11" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Board: BusBoard ST1 — 31 × 19 holes, 19 strips, tracks along the 31-hole axis. 50 × 80 mm FR4, 1.6 mm, SINGLE-SIDED, 1 oz copper. Datasheet: docs/datasheets/BPS-DAT-ST1-Datasheet.pdf</text>
 <text x="40" y="1338" font-size="11" text-anchor="start" font-weight="700"  fill="#111">Board: BusBoard ST1 — 31 × 19 holes, 19 strips, tracks along the 31-hole axis. 50 × 80 mm FR4, 1.6 mm, SINGLE-SIDED, 1 oz copper. Datasheet: docs/datasheets/BPS-DAT-ST1-Datasheet.pdf</text>
 <text x="40" y="1355" font-size="10.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">ONE board makes BOTH rails. Cut two rails 6 strips wide (15.24 × 80 mm) from strips 3-8 and 11-16. Strips 1-2, 9-10 and 17-19 are waste — the four factory 0.125″ holes sit on strips 2 and 18, so they are cut away.</text>
@@ -749,8 +749,8 @@
 <text x="40" y="1372" font-size="10.5" text-anchor="start" font-weight="400"  fill="#444">Strip order across a rail: spare · A · B · C · spare · spare. Only A, B and C carry copper that matters. The two spares outboard of C are mechanical only — they give the Ø7 post 6.35 mm of board past the hole centre instead of 1.27 mm.</text>
 <text x="40" y="1389" font-size="10.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">SINGLE-SIDED matters: copper is on ONE face. Connector BODIES go on the bare INNER face, leads through, solder on the copper OUTER face — the same face rule as the old rail, so nothing about the harness changes.</text>
 <text x="40" y="1389" font-size="10.5" text-anchor="start" font-weight="400"  fill="#444">SINGLE-SIDED matters: copper is on ONE face. Connector BODIES go on the bare INNER face, leads through, solder on the copper OUTER face — the same face rule as the old rail, so nothing about the harness changes.</text>
-<text x="40" y="1423" font-size="11" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">The six driver landings are TWO 6-pin berg strips, not six 2-pin headers.</text>
-<text x="40" y="1423" font-size="11" text-anchor="start" font-weight="700"  fill="#2d6a4f">The six driver landings are TWO 6-pin berg strips, not six 2-pin headers.</text>
+<text x="40" y="1423" font-size="11" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">The six driver landings are TWO 6-pin headers, not six 2-pin headers.</text>
+<text x="40" y="1423" font-size="11" text-anchor="start" font-weight="700"  fill="#2d6a4f">The six driver landings are TWO 6-pin headers, not six 2-pin headers.</text>
 <text x="40" y="1440" font-size="10.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">One 6-pin strip along row A cols 1-6 and another along row B cols 1-6. Every column then offers an A pin and a B pin 2.54 mm apart — exactly what a 2-pin Dupont female plugs onto. Two parts instead of six, and the drivers</text>
 <text x="40" y="1440" font-size="10.5" text-anchor="start" font-weight="400"  fill="#444">One 6-pin strip along row A cols 1-6 and another along row B cols 1-6. Every column then offers an A pin and a B pin 2.54 mm apart — exactly what a 2-pin Dupont female plugs onto. Two parts instead of six, and the drivers</text>
 <text x="40" y="1457" font-size="10.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">land at 1-column pitch instead of the 3-column cadence a JST-XH body forces. That compression is what buys the room for everything else on the board.</text>

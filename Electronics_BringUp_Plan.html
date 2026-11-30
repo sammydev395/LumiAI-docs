@@ -105,7 +105,7 @@ G469).</td>
 <td>PCA9685 (wand) at 0x41 (A0 bridged so the HAT INA219 keeps factory
 0x40) + wand LED bring-up. All 12 LED drivers respond to PWM sweeps.
 Wand fan runs on PCA9685 ch13 PWM, powered from the fan rail's
-<code>FAN</code> berg (col 14).</td>
+<code>FAN</code> pin header (col 14).</td>
 <td><code>i2cdetect</code> shows 0x41; all 12 LED channels dim/brighten
 smoothly at bench; wand-side TMP102 rises when LEDs on.</td>
 </tr>
@@ -855,7 +855,8 @@ LED bring-up</h2>
 <p><strong>Goal:</strong> wand PCA9685 responds on the I²C bus; all 12
 LED channels dim/brighten smoothly; wand fan runs on PCA9685
 <strong>ch13</strong> PWM, powered from the fan rail's <code>FAN</code>
-berg (col 14). The fan PWM comes from the PCA, not from a rail.</p>
+pin header (col 14). The fan PWM comes from the PCA, not from a
+rail.</p>
 <p><strong>Preconditions:</strong> Phase 4 complete. Wand tether V+/GND
 + SDA/SCL/3V3 all landed. All 12 LED driver modules mounted on the wand
 rails per <a
@@ -900,8 +901,9 @@ cradle topology and the channel ↔︎ seat map.</p>
 <p><strong>Also new (CAD fdda60c):</strong> the <strong>PCA's top-end
 header is trimmed and its I/O lead soldered to the pads, with
 <code>OE</code> linked to <code>GND</code> there</strong> (done before
-the PCA goes on its forks). <strong>Rail 270 carries no berg:</strong>
-its four DP leads and P270 are soldered into its holes.</p>
+the PCA goes on its forks). <strong>Rail 270 carries no pin
+header:</strong> its four DP leads and P270 are soldered into its
+holes.</p>
 <p><strong>Before power:</strong></p>
 <ul>
 <li><code>GND-power</code>↔︎<code>GND-logic</code> OPEN at the

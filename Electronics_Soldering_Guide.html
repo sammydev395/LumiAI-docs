@@ -761,9 +761,9 @@ adjacent row.</strong></li>
 <h3 id="48-jst-xh-pcb-mount-connector-soldering-orientation-matters">4.8
 JST-XH PCB-mount connector soldering (orientation matters)</h3>
 <p>Used for: <strong>NOT the wand rails — v9.11 has no JST-XH on them at
-all; every rail landing is 0.1″ berg.</strong> The only JST-XH left on
-the wand is the <strong>6-pin in the END PLATE</strong> that the bay
-tether plugs into (§9.5). Still used for: <strong>the two +Y joint
+all; every rail landing is 0.1″ pin header.</strong> The only JST-XH
+left on the wand is the <strong>6-pin in the END PLATE</strong> that the
+bay tether plugs into (§9.5). Still used for: <strong>the two +Y joint
 boards, which take a 6-pin <code>B6B-XH-A</code> / <code>XHP-6</code>
 pair</strong> (§9.5).</p>
 <p>The orientation choice — <strong>body OUT</strong> vs <strong>body
@@ -1235,7 +1235,7 @@ where it fits; CAD clearance aa2a95ca): top-entry B4B-XH-A type in the
 GND / 3V3 / SDA / SCL holes, ALERT bare. The <code>TMP</code> lead (4 ×
 26 AWG, cut 130, Integration §10.5.9) ends in a plain XHP-4
 (single-crimped, by net) at this end and the 4-pin Dupont on rail 30's
-<code>TMP</code> berg (col 13).</p>
+<code>TMP</code> pin header (col 13).</p>
 </blockquote>
 <p><strong>Pinout (silk on the 0.1″ row, front):</strong> GND / 3V3 /
 SDA / SCL; ALERT stays empty. ⚠️ <strong>The lead is NOT 1:1</strong> at
@@ -1332,8 +1332,8 @@ Part 5: Internal Power-Rail PCBs (Wand v9.11) — The Marathon Solder
 Session</h2>
 <p><strong>Goal:</strong> assemble <strong>3×</strong> internal power
 rails on <strong>BusBoard ST1 stripboard</strong>. Each rail carries
-<strong>only 0.1″ berg landings — no JST-XH, no wall penetration — and
-NO track cuts.</strong> ✅ <strong>All three are the same board, and
+<strong>only 0.1″ pin header landings — no JST-XH, no wall penetration —
+and NO track cuts.</strong> ✅ <strong>All three are the same board, and
 there is nothing to cut.</strong> Build to <a
 href="#94--the-st1-rail--what-you-actually-build-v911-three-of-them-and-nothing-to-cut">§9.4</a>.</p>
 <p>✅ <strong>Full design, strip map and figure: <a
@@ -1351,7 +1351,7 @@ choice:</p>
 <li><strong>There is no body-OUT connector on any rail
 (v9.11).</strong></li>
 <li>✅ <strong>EVERY connector</strong> (<code>PWR IN</code>,
-<code>SIG IN</code>, the four driver berg strips, fan, PCA and TMP102
+<code>SIG IN</code>, the four driver pin headers, fan, PCA and TMP102
 taps): <strong>body IN</strong>, toward the cylinder center. Pins solder
 on the <strong>OUTER face</strong>. Cables plug in from inside the
 cylinder.</li>
@@ -1361,15 +1361,14 @@ cylinder.</li>
 on.</p>
 <h3 id="92-driver-power-pin-headers-technique-41">9.2 Driver-power pin
 headers (technique §4.1)</h3>
-<p>✅ <strong>One 4-pin berg strip per strip, on strips 5 and 6, over
-cols 7-10 — contiguous.</strong> Strip 6 is <code>13.8 V</code>, strip 5
-is <strong><code>GND-power</code></strong> (never
-<code>GND-logic</code>, which is the adjacent strip 4). Each of the
-rail's four drivers lands on ONE column, spanning strips 5-6. Full map:
-<a
+<p>✅ <strong>One 4-pin header per strip, on strips 5 and 6, over cols
+7-10 — contiguous.</strong> Strip 6 is <code>13.8 V</code>, strip 5 is
+<strong><code>GND-power</code></strong> (never <code>GND-logic</code>,
+which is the adjacent strip 4). Each of the rail's four drivers lands on
+ONE column, spanning strips 5-6. Full map: <a
 href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">the
-rail layout</a>. Rail 270° has no berg: its leads solder straight into
-the holes.</p>
+rail layout</a>. Rail 270° has no pin header: its leads solder straight
+into the holes.</p>
 <h3
 id="93-internal-jumper-wire-buses--retired-there-are-no-hand-laid-buses-on-an-st1-rail">9.3
 Internal jumper-wire buses — RETIRED (there are no hand-laid buses on an
@@ -1408,7 +1407,7 @@ OUTER/wall-facing solder-face rule. §9.3 does not — there is no bus to
 lay, and there is no track-cut step.</p>
 <p><strong>No JST-XH on the rail at all.</strong> §9.1's
 connector-orientation rules do not apply to this board — every landing
-is 0.1″ berg, body-IN. The only JST-XH left on the wand is the
+is 0.1″ pin header, body-IN. The only JST-XH left on the wand is the
 <strong>6-pin in the end plate</strong>, which is §9.5 work.</p>
 <p><strong>Order, per rail — and all three rails are the same
 board:</strong></p>
@@ -1459,15 +1458,15 @@ this board.</strong> Each strip carries exactly one net end to end:</p>
 <p>⚡ <strong>The star ground is structural:</strong>
 <code>GND-logic</code> and <code>GND-power</code> are <strong>different
 strips</strong>, never joined, so there is nothing to separate.</p></li>
-<li><p><strong>Berg strips and landings</strong> (§9.2) — two
+<li><p><strong>Pin headers and landings</strong> (§9.2) — two
 <strong>4-pin</strong> strips across strips 5 and 6 over cols 7-10 (the
 four drivers) and <code>PWR IN</code> 2-pin at col 12 (strips 5-6) on
 rails 30° and 150°. <strong>Rail 30° only:</strong> <code>SIG IN</code>
 4-pin at col 7, <code>PCA</code> 4-pin at col 11 and <code>TMP</code>
 4-pin at col 13 (strips 1-4), and <code>FAN</code> 2-pin at col 14
-(strips 5-6). <strong>Rail 270°:</strong> no berg; its leads solder into
-the holes. <strong>No solder in cols 3–5 or 16–18</strong> (the post
-face). 📐 <strong>Count the columns on <a
+(strips 5-6). <strong>Rail 270°:</strong> no pin header; its leads
+solder into the holes. <strong>No solder in cols 3–5 or 16–18</strong>
+(the post face). 📐 <strong>Count the columns on <a
 href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">the
 figure</a> before you solder</strong> — every landing is a contiguous
 run of adjacent strips, so a strip-row off-by-one puts a connector
@@ -2192,15 +2191,15 @@ href="Lumi_Wand_Integration.html#10543-pca9685--a-4-conductor-lead-soldered-at-t
 end gets the 4-pin Dupont F for rail 30 col 11, crimped by net (SDA
 strip 1 · SCL 2 · 3V3/VCC 3 · GND-logic 4).</li>
 </ol>
-<p><strong>Rail 270 — direct-solder, no berg (CAD fdda60c: its plugs
-foul the PCA's −Y edge):</strong></p>
+<p><strong>Rail 270 — direct-solder, no pin header (CAD fdda60c: its
+plugs foul the PCA's −Y edge):</strong></p>
 <ol start="11" type="1">
-<li>Fit <strong>no</strong> berg strips on rail 270. Solder the four
+<li>Fit <strong>no</strong> pin headers on rail 270. Solder the four
 240° / 300° DP pairs and P270 straight into its holes: <strong>strip 6 =
 13.8 V (red), strip 5 = <code>GND-power</code> (black)</strong>, drivers
 at <strong>cols 7–10</strong>, P270 at <strong>col 12</strong>. Insert
 from the inner (component) face, solder on the OUTER (wall-facing)
-copper face, clip flush. Rails 30 and 150 keep their berg strips.</li>
+copper face, clip flush. Rails 30 and 150 keep their pin headers.</li>
 <li>Meter on rail 270: strip 6 ↔︎ strip 5 <strong>OPEN</strong>; each
 lead's far end to its strip.</li>
 </ol>

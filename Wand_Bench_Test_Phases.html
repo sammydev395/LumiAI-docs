@@ -582,8 +582,8 @@ PHASE 2 ON IS USA WORK</h1>
 <p><strong>Operator, 2026-09-23.</strong> Phases 0–1 ran in India and
 are <strong>closed</strong>. Phase 2 onward has not been done and will
 be done on the USA bench.</p>
-<p><strong>There are three rails, every rail connector is berg, and
-there is no sidewall connector</strong> — the tether lands on a
+<p><strong>There are three rails, every rail connector is a pin header,
+and there is no sidewall connector</strong> — the tether lands on a
 <strong>6-pin in the END PLATE</strong>. <a
 href="Lumi_Wand_Integration.html#-wand-topology--three-rails-one-inlet">Topology</a>.</p>
 <p>🔴 <strong>Before Phase 2 can start:</strong> build all
@@ -611,10 +611,10 @@ href="Electronics_Assembly_Guide.html#3-jst-xh-254-mm-crimping-the-fleet-standar
 Guide §3</a>):</p>
 <ul>
 <li><strong>Bench-feed cable:</strong> the bench now feeds the rail
-exactly the way the wand does — through the rail's own berg landings,
-<strong>not</strong> through a wall connector: <strong>2-pin berg →
-<code>PWR IN</code> (col 12)</strong> carrying 13.8 V +
-<code>GND-power</code>, and <strong>4-pin berg → <code>SIG IN</code>
+exactly the way the wand does — through the rail's own pin header
+landings, <strong>not</strong> through a wall connector: <strong>2-pin
+header → <code>PWR IN</code> (col 12)</strong> carrying 13.8 V +
+<code>GND-power</code>, and <strong>4-pin header → <code>SIG IN</code>
 (col 7)</strong> carrying SDA/SCL/3V3 + <code>GND-logic</code>. ⚡
 <strong>Tie <code>GND-power</code> and <code>GND-logic</code> together
 AT THE PSU</strong> — on the bench that tie is the star point, standing
@@ -657,14 +657,15 @@ bench)</h2>
 <p><strong>Build:</strong> the remaining two rails — <strong>same board,
 same layout</strong>. <strong>Rail 30 carries <code>SIG IN</code>,
 <code>PCA</code>, <code>TMP</code> and <code>FAN</code>; rail 150 is
-power-only (driver + <code>PWR IN</code> berg); rail 270 is power-only
-with NO berg: its four DP leads (240° / 300°) and P270 solder straight
-into its holes</strong> (its plugs foul the PCA, CAD fdda60c).
-<strong>The PCA arrives with its I/O lead already soldered</strong>
-(top-end header trimmed, <code>OE</code>→<code>GND</code> at the pads).
-Phase-3 rail checks add: rail 270 strip 6 ↔︎ 5 OPEN;
-<code>OE</code>↔︎<code>GND</code> 0 Ω; PCA lead to rail 30 col 11
-continuity. (Rails 150 / 270 get no logic pigtail: <a
+power-only (driver + <code>PWR IN</code> pin header); rail 270 is
+power-only with NO pin header: its four DP leads (240° / 300°) and P270
+solder straight into its holes</strong> (its plugs foul the PCA, CAD
+fdda60c). <strong>The PCA arrives with its I/O lead already
+soldered</strong> (top-end header trimmed,
+<code>OE</code>→<code>GND</code> at the pads). Phase-3 rail checks add:
+rail 270 strip 6 ↔︎ 5 OPEN; <code>OE</code>↔︎<code>GND</code> 0 Ω; PCA
+lead to rail 30 col 11 continuity. (Rails 150 / 270 get no logic
+pigtail: <a
 href="Lumi_Wand_Integration.html#1059-wand-harness-build-list--every-route-by-id-2026-10-24">Integration
 §10.5.9</a>).</p>
 <p><strong>Sequence:</strong></p>

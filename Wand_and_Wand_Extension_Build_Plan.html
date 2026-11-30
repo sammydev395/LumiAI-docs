@@ -101,10 +101,10 @@ here.</td>
 href="#32-the-wand-power-rails--not-built-here-dropped-2026-09-23">§3.2</a></td>
 </tr>
 <tr>
-<td><strong>Crimp berg, not XH</strong></td>
-<td><strong>EVERY rail connector is berg.</strong> The tether lands on a
-6-pin in the end plate. Crimping to an all-XH rule builds <strong>17
-crimps that get cut off</strong>.</td>
+<td><strong>Crimp pin header, not XH</strong></td>
+<td><strong>EVERY rail connector is a pin header.</strong> The tether
+lands on a 6-pin in the end plate. Crimping to an all-XH rule builds
+<strong>17 crimps that get cut off</strong>.</td>
 <td><a
 href="#31-crimp-batch--every-jst-xh-cable-in-one-session">§3.1</a></td>
 </tr>
@@ -1295,10 +1295,10 @@ crimper + TAREA 600-pc kit.</p>
 card</h3>
 <p>Source of truth: <a
 href="Lumi_Wand_Integration.html#1059-wand-harness-build-list--every-route-by-id-2026-10-24">Integration
-§10.5.9</a>. The rail-side connectors are all <strong>0.1″ berg
-male</strong>, so every crimped end that lands on a rail is a
-<strong>Dupont / berg female</strong>. The <strong>bay tether's XH-6 at
-the end plate is the only JST-XH</strong> on the wand side.</p>
+§10.5.9</a>. The rail-side connectors are all <strong>0.1″ male pin
+header</strong>, so every crimped end that lands on a rail is a
+<strong>Dupont / pin header female</strong>. The <strong>bay tether's
+XH-6 at the end plate is the only JST-XH</strong> on the wand side.</p>
 <table>
 <thead>
 <tr>
@@ -1320,9 +1320,9 @@ the end plate is the only JST-XH</strong> on the wand side.</p>
 <td><strong>soldered</strong> to the driver <code>VIN+</code> /
 <code>VIN−</code> pads (KESHY header stubs, pins clipped to ≤ 2.0
 mm)</td>
-<td><strong>rails 30 / 150: 2-pin Dupont F</strong> on the driver berg,
-cols 7–10 (8 cables). <strong>Rail 270: soldered straight into the strip
-holes, no berg</strong> (4 cables)</td>
+<td><strong>rails 30 / 150: 2-pin Dupont F</strong> on the driver pin
+header, cols 7–10 (8 cables). <strong>Rail 270: soldered straight into
+the strip holes, no pin header</strong> (4 cables)</td>
 <td>8 × 2-pin</td>
 </tr>
 <tr>
@@ -1518,7 +1518,7 @@ id="the-india-stopgap-rails-are-cancelled-the-boards-were-thrown-away">The
 India stopgap rails are cancelled. The boards were thrown away.</h2>
 <p>This step used to build an all-JST-XH, paired-header, 31-column
 stopgap rail on the perfboard already in hand, because neither the ST1
-stripboard nor the berg strips could reach Chail inside the stay.
+stripboard nor the pin headers could reach Chail inside the stay.
 <strong>That whole approach is withdrawn</strong> — <a
 href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">Integration
 §10.5.3.8</a>.</p>
@@ -1901,8 +1901,8 @@ strips.</strong> All OPEN:</p>
 holes) · 3. <code>SCL ↔︎ 3V3</code> · 4. <code>SDA ↔︎ SCL</code> · 5.
 <code>GND-power ↔︎ 13.8 V</code></li>
 </ol>
-<h4 id="connectors--every-one-is-01-berg-body-in">Connectors — every one
-is 0.1″ berg, body-IN</h4>
+<h4 id="connectors--every-one-is-01-pin-header-body-in">Connectors —
+every one is 0.1″ pin header, body-IN</h4>
 <p>There is <strong>no JST-XH on the rail</strong>. The tether lands on
 a 6-pin in the <strong>end plate</strong>.</p>
 <table>
@@ -1922,7 +1922,7 @@ a 6-pin in the <strong>end plate</strong>.</p>
 <td>rail 30</td>
 </tr>
 <tr>
-<td>4× LED driver, two 4-pin berg strips</td>
+<td>4× LED driver, two 4-pin headers</td>
 <td>7-10</td>
 <td>5-6</td>
 <td>rails 30 and 150</td>
@@ -1953,7 +1953,7 @@ a 6-pin in the <strong>end plate</strong>.</p>
 </tr>
 </tbody>
 </table>
-<p>Rail 270 carries no berg strips: its plugs would foul the PCA's −Y
+<p>Rail 270 carries no pin headers: its plugs would foul the PCA's −Y
 edge. The four 240° / 300° DP leads and P270 solder straight into its
 holes (strip 6 = 13.8 V, strip 5 = GND-power; cols 7–10 and 12).</p>
 <p><strong>Mounting:</strong> two M2 holes centred <strong>between
