@@ -119,11 +119,13 @@ for (const r of DATA.routes) {
   for (let k = 1; k < a.length; k++) if (a[k].querySelector("text")) tagEls.add(a[k - 1]);
 }
 
-const KEY = "carrier-wiring-v1";
+// saved prefs (CTO 11-30): keyed to THIS page's own route list (desk and ceiling never share it; a new route list starts fresh), and
+// stored as the HIDDEN set, so a route added since the last visit starts VISIBLE. The old "carrier-wiring-v1" visible-set key is ignored.
+const KEY = "carrier-wiring-v2:" + DATA.routes.map(r => r.i + "=" + r.rid).join(",");
 let visible = new Set(DATA.routes.map(r => r.i));
 let focus = null;
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.v)) visible = new Set(s.v.filter(i => R.has(i))); } catch (e) {}
-function save() { try { localStorage.setItem(KEY, JSON.stringify({ v: [...visible] })); } catch (e) {} }
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.hidden)) for (const i of s.hidden) visible.delete(i); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ hidden: DATA.routes.map(r => r.i).filter(i => !visible.has(i)) })); } catch (e) {} }
 
 const ghost = document.getElementById("ghost"), tagsBox = document.getElementById("tags");
 function apply() {
