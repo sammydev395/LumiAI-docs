@@ -48,7 +48,12 @@ it with M1.7 × 6 ×2. The ZE15-CO header's envelope is the printed
 carrier's slot (lumi_ze15co_carrier.py).</p>
 <h2 id="1-wiring-order-shortest-path-to-a-powered-bay">1. Wiring order:
 shortest path to a powered bay</h2>
-<ol type="1">
+<ol start="0" type="1">
+<li><p><strong>Cut list, before anything else</strong> (cut long; trim
+at fit; covers both G469 pin-1 cases): #20 FAN-SIG <strong>225</strong>,
+#21 I²C hop 1 <strong>160</strong>, #23 I²C hop 3 (INA-BATT → TMP102)
+<strong>145</strong>, #17 SPS30 and ZE15 <strong>210</strong> each (+
+the sensor drop at fit). Every other cut as Assembly §16f.3.</p></li>
 <li><p><strong>Base:</strong> PSU moved back and screwed down (2 new
 holes). Pack about 3.8 mm (3.3–4.3) from the PSU's back face; below 3.0,
 stop and tell CAD.</p>
@@ -96,14 +101,22 @@ Leave the IP6518 off.</p>
 <p><img
 src="images/hardware/ultra_build/ultra_bay_rear_fans_c14_rockers_2026-11-29.png"
 alt="Ultra&#39;s rear fence, seen from behind the robot, not a top view: both fans in their towers, the C14 inlet between them, the AC and DC rockers below, the boards behind." /></p></li>
-<li><p><strong>Bench, boards loose:</strong> solder MUS-IN (#12) to the
-Mus-14's IN pads, the I²C hops (#23 / #24) to the TMP102, the cooler
-pigtails. Then screw on INA3, the Mus-14, the TMP102 and F1's holder.
-<strong>INA-MAIN, INA-BATT, the breakout + G469 and the HL-PBB wait for
-step 7:</strong> wires are tied under and beside them first (step 6),
-and INA-MAIN sits over a carrier bar screw that goes in at step 4.
-Dry-fit the buck (all 4 M3 × 12 and a 2.5–3 mm driver on all 4 terminal
-screws), then take it off for its bench gate.</p></li>
+<li><p><strong>Bench, boards loose:</strong></p>
+<ul>
+<li>Solder MUS-IN (#12) to the Mus-14's IN+ / IN− pads (Ø3
+heat-shrink).</li>
+<li>Solder the TMP102 ends of the I²C hops #23 (from INA-BATT) and #24
+(to INA3) to the TMP102's 0.1" row.</li>
+<li>Solder the 2-pin JST-PH housings onto the Pi cooler's two pigtails
+(PWR red / black, SIG blue / yellow).</li>
+<li>Screw on INA3, the Mus-14, the TMP102 and the F1 fuse holder.</li>
+<li><strong>INA-MAIN, INA-BATT, the breakout + G469 and the HL-PBB wait
+for step 7:</strong> wires are tied under and beside them first (step
+6), and INA-MAIN sits over a carrier bar screw that goes in at step
+4.</li>
+<li>Dry-fit the buck (all 4 M3 × 12 and a 2.5–3 mm driver on all 4
+terminal screws), then take it off for its bench gate.</li>
+</ul></li>
 <li><p><strong>Carrier into the bay:</strong> left ear screw, right ear,
 then the 4 bar-tab screws (<strong>bare M3 × 8 ×4</strong>, fit-tested
 on Ultra 2026-11-29: check with a light that no tip comes through the
@@ -120,15 +133,18 @@ alt="The same, second angle (fans on the LEFT)." /></p></li>
 rocker, A2 / A4a jumpers (C14 → AC rocker, on the back wall), the L leg
 on F26 (strain relief) / F27 (locate), the L / N / E bundle on the 6
 mains tie caps (F23 (C1, the C14-end strain relief), F25, F20, F21, F17,
-F13; one tie each), forks and ring on PSU L / N / ⏚. <strong>Cut long
-(both G469 pin-1 cases); trim at fit:</strong> #20 FAN-SIG
-<strong>225</strong>, #21 I²C hop 1 <strong>160</strong>, #23 I²C hop 3
-(INA-BATT → TMP102) <strong>145</strong>, #17 SPS30 and ZE15
-<strong>210</strong> each (+ the sensor drop at fit). Every other cut as
-Assembly §16f.3.</p></li>
-<li><p><strong>Lay and tie the runs under the four late boards</strong>
-(board ends free, flagged): F5 (#20), F19 (#7, #8, #18, #19, #23), F14
-(#8, #9, #18, #19, #23), F15 (#3, #8, #9, #12, #13).</p></li>
+F13; one tie each), forks and ring on PSU L / N / ⏚.</p></li>
+<li><p><strong>Lay and tie the runs that go under the four late
+boards</strong> (board ends left free and flagged; one zip tie per tie
+point, snug):</p>
+<ul>
+<li>F5: FAN-SIG (#20).</li>
+<li>F19: battery + after the fuse (#7), battery to the PSU's CH2 (#8),
+fan 1's lead (#18), fan 2's lead (#19), I²C hop INA-BATT → TMP102
+(#23).</li>
+<li>F14: #8, buck input (#9), #18, #19, #23.</li>
+<li>F15: CH1 (#3), #8, #9, Mus-14 input (#12), fan power (#13).</li>
+</ul></li>
 <li><p><strong>The four late boards: screw them on, then land their
 POWER wires</strong> (the I²C signal wires are step 8):</p>
 <ul>
@@ -142,26 +158,33 @@ boss covers the post top exactly).</strong></li>
 src="images/hardware/ultra_build/ultra_bay_boards_placed_top_2026-11-29.png"
 alt="Ultra&#39;s boards placed on the carrier, NOT yet screwed down, top view (fans away, PSU end toward you)." /></p>
 <ul>
-<li><strong>INA-MAIN power screws:</strong> ISENSE+ = CH1 + from the PSU
-(#3); ISENSE− = the wire to the DC rocker's LINE blade (#4); GND = CH1 −
-(#3) and the block-input − (#5) together in one E2508 ferrule.</li>
-<li><strong>INA-BATT power screws:</strong> IN− = battery + coming from
-the fuse (#7); IN+ = battery + going on to the PSU's CH2 (#8).</li>
+<li><strong>INA-MAIN's four screws:</strong> VBUS = a short 22 AWG
+jumper to ISENSE+, in the clamp beside the ferrule (it gives the voltage
+reading); ISENSE+ = CH1 + from the PSU (#3); ISENSE− = the wire to the
+DC rocker's LINE blade (#4); GND = CH1 − (#3) and the block-input − (#5)
+together in one E2508 ferrule.</li>
+<li><strong>INA-BATT's four screws:</strong> VBUS = a short insulated 22
+AWG jumper to IN− (the pack side), in the clamp beside the ferrule; IN−
+= battery + coming from the fuse (#7); IN+ = battery + going on to the
+PSU's CH2 (#8); <strong>GND screw stays EMPTY</strong> (its ground comes
+on the I²C wire).</li>
 <li><strong>HL-PBB (power block):</strong> IN-A / IN-B = block input + /
 − (#5); A1 / B1 = buck input (#9); A3 / B3 and A4 / B4 = fan power
 (#13); A5 / B5 = Mus-14 input (#12); A6 = phone charger + (#15); B6 =
 phone charger − (#15) and the rocker's LAMP wire together in one E7508
 ferrule.</li>
 </ul></li>
-<li><p><strong>I²C signal wires (#21–#24): push each 4-pin housing onto
-its board's header:</strong></p>
+<li><p><strong>I²C signal wires (#21–#24):</strong></p>
 <ul>
-<li>#21: G469 pins 3 (SDA), 5 (SCL), 1 (3.3 V), 9 (GND) → INA-MAIN's
-header; tie it at F9.</li>
-<li>#22: INA-MAIN's header → INA-BATT's header.</li>
-<li>#23: INA-BATT's header → the TMP102 (already tied in step 6).</li>
-<li>#24: the TMP102 → INA3's header, over the stretch posts F6 and
-F1.</li>
+<li>#21: G469 end into its SCREW terminals with E0208 ferrules: pins 3
+(SDA), 5 (SCL), 1 (3.3 V), 9 (GND). Other end: its 4-pin housing onto
+INA-MAIN's header. Tie it at F9.</li>
+<li>#22: housing onto INA-MAIN's header, the other housing onto
+INA-BATT's header.</li>
+<li>#23: its housing onto INA-BATT's header (the TMP102 end is soldered,
+step 3; tied in step 6).</li>
+<li>#24: from the TMP102 (soldered, step 3) over the stretch posts F6
+and F1; its housing onto INA3's header.</li>
 </ul></li>
 <li><p><strong>The other ends of the step-7 wires:</strong></p>
 <ul>
@@ -171,24 +194,87 @@ goes onto the DC rocker's LINE blade, its LAMP flag onto the LAMP blade
 (the LAMP wire's other end is already in B6, step 7).</li>
 <li>BLK-IN (#5): its + flag goes onto the DC rocker's LOAD blade.</li>
 </ul></li>
-<li><p><strong>PHONE-IN</strong> (#15): tie F4 before the buck. Solder
-to the IP6518's DC jack rear legs (+ = centre-pin leg), cover the jack's
-mouth with stock VHB 5952 (it is live: nothing may ever be plugged into
-it), mount the IP6518 (M2.5 × 8 ×2), then PHONE-C (#16) up to the lid
-window.</p></li>
-<li><p><strong>Rest of the deck:</strong> MUS-IN, fan leads and splices
-(Ø3 heat-shrink, staggered), FAN-SIG.</p></li>
-<li><p><strong>BATT:</strong> XT30 on the pack lead (stub ≤ 150), F1
-joints (Ø5), #6. <strong>Meter the whole lead end to end for polarity
-before the XT30 ever mates.</strong></p></li>
-<li><p><strong>Buck</strong>, only after its bench gate: M3 × 12 ×4, HV5
-to IN, HV6a OUT+ to INA3 IN+ (tie F2 from the side), HV6 OUT− and INA3
-IN−.</p></li>
-<li><p><strong>Up through the opening:</strong> BUCK-OUT (#10, Deans
-soldered, left unmated), USB-C (#14, one flat loop over the STM32 board,
-never over the Pi cooler), FFC (blue stripe up, ≥ 30 slack each end),
-SPS30 / ZE15 (#17), cooler lead. Land all on the G469.</p></li>
+<li><p><strong>Phone charger (#15, #16):</strong></p></li>
 </ol>
+<ul>
+<li>PHONE-IN (#15): tie at F11 and F12, along the mains edge at F4, then
+at F7 and F8 (it runs 1.9 mm clear of the buck's IN end, so the buck
+still drops in). <strong>F4 must be tied before the buck.</strong></li>
+<li>Solder #15 to the IP6518's DC-jack back legs (+ = the centre-pin
+leg; meter it). Cover the jack's mouth with a ~12 × 12 square of stock
+VHB 5952: the jack is live, nothing may ever be plugged into it.</li>
+<li>Mount the IP6518 on the wall (M2.5 × 8 ×2).</li>
+<li>PHONE-C (#16): USB-C cable from the IP6518, round the buck's front,
+up to the lid window. No tie point.</li>
+</ul>
+<ol start="11" type="1">
+<li><strong>Rest of the deck:</strong></li>
+</ol>
+<ul>
+<li>MUS-IN (#12), on from its step-6 tie: F10, F9, then up over the
+stretch posts F6 and F1 to the Mus-14 (pads soldered in step 3).</li>
+<li>Fan 1's lead (#18): also at F10 and F9. Fan 2's lead (#19): also at
+F24 and F10.</li>
+<li>Fan power (#13): also at F10. Splice it to the fans' stock leads
+(fan 1 on A3 / B3, fan 2 on A4 / B4): Ø3 heat-shrink on each joint,
+joints staggered at least 10 mm.</li>
+<li>FAN-SIG (#20): from its step-6 tie up to the stretch post F6, then
+to the G469: both PWM wires into pin 32 (one AIRIC violet ferrule); fan
+1's TACH into 29 and fan 2's into 31, each in one AIRIC violet
+<strong>with one leg of a 10 k resistor</strong>; both resistors' other
+legs into pin 17 (one AIRIC violet). Ø3 sleeve over each resistor
+body.</li>
+</ul>
+<ol start="12" type="1">
+<li><strong>Battery (#6, #7, #8, pack −):</strong></li>
+</ol>
+<ul>
+<li>Measure the pack's factory pigtail, then cut and solder the XT30
+(unfused stub ≤ 150 including the pigtail).</li>
+<li>#6: pack + → the F1 fuse holder's pigtail, tied at F16 and F18.
+Solder the F1 fuse joints, Ø5 heat-shrink over each.</li>
+<li>#7 (fuse → INA-BATT IN−) and #8 (INA-BATT IN+ → PSU) were tied in
+step 6 and landed at INA-BATT in step 7. Now #8's PSU end: onto the
+PSU's CH2 BAT+ lead, through the terminal slot.</li>
+<li>Pack − (1 × 18 black, 340): from the XT30's − cup straight to the
+PSU's CH2 BAT− lead. <strong>Never through INA-BATT.</strong></li>
+<li>(How #8 and the pack − join the CH2 leads waits on the CH2 lead end:
+see "Not settled" above.)</li>
+<li><strong>Meter the whole lead end to end for polarity before the XT30
+ever mates.</strong></li>
+</ul>
+<ol start="13" type="1">
+<li><strong>Buck, only after its bench gate:</strong></li>
+</ol>
+<ul>
+<li>Drop it on the seat, M3 × 12 ×4.</li>
+<li>Buck input (#9): tie it at F11, then onto the buck's IN+ / IN− (its
+other ties were step 6).</li>
+<li><strong>INA3's four screws</strong> (from the buck end to the
+front-wall end: VBUS, IN+, IN−, GND): VBUS = a short 22 AWG jumper to
+IN+, in the clamp beside the wire; IN+ = HV6a (#11) from the buck's OUT+
+(tie F2, closing it from the side); IN− = the + wire of HV6 (#10) going
+up to the arm board; <strong>GND screw stays EMPTY</strong>.</li>
+<li>HV6 (#10)'s − wire: from the buck's OUT− screw. (The HV6 wording is
+final once CAD's HV6 split lands.)</li>
+</ul>
+<ol start="14" type="1">
+<li><strong>Up through the opening:</strong></li>
+</ol>
+<ul>
+<li>BUCK-OUT (#10): tied at the stretch post F3 with the USB-C; climb
+measured, Deans soldered, STM32 leg 100; Deans left unmated.</li>
+<li>USB-C (#14): held at F3 only. Push the slack up through the lid
+window; lay it as one flat loop over the STM32 board, under the lid;
+never over the Pi's cooler.</li>
+<li>FFC: blue stripe up, ≥ 30 mm slack each end.</li>
+<li>SPS30 + ZE15 (#17), drops measured, into the G469: SPS30 on 4 / 8 /
+10 / 20, ZE15 on 4 / 25 / 24 / 21 (E0208 each). <strong>Pin 4 takes both
+5 V wires and the cooler's red in ONE AIRIC violet
+ferrule.</strong></li>
+<li>Pi cooler lead: red → 4 (in that shared ferrule), black → 14, blue
+(PWM) → 12, yellow (tach) → 18 (E0208).</li>
+</ul>
 <h2 id="2-ina226-addresses-godiymodules-board">2. INA226 addresses
 (GODIYMODULES board)</h2>
 <p><strong>The board:</strong> one edge has two rows of 4 small address
@@ -291,8 +377,8 @@ Mus-14 USB-C <strong>5.0–5.2 V</strong> before the HAT cable goes in;
 IP6518 no heat; fans spin.</li>
 <li><strong>Buck 7.50 V</strong> at the unmated Deans. Then mate it: the
 STM32 powers, then the Pi.</li>
-<li><strong>Battery:</strong> fuse into F1, XT30 mated; INA-BATT reads
-positive (charging).</li>
+<li><strong>Battery:</strong> fuse into the F1 fuse holder, XT30 mated;
+INA-BATT reads positive (charging).</li>
 <li><strong>Pi up:</strong> G469 pin 1 = 3.3 V, pins 2 / 4 = 5 V; the
 i2cdetect map above; INA3 reads positive with the arm powered.</li>
 </ol></body></html>
