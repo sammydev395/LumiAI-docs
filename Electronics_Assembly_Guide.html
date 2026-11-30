@@ -2824,8 +2824,8 @@ out), by net</td>
 <tr>
 <td><strong>#22–24 I²C hops 2 / 3 / 4</strong></td>
 <td>4 × 26 each</td>
-<td><strong>105 / 145 / 205</strong> (hop 3: CAD-gated 118.6, longest
-conductor 117.5, to the TMP102's −Y header; trim at fit; Halo's #27 the
+<td><strong>105 / 105 / 205</strong> (hop 3 runs from INA-BATT's header:
+65.2 routed, CAD a38dc218, cut as hop 2; trim at fit; Halo's #27 the
 same)</td>
 <td>INA-MAIN → INA-BATT → TMP102 → <strong>INA3</strong> (chain end,
 single-crimped)</td>
@@ -3073,16 +3073,16 @@ boards</strong> (board ends left free, flagged):</p>
 <ul>
 <li><strong>F5:</strong> #20 FAN-SIG.</li>
 <li><strong>F19</strong> (211.2, 102.0): #7 and #8 BATT, #18 FAN1 and
-#19 FAN2 (the fans' stock leads), #23 I²C (INA-BATT → TMP102), and the
-back-row runs #12 MUS-IN, #15 PHONE-IN, #27 FAN2-P on their way over the
-F1 fuse holder (lay them now, ends free).
+#19 FAN2 (the fans' stock leads), and the back-row runs #12 MUS-IN, #15
+PHONE-IN, #27 FAN2-P on their way over the F1 fuse holder (lay them now,
+ends free).
 <ul>
 <li>If the F19 tie won't close snug (the bundle is ~7.7 mm against the
 anchor's 7.35: a named exception), take Mus-14 (#12) and PHONE-IN (#15)
 out of it and zip them to the lane bundle just behind F19 with a second
 tie (bundle-to-bundle, no anchor).</li>
 </ul></li>
-<li><strong>F14</strong> (211.5, 56.0): #8 BATT, #18, #19, #23.</li>
+<li><strong>F14</strong> (211.5, 56.0): #8 BATT, #18, #19.</li>
 <li><strong>F15</strong> (224.0, 56.1): #3 CH1, #8.</li>
 </ul></li>
 <li><p><strong>Now the four boards:</strong></p>
@@ -3120,8 +3120,8 @@ IN-B (BLK-IN), A1 / B1 (HV5), A3 / B3 + A4 / B4 (FAN-P), A5 / B5
 </ul></li>
 </ul></li>
 <li><p><strong>I²C chain</strong> (#21–24), plugging its housings onto
-each board: #21 has no deck tie; #23 already tied; #24 on the Z 64
-stretch posts <strong>F6</strong> and <strong>F1</strong>.</p></li>
+each board: #21 and #23 have no deck tie; #24 on the Z 64 stretch posts
+<strong>F6</strong> and <strong>F1</strong>.</p></li>
 <li><p><strong>CH1</strong> (#3, also at <strong>F10</strong>): forks on
 PSU +V / −V. <strong>ROCKER</strong> (#4) on the DC rocker's retain
 tower tie <strong>F22</strong>. ROCKER + BLK-IN (#5) flags on the DC
@@ -3158,6 +3158,12 @@ Splices to the stock leads, Ø3 each, staggered.</li>
 (stub ≤ 150);</li>
 <li>F1 joints (Ø5);</li>
 <li><strong>#6</strong> pack → F1 at <strong>F16 / F18</strong>;</li>
+<li>Zip-tie the pack − wire to the battery fuse holder twice, both ties
+on the holder's battery-end half: one round its narrow battery-end
+section, one round its 10 mm section between that half's saddle and the
+narrow end. Never round the 13 mm middle: the holder's two halves meet
+there and must unscrew for a fuse change. (CAD a38dc218; the second
+tie's place awaits CAD's sag check.);</li>
 <li>#7 / #8 are already tied (F19 / F14 / F15) to the slot;</li>
 <li><strong>meter the whole lead end-to-end for polarity before the XT30
 ever mates.</strong></li>
@@ -3888,14 +3894,14 @@ PIR-FR (#21), and the fan speed wires FAN-SIG (#24).</li>
 (#21); F8 holds the tether power wires TETHER-P (#14).</li>
 <li>At <strong>F19:</strong> battery + after the fuse and battery to the
 PSU (#7, #8), the PIR leads #20 and #21, fan 1's lead (#22), fan 2's
-lead (#23), the I²C hop #27, and the back-row wires Mus-14 input (#12)
-and fan 2 power (#31) on their way over the battery fuse holder (lay
-them now, ends free).
+lead (#23), and the back-row wires Mus-14 input (#12) and fan 2 power
+(#31) on their way over the battery fuse holder (lay them now, ends
+free).
 <ul>
 <li>Halo / Nova carrier (CAD 636c33a0): F19 is sized for this 8.0 mm
 bundle, so one tie holds them all; no second tie is needed.</li>
 </ul></li>
-<li>At <strong>F14:</strong> #8, #20, #21, #22, #23, #27.</li>
+<li>At <strong>F14:</strong> #8, #20, #21, #22, #23.</li>
 <li>At <strong>F15:</strong> CH1 (#3) and #8.</li>
 </ul></li>
 <li><strong>Now the five boards: screw them on, then connect their POWER
@@ -3972,8 +3978,8 @@ wire of #26; into INA-MAIN's housing and onto its header (no deck
 tie).</li>
 <li>#26, other end: crimp each wire into one contact with the matching
 wire of #27; into INA-BATT's housing and onto its header.</li>
-<li>#27: its TMP102 end is soldered in step 2; it was zip-tied in step
-5.</li>
+<li>#27: its TMP102 end is soldered in step 2. It has no deck tie (it
+runs from INA-BATT's header straight to the TMP102).</li>
 <li>#28: from the TMP102 over the stretch posts <strong>F6</strong> and
 tie point <strong>F1</strong>. Crimp one contact per wire (INA3 is the
 end of the chain) into INA3's housing and onto its header.</li>
@@ -4052,6 +4058,12 @@ heat-shrink over each.</li>
 <li>The pack − wire (one black 18 AWG wire): from the same pack-end
 connector, CH2 end left long. It goes straight to the PSU's CH2 BAT−,
 never through INA-BATT.</li>
+<li>Zip-tie the pack − wire to the battery fuse holder twice, both ties
+on the holder's battery-end half: one round its narrow battery-end
+section, one round its 10 mm section between that half's saddle and the
+narrow end. Never round the 13 mm middle: the holder's two halves meet
+there and must unscrew for a fuse change. (CAD a38dc218; the second
+tie's place awaits CAD's sag check.)</li>
 <li>#7 and #8 are already tied (step 5); leave their CH2 end long.</li>
 </ul></li>
 <li><strong>Buck</strong> (when a unit has passed its §5c bench test):

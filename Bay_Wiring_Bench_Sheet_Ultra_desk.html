@@ -130,7 +130,7 @@ the sensor drop measured at fit.</li>
 <li>Fan leads (#18, #19): the fans' own leads, not cut.</li>
 <li>Fan speed wires FAN-SIG (#20): four 26 AWG, 225 mm each.</li>
 <li>I²C hops: #21 (G469 to INA-MAIN) 160 mm; #22 (INA-MAIN to INA-BATT)
-105 mm; #23 (INA-BATT to the TMP102) 145 mm; #24 (TMP102 to INA3) 205
+105 mm; #23 (INA-BATT to the TMP102) 105 mm; #24 (TMP102 to INA3) 205
 mm. Four 26 AWG each.</li>
 </ul></li>
 <li><p><strong>Base:</strong></p>
@@ -258,17 +258,17 @@ zip tie per tie point, snug:</p>
 <ul>
 <li>At F5: the fan speed wires FAN-SIG (#20).</li>
 <li>At F19: battery + after the fuse (#7), battery to the PSU's CH2
-(#8), fan 1's lead (#18), fan 2's lead (#19), the I²C hop INA-BATT to
-TMP102 (#23), and the three power-block back-row wires on their way over
-the battery fuse holder: Mus-14 input (#12), phone-charger feed (#15),
-fan 2 power (#27). Lay those three now, both ends free.
+(#8), fan 1's lead (#18), fan 2's lead (#19), and the three power-block
+back-row wires on their way over the battery fuse holder: Mus-14 input
+(#12), phone-charger feed (#15), fan 2 power (#27). Lay those three now,
+both ends free.
 <ul>
 <li>If the F19 tie won't close snug (the bundle is about 7.7 mm against
 the anchor's 7.35 mm), take Mus-14 (#12) and the phone-charger feed
 (#15) out of it and zip them to the bundle just behind F19 with a second
 tie (bundle to bundle, no anchor).</li>
 </ul></li>
-<li>At F14: #8, #18, #19, #23.</li>
+<li>At F14: #8, #18, #19.</li>
 <li>At F15: CH1 (#3) and #8.</li>
 </ul></li>
 <li><p><strong>The four late boards: screw them on, then connect their
@@ -355,8 +355,8 @@ matching wire of #22; push the four contacts into INA-MAIN's housing
 <li>#22, other end: crimp each wire into one contact together with the
 matching wire of #23; push them into INA-BATT's housing and onto
 INA-BATT's header.</li>
-<li>#23: its TMP102 end is soldered in step 3; it was zip-tied in step
-6.</li>
+<li>#23: its TMP102 end is soldered in step 3. It has no deck tie (it
+runs from INA-BATT's header straight to the TMP102).</li>
 <li>#24: from the TMP102 (soldered in step 3), over the stretch posts F6
 and tie point F1. Crimp one contact per wire (INA3 is the end of the
 chain) into INA3's housing and onto INA3's header.</li>
@@ -441,7 +441,14 @@ heat-shrink over each.</li>
 were zip-tied in step 6 and screwed into INA-BATT in step 7.</li>
 <li>Pack − (one black 18 AWG wire, 375 mm): slide 3 mm heat-shrink on,
 solder it into the male XT30's − cup. Run it past the battery fuse
-holder (never through it) and past INA-BATT (never onto it).</li>
+holder (never through it), along the holder's side away from the power
+block, and past INA-BATT (never onto it).</li>
+<li>Zip-tie the pack − wire to the battery fuse holder twice, both ties
+on the holder's battery-end half: one round its narrow battery-end
+section, one round its 10 mm section between that half's saddle and the
+narrow end. Never round the 13 mm middle: the holder's two halves meet
+there and must unscrew for a fuse change. (CAD a38dc218; the second
+tie's place awaits CAD's sag check.)</li>
 <li>Join #8 to the PSU's own red CH2 battery lead (CH2 BAT+), and pack −
 to the black one (CH2 BAT−), through the terminal slot. If the CH2 lead
 ends in a connector: fit the matching half of that connector to #8 and
