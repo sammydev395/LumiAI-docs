@@ -3915,7 +3915,7 @@ Lens Plate (v9.9 ACTIVE, 3D printed)</h3>
 <blockquote>
 <p>🔴 <strong>SPLIT INTO TWO PARTS 2026-09-23 — operator catch.</strong>
 Until then the three lens towers were on the <em>same printed part as
-the M70×3 thread</em>, so the last half-turn of tightening
+the head thread</em>, so the last half-turn of tightening
 <strong>dragged three lens cups, tips down, in an arc across three LED
 star faces</strong> — every single assembly — and the towers finished at
 whatever angle the thread happened to stop at. There was no way to land
@@ -3936,8 +3936,8 @@ href="3D_Printing_Guide.html#31a-the-head-is-two-parts-v99--why">3D_Printing_Gui
 <tr>
 <td>Shape</td>
 <td>Threaded collar, nothing else</td>
-<td><strong>Ø63</strong> × 2 mm disc + 3 retainer ring towers projecting
-up</td>
+<td><strong>Ø79</strong> × 2 mm disc + 3 lens towers projecting up + 3
+key tabs at the rim</td>
 </tr>
 <tr>
 <td>Material</td>
@@ -3946,72 +3946,71 @@ up</td>
 </tr>
 <tr>
 <td>Size</td>
-<td><strong>Ø76 OD × 14.8</strong></td>
-<td><strong>Ø63 OD</strong>, 2 disc + 11.42 towers</td>
+<td><strong>Ø94 OD × 14.8</strong> (Z 96.0–110.8)</td>
+<td><strong>Ø79 disc</strong> (tabs to r 41.85), 2 disc + 13.73 towers
+(Z 106.0–121.73)</td>
 </tr>
 <tr>
 <td>Bore / features</td>
-<td>Ø71.9 pilot (2) → <strong>M70×3 internal</strong> (7 mm, crest Ø68.7
-/ root Ø71.7) → Ø71.9 relief (3.3) → <strong>Ø60 lip</strong> (2.5) that
-lands on the shell's skirt rim</td>
-<td>3× <strong>Ø21.4 apertures</strong> on Ø30 BCD; 3× <strong>Ø24 OD /
-Ø21.3 ID</strong> towers with a <strong>Ø20 inward rim 1.5
-thick</strong> at the world face; 3× rim notches over the clock
-ribs</td>
+<td>Ø89.9 pilot (2) → <strong>M88×3 internal</strong> (7 mm, crest Ø86.7
+/ root Ø89.7) → Ø89.9 relief (3.3) → <strong>Ø76 lip</strong> (2.5)</td>
+<td>3× <strong>Ø22.3 apertures</strong> on the Ø30 BCD (90° / 210° /
+330°); 3× <strong>Ø24.7 OD / Ø22.3 ID</strong> towers with a
+<strong>Ø19.0 inward lip 2.0 thick</strong> at the world face; 3×
+<strong>6.0 mm key tabs</strong> at 30° / 150° / 270°, r 37.0–41.85,
+standing 0.4 above the skirt rim</td>
 </tr>
 <tr>
 <td>Held by</td>
-<td>the cylinder's external M70×3 top thread; lip lands on the plate's
-<strong>3 key tabs</strong> (Z=108.3)</td>
-<td><strong>recessed</strong> in the bore on the three L-tab legs
-(Z=106), <strong>keyed</strong> by 3 tabs in 3 head-skirt notches
-directly over the legs, <strong>clamped</strong> by the lip
-(v9.12d)</td>
+<td>the cylinder's external <strong>M88×3</strong> top thread (10 mm);
+its Ø76 lip lands on the plate's <strong>3 key tabs</strong> (Z
+108.3)</td>
+<td><strong>recessed</strong> inside the shell's <strong>Ø84.1 × 1.9
+head skirt</strong>, sitting on the three L-tab legs (Z 106),
+<strong>keyed</strong> by its 3 tabs in 3 skirt notches (6.9 wide)
+directly over the legs, <strong>clamped</strong> by the ring's lip</td>
 </tr>
 <tr>
 <td>Function</td>
-<td>Captures the plate without touching it (v9.12). Tool-less
-hand-tight, ~2.3 turns. No screws.</td>
-<td>Receives and aligns the 3× Cree XPE Ø21.0 lens cups; the cup is
-pushed up through the Ø21.4 aperture from the LED side and caught by the
-tower-top rim</td>
+<td>Clamps the plate's tabs straight down onto the L-tab legs. Tool-less
+hand-tight. No screws.</td>
+<td>Receives and aligns the 3 lens holders (uxcell Ø22 holder, 0.3
+slip); each is pushed up through its aperture from the LED side and
+caught by the tower-top lip</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>🔁 <strong>The ring does not touch the plate</strong> (operator
-design, 2026-10-10): any ring that bears on a stationary plate tries to
-turn it. The plate is Ø63, recessed inside a 2.3 mm <strong>head
-skirt</strong> on the shell, sitting on the L-tab legs; the ring's Ø60
-lip lands on the skirt rim <code>HEAD_PLATE_GAP</code> 0.3 mm above it.
-Three skirt ribs only <strong>locate</strong> the towers over the stars.
-Full write-up and section drawing: <a
+<p>🔁 <strong>The plate cannot turn with the ring.</strong> Its three
+tabs sit in three notches through the head skirt, so the plate is keyed
+to the shell before the ring arrives. The ring's lip lands on the tab
+tops only (Z 108.3), directly over the L-tab legs, so the clamp is pure
+compression; it clears the plate's disc by <code>HEAD_PLATE_GAP</code>
+0.3. Full write-up and section drawing: <a
 href="3D_Printing_Guide.html#31a-the-head-is-two-parts-v99--why">3D_Printing_Guide.md
 §3.1a</a>.</p>
 </blockquote>
-<p><strong>The key.</strong> Three <strong>4 × 4 × 2 mm pegs at
-30°/150°/270°</strong> stand on the tops of the three L-tabs; three
-matching pockets go right through the 2 mm plate. The L-tabs are the
-<em>same</em> feature that clocks the heatsink (the 30° tab's nub drops
-into the milled slot in the puck rim, <a
+<p><strong>The key.</strong> Three <strong>6.0 mm tabs at 30° / 150° /
+270°</strong> on the plate's rim drop into three <strong>6.9 mm
+notches</strong> through the head skirt, directly over the three L-tab
+legs. The L-tabs are the <em>same</em> feature that clocks the heatsink
+(the 30° tab's nub drops into the milled slot in the puck rim, <a
 href="#92-heatsink-cnc-machined-aluminum-v9-round">§9.2</a>), and the
-heatsink carries the LED stars — so the plate is clocked to the
-<strong>stars</strong>, through one datum chain instead of two.
-Three-fold is the right symmetry: towers, stars and pegs are all 3-fold,
-so <strong>every way round is the correct way round</strong>.</p>
+heatsink carries the LED stars, so the plate is clocked to the
+<strong>stars</strong> through one datum chain. Three-fold is the right
+symmetry: towers, stars and tabs are all 3-fold, so <strong>every way
+round is the correct way round</strong>.</p>
 <p>⚠️ <strong>The split on its own would not have fixed it.</strong> A
 plate merely loose under a rotating lip gets dragged by lip friction on
-the last turn — the same scrub, just quieter. The pegs are what remove
-it, and the fit gate proves it by rotating the exported plate 1° and
-checking it jams on them.</p>
+the last turn. The tabs in the skirt notches are what stop it.</p>
 <table>
 <tbody>
 <tr>
 <td>Thread rule</td>
-<td>The ring's thread is <strong>7 mm against the wand's 10</strong> —
-deliberately, so the lip reaches the plate while the thread is still
-mid-run. Same rule the flashlight retaining ring learned in
-v9.7/v9.8.</td>
+<td>The ring's <strong>M88×3</strong> thread is <strong>7 mm against the
+wand's 10</strong>, so the lip reaches the plate while the thread is
+still mid-run. The end ring (also M88×3, Ø94, 7 mm) and the flashlight
+retaining ring follow the same rule.</td>
 </tr>
 <tr>
 <td>Source</td>
@@ -6261,11 +6260,7 @@ href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a
 alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Both outer corners are broken back about 1 by 2 mm to clear the wand&#39;s 64 mm bore; since the joint body moved inboard on 2026-10-03 the cut no longer reaches the outer row, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, how the corners are cut, and the two different populations the one pattern carries." /></p>
 <p><strong>Neither half has a seating flange.</strong> The board is
 30.48 mm long over a 28.4 mm cradle and the <strong>screws</strong> set
-its depth. <em>(The arithmetic that used to live here: a 20.32 mm board
-over a 17.7 mm opening overhangs 1.31 mm per end onto a 2.35 mm wall.
-That line itself read "(19.9 − 15.2) / 2 = 2.35 mm of bearing per end"
-until 2026-09-24, wrong twice over — both inputs were pre-6-pin, and
-2.35 is the wall's own width, not what the board covers of it.)</em></p>
+its depth.</p>
 <table>
 <thead>
 <tr>
@@ -6278,48 +6273,48 @@ until 2026-09-24, wrong twice over — both inputs were pre-6-pin, and
 <tr>
 <td>Cradle opening</td>
 <td>DOWN at <strong><code>JST_F_Z_BOT</code> = 0.5</strong></td>
-<td>UP, a <strong>PROUD SPIGOT</strong> standing in the wand's bore,
-<code>JST_M_Z_SLOT_BOT</code> = <strong>171.0</strong> to
-<code>JST_M_Z_TOP</code> = <strong>173.5</strong>, hung from a 1.0 mm
-web under the rim</td>
+<td>UP, a pocket <strong>RECESSED into the rim</strong>:
+<code>JST_M_Z_SLOT_BOT</code> = <strong>185.0</strong> to
+<code>JST_M_Z_TOP</code> = <strong>187.5</strong> (= the extension's
+flat top face, <code>EXT_H</code>); nothing stands above the rim but the
+connector</td>
 </tr>
 <tr>
 <td>Slot depth</td>
 <td><strong>8.0 mm</strong> (<code>JST_F_SLOT_DEEP</code>) — the 7 mm
 pinned body hangs in it from the board, 1.0 mm clear below</td>
-<td><strong>2.5 mm</strong> (<code>JST_M_SLOT_DEEP</code>) — now the
-<strong>capture height</strong>: how far the spigot walls rise around
-the shell's base. The 8 mm shell bottoms on the board and stands 5.5
-proud</td>
+<td><strong>2.5 mm</strong> (<code>JST_M_RECESS</code> =
+<code>JST_M_SLOT_DEEP</code>) — the <strong>capture height</strong>: the
+8 mm shell sits 2.5 down into the rim on a 0.95 shoulder and stands 5.5
+proud. Engagement with the wand half: <strong>4.0 mm</strong></td>
 </tr>
 <tr>
 <td>Board seats…</td>
-<td><strong>DOWN onto the cradle's top face</strong>, Z = 10.0 → 11.6,
+<td><strong>DOWN onto the cradle's top face</strong>, Z = 8.5 → 10.1,
 screwed <strong>down</strong> into the ears (2× M2, 22.86 mm apart,
 <strong>5.0 mm</strong> pilots)</td>
-<td><strong>UNDER the spigot</strong>, ext Z 169.4 → 171.0 — its top
-face <strong>is</strong> the pocket floor — screwed <strong>up</strong>
-into it (the same 22.86 mm apart, only <strong>2.0 mm</strong>
-pilots)</td>
+<td><strong>UNDER the 2.5 mm floor slab</strong> (ext Z 182.5–185.0),
+board ext Z 180.9 → 182.5, screwed <strong>up</strong> into the slab
+(the same 22.86 mm apart, only <strong>2.0 mm</strong> pilots)</td>
 </tr>
 <tr>
 <td>Tangential half-width</td>
 <td><strong>14.2 mm</strong> — 11.2 of cradle + <strong>3.0 of screw ear
 per side</strong>, clipped to <code>JST_F_CLIP_R</code> =
-<strong>33.00</strong></td>
-<td><strong>14.2 mm</strong>, the same, but the spigot is clipped to
-<strong>31.70</strong> — the WAND's bore − 0.3, since it stands inside
-it — and only its web is clipped to 36.00</td>
+<strong>41.00</strong> (the Ø80 bore + a 1.0 root)</td>
+<td><strong>14.2 mm</strong>, the same, clipped to
+<code>JST_M_CLIP_R</code> = <strong>44.00</strong> (the Ø86 socket bore
++ a 1.0 root)</td>
 </tr>
 <tr>
 <td>Outer face</td>
-<td>follows the <strong>shell contour</strong>. Since v9.11.6 the slot
-stops at the body (+fit) and leaves <strong>2.30 mm</strong> of printed
-pocket wall outboard of it, with <strong>2.00 mm</strong> of shell skin
-beyond that</td>
+<td>follows the <strong>shell contour</strong>. The slot stops at the
+body + fit (r <strong>30.70</strong>); the boss runs out to the bore (r
+40) and roots 1.0 into the 3.0 wall, leaving <strong>2.00 mm</strong> of
+shell skin</td>
 <td>follows the <strong>shell contour</strong> too. Its slot stops at r
-= 32.3, well short of the r = 35 bore, so only the BOSS needed
-clipping</td>
+<strong>30.70</strong>, well inside the r 43 socket bore; the boss roots
+1.0 into the socket wall</td>
 </tr>
 <tr>
 <td>Board goes in…</td>

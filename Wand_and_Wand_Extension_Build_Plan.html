@@ -43,11 +43,13 @@ since the India plan was written</h3>
 </thead>
 <tbody>
 <tr>
-<td><strong>Wand Ø64 → Ø70</strong></td>
-<td>v9.8. Threads <strong>M70×3 top / M72×3 bottom</strong>, heatsink
-Ø54, end-cap Ø78. Driven by four Ø26 cells not fitting the extension,
-and by the 3-pin <code>SIG OUT</code> body not clearing the inter-driver
-wall at Ø64.</td>
+<td><strong>Wand Ø64 → Ø86</strong></td>
+<td>Bore Ø80. Threads <strong>M88×3 at both ends</strong>; the head ring
+and end ring are <strong>Ø94</strong>; heatsink Ø54. Driven by four Ø26
+cells not fitting the extension, by the 3-pin <code>SIG OUT</code> body
+not clearing the inter-driver wall at Ø64, and by the three 17 × 50
+rails needing ≥ 0.5 mm a side between the driver boards (0.74 at
+Ø86).</td>
 <td><a
 href="Lumi_Wand_Integration.html#44-v9-threaded-modular-revision-landed-in-cad-2026-05-28">Integration
 §4.4</a></td>
@@ -384,12 +386,14 @@ practice joints and rework**. A spring-contact 26700 holder is
 </tr>
 <tr>
 <td>3D-printed fit</td>
-<td>✅ <strong>VALIDATED (~July 2026)</strong> for the M72×3
-ring/flange/end-cap threads and the printed parts as a stack. ⚠️
-<strong>One exception (2026-08-28): the +Y LCD facet.</strong> That
-validation predates the Waveshare board choice, so it proves nothing
-about the facet the Waveshare needs — <strong>§2.5 dry-fit in week
-1</strong> decides whether the extension halves get reprinted.</td>
+<td>✅ <strong>VALIDATED (~July 2026)</strong> for the ring / flange /
+end-cap threads and the printed parts as a stack, on the Ø70 wand. The
+Ø86 wand's <strong>M88×3</strong> head ring, end ring and retaining ring
+are proven by their own prints, not by that stack. ⚠️ <strong>One
+exception (2026-08-28): the +Y LCD facet.</strong> That validation
+predates the Waveshare board choice, so it proves nothing about the
+facet the Waveshare needs — <strong>§2.5 dry-fit in week 1</strong>
+decides whether the extension halves get reprinted.</td>
 </tr>
 <tr>
 <td>Firmware status</td>
@@ -940,7 +944,7 @@ to the 0° drivers)</td>
 </tr>
 <tr>
 <td>The DL bundle (12 twisted 26 AWG pairs): its diameter where it runs
-up the 5 mm annulus</td>
+up the 13 mm annulus</td>
 <td>the heatsink annulus (<code>HEATSINK_OD</code>) and the wired gate's
 bundle tube</td>
 </tr>
@@ -988,8 +992,8 @@ in as a per-object override. Colour-coded by subassembly, all PLA:
 cartridge/carriers/jigs</strong>. ⚠️ Rows 11–14 print in PLA as a
 <strong>FIT-CHECK</strong> — §3.3a specifies PETG, so chase the M8 and
 check fit, but reprint before cells go in under load. Still do not print
-from <code>cad/exports/3mf/Lumi_Wand_Assembly.3mf</code> (Ø64,
-April).</li>
+from <code>cad/exports/3mf/Lumi_Wand_Assembly.3mf</code>: it is the
+April Ø64 wand, not the Ø86 one.</li>
 <li><strong>Dry the filament</strong> — 55 °C, 3–4 h for PLA (a loaded
 multi-spool dryer earns the long end). <a
 href="3D_Printing_Guide.html#21-stock-take--what-to-print-the-wand--extension-with">§2.1
@@ -2011,8 +2015,8 @@ landings.)</em></li>
 <li>Lay the fan into the ±X printed forks during clamshell closure (no
 screws — <a
 href="Lumi_Wand_Integration.html#44-v9-threaded-modular-revision-landed-in-cad-2026-05-28">Integration
-§4.4 change #2</a>); route the 24-wire bundle down the 5 mm heatsink
-annulus, zip-tie at the L-tab shelf.</li>
+§4.4 change #2</a>); route the 24-wire bundle down the 13 mm heatsink
+annulus (Ø54 heatsink in the Ø80 bore), zip-tie at the L-tab shelf.</li>
 <li><strong>Head: heatsink in before the halves close, then the lens
 plate, THEN the head ring.</strong> The heatsink (LED stars + TMP102
 bonded) seats in the top step and is held only by the two shell halves
@@ -2143,9 +2147,13 @@ already be signed off. Step 2's ear calipering is one of them.</p>
 <li><strong>Mate the halves for real:</strong> board-to-board
 <strong>6-pin</strong> JST-XH via the glue cradles — ✅
 <em><code>JST_CONN_L</code> / <code>JST_M_L</code> are <strong>17.4
-mm</strong> (6-pin), and the seating perfboard is <strong>8 columns
-(20.32 mm)</strong>.</em> — clock the 225° tab, ring-thread wand ↔︎
-extension (threads validated), end-cap on the bottom peg (<a
+mm</strong> (6-pin), and each half's board is a <strong>3 rows × 12 cols
+stripboard (30.48 mm)</strong>, screwed down with 2× M2. The wand's
+pinned header is <strong>soldered</strong> to its board; the extension's
+<code>XHP-6</code> shell is <strong>bonded</strong> into its pocket in
+the rim before its board's screws go in.</em> — clock the 225° tab,
+ring-thread wand ↔︎ extension (threads validated), end-cap on the bottom
+peg (<a
 href="Lumi_Wand_Flashlight_Variant.html#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3
 dev-port USB-C</a> accessible).</li>
 <li><strong>Gripper fit — do this before the enclosed soak, not
