@@ -2631,8 +2631,8 @@ named on the flag. <strong>Twist</strong> = 1 twist per ~25 mm.</p>
 <th># / ID</th>
 <th>Conductors</th>
 <th>Cut (mm)</th>
-<th>End A — termination (tool)</th>
-<th>End B — termination (tool)</th>
+<th>One end: what to do (tool)</th>
+<th>Other end: what to do (tool)</th>
 <th>Notes</th>
 </tr>
 </thead>
@@ -2640,27 +2640,28 @@ named on the flag. <strong>Twist</strong> = 1 twist per ~25 mm.</p>
 <tr>
 <td><strong>#1 + #2 MAINS L</strong></td>
 <td>1 × 18 mains, brown</td>
-<td><strong>330</strong> · LONG</td>
-<td>AC rocker LOAD: straight red Faston (ratchet)</td>
-<td>PSU <strong>L</strong>: red fork (ratchet)</td>
+<td><strong>330</strong> · cut long</td>
+<td>AC rocker LOAD: straight red Faston (ratchet crimper)</td>
+<td>PSU <strong>L</strong>: red fork (ratchet crimper)</td>
 <td>String-run first. Fence lugs Z 30 (strain relief) + Z 52
 (locate)</td>
 </tr>
 <tr>
 <td><strong>#2 MAINS N</strong></td>
 <td>1 × 18 mains, blue</td>
-<td><strong>275</strong> · LONG</td>
+<td><strong>275</strong> · cut long</td>
 <td>C14 N: straight red Faston, <strong>double crimp with A4a</strong>
-(ratchet)</td>
-<td>PSU <strong>N</strong>: red fork (ratchet)</td>
+(ratchet crimper)</td>
+<td>PSU <strong>N</strong>: red fork (ratchet crimper)</td>
 <td>—</td>
 </tr>
 <tr>
 <td><strong>#2 MAINS E</strong></td>
 <td>1 × 18 mains, green / yellow</td>
-<td><strong>295</strong> · LONG</td>
-<td>C14 E: straight red Faston (ratchet)</td>
-<td>PSU <strong>⏚</strong>: red <strong>ring</strong> (ratchet)</td>
+<td><strong>295</strong> · cut long</td>
+<td>C14 E: straight red Faston (ratchet crimper)</td>
+<td>PSU <strong>⏚</strong>: red <strong>ring</strong> (ratchet
+crimper)</td>
 <td>Earth longest at both ends</td>
 </tr>
 <tr>
@@ -2683,7 +2684,7 @@ named on the flag. <strong>Twist</strong> = 1 twist per ~25 mm.</p>
 <td><strong>#3 CH1</strong></td>
 <td>2 × 18, red / black, twisted</td>
 <td><strong>155</strong></td>
-<td>PSU +V / −V: red forks, bent up (ratchet)</td>
+<td>PSU +V / −V: red forks, bent up (ratchet crimper)</td>
 <td>+V → INA-MAIN ISENSE+ <strong>E1008</strong>; −V → INA-MAIN GND
 screw in <strong>one E2508 with BLK-IN −</strong> (ferrule crimper)</td>
 <td>The single logic-to-power GND tie</td>
@@ -2708,7 +2709,7 @@ the LOAD blade takes BLK-IN's + flag (#5)</td>
 <tr>
 <td><strong>#9 HV5 BUCK-IN</strong></td>
 <td>2 × 16, red / black, twisted</td>
-<td><strong>150</strong> · buck end LONG</td>
+<td><strong>150</strong> · buck end long</td>
 <td>HL-PBB <strong>A1 / B1: E1508</strong></td>
 <td>ZK-SJ20 IN+ / IN−: <strong>E1508</strong>, or bare twisted strands
 if it won't seat</td>
@@ -2717,12 +2718,13 @@ if it won't seat</td>
 <tr>
 <td><strong>#10 HV6 BUCK-OUT</strong></td>
 <td>2 × 16, red / black</td>
-<td><strong>+ 490 · − 450</strong> · LONG</td>
+<td><strong>+ 490 · − 450</strong> · cut long</td>
 <td>+ from INA3 <strong>IN−: E1508</strong>, round INA3's +X end (the +
 leg); − from ZK <strong>OUT−: E1508</strong> (the − leg, ~4 mm); the two
 pair up at the buck's front edge, no splice</td>
-<td>Deans (iron, Ø3 over each cup) → <strong>STM32 leg</strong> 2 × 16,
-cut <strong>100</strong>: E1508 at the blue terminal</td>
+<td>Deans (solder; 3 mm heat-shrink over each cup) → <strong>STM32
+leg</strong> 2 × 16, cut <strong>100</strong>: E1508 at the blue
+terminal</td>
 <td>Bay ~160 (+) / ~120 (−) to the lid window + the climb (est. ~280).
 Twist above the lid window</td>
 </tr>
@@ -2737,19 +2739,21 @@ Twist above the lid window</td>
 <tr>
 <td><strong>#6–8 BATT +</strong></td>
 <td>3 pieces, 18 red</td>
-<td><strong>120 · 70 · 165</strong> · first piece LONG</td>
-<td>Pack: <strong>XT30</strong> cup (iron, Ø3) → F1 pigtail (iron,
-<strong>Ø5</strong> over the joint)</td>
-<td>F1 pigtail → INA-BATT <strong>IN− E1008</strong>; INA-BATT
-<strong>IN+ E1008</strong> → PSU CH2 BAT+ lead</td>
-<td>Unfused stub ≤ 150 incl. the factory pigtail: <strong>measure the
-pigtail first</strong></td>
+<td><strong>120 · 70 · 165</strong> · first piece long</td>
+<td>Pack: <strong>XT30</strong> cup (solder; 3 mm heat-shrink) → the F1
+holder's own short lead (solder; <strong>5 mm</strong> heat-shrink over
+the joint)</td>
+<td>the F1 holder's own short lead → INA-BATT <strong>IN−
+E1008</strong>; INA-BATT <strong>IN+ E1008</strong> → PSU CH2 BAT+
+lead</td>
+<td>Unfused stub ≤ 150 incl. the pack's own short lead (factory
+pigtail): <strong>measure that lead first</strong></td>
 </tr>
 <tr>
 <td><strong>#6–8 BATT −</strong></td>
 <td>1 × 18 black</td>
-<td><strong>375</strong> · PSU end LONG</td>
-<td>XT30 − cup (iron, Ø3)</td>
+<td><strong>375</strong> · PSU end long</td>
+<td>XT30 − cup (solder; 3 mm heat-shrink)</td>
 <td>PSU CH2 BAT− lead</td>
 <td>Direct, never via INA-BATT. Trim at fit</td>
 </tr>
@@ -2759,27 +2763,29 @@ pigtail first</strong></td>
 <td><strong>360</strong> (routed 314: over the F1 holder → behind it →
 lane X 208 → the nose lane)</td>
 <td>HL-PBB <strong>A5 / B5: E0508</strong></td>
-<td>Mus-14 IN+ / IN− pads (iron, Ø3)</td>
+<td>Mus-14 IN+ / IN− pads (solder; 3 mm heat-shrink)</td>
 <td>—</td>
 </tr>
 <tr>
 <td><strong>#13 FAN1-P</strong> (fan 1)</td>
 <td>2 × 22</td>
-<td><strong>130</strong> · LONG (routed 92: splice → deck lane Y 34.5 →
-up into the front-row clamp)</td>
+<td><strong>130</strong> · cut long (routed 92: splice → deck lane Y
+34.5 → up into the front-row clamp)</td>
 <td>HL-PBB <strong>A3 / B3</strong> (front row):
 <strong>E0508</strong></td>
-<td>Splice to fan 1's stock lead (iron, Ø3 each, staggered ≥ 10)</td>
+<td>Splice to fan 1's stock lead (solder; 3 mm heat-shrink on each,
+joints 10 mm or more apart)</td>
 <td>String-check against the splice point</td>
 </tr>
 <tr>
 <td><strong>#27 FAN2-P</strong> (fan 2)</td>
 <td>2 × 22</td>
-<td><strong>175</strong> · LONG (routed 136: splice → lane X 206.5 →
+<td><strong>175</strong> · cut long (routed 136: splice → lane X 206.5 →
 deck behind the F1 holder → up and over it into the back-row clamp)</td>
 <td>HL-PBB <strong>A4 / B4</strong> (back row):
 <strong>E0508</strong></td>
-<td>Splice to fan 2's stock lead (iron, Ø3 each, staggered ≥ 10)</td>
+<td>Splice to fan 2's stock lead (solder; 3 mm heat-shrink on each,
+joints 10 mm or more apart)</td>
 <td>String-check against the splice point</td>
 </tr>
 <tr>
@@ -2787,8 +2793,8 @@ deck behind the F1 holder → up and over it into the back-row clamp)</td>
 <td>the fans' own 4-wire leads</td>
 <td>stock, not cut</td>
 <td>Fan body (back wall)</td>
-<td>Splices: V+ / GND to FAN-P (#13), PWM / TACH to FAN-SIG (#20); Ø3
-heat-shrink each, staggered ≥ 10</td>
+<td>Splices: V+ / GND to FAN-P (#13), PWM / TACH to FAN-SIG (#20); 3 mm
+heat-shrink each, staggered 10 mm or more</td>
 <td>Tied at F19 / F14 (step 6), F10 / F9 / F24 (step 11)</td>
 </tr>
 <tr>
@@ -2796,12 +2802,13 @@ heat-shrink each, staggered ≥ 10</td>
 <td>4 × 26</td>
 <td><strong>225</strong> · cut long (both G469 pin-1 cases); trim at
 fit</td>
-<td>Splices to the fan leads (iron, Ø3, staggered)</td>
+<td>Splices to the fan leads (solder; 3 mm heat-shrink on each, joints
+staggered)</td>
 <td>G469: <strong>PWM ×2 → 32</strong> in one AIRIC violet;
 <strong>TACH1 → 29</strong>, <strong>TACH2 → 31</strong>, each in one
 AIRIC violet <strong>with its 10 k lead</strong>; both 10 k's other
 leads → <strong>17</strong> in one AIRIC violet</td>
-<td>Sleeve each resistor body in Ø3</td>
+<td>Sleeve each resistor body in 3 mm</td>
 </tr>
 <tr>
 <td><strong>#21 I²C hop 1</strong></td>
@@ -2810,7 +2817,7 @@ leads → <strong>17</strong> in one AIRIC violet</td>
 fit</td>
 <td>G469 <strong>3 SDA / 5 SCL / 1 3V3 / 9 GND: E0208</strong> each (the
 wand is gone, one conductor per pin)</td>
-<td>INA-MAIN housing (PEBA)</td>
+<td>INA-MAIN housing (PEBA crimper)</td>
 <td><strong>Every board housing contact double-crimped</strong> (in +
 out), by net</td>
 </tr>
@@ -2828,9 +2835,10 @@ single-crimped)</td>
 <tr>
 <td><strong>#17 SPS30</strong></td>
 <td>4 × 26 + vendor ZH1.5 pigtail</td>
-<td><strong>210</strong> · sensor end LONG · cut long (both G469 pin-1
+<td><strong>210</strong> · sensor end long · cut long (both G469 pin-1
 cases); trim at fit</td>
-<td>Vendor pigtail: staggered splices (iron, Ø3)</td>
+<td>The sensor's own lead: staggered splices (solder; 3 mm
+heat-shrink)</td>
 <td>G469 <strong>4</strong> (violet, see below) / <strong>8 / 10 / 20:
 E0208</strong></td>
 <td>90 in the bay, <strong>free</strong> (no hold on the map): dressed
@@ -2840,9 +2848,9 @@ at fit</td>
 <tr>
 <td><strong>#17 ZE15</strong></td>
 <td>4 × 26</td>
-<td><strong>210</strong> · sensor end LONG · cut long (both G469 pin-1
+<td><strong>210</strong> · sensor end long · cut long (both G469 pin-1
 cases); trim at fit</td>
-<td>Header pins (iron, Ø3)</td>
+<td>Header pins (solder; 3 mm heat-shrink)</td>
 <td>G469 <strong>4</strong> (violet) / <strong>25 / 24 / 21:
 E0208</strong></td>
 <td>Same</td>
@@ -2850,9 +2858,9 @@ E0208</strong></td>
 <tr>
 <td><strong>Pi5 cooler</strong> (Ultra only)</td>
 <td>2 pigtails of 26 AWG: PWR red / black, SIG blue / yellow</td>
-<td>measured at fit · Pi end LONG</td>
-<td>A soldered <strong>2-pin JST-PH housing</strong> per pigtail (iron,
-Ø3), mating the cooler's own PWR and SIG PH females</td>
+<td>measured at fit · Pi end long</td>
+<td>A soldered <strong>2-pin JST-PH housing</strong> per lead (solder; 3
+mm heat-shrink), mating the cooler's own PWR and SIG PH females</td>
 <td>G469: red → <strong>4</strong> (5 V, in the violet with SPS30 +
 ZE15: 3 conductors, bench-proven up to 4 × 26), black →
 <strong>14</strong>, blue → <strong>12</strong> PWM, yellow →
@@ -2868,7 +2876,7 @@ G469 (operator 2026-11-18). Free: no hold on the map</td>
 block's −X end → lane X 205 → behind the F1 holder → over it)</td>
 <td>HL-PBB <strong>A6: E0508</strong> (+); <strong>B6: E7508 with
 LAMP</strong> (−)</td>
-<td>IP6518 DC jack's rear legs (iron), on the bench, before the IP6518
+<td>IP6518 DC jack's rear legs (solder), on the bench, before the IP6518
 is mounted</td>
 <td><strong>No fuse.</strong> Meter polarity before first power. Cover
 the empty jack's mouth with stock VHB 5952; nothing may ever be plugged
@@ -2986,7 +2994,8 @@ named):</strong></p>
 </tr>
 <tr>
 <td>BATT, pack end</td>
-<td>Measure the factory pigtail: the stub must stay ≤ 150</td>
+<td>Measure the pack's own short lead (factory pigtail): the stub must
+stay ≤ 150</td>
 <td>E8</td>
 </tr>
 <tr>
