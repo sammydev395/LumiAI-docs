@@ -2192,8 +2192,8 @@ never the shunt pads</td>
 <td>TMP102 (0x48)</td>
 <td>1</td>
 <td><strong>M2.5 × 8 ×4</strong> on the 8 mm posts</td>
-<td>Chain wires soldered to its 0.1" row, or the 4-way housing on its
-header (§16f.3)</td>
+<td>4-pin JST-XH header soldered into its row (ALERT bare); hops #23 +
+#24 in ONE XHP-4, two wires per contact (§16f.3)</td>
 </tr>
 <tr>
 <td>MECCANIXITY breakout + G469 stacked</td>
@@ -2511,8 +2511,9 @@ too short).</p></li>
 loose:</strong></p>
 <ul>
 <li><strong>MUS-IN</strong> (#12) to the Mus-14's IN pads (Ø3);</li>
-<li>the <strong>I²C hops #23 / #24</strong> to the TMP102's 0.1" row, by
-net (or crimp their housing for its header);</li>
+<li>the <strong>I²C hops #23 / #24</strong>: their TMP102 ends
+double-crimped into ONE XHP-4, by net (GND · 3V3 · SDA · SCL), plugged
+onto the TMP102's 4-pin XH header;</li>
 <li>the cooler pigtails' PH housings. The other ends hang free until E2
 / E4.</li>
 </ul></li>
@@ -2831,7 +2832,10 @@ same)</td>
 <td>INA-MAIN → INA-BATT → TMP102 → <strong>INA3</strong> (chain end,
 single-crimped)</td>
 <td>—</td>
-<td>INA226 order GND / SCL / SDA / VCC ≠ TMP102's: crimp by net</td>
+<td>INA226 order GND / SCL / SDA / VCC ≠ TMP102's: crimp by net.
+<strong>TMP102 end (#23 + #24): XH crimp contacts (SXH type), both hops
+in ONE XHP-4, two wires per contact, in the TMP102's order GND · 3V3 ·
+SDA · SCL</strong></td>
 </tr>
 <tr>
 <td><strong>#31 Pi5 cooler</strong> (Ultra only)</td>
@@ -3854,8 +3858,12 @@ F3.</li>
 <ul>
 <li>Solder the Mus-14 input wires (MUS-IN, #12) to the Mus-14's IN+ and
 IN− pads; slide 3 mm heat-shrink on first.</li>
-<li>Solder the TMP102 ends of the I²C hops #27 (from INA-BATT) and #28
-(to INA3) into the TMP102's 0.1-inch row, by signal.</li>
+<li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
+3V3 / SDA / SCL holes; the ALERT hole stays bare.</li>
+<li>Crimp the TMP102 ends of the I²C hops #27 (from INA-BATT) and #28
+(to INA3) into ONE XHP-4 female housing, two wires per contact (XH
+crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
+on.</li>
 <li>Screw on INA3 and the Mus-14.</li>
 <li>Push the battery fuse holder into its saddles.</li>
 </ul></li>
@@ -3978,7 +3986,7 @@ wire of #26; into INA-MAIN's housing and onto its header (no deck
 tie).</li>
 <li>#26, other end: crimp each wire into one contact with the matching
 wire of #27; into INA-BATT's housing and onto its header.</li>
-<li>#27: its TMP102 end is soldered in step 2. It has no deck tie (it
+<li>#27: its TMP102 end is crimped in step 2. It has no deck tie (it
 runs from INA-BATT's header straight to the TMP102).</li>
 <li>#28: from the TMP102 over the stretch posts <strong>F6</strong> and
 tie point <strong>F1</strong>. Crimp one contact per wire (INA3 is the

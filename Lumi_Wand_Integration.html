@@ -6049,13 +6049,33 @@ order. <strong>Crimp to the net, not the position.</strong> The
 multimeter is the authority, not any table.</p>
 <h5 id="10541-tmp102--one-4-pin-cable">10.5.4.1 TMP102 — one 4-pin
 cable</h5>
-<p>The TMP lead is <strong>soldered straight into the TMP102's 0.1″ row
-by net</strong> (silk <code>GND / 3V3 / SDA / SCL</code>, front face;
-the <strong>back view is mirrored</strong>:
-<code>ALERT · SCL · SDA · 3V3 · GND</code>; ALERT stays empty), no
-header (operator 2026-11-30: these don't go bad or get changed).
-<strong>One 4-pin Dupont female at the rail end only</strong>, cut 130
-(<a
+<p><strong>The wand TMP102 gets a 4-pin JST-XH top-entry male
+header</strong> (B4B-XH-A type) in the GND / 3V3 / SDA / SCL holes of
+its 0.1″ row, <strong>ALERT hole bare</strong> (operator 2026-11-30: XH
+where it fits; 3dPrint/CAD clearance aa2a95ca). The board sits component
+side down under the heatsink, so the header hangs down. It fits ONE way
+round only:</p>
+<ul>
+<li>(a) <strong>Solder the header with its 2.35 mm face</strong> (pin
+row to the near long face; the other face is 3.4) <strong>toward the
+PCA9685</strong>, i.e. toward the wand axis: 0.85 mm to the PCA's back.
+Turned the other way it hits the PCA by 0.6. Find the 2.35 face with the
+calipers first.</li>
+<li>(b) <strong>Before fitting, trim the PCA9685's top-end I/O solder
+joints flush</strong> on its back face (they sit in that 0.85
+band).</li>
+<li>(c) ALERT hole empty; XH is 2.50 pitch on the 2.54 row (0.12 over 4
+pins, it presses in).</li>
+<li>(d) <strong>The plug is a plain XHP-4, ONE cable,
+single-crimped</strong> (XH crimps), by net GND · 3V3 · SDA · SCL.
+Fallback if (a) / (b) can't hold the gap: a side-entry S4B-XH-A pointing
+outboard (−X, under the board).</li>
+</ul>
+<p>The <code>TMP</code> lead (4 × 26, cut 130) has that XHP-4 at the
+TMP102 end and <strong>one 4-pin Dupont female at the rail end</strong>
+(silk <code>GND / 3V3 / SDA / SCL</code>, front face; the <strong>back
+view is mirrored</strong>: <code>ALERT · SCL · SDA · 3V3 · GND</code>),
+cut 130 (<a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
 <code>TMP</code>):</p>
 <table>
@@ -7145,8 +7165,12 @@ each:
 <ul>
 <li>TMP102 address: on its back, cut the factory 0x48 bridge and bridge
 the 0x49 pair.</li>
+<li>Before the TMP102 goes on: trim the PCA9685's top-end I/O solder
+joints flush on its back face, and solder the TMP102's 4-pin XH header
+with its 2.35 mm face toward the PCA (§10.5.4.1 a / b).</li>
 <li>Bond the TMP102 to the heatsink's underside with MG Chemicals
-8329TCM thermal epoxy, its TMP lead already soldered (§10.5.4.1).</li>
+8329TCM thermal epoxy, header hanging down; plug the TMP lead's XHP-4
+onto it (§10.5.4.1).</li>
 <li>Plug the PCA lead onto <code>PCA</code> (col 11) on rail 30°.</li>
 <li>Plug the TMP lead onto <code>TMP</code> (col 13) on rail 30°.</li>
 <li>⚠️ Neither cable is wired 1:1: build each as its wire card says (on
@@ -7378,9 +7402,9 @@ as shipped (unused).</td>
 <td>4 × 26</td>
 <td>TMP102 (heatsink underside) → rail 30 <code>TMP</code>, col 13</td>
 <td><strong>130</strong></td>
-<td><strong>SOLDERED by net into the TMP102's 0.1″ row</strong> (GND /
-3V3 / SDA / SCL; ALERT empty), wires from the front, trimmed flush on
-the back (the bond face)</td>
+<td><strong>XHP-4, XH crimps, by net GND / 3V3 / SDA / SCL</strong>,
+onto the TMP102's 4-pin XH header (2.35 face toward the PCA; ALERT bare;
+§10.5.4.1)</td>
 <td>4-pin Dupont F</td>
 <td><code>GND</code> = <code>GND-logic</code> (strip 4), never
 <code>GND-power</code> (<a
@@ -7616,8 +7640,9 @@ m</strong>; <strong>26 AWG</strong> (DW 1.22 m, DL 2.52 m, S30 0.56 m,
 PCA 0.44 m, TMP 0.52 m) ≈ <strong>5.3 m</strong>.</li>
 <li>Dupont housings: <strong>18</strong> = 2-pin × 11 (DP 8 on rails 30
 / 150, P 2, FAN-P 1), 4-pin × 6 (DW 3, S30, PCA rail end, TMP rail end),
-1-pin × 1 (FAN-W). The PCA and TMP102 board ends are soldered. Rail 270
-and the PCA I/O end are soldered (CAD results 3 and 5).</li>
+1-pin × 1 (FAN-W). The PCA board end is soldered; the TMP102 end is an
+XHP-4 on its XH header. Rail 270 and the PCA I/O end are soldered (CAD
+results 3 and 5).</li>
 <li>Pull-downs: <strong>none to fit</strong> — all 12 KESHYs carry the 1
 kΩ 0805 (2026-09-07); a spare B without one gets a 1 kΩ
 <code>PWM</code>→<code>VIN−</code>.</li>
@@ -7839,7 +7864,7 @@ href="Power_Bay_Design.html#5-ina226-power-monitor-install--mount--3-pad-mods--w
 fan PWM</td>
 <td>Factory default ADDR→GND; no pad change. <strong>Solder procedure:
 <a
-href="Electronics_Soldering_Guide.html#6-part-2-tmp102-bay--5-pin-jst-xh-pcb-mount-header-solder">Electronics_Soldering_Guide.md
+href="Electronics_Soldering_Guide.html#6-part-2-tmp102-bay--4-pin-jst-xh-pcb-mount-header-solder">Electronics_Soldering_Guide.md
 §6</a></strong> (5-pin JST-XH PCB-mount header into 0.1" row).
 <strong>Mount + cable: <a
 href="Power_Bay_Design.html#6-tmp102-power-bay--header-solder--mount--wiring">Power_Bay_Design.md
@@ -8926,9 +8951,9 @@ href="Electronics_Assembly_Guide.html"><code>Electronics_Assembly_Guide.md</code
 <tr>
 <td><strong>TMP102 (wand)</strong> (SparkFun Qwiic)</td>
 <td>Same as bay TMP102 — bare 0.1″ through-hole row.</td>
-<td><strong>YES</strong> — the TMP lead's four wires solder straight
-into the bare row by net, no header (<a
-href="#202-tmp-lead-soldered-into-the-tmp102s-01-row">§20.2</a>).</td>
+<td><strong>YES</strong> — a 4-pin JST-XH header into the GND / 3V3 /
+SDA / SCL holes (ALERT bare), the TMP lead's XHP-4 plugs on (<a
+href="#202-tmp102-4-pin-jst-xh-header-the-tmp-lead-plugs-on">§20.2</a>).</td>
 </tr>
 <tr>
 <td><strong>PCA9685</strong> (SunFounder clone)</td>
@@ -9039,25 +9064,25 @@ distinguish "wand TMP102 mod failed" (only 0x48 shows) from "wand TMP102
 mod worked, bay TMP102 disconnected" (only 0x49 shows). Both should
 appear together once everything is right.</p>
 </blockquote>
-<h3 id="202-tmp-lead-soldered-into-the-tmp102s-01-row">20.2 TMP lead
-soldered into the TMP102's 0.1″ row</h3>
+<h3 id="202-tmp102-4-pin-jst-xh-header-the-tmp-lead-plugs-on">20.2
+TMP102 4-pin JST-XH header; the TMP lead plugs on</h3>
 <blockquote>
-<p>✅ <strong>No header</strong> (operator 2026-11-30: the TMP102s don't
-go bad or get changed often). The <code>TMP</code> lead (4 × 26 AWG, cut
-130, §10.5.9) solders straight into the bare 0.1″ row by net: GND, 3V3,
-SDA, SCL; ALERT stays empty. Its other end is the one 4-pin Dupont on
-rail 30's <code>TMP</code> berg (col 13).</p>
+<p>✅ <strong>4-pin JST-XH header</strong> (operator 2026-11-30, XH
+where it fits; CAD clearance aa2a95ca): top-entry B4B-XH-A type in the
+GND / 3V3 / SDA / SCL holes, ALERT bare, <strong>2.35 mm face toward the
+PCA9685</strong> (§10.5.4.1 a–d). The <code>TMP</code> lead (4 × 26 AWG,
+cut 130, §10.5.9) ends in a plain XHP-4 here, by net; its other end is
+the one 4-pin Dupont on rail 30's <code>TMP</code> berg (col 13).</p>
 </blockquote>
 <p><strong>Technique:</strong> see <a
 href="Electronics_Soldering_Guide.html"><code>Electronics_Soldering_Guide.md</code></a>
-§7.2: wires in from the front, solder, trim flush on the back (the back
-face is the epoxy bond face), Ø1.5 heat-shrink at the board edge, RTV
-over the entry.</p>
+§7.2: header from the component face, soldered and trimmed flush on the
+back (the back face is the epoxy bond face).</p>
 <p><strong>Heatsink lift-out:</strong> the lead is routed ~109 mm of its
 130 cut. To lift the heatsink out with the halves open, unplug the TMP
-lead's Dupont at rail 30 col 13; it comes away with the heatsink (the DL
-pairs are soldered at both ends too, so the heatsink, stars and drivers
-lift together).</p>
+lead's Dupont at rail 30 col 13 (or its XHP-4 at the TMP102); it comes
+away with the heatsink (the DL pairs are soldered at both ends too, so
+the heatsink, stars and drivers lift together).</p>
 <h3 id="203-thermal-bond-to-heatsink-underside">20.3 Thermal bond to
 heatsink underside</h3>
 <p>Use <strong>MG Chemicals 8329TCM</strong> 2-part thermal-conductive

@@ -1068,54 +1068,52 @@ solder</h3>
 The committed GPIO map is tight — pick a genuinely unused header pin
 before soldering.</p>
 <hr />
-<h2 id="6-part-2-tmp102-bay--5-pin-jst-xh-pcb-mount-header-solder">6.
-Part 2: TMP102 (Bay) — 5-pin JST-XH PCB-Mount Header Solder</h2>
+<h2 id="6-part-2-tmp102-bay--4-pin-jst-xh-pcb-mount-header-solder">6.
+Part 2: TMP102 (Bay) — 4-pin JST-XH PCB-Mount Header Solder</h2>
 <blockquote>
 <p><strong>Carrier builds (2026-10-23):</strong> the bay TMP102 is the
-<strong>END board of the I²C daisy chain</strong> (Power_Bay §11.3.9 /
-§16c). The chain's female 4-way housing plugs onto the SDA / SCL / 3V3 /
-GND pins of this header (crimp by NET; ALERT unused). Its GND no longer
-runs to G469 pin 14. <strong>Generic (non-SparkFun) TMP102 boards on
-order:</strong> if ADD0 is a bare header pin rather than a solder
-jumper, <strong>tie it explicitly in the cable</strong> (bay → GND =
-0x48). A floating ADD0 gives an undefined address. 3.3 V only (Power_Bay
-§16b.3).</p>
+<strong>third board of the I²C daisy chain</strong> (G469 → INA-MAIN →
+INA-BATT → TMP102 → INA3; Power_Bay §11.3.9 / §16c). Both hops end in
+ONE XHP-4 female housing on this 4-pin header, two wires per contact,
+crimped by NET (GND · 3V3 · SDA · SCL; ALERT not used, its hole bare).
+Its GND no longer runs to G469 pin 14. <strong>Generic (non-SparkFun)
+TMP102 boards on order:</strong> if ADD0 is a bare header pin rather
+than a solder jumper, <strong>tie it explicitly in the cable</strong>
+(bay → GND = 0x48). A floating ADD0 gives an undefined address. 3.3 V
+only (Power_Bay §16b.3).</p>
 </blockquote>
-<p><strong>Goal:</strong> solder a 5-pin JST-XH 2.54 mm PCB-mount male
-header onto the SparkFun Qwiic TMP102's bare 0.1″ through-hole row. The
-SparkFun board ships with Qwiic JST-SH 1.0 mm side connectors but we use
-the through-hole row (silk: <strong>GND / 3V3 / SDA / SCL /
-ALERT</strong>) — fleet standard is JST-XH, not Qwiic.</p>
+<p><strong>Goal:</strong> solder a 4-pin JST-XH top-entry PCB-mount male
+header (B4B-XH-A type), into the GND / 3V3 / SDA / SCL holes, onto the
+SparkFun Qwiic TMP102's bare 0.1″ through-hole row. The SparkFun board
+ships with Qwiic JST-SH 1.0 mm side connectors but we use the
+through-hole row (silk: <strong>GND / 3V3 / SDA / SCL / ALERT</strong>)
+— fleet standard is JST-XH, not Qwiic.</p>
 <p><strong>Address:</strong> 0x48 (factory default, no pad change).
 <strong>Pull-up jumper:</strong> intact (TMP102's 4.7 kΩ is the bus's
 primary pull-up). See <a
 href="Power_Bay_Design.html"><code>Power_Bay_Design.md</code></a> §6 for
 the no-mod inspection + mount + cable wiring.</p>
-<h3 id="61-solder-the-5-pin-jst-xh-pcb-mount-male-header">6.1 Solder the
-5-pin JST-XH PCB-mount male header</h3>
+<h3 id="61-solder-the-4-pin-jst-xh-pcb-mount-male-header">6.1 Solder the
+4-pin JST-XH PCB-mount male header</h3>
 <p><strong>Technique:</strong> through-hole header solder (§4.1).</p>
-<p><strong>Pitch match:</strong> 0.1″ = 2.54 mm = JST-XH 2.54 mm. The
-PCB-mount JST-XH header's pins drop into the 0.1″ through-hole row as an
-<strong>exact fit</strong>.</p>
+<p><strong>Pitch:</strong> JST-XH is 2.50 mm, the row 0.1″ (2.54): 0.12
+over the 4 pins, the header presses in. The ALERT hole (5th) stays
+bare.</p>
 <p><strong>Procedure:</strong></p>
 <ol type="1">
-<li>Insert the JST-XH 5-pin PCB-mount male header from the back side of
-the TMP102 board so the connector body sits below the PCB (cable end
-exits downward). <strong>Carrier builds: no header.</strong> The I²C
-chain end is soldered straight into the 0.1" row by net, each joint
-heat-shrunk, the leads wrapped round the −Y edge (Power_Bay §11.3.9,
-§16c row 13). This step stays valid for Halo's cover-mount
-as-built.</li>
+<li>Insert the 4-pin JST-XH male header into the GND / 3V3 / SDA / SCL
+holes (operator 2026-11-30: every bay TMP102 gets one; Ultra already has
+it). Leave the ALERT hole bare.</li>
 <li><strong>Orientation:</strong> the JST-XH polarization slot should
 face away from the board so a mating cable can plug in.</li>
-<li>Solder all 5 pins through the through-holes per §4.1 technique.
+<li>Solder all 4 pins through the through-holes per §4.1 technique.
 Yanecty at 350 °C, fine chisel tip, ~3 s per joint, 0.5 mm solder.</li>
 <li>Inspect under the 10× magnifier: smooth fillets, no solder bridges
 between adjacent pins.</li>
 </ol>
-<p><strong>Result:</strong> the TMP102's ALERT line is also exposed at
-the JST-XH (pin 5) — populated from day one, no second-pass solder
-needed if you later wire ALERT.</p>
+<p><strong>Result:</strong> a 4-pin XH header by net GND · 3V3 · SDA ·
+SCL; the chain's XHP-4 (two wires per contact) plugs on. ALERT is not
+used.</p>
 <hr />
 <h2 id="7-part-3-tmp102-wand--address-mod-0x48--0x49--header-solder">7.
 Part 3: TMP102 (Wand) — Address Mod (0x48 → 0x49) + Header Solder</h2>
@@ -1229,14 +1227,15 @@ distinguish "wand mod failed" (only 0x48 shows) from "wand mod worked,
 bay TMP102 disconnected" (only 0x49 shows). Both should appear together
 once everything is right.</p>
 </blockquote>
-<h3 id="72-tmp-lead-soldered-into-the-wand-tmp102s-01-row-no-header">7.2
-TMP lead soldered into the wand TMP102's 0.1″ row (no header)</h3>
+<h3 id="72-wand-tmp102-4-pin-jst-xh-header-the-tmp-lead-plugs-on">7.2
+Wand TMP102: 4-pin JST-XH header (the TMP lead plugs on)</h3>
 <blockquote>
-<p>✅ <strong>No header</strong> (operator 2026-11-30: TMP102s don't go
-bad or get changed often). The <code>TMP</code> lead (4 × 26 AWG, cut
-130, Integration §10.5.9) solders straight into the bare 0.1″ row by
-net; its other end is the 4-pin Dupont on rail 30's <code>TMP</code>
-berg (col 13).</p>
+<p>✅ <strong>4-pin JST-XH header</strong> (operator 2026-11-30, XH
+where it fits; CAD clearance aa2a95ca): top-entry B4B-XH-A type in the
+GND / 3V3 / SDA / SCL holes, ALERT bare. The <code>TMP</code> lead (4 ×
+26 AWG, cut 130, Integration §10.5.9) ends in a plain XHP-4
+(single-crimped, by net) at this end and the 4-pin Dupont on rail 30's
+<code>TMP</code> berg (col 13).</p>
 </blockquote>
 <p><strong>Pinout (silk on the 0.1″ row, front):</strong> GND / 3V3 /
 SDA / SCL; ALERT stays empty. ⚠️ <strong>The lead is NOT 1:1</strong> at
@@ -1248,14 +1247,19 @@ NET.</p>
 Integration §20.3):</strong></p>
 <ol type="1">
 <li>Do the ADD0 mod (§7.1) first and read 0x49 on the bench.</li>
-<li>Strip each wire 2 mm, tin. Feed it in from the
-<strong>front</strong> (component side) into its hole by net.</li>
-<li>Solder on the back, 330 °C, then <strong>trim flush on the
-back</strong>: nothing may stand proud of the bond face.</li>
-<li>Ø1.5 heat-shrink on each wire at the board edge, then a dab of RTV
-81158 over the four entries on the front for strain relief.</li>
-<li>Meter each wire end to end to its rail-end Dupont pin, and GND ↔︎ 3V3
-not short.</li>
+<li>Caliper the header: find its <strong>2.35 mm face</strong> (pin row
+to the near long face; the other is 3.4). It must face the
+<strong>PCA9685</strong> (toward the wand axis): turned the other way it
+hits the PCA (Integration §10.5.4.1 a).</li>
+<li>Trim the PCA9685's top-end I/O solder joints flush on its back face
+first (§10.5.4.1 b).</li>
+<li>Insert the header from the <strong>front</strong> (component side)
+into GND / 3V3 / SDA / SCL, ALERT bare; solder on the back, 330 °C, then
+<strong>trim flush on the back</strong>: nothing may stand proud of the
+bond face.</li>
+<li>Crimp the TMP lead's TMP102 end into a plain XHP-4 by net (GND · 3V3
+· SDA · SCL), one wire per contact; plug it on. Meter each wire end to
+end to its rail-end Dupont pin, and GND ↔︎ 3V3 not short.</li>
 </ol>
 <hr />
 <h2

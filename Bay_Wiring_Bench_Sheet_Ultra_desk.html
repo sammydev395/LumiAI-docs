@@ -193,8 +193,13 @@ alt="Ultra&#39;s rear fence, seen from behind the robot, not a top view: both fa
 <ul>
 <li>Solder the Mus-14 input wires (#12) to the Mus-14's IN+ and IN−
 pads; slide 3 mm heat-shrink on first.</li>
-<li>Solder the TMP102 ends of the I²C hops #23 (from INA-BATT) and #24
-(to INA3) into the TMP102's 0.1-inch row, by signal.</li>
+<li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
+3V3 / SDA / SCL holes (Ultra already has one); the ALERT hole stays
+bare.</li>
+<li>Crimp the TMP102 ends of the I²C hops #23 (from INA-BATT) and #24
+(to INA3) into ONE XHP-4 female housing, two wires per contact (XH
+crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
+on.</li>
 <li>Make the Pi cooler's extension: two pairs of 26 AWG wire (PWR red /
 black, SIG blue / yellow). On one end of each pair, crimp JST-PH
 contacts and push them into a 2-pin JST-PH housing: it plugs into the
@@ -357,9 +362,9 @@ matching wire of #22; push the four contacts into INA-MAIN's housing
 <li>#22, other end: crimp each wire into one contact together with the
 matching wire of #23; push them into INA-BATT's housing and onto
 INA-BATT's header.</li>
-<li>#23: its TMP102 end is soldered in step 3. It has no deck tie (it
+<li>#23: its TMP102 end is crimped in step 3. It has no deck tie (it
 runs from INA-BATT's header straight to the TMP102).</li>
-<li>#24: from the TMP102 (soldered in step 3), over the stretch posts F6
+<li>#24: from the TMP102 (crimped in step 3), over the stretch posts F6
 and tie point F1. Crimp one contact per wire (INA3 is the end of the
 chain) into INA3's housing and onto INA3's header.</li>
 </ul></li>

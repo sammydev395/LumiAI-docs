@@ -232,9 +232,11 @@ separate solder work, not header solder.</td>
 <td>0.1″ 5-pin <strong>through-hole row, bare</strong> (silk:
 GND/3V3/SDA/SCL/ALERT). Qwiic JST-SH side connectors pre-installed but
 <strong>unused</strong> in this build.</td>
-<td><strong>YES</strong> — solder a 5-pin JST-XH 2.54 mm PCB-mount male
-header into the 0.1″ row (§6.1). Pitch is exact-fit (0.1″ = 2.54
-mm).</td>
+<td><strong>YES</strong> — solder a <strong>4-pin JST-XH top-entry male
+header</strong> (B4B-XH-A type) soldered into the GND / 3V3 / SDA / SCL
+holes of its 0.1″ row, <strong>ALERT hole left bare</strong> (operator
+2026-11-30) (§6.1). XH is 2.50 pitch on the 2.54 row: 0.12 over the 4
+pins, it presses in.</td>
 </tr>
 <tr>
 <td><strong>HC-SR501 PIR modules</strong> (4× presence array)</td>
@@ -247,9 +249,9 @@ position + pot tuning + multimeter OUT verification, no soldering.</td>
 </tbody>
 </table>
 <p><strong>Summary by count (bay):</strong> <strong>1 module needs
-soldering for its main interface</strong> — the bay TMP102 (5-pin JST-XH
-PCB-mount header into the bare through-hole row). Everything else
-bay-side is plug-and-play. Wand-side counts: <a
+soldering for its main interface</strong> — the bay TMP102 (4-pin JST-XH
+header into the GND / 3V3 / SDA / SCL holes of the bare row; ALERT
+bare). Everything else bay-side is plug-and-play. Wand-side counts: <a
 href="Lumi_Wand_Integration.html#19a-wand-header-inventory--what-needs-soldering-vs-what-ships-pre-populated"><code>Lumi_Wand_Integration.md</code>
 §19a</a>.</p>
 <hr />
@@ -2174,25 +2176,29 @@ power-bay airflow path, at I²C address 0x48 (factory default), wired to
 the G469 with a JST-XH cable. The board is the SparkFun Qwiic TMP102
 (1.00″ × 1.00″, 4× corner M3 mounting holes inset 0.10″).</p>
 <p><img src="images/external_sensors/sparkfun_tmp102_qwiic_photo.png"
-alt="SparkFun Qwiic Temperature TMP102 — product photo, front. The 2× side Qwiic JST-SH 1.0 mm connectors are UNUSED in this install; the wiring path is a 5-pin JST-XH 2.54 mm PCB-mount male header soldered straight into the bottom 0.1&quot; through-hole row — GND / 3V3 / SDA / SCL / ALERT (§6.1)." /></p>
+alt="SparkFun Qwiic Temperature TMP102 — product photo, front. The 2× side Qwiic JST-SH 1.0 mm connectors are UNUSED in this install; the wiring path is a 4-pin JST-XH PCB-mount male header soldered into the GND / 3V3 / SDA / SCL holes of the bottom 0.1&quot; through-hole row; the ALERT hole stays bare (§6.1)." /></p>
 <p><img
 src="images/external_sensors/sparkfun_tmp102_qwiic_back_photo.png"
 alt="SparkFun Qwiic TMP102 — back side, FACTORY state, which is exactly how the BAY board stays: ADD0 jumper closed (ADDR→GND = 0x48, §6.2 — do NOT cut on this board) and the I²C pull-up jumper intact (the bus&#39;s primary 4.7 kΩ pair, §6.3 — do NOT cut). Only the WAND board (§7) gets modified." /></p>
 <p><img src="images/external_sensors/sparkfun_tmp102_qwiic_drawing.png"
 alt="SparkFun Qwiic TMP102 — dimensioned drawing: 1.00&quot; × 1.00&quot; (~25.4 × 25.4 mm) PCB, 4× corner mounting holes inset 0.10&quot; each side, i.e. holes on a ~20.3 × 20.3 mm grid — the numbers for the §6.4 carrier posts." /></p>
 <h3
-id="61-5-pin-jst-xh-pcb-mount-header-solder-replaces-qwiic-side-connectors">6.1
-5-pin JST-XH PCB-mount header solder (replaces Qwiic side
+id="61-4-pin-jst-xh-pcb-mount-header-solder-replaces-qwiic-side-connectors">6.1
+4-pin JST-XH PCB-mount header solder (replaces Qwiic side
 connectors)</h3>
 <p><strong>See <a
 href="Electronics_Soldering_Guide.html"><code>Electronics_Soldering_Guide.md</code></a>
 §6</strong> for the full procedure.</p>
-<p>Quick reference: solder a 5-pin JST-XH 2.54 mm PCB-mount male header
-into the bare 0.1″ through-hole row (silk: <strong>GND / 3V3 / SDA / SCL
-/ ALERT</strong> left → right). The 5th JST-XH pin carries ALERT —
-populated from day one. <strong>No Qwiic cable in fleet stock</strong>
-(PRT-14425 rejected — single-sensor odd-connector SKU we don't want to
-carry).</p>
+<p>Quick reference: solder a <strong>4-pin</strong> JST-XH top-entry
+male header (B4B-XH-A type) into the <strong>GND / 3V3 / SDA /
+SCL</strong> holes of the bare 0.1″ row (silk <strong>GND / 3V3 / SDA /
+SCL / ALERT</strong> left → right); <strong>the ALERT hole stays
+bare</strong> (ALERT is not used; operator 2026-11-30). The two I²C hops
+end in <strong>ONE XHP-4 female housing</strong>: hop in + hop out
+<strong>double-crimped per contact</strong> (XH crimp contacts, SXH
+type), by net in the TMP102's silk order <strong>GND · 3V3 · SDA ·
+SCL</strong>. <strong>No Qwiic cable in fleet stock</strong> (PRT-14425
+rejected — single-sensor odd-connector SKU we don't want to carry).</p>
 <h3 id="62-address--keep-at-factory-0x48-no-pad-change">6.2 Address —
 keep at factory 0x48 (no pad change)</h3>
 <p>The SparkFun board ships with ADD0 jumper closed → ADDR pin tied to
@@ -2263,10 +2269,10 @@ row, by net: hop 3 from INA-BATT and hop 4 on to INA3.</p>
 </tr>
 </tbody>
 </table>
-<p>Wire: 26 AWG, the signal palette. The row's order differs from the
-INA226 header's: match each wire by its signal, not its position. Solder
-both hops into the row by net (or crimp them into a housing if a header
-was fitted per §6.1).</p>
+<p>Wire: 26 AWG, the signal palette. Both hops end in ONE XHP-4 on the
+§6.1 header, two wires per contact, by net (GND · 3V3 · SDA · SCL). The
+TMP102's order differs from the INA226 header's: match each wire by its
+signal, not its position.</p>
 <p><strong>Bench check:</strong> <code>i2cdetect -y 1</code> must show
 <strong>0x48</strong> alongside the INA226's 0x44.</p>
 <hr />
@@ -4123,11 +4129,11 @@ approved; just dress it along the even-row edge.</li>
 Z 9–41, under the deck); the fan-side pair (FL / FR) at centre 68,
 beside the fan grilles (operator, 2026-11-24: front PIRs stay low).</li>
 <li><strong>TMP102 (0x48):</strong> mid-chain (TMP102 → INA3, 171 mm).
-It joins with a <strong>double-crimped 4-way housing on its JST-XH
-header</strong> (§6.1); if the plug doesn't clear, solder both wires per
-net to the 0.1" row. Solder by NET (the INA226 header and TMP102 orders
-differ) and meter each net to the G469 before first power. Halo v1 as
-built keeps its downward JST-XH on the cover studs.</li>
+It joins with <strong>ONE XHP-4 housing on its 4-pin JST-XH
+header</strong> (§6.1), hop in + hop out double-crimped per contact.
+Crimp by NET (the INA226 header and TMP102 orders differ) and meter each
+net to the G469 before first power. Halo v1 as built keeps its downward
+JST-XH on the cover studs.</li>
 </ul>
 <p><strong>Distribution block on the carrier: ONE HL-PBB per robot,
 never chained</strong> (operator, 2026-10-22; HL-PBB only from
