@@ -5771,11 +5771,21 @@ the split P− ground bus with its E14 star, the USB panel, and the
 extension's cut lengths.</p>
 <p>Words used below: <strong>E1 … E18</strong> = the extension's wire
 numbers (the cut table above). <strong>BMS</strong> = the battery
-protection board. <strong>P−power / P−logic</strong> = the two halves of
-the ground-bus board's ground strip. <strong>PD trigger</strong> = the
-USB-C board that asks a charger for 15 V. <strong>LiLyGO</strong> = the
-LCD board. <strong>XT30 / XH-5</strong> = the battery plug / the balance
-plug. <strong>AWG</strong> = wire size.</p>
+protection board. <strong>+X side</strong> = the BMS side of the
+extension (0°). <strong>SXH</strong> = the crimp contact that seats in
+the XHP-6 joint shell. <strong>XHF ferrule</strong> = a ferrule from the
+XHF kit, sized for the wire. <strong>VBAT_CAL</strong> = the firmware's
+battery-reading trim, set from a meter reading. <strong>Phone
+app</strong> = the Lumi wand app on the phone. <strong>LiLyGO header
+rows:</strong> position 1 is the end AWAY from the USB-C; the LEFT row
+reads 3V · 1 · 2 · 3 · 10 · 11 · 12 · 13 · NC · NC · GND · 5V, the RIGHT
+row GND · GND · 43 · 44 · 18 · 17 · 21 · 16 · NC · GND · GND · 3V (seen
+from the component side). <strong>P−power / P−logic</strong> = the two
+halves of the ground-bus board's ground strip. <strong>PD
+trigger</strong> = the USB-C board that asks a charger for 15 V.
+<strong>LiLyGO</strong> = the LCD board. <strong>XT30 / XH-5</strong> =
+the battery plug / the balance plug. <strong>AWG</strong> = wire
+size.</p>
 <ol start="0" type="1">
 <li><strong>Cartridge connectors</strong> (§3.6.1.4a):
 <ul>
@@ -5797,34 +5807,41 @@ the other).</li>
 <li>Fit the E13 divider: R1 100 kΩ from strip 4 h8 to strip 6 h8; R2 20
 kΩ from strip 1 h7 to strip 3 h7; C1 100 nF from strip 1 h6 to strip 3
 h6; the insulated jumper from strip 1 h5 to strip 6 h5.</li>
-<li>Meter each strip end to end.</li>
+<li>Meter strips 1, 2, 4, 5 and 6: each continuous end to end. Strip 3
+reads OPEN across the cut.</li>
 <li>Screw the board down (4 × M2).</li>
 </ul></li>
-<li><strong>USB panel:</strong> two jacks, <strong>two separate ground
-islands</strong>. Meter jack-GND ↔︎ jack-GND: <strong>OPEN</strong>
-(§3.8.3).</li>
-<li><strong>Cut every wire to the cut table (§4.1.1, just above this
-card).</strong> Label both ends with its E-number.</li>
+<li><strong>USB panel</strong> (§3.8.3):
+<ul>
+<li>Solder the two USB-C jacks onto the panel board; their grounds stay
+as two separate islands.</li>
+<li>Meter one jack's GND to the other's: <strong>OPEN</strong>.</li>
+</ul></li>
+<li><strong>Cut every wire to its length</strong> (the cut table in
+§4.1.1; on the map, each wire's card). Label both ends with its
+E-number.</li>
 <li><strong>Assembly order:</strong>
 <ul>
 <li>The pack and the BMS, with E15 (XT30 − to the BMS's B− pad).</li>
+<li>Find the rocker's blades first: LOAD is the centre one. Switch the
+rocker ON and beep LOAD to each outer blade: the one that beeps is LINE;
+LAMP never beeps to either. If that doesn't settle it, stop and
+ask.</li>
 <li>The rocker wires E1–E3. Crimp E1 and E10+ together into ONE Faston
-on the rocker's LINE blade (beep the blades first: LOAD is the centre);
-leave E10+'s other end free and taped until the PD trigger is
-tested.</li>
+on the LINE blade; leave E10+'s other end free and taped until the PD
+trigger is tested.</li>
 <li>The buck wires E4–E5.</li>
-<li>The ground-bus ends of E7, E8 and the E13 tap wire. Leave their far
-ends free, taped.</li>
+<li>The ground-bus ends of E7, E8 and E13 (the divider tap). Leave their
+far ends free, taped.</li>
 <li><strong>E14 last on the board:</strong> from the BMS's
 <code>P−</code> across the cut (Soldering §4.11). E3 and E5 return only
 through it.</li>
-<li>Test the buck, output open: <strong>5.00 V ± 0.1</strong>, then
-again with a load on it (the docs name no load value: use one that draws
-a known current), still <strong>5.00 V ± 0.1</strong>. Check the rocker
-lamp lights.</li>
-<li>E6–E7: <strong>solder onto the LiLyGO's L12 / L11 pins</strong>
-(sleeved).</li>
-<li>E13: a 2-way housing on <strong>L4 + L3</strong>.</li>
+<li>Test the buck, output open: <strong>5.00 V ± 0.1</strong>. Then
+again with a load on it, still <strong>5.00 V ± 0.1</strong> (the docs
+specify no load value).</li>
+<li>Check the rocker lamp lights.</li>
+<li>E6 and E7 to the LiLyGO: soldered onto its pins, sleeved (each
+wire's card gives the pin).</li>
 <li>Set the PD trigger's DIP switches to CFG1 = 1, CFG2 = 0, CFG3 = 0
 (15 V). Plug a PD charger into its USB-C and meter VOUT+ to VOUT−:
 <strong>15 V</strong>. Unplug the charger.</li>
@@ -5835,19 +5852,24 @@ tinned).</li>
 stranded) to the BMS's P− pad, soldered.</li>
 <li>The USB panel wires E11–E12.</li>
 <li>The joint board with its six E18 tails (Assembly §14a.2).</li>
-<li>E8's joint end, E9, and the E13 tap's GPIO 3 end.</li>
+<li>E8's joint end, E9, and E13's LCD end (its card gives the pin and
+housing).</li>
 </ul></li>
 <li><strong>Before first power with the LCD in:</strong>
 <ul>
 <li>E14 is the only P−power ↔︎ P−logic path: meter P−power ↔︎ P−logic,
 continuous now (step 1 proved it open before E14 went on).</li>
 <li>With the rocker ON, the divider tap at GPIO 3 reads about 1/6 of the
-pack voltage; with it OFF, about 0 V. <strong>Joint check before the
-first mate with the wand:</strong> boot the LiLyGO first (its GPIO 15
-<code>PWR_ON</code> switches the 3V3 rail, so 3V3 reads 0 V until it
-boots). Then, all against pin 6 of the extension's joint: pin 5 =
-<strong>3.3 V</strong>; pins 3 / 4 idle near 3.3 V; pin 1 = the pack
-voltage (rocker ON). Pins 2 ↔︎ 6 are continuous only through E14.</li>
+pack voltage; with it OFF, about 0 V.</li>
+<li><strong>Joint check before the first mate with the wand:</strong>
+boot the LiLyGO first (its GPIO 15 <code>PWR_ON</code> switches the 3V3
+rail, so 3V3 reads 0 V until it boots).</li>
+<li>Meter pin 5 against pin 6 of the extension's joint: <strong>3.3
+V</strong>.</li>
+<li>Meter pins 3 and 4 against pin 6: each idles near 3.3 V.</li>
+<li>With the rocker ON, meter pin 1 against pin 6: the pack
+voltage.</li>
+<li>Meter pin 2 to pin 6: continuous, only through E14.</li>
 </ul></li>
 <li><strong>Bench tests:</strong>
 <ul>

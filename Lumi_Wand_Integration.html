@@ -6999,8 +6999,8 @@ order.</p>
 cradle side (the 6-pin, at 90°), looking down from the heatsink end;
 angles run counter-clockwise from there. <strong>Driver seats</strong>
 are named by angle and row: <strong>Lo</strong> = the lower driver of
-the pair, <strong>Hi</strong> = the upper one, nearer the heatsink (the
-map writes 60°-Hi as "060-Hi").</li>
+the pair, <strong>Hi</strong> = the upper one, nearer the heatsink
+(written like 60°-Hi on the map and in the cut list).</li>
 <li><strong>Rail</strong> = one of the three small stripboards on the
 wand wall (at 30°, 150° and 270°). Its six copper
 <strong>strips</strong> are, in order: strip 1 SDA · 2 SCL · 3 3V3 · 4
@@ -7096,10 +7096,10 @@ LED-like on diode test.</li>
 <li><strong>Rail 270° goes in as one bench-soldered unit with its 4
 drivers</strong> (240°-Lo, 240°-Hi, 300°-Lo, 300°-Hi). On the bench:
 <ul>
-<li>Solder their DP leads and <strong>P270</strong> straight into rail
-270's holes from its copper face (the face that ends up toward the
-wall): red into strip 6, black into strip 5, at cols 7-10 (drivers) and
-col 12 (P270).</li>
+<li>Push their DP leads and <strong>P270</strong> into rail 270's holes
+from the bare face; solder them on the copper face (the face that ends
+up toward the wall): red into strip 6, black into strip 5, at cols 7-10
+(drivers) and col 12 (P270).</li>
 <li>Screw rail 270 to its posts (<strong>2× M2</strong>).</li>
 <li>Stick its four drivers into their pockets with VHB.</li>
 </ul></li>
@@ -7112,8 +7112,8 @@ short link at the pads; lap-solder the 4-wire PCA lead (GND / VCC / SDA
 / SCL, by the silk on this board; meter each pad).</li>
 <li>Put the PCA into its holder.</li>
 <li>Then each of the other 8 drivers: stick it into its pocket with a
-VHB pad, about 14 × 21 mm; press 5 s; its header side facing into the
-middle of the wand.</li>
+VHB pad, about 14 × 21 mm; press 5 s; LED end up (toward the heatsink),
+its header side facing into the middle of the wand.</li>
 <li>Plug each DP housing onto <strong>one column</strong> of its rail's
 driver pins (red on strip 6).</li>
 <li>Plug each star's DW housing (4 channels in order) onto the PCA's PWM
@@ -7125,9 +7125,9 @@ href="Electronics_Assembly_Guide.html">Assembly Guide §14a.2</a>):
 <ul>
 <li>Solder the leads into the MIDDLE row first: S30's four wires in the
 columns of socket pins 3, 4, 5, 6.</li>
-<li>Then solder the B6B-XH-A socket: pins down through the OUTER row,
-soldered on the top face, body hanging below. Pin 1 is the column
-nearest the wand's 0° side.</li>
+<li>Then fit the B6B-XH-A socket: its body UNDER the board, its pins
+pushed UP through the OUTER row; solder them on the top face. Pin 1 is
+the column nearest the wand's 0° side.</li>
 <li>Then lap-solder P30, P150 and P270: red along the TOP face of the
 13.8 V strip (pin 1's column), black along the GND-power strip (pin 2's
 column). The socket's own pins keep their holes.</li>
@@ -7181,6 +7181,13 @@ clear of the fan's holder.</li>
 <ul>
 <li>Push the fan into its holder; plug FAN-P onto rail 30's
 <code>FAN</code> (col 14) and FAN-W onto the PCA's CH13 PWM pin.</li>
+<li>Before the heatsink goes in: solder each driver's DL pair to its
+star's pads (stars bonded to the heatsink's top face with 8329TCM, on a
+30 mm circle: LED1 at 90°, LED2 at 210°, LED3 at 330°).</li>
+<li>Each star takes the four drivers beside it: LED1 = 60° and 120°,
+LED2 = 180° and 240°, LED3 = 300° and 0°. R = the first angle's Hi
+driver, G = the second angle's Hi, B = the first angle's Lo, W = the
+second angle's Lo (e.g. LED1 R = 60°-Hi, W = 120°-Lo).</li>
 <li>Put the heatsink in; close the halves.</li>
 <li>Fit the end plate and end ring, then the lens plate and the head
 ring.</li>
