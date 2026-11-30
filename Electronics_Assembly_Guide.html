@@ -2684,13 +2684,14 @@ if it won't seat</td>
 <tr>
 <td><strong>#10 HV6 BUCK-OUT</strong></td>
 <td>2 × 16, red / black</td>
-<td><strong>450</strong> · LONG</td>
-<td>+ from INA3 <strong>IN−: E1508</strong>; − from ZK <strong>OUT−:
-E1508</strong></td>
+<td><strong>+ 490 · − 450</strong> · LONG</td>
+<td>+ from INA3 <strong>IN−: E1508</strong>, round INA3's +X end (the +
+leg); − from ZK <strong>OUT−: E1508</strong> (the − leg, ~4 mm); the two
+pair up at the buck's front edge, no splice</td>
 <td>Deans (iron, Ø3 over each cup) → <strong>STM32 leg</strong> 2 × 16,
 cut <strong>100</strong>: E1508 at the blue terminal</td>
-<td>160 to the lid window + the climb (est. ~280). Twist above the lid
-window</td>
+<td>Bay ~160 (+) / ~120 (−) to the lid window + the climb (est. ~280).
+Twist above the lid window</td>
 </tr>
 <tr>
 <td><strong>#11 HV6a</strong></td>
@@ -2869,9 +2870,9 @@ and a bad crimp):</strong></p>
 <tbody>
 <tr>
 <td><strong>16 AWG</strong></td>
-<td><strong>~1.46 m</strong> (red ~0.76, black ~0.70)</td>
-<td>BUCK-IN 0.30, BUCK-OUT 0.90 incl. the climb, STM32 leg 0.20, 6a
-0.06. Stock ~4 m each</td>
+<td><strong>~1.50 m</strong> (red ~0.80, black ~0.70)</td>
+<td>BUCK-IN 0.30, BUCK-OUT 0.94 incl. the climb (+ 0.49, − 0.45), STM32
+leg 0.20, 6a 0.06. Stock ~4 m each</td>
 </tr>
 <tr>
 <td><strong>18 AWG mains (600 V spool)</strong></td>
@@ -3625,7 +3626,7 @@ A5 / B5, B6), E1008 ×6, E2508 ×1, no E7508, E1508 ×10 (all crimped in
 <tbody>
 <tr>
 <td>16 AWG</td>
-<td>~1.46 m (crimped in §16g.7)</td>
+<td>~1.50 m (crimped in §16g.7)</td>
 <td>same</td>
 </tr>
 <tr>
@@ -3822,11 +3823,13 @@ INA-BATT;</li>
 <li><strong>INA3's four screws</strong> (from the buck end to the
 front-wall end: VBUS, IN+, IN−, GND): VBUS = a short 22 AWG jumper to
 IN+; IN+ = HV6a (#11) from the buck's OUT+ (tie <strong>F2</strong>,
-closing it from the side); IN− = the + wire of HV6 (#10); <strong>GND
+closing it from the side); IN− = HV6's + wire (the + leg, #30 on the
+map): from IN− round INA3's +X end to the buck's front edge; <strong>GND
 screw stays EMPTY</strong>;</li>
-<li>HV6 (#10)'s − wire from the buck's OUT−; HV6 tied at
-<strong>F4</strong>. (The HV6 wording is final once CAD's HV6 split
-lands.)</li>
+<li>HV6's − wire (the − leg, #29 on the map) from the buck's OUT−, ~4 mm
+to the buck's front edge; there the two pair up (no splice) and run on
+as HV6 (#10), tied at <strong>F4</strong>. Cuts: + 490, − 450
+(§16f.3).</li>
 <li>Deans + STM32 leg left long for the swap.</li>
 </ul></li>
 <li><strong>USB-C</strong> (#16) at <strong>F4</strong>, cable end free.
