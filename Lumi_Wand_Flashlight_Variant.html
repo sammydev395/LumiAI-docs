@@ -2706,8 +2706,9 @@ Li-ion range — Lisolec ships LiFePO4 firmware).</li>
 current-carrying ground).</li>
 <li><strong>Plug the sampling cable into the BMS only after voltages
 verified.</strong></li>
-<li><strong>Confirm</strong> B+/B− pack voltage equals BMS P+/P− output
-voltage post-activation.</li>
+<li><strong>Confirm</strong> the pack voltage (B+ ↔︎ B−) equals the
+output voltage (B+ ↔︎ BMS <code>P−</code>) after activation. The BMS has
+no P+ pad: the pack's + runs straight on (E1).</li>
 </ol>
 <p><strong>Common-port vs separate-port:</strong> we use the
 <strong>common port</strong> variant (charge + discharge share the same
@@ -3559,8 +3560,8 @@ V cutoff)</td>
 </tr>
 <tr>
 <td>Output terminals</td>
-<td>Screw terminal (VOUT+ / VOUT−) — no soldering, just route 2 wires up
-to BMS P+/P−</td>
+<td>Screw terminal (VOUT+ / VOUT−) — no soldering; VOUT+ → rocker LINE
+beside E1 (= pack B+), VOUT− → BMS <code>P−</code> pad (E10)</td>
 </tr>
 <tr>
 <td>Max power</td>
@@ -3590,8 +3591,9 @@ a flat seat against the curved Ø70 OD)</td>
 </tr>
 <tr>
 <td>Charge bypasses rocker</td>
-<td>Yes — screw-terminal output wires connect DIRECTLY to BMS P+/P−
-inside the extension. Charges whether rocker is ON or OFF.</td>
+<td>Yes — screw-terminal output wires connect DIRECTLY to pack B+ (at
+the rocker LINE) and BMS <code>P−</code> inside the extension (E10).
+Charges whether rocker is ON or OFF.</td>
 </tr>
 <tr>
 <td>Soldering required</td>
@@ -3979,10 +3981,10 @@ cannot be all-direct either:</p>
 <tr>
 <td><strong>P− (system ground)</strong></td>
 <td>1 feed (E14) + <strong>7</strong> loads — rocker lamp (E3), buck GND
-(E5), LCD GND (E7), joint <strong>pin 2 AND pin 6</strong> (E8), PD
-trigger VOUT− (E10), divider bottom + 100 nF (E13). ⚡ <strong>SPLIT
-into P−power and P−logic from 2026-09-23</strong> — see the box
-below</td>
+(E5), LCD GND (E7), joint <strong>pin 2 AND pin 6</strong> (E8), divider
+R2 + C1 (E13). (E10, the PD trigger's VOUT−, lands on the BMS
+<code>P−</code> pad, not here.) ⚡ <strong>SPLIT into P−power and
+P−logic from 2026-09-23</strong> — see the box below</td>
 <td><strong>seven conductors onto one small solder pad on a 55 × 23 mm
 module</strong></td>
 </tr>
@@ -4202,9 +4204,23 @@ V+ = strip 4</strong> — 4 of 9: E2 in, E4, E8 pin 1, plus R1. Both are
 <td><strong>Lives on this board.</strong> R1 (100 kΩ) bridges dead strip
 5 from the V+ bus to tap node B; R2 (20 kΩ) and C1 (100 nF) bridge dead
 strip 2 from tap node A to the P− bus; an <strong>insulated
-jumper</strong> ties the two tap halves. Tap out on 26 AWG to GPIO 3.
-See the E13 box below — this is its <strong>first physical
+jumper</strong> ties the two tap halves. Tap out on 24 AWG to GPIO 3
+(E13). See the E13 box below — this is its <strong>first physical
 home</strong>, not a new part.</td>
+</tr>
+<tr>
+<td>Hole map</td>
+<td>Holes 1 and 9 of every strip take no through-hole landing
+(post-adjacent). <strong>Strip 1 (tap A):</strong> E13 tap wire h4 ·
+jumper h5 · C1 h6 · R2 h7. <strong>Strip 3, P−power (h1–2):</strong> E8
+pin 2 in h2 · E3 surface-soldered over h1–2. <strong>Cut at h3</strong>,
+E14 surface-soldered across it. <strong>Strip 3, P−logic
+(h4–8):</strong> E5 h4 · E7 h5 · C1 h6 · R2 h7 · E8 pin 6 h8.
+<strong>Strip 4 (V+):</strong> E2 surface-soldered over h2–3 · E4 h4 ·
+E8 pin 1 h6 · R1 h8. <strong>Strip 6 (tap B):</strong> jumper h5 · R1
+h8. R1 stands across strips 4 → 6 (over dead strip 5); C1 and R2 stand
+across strips 1 → 3 (over dead strip 2); the insulated jumper runs strip
+1 h5 → strip 6 h5.</td>
 </tr>
 <tr>
 <td>Clearance</td>
@@ -4579,7 +4595,8 @@ href="Lumi_Wand_Integration.html"><code>Lumi_Wand_Integration.md</code></a>).</p
 <tr>
 <td>1</td>
 <td><strong>V+</strong> (12.8 V pack / 14.6 V max during charge)</td>
-<td>BMS P+ (downstream of the rocker, post-cutoff)</td>
+<td>the ground-bus board's <strong>V+ bus</strong> via E8 (rocker LOAD,
+downstream of the BMS cutoff)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -4648,9 +4665,10 @@ premise was LED-side current mistaken for pack current, withdrawn
 GND contact anyway.</strong> ✅ <strong>v9.11: the pack stops at the +Y
 cradle and three pigtails distribute from there</strong> — the power
 pair lands as a 2-pin on every rail's <code>PWR IN</code> (col 12,
-strips 6-7). Pairing here would split 2.6 A across two contacts for a
-few centimetres and then recombine it into one. It moves no bottleneck;
-the redundancy argument dies with it.</li>
+strips 6 / 5: 13.8 V / <code>GND-power</code>). Pairing here would split
+2.6 A across two contacts for a few centimetres and then recombine it
+into one. It moves no bottleneck; the redundancy argument dies with
+it.</li>
 </ol>
 <p><strong>And it is still shorter than the 7-pin it replaced.</strong>
 The housing went <strong>20.0 → 14.9 mm</strong> at 5-pin and is
@@ -4685,17 +4703,11 @@ female slot) are set by the XH series, not the pin count. Measure a real
 id="pushpin-wand-side-is-perfboard-mounted-2026-09-05--the-extension-side-is-not">📌
 Wand side is PERFBOARD-MOUNTED (2026-09-05) — the extension side is
 not</h3>
-<p>The wand-side FEMALE now sits on a <strong>1-row × 8-col perfboard
-bulkhead</strong>: connector body on the DOWN face, pins up through the
-board, and the <strong>six</strong> wires soldered on the UP face
-<strong>to the pin tails and pads of the same holes</strong> — not
-threaded through them, there is no room beside a 0.64 mm pin in a 1.02
-mm hole. The board carries no nets. Those six wires
-<strong>Y-split</strong> to <code>PACK PWR</code> (rail #1 <strong>col
-10, 3-pin</strong>) and <code>PACK SIG</code> (rail #1 <strong>col 27,
-3-pin</strong>). Full build: <a
-href="Lumi_Wand_Integration.html#10544-the-y-cradle--what-lands-on-it">Integration
-§10.5.4.4</a>.</p>
+<p>The wand-side pinned header (<code>B6B-XH-A</code>) sits on a
+<strong>3-row × 12-column stripboard</strong> that caps the cradle:
+header posts up through the OUTER row, soldered on the TOP face; the
+outgoing pigtails (S30, P30 / P150 / P270) land in the MIDDLE row
+(Integration §10.5.4.4, Assembly Guide §14a.2).</p>
 <h3
 id="white_check_mark-resolved-2026-09-18--the-cradle-already-accepts-the-perfboard-no-cad-change">✅
 RESOLVED 2026-09-18 — the cradle ALREADY accepts the perfboard. No CAD
@@ -4841,15 +4853,15 @@ the board is screwed:</p>
 4-walled pocket, same <strong>17.7 mm</strong> slot opening, same
 <strong>3 × 12 stripboard</strong>, same <strong>22.86 mm</strong> screw
 span. The real differences are <strong>which connector each half
-carries</strong> — an <code>XHP-6</code> crimp housing, glued, on the
-wand; a <code>B6B-XH-A</code> header, soldered to the board, on the
-extension — and which face of the board the wires land on. Full section
-drawing, dimensions and glue spec: <a
+carries</strong> — a <code>B6B-XH-A</code> header, soldered to the
+board, on the wand; an <code>XHP-6</code> crimp shell, bonded into its
+spigot pocket, on the extension — and which face of the board the wires
+land on. Full section drawing, dimensions and glue spec: <a
 href="Lumi_Wand_Integration.html#10545-the-joint-seats-the-same-way-on-both-sides">Integration
 §10.5.4.5</a> · <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</p>
 <p><img src="images/hardware/joint_seating.png"
-alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale — the assembled frame, in which the extension&#39;s top face is wand Z = 0. Left: the wand side, cradle opening DOWN at Z = 3.5, the 8 mm female XHP-6 glued in and filling the 8 mm slot, and the 3 × 12 stripboard capping it at Z = 11.5 with two M2 screws through it. Right: the extension side, cradle recessed into the rim, the same board landing in the ear seat 0.5 mm proud, and all 7.0 mm of the male B6B-XH-A standing on its top face. The red band between them is the 4.0 mm of engagement." /></p>
+alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell, BONDED into its spigot pocket, stands on its board (underside at Z −2.5) with its tip at Z 5.5; the board&#39;s two M2 go up into the spigot. The red band between them is the 4.0 mm of engagement." /></p>
 <p><strong>The board both halves are built on:</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
 alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Both outer corners are broken back about 1 by 2 mm to clear the wand&#39;s 64 mm bore; since the joint body moved inboard on 2026-10-03 the cut no longer reaches the outer row, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, how the corners are cut, and the two different populations the one pattern carries." /></p>
@@ -4910,8 +4922,9 @@ force.</td>
 </table>
 <p>⚠️ <strong>Assembly order matters, on BOTH sides.</strong> Build the
 board on the bench first — connector (or crimped tails) and pigtails
-soldered, continuity-checked, corners chamfered — then screw it down.
-The reason: nothing inside a closed shell can be reworked.</p>
+soldered, continuity-checked (no corner chamfer: it clears both bores by
+≥ 7.49) — then screw it down. The reason: nothing inside a closed shell
+can be reworked.</p>
 <p>⚠️ <strong>Glue: two-part epoxy, not CA.</strong> JST-XH bodies are
 glass-filled <strong>PA66 nylon</strong>, which cyanoacrylate bonds to
 poorly. One bead, shell body to board face. This applies to the
@@ -4924,12 +4937,13 @@ free end of its board (columns 1, 3, 10 or 12) before the joint is ever
 mated (<a
 href="Lumi_Wand_Integration.html#10544-the-y-cradle--what-lands-on-it">Integration
 §10.5.4.4</a>).</p>
-<p>⬜ <strong>Engagement is 4.0 mm of a 7.0 mm body</strong> (operator,
-2026-10-03), split 0.5 mm per half: the wand cradle dropped to
-<code>JST_F_Z_BOT</code> = 2.0 and the extension's board stands
-<code>JST_M_BOARD_PROUD</code> = 0.5 proud of its rim. That is the
-operator's number, not a datasheet's — <strong>pull-test the first
-assembled pair.</strong></p>
+<p>⬜ <strong>Engagement is 4.0 mm</strong> (the operator's number,
+2026-10-03, not a datasheet's): the wand cradle opens at
+<code>JST_F_Z_BOT</code> = 0.5 (shroud mouth at wand Z 1.5) and the
+extension's 8.0 mm crimp shell, its underside recessed to
+<code>JST_M_BOARD_PROUD</code> = −2.5, reaches wand Z 5.5
+(<code>check_figures_match_docs.py</code> derives it from the macros).
+<strong>Pull-test the first assembled pair.</strong></p>
 </blockquote>
 <blockquote>
 <p>❓ <strong>Separating it: there is no clip to press.</strong> JST XH
@@ -5116,7 +5130,8 @@ does not.</td>
 <tr>
 <td>E3</td>
 <td>Rocker <strong>lamp</strong> pin</td>
-<td><strong>Ground-bus board, P−power</strong> (holes 1–3)</td>
+<td><strong>Ground-bus board, P−power</strong> (surface-soldered over
+holes 1–2, §3.8.4 hole map)</td>
 <td><strong>22 AWG</strong></td>
 <td>⚠️ <strong>P−, not B−</strong> — so the lamp dies with the load on a
 BMS trip instead of staying lit off an unprotected node.</td>
@@ -5131,7 +5146,7 @@ need.</td>
 </tr>
 <tr>
 <td>E5</td>
-<td><strong>Ground-bus board, P−logic</strong> (holes 5–9)</td>
+<td><strong>Ground-bus board, P−logic</strong> (hole 4)</td>
 <td><strong>Buck GND</strong></td>
 <td>22 AWG</td>
 <td>⚡ <strong>Logic side.</strong> A non-isolated buck shares GND
@@ -5151,7 +5166,7 @@ pin, left row position 12</strong> · <strong>Waveshare (alt):
 </tr>
 <tr>
 <td>E7</td>
-<td><strong>Ground-bus board, P−logic</strong> (holes 5–9)</td>
+<td><strong>Ground-bus board, P−logic</strong> (hole 5)</td>
 <td>LCD board <strong>GND</strong></td>
 <td>22 AWG</td>
 <td>🔴 <strong>This is the I²C MASTER's ground reference.</strong> On
@@ -5164,9 +5179,10 @@ which defeated the wand's split. It must be on P−logic.</td>
 + <strong>P−logic</strong>)</td>
 <td>Joint <strong>6-pin</strong> JST-XH — <strong>V+ = pin 1</strong>,
 <strong>GND-power = pin 2</strong>, <strong>GND-logic = pin 6</strong> —
-⚡ <strong>pin 2 lands on P−power (holes 1–3), pin 6 on P−logic (holes
-5–9); they are different buses on this board and meet only at
-E14</strong> <em>(the flashlight SKU's star ground)</em></td>
+⚡ <strong>pin 1 on the V+ bus (strip 4 hole 6), pin 2 on P−power (strip
+3 hole 2), pin 6 on P−logic (strip 3 hole 8); they are different buses
+on this board and meet only at E14</strong> <em>(the flashlight SKU's
+star ground)</em></td>
 <td><strong>22 AWG</strong></td>
 <td>🔴 <strong>14 AWG will not crimp into a JST-XH contact at
 all</strong> — the XH range is <strong>28–22 AWG</strong>. 22 AWG
@@ -5220,10 +5236,10 @@ pack.</td>
 <tr>
 <td>E13</td>
 <td>Pack-voltage divider (100 kΩ / 20 kΩ) <strong>on the ground-bus
-board</strong> — R1 off the <strong>V+ bus</strong>, R2 + C1 to
-<strong>P−logic</strong> (holes 5–9) — the divider must reference the
-ADC's own ground, or the pack reading swings with LED current, tap → LCD
-<strong>GPIO 3</strong></td>
+board</strong> — R1 off the <strong>V+ bus</strong> (strip 4 h8), R2 +
+C1 to <strong>P−logic</strong> (strip 3 h7 / h6), tap wire from strip 1
+h4 — the divider must reference the ADC's own ground, or the pack
+reading swings with LED current, tap → LCD <strong>GPIO 3</strong></td>
 <td></td>
 <td><strong>24 AWG</strong> (tap)</td>
 <td>On the <strong>switched</strong> rail, so it draws nothing when the
@@ -5234,8 +5250,8 @@ trap 3.</td>
 <tr>
 <td><strong>E14</strong></td>
 <td><strong>BMS <code>P−</code> pad</strong></td>
-<td><strong>Ground-bus board — SOLDERED ACROSS THE HOLE-4 CUT</strong>,
-landing on both P−power and P−logic</td>
+<td><strong>Ground-bus board — SOLDERED ACROSS THE HOLE-3 CUT</strong>
+(strip 3), landing on both P−power and P−logic</td>
 <td><strong>18 AWG</strong></td>
 <td>⚡ <strong>This wire is the star ground (2026-09-23).</strong> It
 already had to be surface-soldered (18 AWG will not thread a 1.02 mm
@@ -5512,7 +5528,8 @@ L3</strong>, L3's cavity empty. It clears the shell by 4.6 and the BMS
 balance plug by 6.2.</li>
 <li>E9 (SDA / SCL / 3V3) is on the <strong>RIGHT row (−X)</strong>, the
 cartridge-connector side: housings as before, more than 11 mm from that
-connector.</li>
+connector. <strong>Leave empty:</strong> L3's cavity in E13's housing,
+and R11's cavity in the 3V3 (R12) 2-way housing.</li>
 </ul>
 <h5 id="cut-table-positions-above-lilygo-default--waveshare-alt">Cut
 table (positions above; LiLyGO default · Waveshare alt)</h5>
@@ -5528,7 +5545,7 @@ table (positions above; LiLyGO default · Waveshare alt)</h5>
 </thead>
 <tbody>
 <tr>
-<td>PK+ / PK−</td>
+<td><strong>E16</strong> PK+ / PK−</td>
 <td>1 × 18 each</td>
 <td><strong>70 / 80</strong></td>
 <td>same</td>
@@ -5536,7 +5553,7 @@ table (positions above; LiLyGO default · Waveshare alt)</h5>
 <strong>FEMALE</strong> cups (includes 30 mm extraction slack)</td>
 </tr>
 <tr>
-<td>BAL</td>
+<td><strong>E17</strong> BAL</td>
 <td><strong>3 × 24 + 2 × 24 (holes drilled) or 2 × 26</strong></td>
 <td><strong>70 / 80 / 100</strong></td>
 <td>same</td>
@@ -5553,7 +5570,7 @@ XH-5 F onto the BMS balance header (incl. 30 mm slack)</td>
 <td>XT30 <strong>MALE</strong> <code>+</code> → rocker LINE</td>
 </tr>
 <tr>
-<td>BMS B−</td>
+<td><strong>E15</strong> BMS B−</td>
 <td>1 × 18</td>
 <td><strong>90</strong></td>
 <td>90</td>
@@ -5667,6 +5684,18 @@ string-measure the first build</td>
 <td>90</td>
 <td>BMS <code>P−</code> → strip 3 ACROSS the hole-3 cut (the star)</td>
 </tr>
+<tr>
+<td><strong>E18</strong> joint tails ×6</td>
+<td>6: <strong>22</strong> on pins 1 / 2 / 6, <strong>24</strong> on
+pins 3 / 4 / 5</td>
+<td><strong>40</strong></td>
+<td>40</td>
+<td><code>SXH-001T-P0.6</code> crimps seated in the <code>XHP-6</code>
+shell → down through the extension joint board's OUTER row, soldered
+underneath (<a
+href="Electronics_Soldering_Guide.html#952-the-two-populations-are-not-the-same">Soldering
+§9.5.2</a>); E8 / E9 then land on the board's MIDDLE row</td>
+</tr>
 </tbody>
 </table>
 <p><strong>The BMS has no P+ pad</strong> (common-port, B+
@@ -5694,15 +5723,16 @@ wand harness (§10.5.9) and the power bay are unchanged.</p>
 <li><strong>JST-XH</strong> (joint pins 3 / 4 / 5, the XH-5 balance
 plug): rated 28–22 AWG. ✅</li>
 <li><strong>DuPont</strong> (E13's 2-way on L4 + L3; E9 housings on the
-+X row): PEBA DuPont pins take 22–28 AWG. ✅ Use
+RIGHT row, −X): PEBA DuPont pins take 22–28 AWG. ✅ Use
 <strong>silicone</strong> 24: its Ø ~1.5 closes in the insulation grip;
 the Ø1.6 PVC is marginal there.</li>
 <li><strong>Stripboard holes</strong> (ground-bus board Ø1.02, joint
 board middle row): a 24 AWG conductor is ~0.6 mm. ✅</li>
 <li><strong>LiLyGO L11 / L12 soldered joints:</strong> E6 / E7 are
 <strong>22 AWG</strong> already, so unaffected.</li>
-<li><strong>Ferrules:</strong> none in the extension (the PD terminal
-takes E10 at 22 AWG).</li>
+<li><strong>Ferrules:</strong> one place only: E10's two 22 AWG ends at
+the PD trigger's screw terminal take an XHF ferrule (or go in bare
+stranded, never tinned). None elsewhere in the extension.</li>
 <li>✅ <strong>USB-C jack legs (E11 signals, E12): 26 AWG, the
 SPEC</strong> (operator, 2026-10-25: "24 does not fit"). The 6-pin
 vertical jacks' signal legs are ~1.0–1.6 mm pitch (Soldering §13.1).
@@ -5744,27 +5774,45 @@ the cartridge (18 AWG; the <code>B−</code> / <code>B4</code> sense
 soldered to the lead ~5 mm behind each cup), XH-5 female for balance.
 <strong>Polarity check before the first mate</strong>, then mate XT30
 first and the XH-5 last.</li>
-<li><strong>Ground-bus board first</strong> (§3.8.4): cut strip 3 at
-hole 3. Meter <strong>P−power ↔︎ P−logic OPEN</strong>.</li>
+<li><strong>Ground-bus board first, on the bench</strong> (§3.8.4): cut
+strip 3 at hole 3 and meter <strong>P−power ↔︎ P−logic OPEN</strong>. Fit
+the E13 divider at its holes (R1 100 kΩ strip 4 h8 → strip 6 h8; R2 20
+kΩ strip 1 h7 → strip 3 h7; C1 100 nF strip 1 h6 → strip 3 h6; the
+insulated jumper strip 1 h5 → strip 6 h5). Meter each strip end to end.
+Mount it (4 × M2).</li>
 <li><strong>USB panel:</strong> two jacks, <strong>two GND
 islands</strong>. Meter jack-GND ↔︎ jack-GND <strong>OPEN</strong>
 (§3.8.3).</li>
 <li><strong>Cut every run to the table above</strong> and label both
 ends with its E-number.</li>
 <li><strong>Assembly order</strong> as below (pack + BMS → rocker E1–E3
-→ buck E4–E5 → <strong>5.00 V ± 0.1 loaded gate</strong> → E6–E7
-<strong>soldered onto LiLyGO L12 / L11</strong> (sleeved), E13 as a
-2-way housing on <strong>L4 + L3</strong> → PD trigger <strong>15 V
-gate</strong> → E10 → panel E11–E12 → E8 / E9 / E13). <strong>E14 goes
-on LAST</strong>, after the step-1 meter reading.</li>
+→ buck E4–E5 → the board ends of E7, E8 and the E13 tap (far ends left
+free, taped) → <strong>E14 last on the board</strong> (BMS
+<code>P−</code> across the cut, Soldering §4.11; E3 and E5 return only
+through it) → <strong>5.00 V ± 0.1 loaded gate</strong> and the
+rocker-lamp check → E6–E7 <strong>soldered onto LiLyGO L12 /
+L11</strong> (sleeved), E13 as a 2-way housing on <strong>L4 +
+L3</strong> → PD trigger <strong>15 V gate</strong> → E10 → panel
+E11–E12 → E8's joint end / E9 / the E13 tap's GPIO 3 end).</li>
 <li><strong>Before first power with the LCD in:</strong> E14 is the only
-P−power ↔︎ P−logic path (meter it continuous through E14; lift E14 and it
-must read open); the divider tap reads ≈ 1/6 of the pack voltage at GPIO
-3 with the rocker ON and ~0 V with it OFF.</li>
+P−power ↔︎ P−logic path: meter P−power ↔︎ P−logic continuous now (step 1
+proved it open before E14 went on); the divider tap reads ≈ 1/6 of the
+pack voltage at GPIO 3 with the rocker ON and ~0 V with it OFF.
+<strong>Joint check before the first mate with the wand:</strong> with
+the LiLyGO booted (its GPIO 15 <code>PWR_ON</code> gates the 3V3 rail,
+so 3V3 reads 0 V until it boots), the extension's joint reads pin 5 =
+<strong>3.3 V</strong>, pins 3 / 4 idle near 3.3 V, pin 1 = pack voltage
+(rocker ON), all against pin 6; pins 2 ↔︎ 6 continuous only through
+E14.</li>
 <li><strong>Bench gates:</strong> I²C scan from the LiLyGO shows
 <strong>exactly 0x41 + 0x49</strong>. The wand dims from the phone UI on
 pack power; the pack charges from a PD source with the rocker OFF; the
 LCD pack reading agrees with a DMM after <code>VBAT_CAL</code>.</li>
+<li><strong>Strain relief, before the extension closes:</strong> a bead
+of RTV 81158 across each seated LCD housing (E9, E13) at the housing /
+pin junction; then zip-tie (or RTV) the harness bundle to an internal
+strap a few cm back, so a tug on the loom never reaches a connector or a
+soldered pin.</li>
 </ol>
 <h4
 id="how-you-land-on-the-lcd-board--both-boards-ship-with-headers-fitted-use-them">How
@@ -5942,7 +5990,7 @@ href="#37-axial-section-layout-locked-2026-05-28">§3.7</a>).</li>
 <li><strong>Distribution node → <a
 href="#384-p-ground-bus-board-40--locked-2026-09-19">the ground-bus
 board, §3.8.4</a>.</strong> The <strong>P−</strong> node is the one that
-matters: <strong>six loads plus its feed = seven conductors</strong>,
+matters: <strong>seven loads plus its feed = eight conductors</strong>,
 all terminating on one small solder pad on the Lisolec module. Both
 nodes now land on one 15.24 × 25.4 mm ST1 stripboard blank with two
 buses.</li>
@@ -5985,9 +6033,9 @@ bench-proven.</strong></p>
 <td><strong>GPIO 17 (SDA) / GPIO 18 (SCL)</strong> — implemented
 firmware (<a
 href="../firmware/wand_extension/src/config.h"><code>config.h</code></a>)</td>
-<td>I²C master to wand PCA9685 (0x40) + <strong>wand TMP102
-(0x49</strong> — operator-modded per Electronics Assembly Guide
-§7.1)</td>
+<td>I²C master to wand PCA9685 (<strong>0x41</strong>, A0 bridged) +
+<strong>wand TMP102 (0x49</strong> — operator-modded per Electronics
+Assembly Guide §7.1)</td>
 <td><del>Routed through the LilyGO's onboard JST-SH 1.0 mm 4-pin Qwiic
 connector (GPIO 43/44)</del> — retired. On the
 <strong>non-touch</strong> unit these pins carry <strong>no
@@ -6201,7 +6249,7 @@ decisions</h4>
 </thead>
 <tbody>
 <tr>
-<td><strong>I²C master → wand PCA9685 (0x40) + TMP102
+<td><strong>I²C master → wand PCA9685 (0x41, A0 bridged) + TMP102
 (0x49)</strong></td>
 <td><strong>GPIO 15 = SDA, GPIO 16 = SCL</strong> <em>(recommended — a
 dedicated second I²C bus)</em></td>
@@ -6235,7 +6283,7 @@ out (header pins 14/15). Costs nothing and keeps the wand bus ours.</td>
 </tbody>
 </table>
 <p><strong>Address check on the wand bus, if you take the recommended
-dedicated bus:</strong> PCA9685 <strong>0x40</strong> + TMP102
+dedicated bus:</strong> PCA9685 <strong>0x41</strong> + TMP102
 <strong>0x49</strong> and nothing else — <strong>identical to the LiLyGO
 bench rig</strong>, so the <a
 href="Wand_and_Wand_Extension_Build_Plan.html#42-gated-bring-up--on-extension-power">India
@@ -6288,7 +6336,7 @@ there is no boot-time probe. The pseudocode is kept to record why no
 MODE_DET pin exists on the connector.</p>
 </blockquote>
 <pre><code>on boot:
-  scan I²C bus for PCA9685 at 0x40
+  scan I²C bus for PCA9685 at 0x41
   if device responds (we are master, no contention):
     enter FLASHLIGHT_MODE
     init LCD UI
@@ -6785,8 +6833,7 @@ href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>)
 <td>2</td>
 <td><strong>+Y joint-connector boards</strong> — <strong>3 rows × 12
 cols (6.85 × 30.48 mm, inner edge trimmed)</strong> each, cut from 0.1"
-stripboard, <strong>outer corners chamfered</strong> (≈3 × 7 mm off
-each)</td>
+stripboard, no corner chamfer</td>
 <td><strong>In-house</strong> (same stock as the wand rails + the
 dual-USB panel)</td>
 <td>bundled</td>

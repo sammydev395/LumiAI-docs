@@ -2830,7 +2830,7 @@ href="Electronics_Assembly_Guide.html#14-available-but-not-in-current-design-alt
 Guide §1.4</a>.</p>
 <p><img
 src="images/electronics_bay/hlpbb_mini_distribution_module_photo.png"
-alt="YRYAR HL-PBB-2-6-MINI 16 A / 48 V 2×6-position distribution module — long narrow FR-4 board (70 × 22 mm, 23 mm tall) with an A/B input block at EACH short end (7.5 mm pitch) and twelve 5.0 mm-pitch distribution screws between them in A/B pairs, all positions 26–12 AWG / 2.5 mm² with M3 steel screws in brass cages; UL/CE/CQC-marked blocks." /></p>
+alt="YRYAR HL-PBB-2-6-MINI 16 A / 48 V 2×6-position distribution module — long narrow FR-4 board (70 × 22 mm, 23 mm tall) with an A/B input block at EACH short end (7.5 mm pitch) and twelve 5.0 mm-pitch distribution screws between them in A/B pairs (vendor photo: a different variant from Ultra&#39;s, see the note below), all positions 26–12 AWG / 2.5 mm² with M3 steel screws in brass cages; UL/CE/CQC-marked blocks." /></p>
 <p><img src="images/electronics_bay/hlpbb_mini_chaining_diagram.png"
 alt="YRYAR HL-PBB family chaining diagram (vendor) — because the A/B input blocks sit at BOTH ends, modules daisy-chain end-to-end: feed enters module 1&#39;s near-end input, a short A/B jumper pair leaves its far-end input block into module 2&#39;s near-end input, and so on — expanding the bus without splices. The same drawing shows the family sizes 2-4 through 2-16 sharing the layout." /></p>
 </blockquote>
@@ -3650,12 +3650,17 @@ mm cage spec. Never tin</td>
 </table>
 <p><strong>Physical layout (⚠️ verify the silk labels and which input
 block is which on the board in hand before landing any wire):</strong>
-an A/B input tower stands at each short end, wire entries facing outward
-along the long axis. The outputs alternate A/B along both long edges:
-<strong>A1 B1 A2 B2 A3 B3</strong> on one edge, <strong>A4 B4 A5 B5 A6
-B6</strong> on the other (operator 2026-11-15). Feed the end nearest the
-buck and INA226-MAIN; the heaviest branch (A1 / B1, the ZK-SJ20) sits
-next to the fed end.</p>
+<strong>Ultra's board (operator 2026-11-29): one level, ONE terminal row
+on each long edge, all at the same height, wire entries facing outward.
+The front row (−Y, toward the PSU end) carries the label strip A1 B1 A2
+B2 A3 B3; the back row (+Y) is A4–B6 and its wires enter from the back
+edge, toward the F1 fuse holder. The vendor photo shows a different
+variant.</strong> an A/B input tower stands at each short end, wire
+entries facing outward along the long axis. The outputs alternate A/B
+along both long edges: <strong>A1 B1 A2 B2 A3 B3</strong> on one edge,
+<strong>A4 B4 A5 B5 A6 B6</strong> on the other (operator 2026-11-15).
+Feed the end nearest the buck and INA226-MAIN; the heaviest branch (A1 /
+B1, the ZK-SJ20) sits next to the fed end.</p>
 <h4 id="1132a-fuse--switch-chain-every-build">11.3.2a Fuse + switch
 chain (every build)</h4>
 <p>Fuses and holders are in stock. <strong>Every build carries ONE fuse:
@@ -4463,17 +4468,18 @@ fails), up the opening</td>
 <tr>
 <td>TETHER-P</td>
 <td>Wand tether, power leg</td>
-<td>3</td>
+<td>2</td>
 <td>22</td>
-<td>Block tether pair (<strong>HL-PBB A2/B2</strong>) (V+ / GND-power),
-G469 <strong>9</strong> (GND-logic) → wand 6-pin 1 / 2 / 6</td>
+<td>Block tether pair (<strong>HL-PBB A2/B2</strong>) (V+ / GND-power) →
+wand 6-pin 1 / 2</td>
 </tr>
 <tr>
 <td>TETHER-S</td>
 <td>Wand tether, signal leg</td>
-<td>3</td>
-<td>26</td>
-<td>G469 <strong>3 / 5 / 1</strong> → wand 6-pin 3 / 4 / 5</td>
+<td>4</td>
+<td>22+26</td>
+<td>G469 <strong>9</strong> (GND-logic, 22 AWG) and <strong>3 / 5 /
+1</strong> (SDA / SCL / 3V3, 26 AWG) → wand 6-pin 6 / 3 / 4 / 5</td>
 </tr>
 <tr>
 <td>PHONE-IN</td>
@@ -4578,9 +4584,9 @@ A-type, blue stripe UP both ends</td>
 </tbody>
 </table>
 <p><strong>Per edition:</strong> <strong>Pro / ceiling (wand):
-TETHER-P</strong> (22 AWG) on the tether pair, with
-<strong>TETHER-S</strong> and the wand's GND-logic conductor at G469 pin
-9. <strong>Creator: PHONE-IN</strong> (22 AWG) on <strong>A6 +
+TETHER-P</strong> (22 AWG) on the tether pair, and
+<strong>TETHER-S</strong> (GND-logic + the three signals) on G469 9 / 3
+/ 5 / 1. <strong>Creator: PHONE-IN</strong> (22 AWG) on <strong>A6 +
 B6</strong> (B6 doubled with LAMP) + <strong>PHONE-USB</strong>, and the
 wand tether stays wired when the robot also carries the wand
 (<strong>Ultra Creator runs both</strong>, operator 2026-11-15).
@@ -5886,24 +5892,26 @@ orders differ</td>
 <tr>
 <td>14</td>
 <td><strong>TETHER-P</strong></td>
-<td>2 × 22 + GND-logic 22</td>
-<td>187–190 in the bay + CAD's bound outside the bay (≤ 904 power pair /
-≤ 902 GND-logic, riser top → wand XHP-6, longest across poses)</td>
-<td><strong>power pair 1.17 m each, GND-logic 1.05 m</strong> (upper
-bounds; string-run on Halo before crimping)</td>
-<td>HL-PBB <strong>A2 / B2: E0508</strong>; GND-logic → <strong>G469 pin
-9</strong></td>
-<td>Wand 6-pin <strong>1 / 2 / 6</strong> (JST-XH)</td>
-<td><code>GND-logic</code> never at the block</td>
+<td>2 × 22</td>
+<td>187–190 in the bay + CAD's bound outside the bay (≤ 904, riser top →
+wand XHP-6, longest across poses)</td>
+<td><strong>1.17 m each</strong> (upper bound; string-run on Halo before
+crimping)</td>
+<td>HL-PBB <strong>A2 / B2: E0508</strong></td>
+<td>Wand 6-pin <strong>1 / 2</strong> (JST-XH)</td>
+<td><code>GND-logic</code> rides TETHER-S (row 15), never at the
+block</td>
 </tr>
 <tr>
 <td>15</td>
 <td><strong>TETHER-S</strong></td>
-<td>3 × 26</td>
+<td><strong>1 × 22 GND-logic + 3 × 26</strong></td>
 <td>44 in the bay + ≤ 897 outside</td>
-<td><strong>1.03 m each</strong></td>
-<td>G469 <strong>3 / 5 / 1</strong> (shared ferrules)</td>
-<td>Same 6-pin housing: pins <strong>3 / 4 / 5</strong></td>
+<td><strong>1.13 m (22) · 1.11 m (26)</strong> (Assembly §16g.3)</td>
+<td>G469 <strong>9</strong> (GND-logic) and <strong>3 / 5 / 1</strong>,
+each in an AIRIC violet with its I²C chain conductor</td>
+<td>Same 6-pin housing: GND-logic <strong>6</strong>, signals <strong>3
+/ 4 / 5</strong></td>
 <td>Separate from TETHER-P until the shell</td>
 </tr>
 <tr>
@@ -6017,15 +6025,15 @@ m black of the ~4 m each at the bench (operator, 2026-11-24)</td>
 </tr>
 <tr>
 <td><strong>22 AWG</strong></td>
-<td><strong>~5.0 m (~16.5 ft)</strong></td>
-<td>LAMP 0.22, MUS-IN 0.54, FAN1-P / FAN2-P 0.30, TETHER-P 3.39,
-PHONE-IN 0.56</td>
+<td><strong>~5.1 m (~16.7 ft)</strong></td>
+<td>LAMP 0.22, MUS-IN 0.54, FAN1-P / FAN2-P 0.30, TETHER-P 2.34,
+TETHER-S GND-logic 1.13, PHONE-IN 0.56</td>
 </tr>
 <tr>
 <td><strong>26 AWG</strong></td>
-<td><strong>~9.7 m (~32 ft)</strong> + the two sensor drops</td>
+<td><strong>~9.9 m (~33 ft)</strong> + the two sensor drops</td>
 <td>FAN-SIG 0.62, I²C chain 2.14, PIRs 2.85, SPS30 + ZE15 1.00, TETHER-S
-3.09</td>
+signals 3.33</td>
 </tr>
 </tbody>
 </table>

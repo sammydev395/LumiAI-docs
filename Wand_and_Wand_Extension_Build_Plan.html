@@ -667,9 +667,12 @@ Guide §8</a>, <a
 href="Lumi_Wand_Integration.html#63-pca9685-breakout">Integration
 §6.3</a></em></p>
 <ul>
-<li>Loupe: all <strong>6 address pads OPEN</strong> → 0x40. <strong>No
-pad mods, no pull-up removal</strong> on this board. OE gets tied to GND
-later via the rail #2 cable, not on the board.</li>
+<li><strong>Bridge pad A0 only (A5–A1 stay OPEN) → 0x41</strong>, and
+flash the current firmware (<code>ADDR_PCA9685 0x41</code>) in the same
+session (<a href="Lumi_Wand_Integration.html">Integration §21</a> step 1).
+0x40 is the Waveshare HAT's INA219 on every robot bus. <strong>No other
+pad mods, no pull-up removal</strong> on this board. OE is tied to GND
+at the wand's pads (Integration §10.5.9), not by a cable.</li>
 </ul>
 <h3 id="23-firmware-first-light--breadboard-rig">2.3 Firmware first
 light — breadboard rig</h3>
@@ -702,15 +705,16 @@ driver + star; PCA9685 CH0 → driver PWM. PCA V+ rail stays unpowered
 (signal-only design, <a
 href="Lumi_Wand_Integration.html#63-pca9685-breakout">Integration
 §6.3</a>).</li>
-<li>Boot → LCD status screen shows <code>PCA9685 OK 0x40</code>. <em>(⚠️
+<li>Boot → LCD status screen shows <code>PCA9685 OK 0x41</code>. <em>(⚠️
 <strong>3V3 on the header reads 0 V until the board boots</strong> —
 GPIO 15 <code>PWR_ON</code> gates that rail and the firmware asserts it
 in <code>setup()</code>. Measure a running board, not a bare one.)</em>
 <strong>Note every address the bus scan reports.</strong> On the
-non-touch LiLyGO the bus is exclusively ours: expect <strong>0x40
-only</strong> at this point (0x49 joins after §2.4). <strong>Any other
-address = a wiring or board problem, not a touch controller</strong> —
-there is no CST816 on this unit.</li>
+non-touch LiLyGO the bus is exclusively ours: expect <strong>0x41
+only</strong> at this point (0x49 joins after §2.4; a 0x40 means the A0
+bridge is missing). <strong>Any other address = a wiring or board
+problem, not a touch controller</strong> — there is no CST816 on this
+unit.</li>
 <li>Phone → Wi-Fi <code>LumiWand</code> →
 <code>http://192.168.4.1</code> → slider dims the real star.
 <strong>Button 2 = full channel sweep.</strong></li>
@@ -1408,8 +1412,8 @@ separate cable (<a href="Power_Bay_Design.html">Power_Bay §16c</a> rows
 14/15), not on this card.</li>
 <li><strong>Cut lengths:</strong> <a
 href="Lumi_Wand_Integration.html#1059-wand-harness-build-list--every-route-by-id-2026-10-24">Integration
-§10.5.9</a> per-seat table (DP 60–80, DW 70–130, DL 70 / 110; P 100 /
-100 / 160; S30 120; PCA 70; TMP 60; FAN 100).</li>
+§10.5.9</a> route table and per-seat table (CAD's Ø86 wired model). The
+numbers live there only.</li>
 <li><strong>Drivers:</strong> KESHY (B) at all 12 seats; header pins
 clipped to ≤ 2.0 mm stubs, leads soldered to the stubs.</li>
 <li><strong>Pull-downs:</strong> the 12 KESHYs carry their 0805 across
@@ -1420,8 +1424,9 @@ kit; stock is plentiful (operator).</li>
 <li>Not on this card:
 <ul>
 <li><strong>Rails:</strong> §3.7.</li>
-<li><strong>Extension harness:</strong> §3.5, E1–E14; solder E14 star
-ground last.</li>
+<li><strong>Extension harness:</strong> §3.5, E1–E14; finish the
+ground-bus board (every landing, then the E14 star ground last on it)
+before any powered test: E3 / E5 return through E14.</li>
 <li><strong>Cartridge plates:</strong> §3.6, plus the slot-exit
 soldering in <a
 href="Electronics_Soldering_Guide.html"><code>Electronics_Soldering_Guide.md</code>
@@ -1666,12 +1671,19 @@ land here any more — it goes straight to the <code>BMS P−</code> pad.
 Hole 9 stays empty (the Ø5 post reaches within 0.04 mm). <a
 href="Lumi_Wand_Flashlight_Variant.html#384-p-ground-bus-board-40--locked-2026-09-19">Flashlight
 §3.8.4</a></p>
+<p><strong>Fit the ADC divider on the bench, at its holes</strong>
+(Flashlight §3.8.4 hole map): R1 100 kΩ strip 4 h8 → strip 6 h8; R2 20
+kΩ strip 1 h7 → strip 3 h7; C1 100 nF strip 1 h6 → strip 3 h6; the
+insulated jumper strip 1 h5 → strip 6 h5. The E13 tap wire leaves strip
+1 h4.</p>
 <p>🔴 <strong>Meter <code>P−power ↔︎ P−logic</code> OPEN, then solder
 <code>E14</code> ACROSS the cut.</strong> That 18 AWG feed is the
 flashlight SKU's entire star ground. It is surface- soldered (it never
-fitted a hole anyway), it lands on both segments, and it goes on
-<strong>last</strong> — once it is on, the two buses read continuous by
-design and the cut can never be verified again.</p>
+fitted a hole anyway), it lands on both segments, and it is the
+<strong>last joint on the board</strong>, after the harness ends land
+and <strong>before any powered test</strong> (the rocker lamp and the
+buck's loaded gate return through it). Once it is on, the two buses read
+continuous by design and the cut can never be verified again.</p>
 <p><strong>Why this is not optional:</strong> the ESP32 is the
 <strong>I²C master</strong> in this SKU. On one undivided P− bus its
 SDA/SCL reference sits on the same copper as <strong>2.4 A</strong> of
@@ -2027,7 +2039,7 @@ assembled extension (done in §3.5) is the supply and master for every
 gate — bench PSU is the fallback only. Run in order; each gate must pass
 before the next:</p>
 <ol type="1">
-<li><strong>Gate A — bus:</strong> scan shows <strong>exactly 0x40 +
+<li><strong>Gate A — bus:</strong> scan shows <strong>exactly 0x41 +
 0x49</strong> through the assembled rails, extension-powered through the
 <strong>6-pin joint connector at the +Y cradle</strong>, which feeds the
 three rails as a star. Nothing else should answer — no CST816 on the

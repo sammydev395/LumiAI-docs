@@ -947,7 +947,9 @@ and you will cook the FR4 chasing it.</li>
 <li><strong>Procedure:</strong>
 <ol type="1">
 <li><strong>Do §4.10 first and meter the cut OPEN.</strong> Then do
-every other joint on the board. E14 is last.</li>
+every other joint on the board. E14 is last on the board, and the board
+is finished <strong>before any powered test</strong> (the rocker lamp
+and the buck's loaded gate return through E14).</li>
 <li>Tin the strip either side of the cut and tin the wire end
 separately.</li>
 <li>Lay the wire along the strip so it covers <strong>both</strong>
@@ -1591,16 +1593,11 @@ end pins find their holes before you solder any of them.</li>
 <li><strong>Columns 2 and 11</strong> take the screws, at <strong>±11.43
 mm</strong>. Drill those two <strong>Ø2.2</strong> through the MIDDLE
 row — it removes the pad, which is what you want.</li>
-<li><strong>Columns 1, 3, 10 and 12</strong> carry nothing. Columns 1,
-2, 11 and 12 are only <strong>two holes long</strong>, because the
-corner chamfer takes their outer hole.</li>
-<li>⚠️ <strong>Break the two outer corners off</strong>, or the board
-will not go into the wand at all. A straight knife cut on each end, from
-the outer long edge at ±13.00 mm back <strong>1.0 mm</strong> across
-2.24 mm — barely more than a corner break. The wand's bore is Ø64 and
-the board is flat — without the chamfers its corners stand 3 mm into the
-wall. The cut never reaches the pin row at all, so all twelve columns
-are three holes long.</li>
+<li><strong>Columns 1, 3, 10 and 12</strong> carry nothing. All twelve
+columns are three holes long.</li>
+<li><strong>No corner chamfer:</strong> the board's far corner sits at r
+32.51 against the wand's r 40 bore and the extension's r 43 (≥ 7.49
+clear, CAD 16edfec4).</li>
 </ul>
 <blockquote>
 <h3
@@ -1736,7 +1733,8 @@ the same column</strong>, never into the pin's own hole.</li>
 <li>⚠️ <strong>Do not try to solder an <code>XHP-6</code> to a
 board.</strong> It is a crimp shell with no posts. On the
 <strong>extension</strong> half you crimp six <code>SXH</code> contacts
-onto six ~40 mm tails, seat them in the shell until each clicks, pass
+onto the six <strong>E18</strong> tails (40 mm; 22 AWG on pins 1 / 2 /
+6, 24 AWG on 3 / 4 / 5), seat them in the shell until each clicks, pass
 the free ends <strong>down</strong> through the board's OUTER row and
 solder underneath. The shell then bottoms on the board inside the spigot
 pocket and is bonded to that pocket's two end walls.</li>
@@ -1854,9 +1852,10 @@ mm</strong> of pilot against the wand's 5.0, because the spigot is 2.5
 mm tall and the pocket runs clean through it. <strong>Drive them
 gently.</strong> This is the shallowest fastening in the wand.</li>
 <li>⬜ <strong>Pull-test the first assembled pair.</strong> Withdrawal
-force goes through the wand-side glue and these screws, and <strong>4.0
-mm of engagement is the operator's number, not a datasheet's</strong> —
-the XH's internal contact-engagement depth is not in hand.</li>
+force goes through the extension-side bond (the shell in its spigot
+pocket) and these screws, and <strong>4.0 mm of engagement is the
+operator's number, not a datasheet's</strong> — the XH's internal
+contact-engagement depth is not in hand.</li>
 </ul>
 <p><strong>Continuity-check both halves end to end before either goes
 into a cradle</strong>, and check <strong>column to column</strong> as
@@ -1878,7 +1877,8 @@ href="#410-stripboard-track-cut--the-technique-that-replaced-47">§4.10</a>),
 splitting <code>P−power</code> (holes 1–2) from <code>P−logic</code>
 (holes 4–8).</p>
 <p><strong>Order:</strong> cut and meter → every landing and component →
-<strong>E14 last</strong> (<a
+<strong>E14 last on the board</strong>, all before any powered test of
+the extension (<a
 href="#411-surface-solder-across-a-cut--the-star-point">§4.11</a>). Hole
 9 stays empty — the Ø5 post reaches within 0.04 mm of it. R1, R2 and C1
 bridge the dead strips 2 and 5, so no bare lead crosses a live bus; the

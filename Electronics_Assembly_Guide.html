@@ -188,18 +188,20 @@ that decision is final.</p>
 <h3 id="12-consumables">1.2 Consumables</h3>
 <blockquote>
 <p>🎯 <strong>Fleet wire palette — LOCKED 2026-09-30 (inventory
-standardization): the whole LumiAI design uses exactly THREE hookup
-gauges — 18 AWG (power: every bay 13.8 V segment), 22 AWG (mid: tether
-V+/GND, fan branches, taps, signal extensions), 26 AWG (signal: I²C,
-3V3, tach pull-ups).</strong> A deliberate 4-AWG gap between steps.
-Everything else in the drawers (30/28/24/20/16/14/12) is bench stock,
-not design. ⚠️ One ferrule rule at the <strong>G469</strong>: 22 AWG
-goes in the <strong>AIRIC violet ferrule</strong> — proven to 0.516 mm²
-of copper in those cages (four 26 AWG bench-crimped and as-built
-2026-09-23, collars clearing the pitch on consecutive terminals; a
-single 22 AWG is 0.326 mm²). <strong>The XHF kit's E0508 stays banned at
-the G469</strong> (bench-tested 2026-09-01, does not fit the
-clamps).</p>
+standardization): the carrier and the wand use THREE hookup gauges — 18
+AWG (power: every bay 13.8 V segment), 22 AWG (mid: tether V+/GND, fan
+branches, taps), 26 AWG (signal: I²C, 3V3, tach pull-ups).</strong> A
+deliberate 4-AWG gap between steps. Two exceptions by design: the
+<strong>flashlight extension's signal wires are 24 AWG</strong>
+(Flashlight §4.1.1), and the <strong>servo-rail runs are 16 AWG</strong>
+(ZK-SJ20, §16f.3). Everything else in the drawers (30/28/20/14/12) is
+bench stock, not design. ⚠️ One ferrule rule at the
+<strong>G469</strong>: 22 AWG goes in the <strong>AIRIC violet
+ferrule</strong> — proven to 0.516 mm² of copper in those cages (four 26
+AWG bench-crimped and as-built 2026-09-23, collars clearing the pitch on
+consecutive terminals; a single 22 AWG is 0.326 mm²). <strong>The XHF
+kit's E0508 stays banned at the G469</strong> (bench-tested 2026-09-01,
+does not fit the clamps).</p>
 </blockquote>
 <table>
 <thead>
@@ -307,13 +309,13 @@ ft.</strong> The orange 3.3 V conductor (8.5 ft per build).</td>
 </tr>
 <tr>
 <td><strong>DIY Wire &amp; Cable 22 AWG silicone hookup wire — stranded,
-multi-color 5 × 10 m. Used for: tether V+ × 2 and GND × 2 (§10.1 —
-<strong>peak ~2.6 A</strong> through 2 contacts, so each conductor
-carries ~1.3 A; 22 AWG is good for 7 A @ 30 °C rise, so this is ~5×
-over-specified (<a
+multi-color 5 × 10 m. Used for: the tether's TETHER-P pair (13.8 V +
+<code>GND-power</code>, one conductor each) and TETHER-S's
+<code>GND-logic</code> (<strong>peak ~2.6 A</strong> on one contact; 22
+AWG is good for 7 A @ 30 °C rise (<a
 href="Lumi_Wand_Integration.html#53-power-draw-summary">Integration
-§5.3</a>, measured 2026-09-01)). Color suggestion: red = V+ both wires,
-black = GND both wires.</strong></td>
+§5.3</a>, measured 2026-09-01)), the fan branches and the
+taps.</strong></td>
 <td>22 AWG, 5 × 10 m</td>
 <td><strong>Stock 2026-09-30: all colors at 85 %+.</strong></td>
 </tr>
@@ -592,11 +594,10 @@ width ~9.6 mm × ~1.6 mm thick. <strong>In active use — this is the
 FLEET-STANDARD signal cable roll</strong> covering every multi-conductor
 signal / logic / low-current run in the build: INA226 pigtail (4
 conductors), TMP102-bay pigtail (4), PIR trunk (6 — full width), ZE15-CO
-tail (4), wand tether signal leg (5). <em>(<strong>Not</strong> the
-per-PIR leads — those are built from scratch in 26 AWG Fermerry
-silicone, row above; see §13.)</em> Peel off unused conductors at each
-end + snip flush to match the pin count needed (2 / 3 / 4 / 5 or the
-full 6). See <a
+tail (4). <em>(<strong>Not</strong> the per-PIR leads — those are built
+from scratch in 26 AWG Fermerry silicone, row above; see §13.)</em> Peel
+off unused conductors at each end + snip flush to match the pin count
+needed (2 / 3 / 4 / 5 or the full 6). See <a
 href="EXTERNAL_SENSOR_INTEGRATION_PLAN.html#master-connection-map-single-source-of-truth--every-pi-side-gpio--ic--uart"><code>EXTERNAL_SENSOR_INTEGRATION_PLAN.md</code>
 §2 fleet cable stock</a> for the canonical single-SKU-covers-everything
 rationale.</td>
@@ -611,10 +612,10 @@ PCB-mount headers, plus 380 pcs of female crimp pins. Complements the
 PEBA crimper kit (row above) with a much broader housing selection — the
 PEBA kit is crimp-heavy but housing-light. <strong>Bench stock — this is
 the primary housing source for every JST-XH cable in the build</strong>
-(<strong>wand tether: two 3-pin sidewall windows <code>PWR OUT</code> +
-<code>SIG OUT</code>; +Y joint 6-pin; rail-to-rail 3-pin × 2; PCA cable
-5-pin at the module + 2× 2-pin at the rail; TMP102-wand 4-pin; wand-fan
-2-pin; wand fan-PWM 2-pin</strong>, and any future JST-XH cables).
+(<strong>the wand's 6-pin end-plate inlet (<code>B6B-XH-A</code> on the
+cradle board) and the tether's <code>XHP-6</code>, and the +Y joint's
+6-pin pair</strong>; every other wand landing is a 0.1″ Dupont or
+soldered: Integration §10.5.9, and any future JST-XH cables).
 Straight-vs-curved (right-angle) matters for tight-clearance PCB-mount
 landings on the wand rails — pick the geometry that keeps the cable exit
 clear of neighbouring components. <a
@@ -917,8 +918,12 @@ distribution screws 5.0 mm pitch, <strong>all positions 26–12 AWG / 2.5
 mm², 16 A, 7 mm strip</strong>; M3 steel screws (Cr3+ Zn), brass header
 + cage, UL/CE/CQC blocks, FR-4; <strong>70 × 22 mm, ~26 mm
 tall</strong>. Input blocks at <strong>both</strong> ends → daisy-chain
-A/B module-to-module for expansion (vendor connection diagram
-filed).</td>
+A/B module-to-module for expansion (vendor connection diagram filed).
+<strong>Ultra's board (operator 2026-11-29): one level, ONE terminal row
+on each long edge, same height, entries facing outward; front row (−Y)
+labelled A1 B1 A2 B2 A3 B3, back row (+Y) A4–B6 entering from the back
+edge toward the F1 fuse holder. The vendor photo is a different
+variant.</strong></td>
 <td><strong>The only distribution block</strong> (operator 2026-11-24):
 Ultra, Nova, Halo HV, and Halo when its bay is rebuilt; 2 ordered
 2026-10-22 (§17.10a)</td>
@@ -1003,9 +1008,10 @@ good housing under a loupe before crimping a batch.</li>
 = side-mount male, <strong>XHP-</strong><em>n</em> = female housing with
 crimps. The wand uses both <code>B</code>/<code>S</code> (PCB-mount male
 sockets on the rails and on the joint boards) and <code>XHP</code>
-(female on cables). Live sizes: <strong>B3B / XHP-3</strong> on every
-tether and inter-rail leg, <strong>B6B-XH-A / XHP-6</strong> at the +Y
-joint, B2B/B4B on the fan and TMP102 taps.</li>
+(female on cables). Live sizes: <strong>B6B-XH-A / XHP-6</strong> only:
+the wand's end-plate inlet (tether or extension) and the +Y joint. The
+rails, PCA, TMP102 and fan land on 0.1″ Dupont or are soldered
+(Integration §10.5.9).</li>
 </ul>
 <p><strong>Tip:</strong> crimp all the cables for one assembly step at
 once (a batch of 12 driver-power cables, say) rather than mixing
@@ -1024,7 +1030,7 @@ current spec.</p>
 <thead>
 <tr>
 <th>LED star</th>
-<th>Z position</th>
+<th>Position (Ø30 BCD on the heatsink)</th>
 <th>Type</th>
 <th>White CCT</th>
 <th>Rationale</th>
@@ -1032,25 +1038,25 @@ current spec.</p>
 </thead>
 <tbody>
 <tr>
-<td>Star 1 (bottom)</td>
-<td>Z = 26 mm</td>
+<td>LED1</td>
+<td>90°</td>
 <td><strong>RGBW</strong></td>
 <td>Cool ~6500 K</td>
 <td>Cool-biased outer pair</td>
 </tr>
 <tr>
-<td>Star 2 (middle)</td>
-<td>Z = 66 mm</td>
+<td>LED2</td>
+<td>210°</td>
 <td><strong>RGBWW</strong></td>
 <td>Warm ~3000 K</td>
 <td>Single warm channel for software CCT range</td>
 </tr>
 <tr>
-<td>Star 3 (top)</td>
-<td>Z = 106 mm</td>
+<td>LED3</td>
+<td>330°</td>
 <td><strong>RGBW</strong></td>
 <td>Cool ~6500 K</td>
-<td>Cool-biased outer pair, symmetric with Star 1</td>
+<td>Cool-biased, the pair with LED1</td>
 </tr>
 </tbody>
 </table>
@@ -1091,9 +1097,12 @@ pads + heatsink bond).</p>
 <h3 id="121-wire-prep-24-wires-total-per-wand-12-channels--2">12.1 Wire
 prep (24 wires total per wand: 12 channels × 2)</h3>
 <ul>
-<li>26 AWG silicone-insulated, ~50–90 mm per pair (length depends on
-which driver Z position and which LED star angular position — see wand
-doc §10.5.5.2).</li>
+<li>26 AWG silicone-insulated, cut 70–130 mm per pair, per seat: <a
+href="Lumi_Wand_Integration.html#1059-wand-harness-build-list--every-route-by-id-2026-10-24">Integration
+§10.5.9</a> DL column. ⏳ <strong>Open:</strong> the stars wired
+2026-09-07 were cut to the old 50–90 mm, and nine seats need 100–130:
+the as-built lead lengths are to be measured before the wand build
+(operator).</li>
 <li>Strip ~3 mm at each end.</li>
 <li><strong>Tin both ends</strong> — both ends are soldered
 (§12.2).</li>
@@ -1236,9 +1245,9 @@ roughly 7 A of headroom.</li>
 <p><strong>There is no 14 AWG in the extension.</strong> The measured
 peak is <strong>2.6 A</strong>. Harness runs are <strong>18 AWG</strong>
 from the in-house multi-AWG kit — 5.4 mV of drop over 100 mm, and it
-fits a perfboard bus, which 14 AWG does not. The two cell-cap leads stay
-<strong>16 AWG</strong> (INVENTO, in hand) for thermal mass at the
-hardest joint in the pack, not for ampacity.</p>
+fits a perfboard bus, which 14 AWG does not. The two cell-cap leads
+(E16, PK+ / PK−) are <strong>18 AWG</strong> (Flashlight §4.1.1 cut
+table, Soldering §16.5).</p>
 <h3 id="14a3-the-p-ground-bus-board">14a.3 The P− ground-bus board</h3>
 <p>Both multi-drop nodes in the extension land on <strong>one 16 × 25 mm
 board at 40°</strong>, on 4× M2 self-tap into printed Ø5 posts — the
@@ -1279,8 +1288,22 @@ lay and nothing on the back.</td>
 P−power and P−logic. <strong>E14 (the BMS <code>P−</code> feed) is
 surface-soldered ACROSS the cut</strong> and is the only point the two
 buses meet. <strong>Meter P−power ↔︎ P−logic OPEN before E14 goes
-on</strong>, and solder E14 last. The four M2 holes sever only the dead
-strips 2 and 5.</td>
+on</strong>, and solder E14 last on the board, before any powered test.
+The four M2 holes sever only the dead strips 2 and 5.</td>
+</tr>
+<tr>
+<td>Hole map</td>
+<td>Holes 1 and 9 of every strip take no through-hole landing
+(post-adjacent). <strong>Strip 1 (tap A):</strong> E13 tap wire h4 ·
+jumper h5 · C1 h6 · R2 h7. <strong>Strip 3, P−power (h1–2):</strong> E8
+pin 2 in h2 · E3 surface-soldered over h1–2. <strong>Cut at h3</strong>,
+E14 surface-soldered across it. <strong>Strip 3, P−logic
+(h4–8):</strong> E5 h4 · E7 h5 · C1 h6 · R2 h7 · E8 pin 6 h8.
+<strong>Strip 4 (V+):</strong> E2 surface-soldered over h2–3 · E4 h4 ·
+E8 pin 1 h6 · R1 h8. <strong>Strip 6 (tap B):</strong> jumper h5 · R1
+h8. R1 stands across strips 4 → 6 (over dead strip 5); C1 and R2 stand
+across strips 1 → 3 (over dead strip 2); the insulated jumper runs strip
+1 h5 → strip 6 h5.</td>
 </tr>
 <tr>
 <td>Board prep</td>
@@ -1302,9 +1325,14 @@ insulated jumper tying the two tap halves — keep it insulated.</td>
 </tr>
 <tr>
 <td>Order</td>
-<td>Build and continuity-check the board <strong>on the bench</strong>,
-then mount it, then land the harness. Meter every strip end to end first
-— a stripboard blank can arrive with a hairline break.</td>
+<td><strong>On the bench:</strong> cut and meter the cut open, fit R1 /
+R2 / C1 and the jumper at their holes, meter every strip end to end (a
+blank can arrive with a hairline break). Then mount it and land the
+harness ends; <strong>E14 is the last joint on the board and goes on
+before the rocker-lamp check and the buck's 5.00 V loaded gate</strong>
+(E3 / E5 return through it). Steps: <a
+href="Lumi_Wand_Flashlight_Variant.html#411-extension-harness--rocker-buck-and-pd-trigger-wiring">Flashlight
+§4.1.1 build card</a> steps 1 and 4.</td>
 </tr>
 </tbody>
 </table>
@@ -1338,17 +1366,15 @@ have strip board mounted jst."</em> Full procedure: <a
 href="Electronics_Soldering_Guide.html#95-the-two-y-joint-boards--6-pin-one-on-each-side-of-the-seam">Soldering
 Guide §9.5</a>.</p>
 <p><img src="images/hardware/joint_seating.png"
-alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale — the assembled frame, in which the extension&#39;s top face is wand Z = 0. Left: the wand side, cradle opening DOWN at Z = 3.5, the 8 mm female XHP-6 glued in and filling the 8 mm slot, and the 3 × 12 stripboard capping it at Z = 11.5 with two M2 screws through it. Right: the extension side, cradle recessed into the rim, the same board landing in the ear seat 0.5 mm proud, and all 7.0 mm of the male B6B-XH-A standing on its top face. The red band between them is the 4.0 mm of engagement." /></p>
+alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell, BONDED into its spigot pocket, stands on its board (underside at Z −2.5) with its tip at Z 5.5; the board&#39;s two M2 go up into the spigot. The red band between them is the 4.0 mm of engagement." /></p>
 <p><strong>The SCREWS are the depth gauge.</strong> There is no seating
 flange: the board is 30.48 mm long, sits on <strong>top</strong> of a
 28.4 mm cradle on both halves, and two M2 screws set its depth.</p>
 <p><img src="images/hardware/joint_stripboard.png"
 alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Both outer corners are broken back about 1 by 2 mm to clear the wand&#39;s 64 mm bore; since the joint body moved inboard on 2026-10-03 the cut no longer reaches the outer row, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, how the corners are cut, and the two different populations the one pattern carries." /></p>
-<p>⚠️ <strong>Break the two outer corners off both boards before
-fitting.</strong> A straight knife cut on each end — about <strong>1 × 2
-mm</strong> off each <strong>outer</strong> corner. The wand's bore is
-Ø64 and the board is flat; without the chamfers the corners stand 3 mm
-into the wall and the board will not go in.</p>
+<p><strong>No corner chamfer:</strong> the board's far corner sits at r
+32.51 against the wand's r 40 bore (7.49 clear) and the extension's r 43
+(10.49 clear) (CAD, 16edfec4).</p>
 <p><strong>Bench order, both sides — this order is forced, not
 preferred:</strong></p>
 <table>
@@ -1363,10 +1389,8 @@ preferred:</strong></p>
 <tr>
 <td>1</td>
 <td>Cut the board to 3 × 12 (scroll saw, just outside a hole row, file
-back — §1.1 tool row; no push-scoring) and <strong>chamfer its two outer
-corners</strong></td>
-<td>It will not enter the wand's bore otherwise, and you cannot file it
-in situ</td>
+back — §1.1 tool row; no push-scoring). No chamfer</td>
+<td>It clears both bores by ≥ 7.49 (above)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -1399,8 +1423,11 @@ the same column</strong></td>
 </tr>
 <tr>
 <td>5</td>
-<td>Tie each bundle through a spare hole (column 1, 3, 10 or 12),
-<strong>by leg</strong> — power is pins 1, 2, 6; signal is 3, 4, 5</td>
+<td>Tie each pigtail through a spare hole (column 1, 3, 10 or 12) next
+to its own columns: <strong>wand half</strong> = the S30 logic pigtail
+(pins 3, 4, 5, 6) and the P30 / P150 / P270 power pigtails (pins 1, 2),
+tied as two groups; <strong>extension half</strong> = E8 (pins 1, 2, 6)
+and E9 (pins 3, 4, 5), tied as two groups</td>
 <td>This is the strain relief and it is the only one. Six solder joints
 and two M2 screws are all that resists a pull</td>
 </tr>
@@ -1414,19 +1441,20 @@ columns 4 and 5 shorts <code>13.8 V</code> to
 </tr>
 <tr>
 <td>7</td>
-<td>Screw the board on — <strong>wand: DOWN into the ears from the board
-face</strong>, 5.0 mm pilots. <strong>Extension: UP into the spigot from
-underneath</strong>, only 2.0 mm — gently</td>
-<td>The wand's board caps its cradle; the extension's sits under a proud
-spigot</td>
+<td><strong>Extension only, BEFORE its screws:</strong> epoxy the
+<code>XHP-6</code> shell <strong>into its spigot pocket</strong>
+(§15.4), a bead on the two end walls</td>
+<td>The board's screws are the depth stop that seats the shell in the
+wet bond</td>
 </tr>
 <tr>
 <td>8</td>
-<td><strong>Extension only:</strong> epoxy the <code>XHP-6</code> shell
-<strong>into its spigot pocket</strong> (§15.4) — a bead on the two end
-walls — cure fully, <strong>then</strong> mate</td>
+<td>Screw the board on — <strong>wand: DOWN into the ears from the board
+face</strong>, 5.0 mm pilots. <strong>Extension: UP into the spigot from
+underneath</strong>, only 2.0 mm of thread — gently. Extension: cure
+fully, <strong>then</strong> mate</td>
 <td>A push-mate against a green bond lifts the shell straight back
-out.</td>
+out</td>
 </tr>
 </tbody>
 </table>
@@ -1446,10 +1474,10 @@ first happens at week-4 integration, inside a closed shell.
 Continuity-check both halves end-to-end before either one goes into a
 cradle.</p>
 <p>⬜ <strong>Pull-test the first assembled pair.</strong> Engagement is
-<strong>4.0 mm of a 7.0 mm body</strong> — the operator's number, not a
-datasheet's; the XH's internal contact-engagement depth is not in hand.
-Withdrawal is resisted by the extension-side bond (§15.4) and the M2
-screws on both halves.</p>
+<strong>4.0 mm of the 8.0 mm crimp shell</strong> — the operator's
+number, not a datasheet's; the XH's internal contact-engagement depth is
+not in hand. Withdrawal is resisted by the extension-side bond (§15.4)
+and the M2 screws on both halves.</p>
 <hr />
 <h2 id="15-bonding-reference">15. Bonding Reference</h2>
 <p>Used in: TMP102 → heatsink (§7.3), LED MCPCB → heatsink (§12.4),
@@ -3529,11 +3557,11 @@ crimped</td>
 <td><strong>1 × 22 GND-logic</strong> + 3 × 26</td>
 <td><strong>1.13 m</strong> (22) · <strong>1.11 m</strong> (26) · wand
 end LONG · cut long (both G469 pin-1 cases); trim at fit</td>
-<td>GND-logic → G469 <strong>9</strong>; SIG → G469 <strong>3 / 5 /
-1</strong>; each in an <strong>AIRIC violet</strong> with its chain
-conductor</td>
-<td>Same XHP-6: GND-logic <strong>6</strong>, SIG <strong>3 / 4 /
-5</strong></td>
+<td>GND-logic → G469 <strong>9</strong>; SDA → <strong>3</strong>, SCL →
+<strong>5</strong>, 3V3 → <strong>1</strong>; each in an <strong>AIRIC
+violet</strong> with its chain conductor</td>
+<td>Same XHP-6, by net: SDA <strong>3</strong>, SCL <strong>4</strong>,
+3V3 <strong>5</strong>, GND-logic <strong>6</strong></td>
 <td><strong>GND-logic never at the block.</strong> Separate from
 TETHER-P until the shell</td>
 </tr>
@@ -3786,8 +3814,8 @@ E0508.</li>
 <ul>
 <li><strong>G469 pins 3 (SDA), 5 (SCL), 1 (3.3 V), 9 (GND): two wires
 per pin</strong>, #25's conductor and TETHER-S's (#15) together in one
-AIRIC violet each (TETHER-S: 22 AWG GND-logic → 9, its 26 AWG SIG wires
-→ 3 / 5 / 1). #25's other end: its housing onto INA-MAIN's header. Tie
+AIRIC violet each (TETHER-S: 22 AWG GND-logic → 9; 26 AWG SDA → 3, SCL →
+5, 3V3 → 1). #25's other end: its housing onto INA-MAIN's header. Tie
 #25 at <strong>F10</strong>.</li>
 <li>#26: housing onto INA-MAIN's header, the other housing onto
 INA-BATT's.</li>
@@ -3828,9 +3856,9 @@ violet).</li>
 the riser. <strong>TETHER-S</strong> (#15) runs free beside it (its G469
 end is in step 7). <strong>A new tether</strong> (the old one stays in
 the old bay): wand-end XHP-6 crimped to the length measured on the
-running Halo (TETHER-P → pins 1 / 2; TETHER-S GND-logic → 6, SIG → 3 / 4
-/ 5); the outside run is coiled and bagged until it's routed along the
-arm at the swap (Part 3 step 10).</li>
+running Halo (TETHER-P → pins 1 / 2; TETHER-S SDA → 3, SCL → 4, 3V3 → 5,
+GND-logic → 6); the outside run is coiled and bagged until it's routed
+along the arm at the swap (Part 3 step 10).</li>
 </ul></li>
 <li><strong>BATT on the carrier:</strong>
 <ul>
@@ -4003,7 +4031,10 @@ check, step 9);</li>
 <li>BUCK-OUT up the opening to Halo's STM32-leg Deans (left
 unmated);</li>
 <li><strong>the new tether</strong> up the opening and along the arm's
-route, tied where the old one was, XHP-6 into the wand;</li>
+route, tied where the old one was; <strong>before the XHP-6 ever mates
+the wand, meter it by net</strong>: pin 1 ↔︎ HL-PBB A2 and pin 2 ↔︎ B2
+beep; pin 3 ↔︎ G469 3, pin 4 ↔︎ G469 5, pin 5 ↔︎ G469 1, pin 6 ↔︎ G469 9
+beep; pin 1 ↔︎ pin 2 not short. Then the XHP-6 into the wand;</li>
 <li>the new FFC's top end into the elec-bay breakout in place of the old
 one (blue stripe up);</li>
 <li>the Mus-14 → HAT cable. Then lower the upper deck back onto the

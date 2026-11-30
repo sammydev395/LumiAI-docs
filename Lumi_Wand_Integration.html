@@ -7,16 +7,18 @@ Robotic Arm — Lumi Arc <strong>Document:</strong> Lumi Wand hardware
 design + ROS2 integration (single source of truth)
 <strong>Status:</strong> Active design, <strong>v9.11</strong>: three
 power rails at 30/150/270°, one 6-pin JST-XH inlet in the END PLATE, end
-cap = END PLATE + END RING, head = head ring + lens plate, Ø70 OD,
-threads TOP M70×3 / BOTTOM M72×3, heatsink Ø54, no sidewall connectors.
+cap = END PLATE + END RING, head = head ring + lens plate, <strong>Ø86
+OD / Ø80 ID</strong>, threads <strong>M88×3 at both ends</strong> (7 mm
+of thread in each ring), heatsink Ø54, no sidewall connectors.
 <strong>Date:</strong> 2026-05-02 (current revision v9.11,
 2026-10-01)</p>
 <blockquote>
 <p><strong>Current build: v9.11 threaded modular wand.</strong>
-<strong>Ø70 OD / Ø64 ID</strong> cylinder, <strong>Ø76 head-cap / Ø78
-end-cap</strong>, heatsink, lens-cup ring towers, L-tabs, PCA wedges, 12
-LED drivers, PCA9685. Caps thread on at both ends (<strong>TOP M70×3
-head, BOTTOM M72×3 end-cap/extension</strong>, no retention screws).
+<strong>Ø86 OD / Ø80 ID</strong> cylinder (<code>CYL_OD</code> 86,
+operator 2026-11-05), <strong>Ø94 head ring / Ø94 end ring</strong>,
+heatsink, lens-cup ring towers, L-tabs, PCA wedges, 12 LED drivers,
+PCA9685. Caps thread on at both ends (<strong>M88×3 at both
+ends</strong>, 7 mm of thread in each ring, no retention screws).
 <strong>Fan:</strong> Noctua NF-A4x10 PWM 40 × 40 × 10 at Z=1.6..11.6,
 held by <strong>4 side forks at the ±X clamshell seam</strong>, no fan
 screws. <strong>Thermal:</strong> TMP102 glued to the heatsink
@@ -303,7 +305,7 @@ all 6+1 servos via the existing servo bus driver — no separate PWM
 channel allocation, no PCA9685 channel burned for the gripper,
 consistent feedback semantics across all joints.</p>
 <h2 id="4-form-factor">4. Form Factor</h2>
-<pre class="text"><code>        ╔═══ Head ring + lens plate (Ø76, M70×3) ═══╗
+<pre class="text"><code>        ╔═══ Head ring + lens plate (Ø94, M88×3) ═══╗
         ║ 3 ring towers Ø24/Ø21.3/12, Ø19 lip       ║  ← Cree XPE Ø21.0 funnel cups
         ║ on a Ø30 BCD                              ║     drop in, the lip retains them
         ╠═══════════════════════════════════════════╣
@@ -312,27 +314,28 @@ consistent feedback semantics across all joints.</p>
         ║   on 3 L-tab shelves at 30°/150°/270°     ║
         ║   TMP102 bonded to its underside          ║
         ╠═══════════════════════════════════════════╣
-        ║  ┌─ Cylinder Ø70 OD / Ø64 ID ─┐           ║  ← PLA-HT, two halves split at XZ,
+        ║  ┌─ Cylinder Ø86 OD / Ø80 ID ─┐           ║  ← PLA-HT, two halves split at XZ,
         ║  │ Upper row: 6 drivers       │           ║     +Y gripper-jaw EAR
         ║  │ PCA9685 (vertical, on      │           ║  ← drivers on VHB pads,
         ║  │   4 fork wedges)           │           ║     no screws on any board
-        ║  │ 3 rails at 30/150/270°     │           ║  ← 6× M2 self-tap (the only
-        ║  │ Lower row: 6 drivers       │           ║     screws in the wand)
+        ║  │ 3 rails at 30/150/270°     │           ║  ← 6× M2 on the rails + 2× M2 on
+        ║  │ Lower row: 6 drivers       │           ║     the cradle board (the only screws)
         ║  │ Noctua NF-A4x10 fan,       │           ║  ← 4 forks at the ±X seam
         ║  │   Z = 1.6..11.6            │           ║
         ║  └────────────────────────────┘           ║
         ╠═══════════════════════════════════════════╣
-        ║  End plate Ø70 (keyed) + end ring Ø78     ║  ← M72×3; 6 intake slots;
-        ║  (M72×3)                                  ║     ONE 6-pin JST-XH at +Y r ≈ 30
+        ║  End plate Ø79 (keyed) + end ring Ø94     ║  ← M88×3; 6 intake slots;
+        ║  (M88×3)                                  ║     ONE 6-pin JST-XH at +Y r ≈ 30
         ╚═══════════════════════╤═══════════════════╝
                                 ▼
           Arm tether: 6 nets on one 6-pin (13.8 V · GND-power · SDA · SCL · 3V3 · GND-logic)</code></pre>
 <h3 id="44-v9-threaded-modular-revision-landed-in-cad-2026-05-28">4.4 v9
 Threaded Modular Revision (LANDED IN CAD 2026-05-28)</h3>
 <p>Total wand length: Z = [−18, 109] = <strong>127 mm</strong>. Design
-goals, all met: (1) no fasteners except the <strong>6 M2 self-taps
-holding the three rails</strong>; (2) cooling at the heat source; (3)
-tool-less tether disconnect; (4) the flashlight variant (<a
+goals, all met: (1) no fasteners except <strong>8 M2 self-taps: 2 on
+each of the three rails and 2 on the cradle board</strong>; (2) cooling
+at the heat source; (3) tool-less tether disconnect; (4) the flashlight
+variant (<a
 href="Lumi_Wand_Flashlight_Variant.html"><code>Lumi_Wand_Flashlight_Variant.md</code></a>)
 swaps the end cap for a battery base without touching the upper
 assembly; (5) a wand-local temperature sensor so the fan is PWM-ramped,
@@ -348,7 +351,8 @@ not run flat-out.</p>
 <tbody>
 <tr>
 <td>Cylinder OD / ID</td>
-<td><strong>Ø70 / Ø64 mm</strong> (3 mm PLA-HT wall)</td>
+<td><strong>Ø86 / Ø80 mm</strong> (3 mm PLA-HT wall; <code>CYL_OD</code>
+86, operator 2026-11-05)</td>
 </tr>
 <tr>
 <td>Total wand length</td>
@@ -356,9 +360,11 @@ not run flat-out.</p>
 </tr>
 <tr>
 <td>Threads</td>
-<td>TOP <strong>M70×3</strong> (head-cap) · BOTTOM
-<strong>M72×3</strong> (end-cap / extension ring), square profile, 3 mm
-pitch</td>
+<td><strong>M88×3 at both ends</strong> (head ring and end ring /
+extension), square profile, 3 mm pitch, <strong>7 mm of thread in each
+ring</strong> (<code>THREAD_MAJOR</code> /
+<code>THREAD_MAJOR_BOT</code>, <code>HEADRING_</code> /
+<code>ENDRING_THREAD_LEN</code>)</td>
 </tr>
 <tr>
 <td>Heatsink</td>
@@ -381,22 +387,24 @@ hand)</td>
 captures the cup</td>
 </tr>
 <tr>
-<td>Head cap</td>
-<td><strong>Ø76 OD</strong>, internal M70×3, sleeve + disc + ring
-towers</td>
+<td>Head</td>
+<td><strong>Head ring Ø94 OD</strong>, internal <strong>M88×3</strong>
+(7 mm of thread), over a keyed lens plate with the ring towers</td>
 </tr>
 <tr>
 <td>End cap</td>
-<td><strong>Two parts</strong> — an <strong>END PLATE</strong> Ø70 × 3.0
+<td><strong>Two parts</strong> — an <strong>END PLATE</strong> Ø79 × 3.0
 (captive, 3 anti-rotation keys at 30/150/270°, 6 radial intake slots at
 r=20–30, one 6-pin JST-XH opening at +Y r ≈ 30) under an <strong>END
-RING</strong> Ø78 OD with the internal <strong>M72×3</strong>.</td>
+RING</strong> Ø94 OD with the internal <strong>M88×3</strong> (7 mm of
+thread).</td>
 </tr>
 <tr>
 <td>Extension retaining ring</td>
-<td><strong>Ø85 × 14.5 mm</strong>, M72×3, <strong>7.5 mm
-thread</strong>, <strong>Ø77.6</strong> flange-lip hole, <strong>225°
-clocking notch</strong></td>
+<td><strong>Ø102.1 × 14.5 mm</strong>, <strong>M88×3</strong>,
+<strong>6.8 mm thread</strong> (clamp cone), <strong>Ø93.2</strong>
+flange-lip hole, <strong>225° clocking notch</strong>
+(<code>RING_*</code> in the macro)</td>
 </tr>
 <tr>
 <td>Fan</td>
@@ -426,10 +434,10 @@ href="#103-led-driver--led-star-wiring-map-channel-assignments">§10.3</a>.</p>
 <p><strong>Design decisions:</strong></p>
 <ul>
 <li><strong>Threads at both ends, and both caps are two parts:</strong>
-TOP M70×3 (head), BOTTOM M72×3 (end cap / flashlight extension). A
-turning ring clamps a captive plate at each end, because a one-piece
-threaded cap winds up whatever it holds. Tool-less, and the flashlight
-extension's retaining ring uses the same bottom thread
+<strong>M88×3</strong> at the head and at the end cap / flashlight
+extension. A turning ring clamps a captive plate at each end, because a
+one-piece threaded cap winds up whatever it holds. Tool-less, and the
+flashlight extension's retaining ring uses the same bottom thread
 (<code>Lumi_Wand_Flashlight_Variant.md</code> §3.5a).</li>
 <li><strong>Fan inside the cylinder:</strong> Noctua NF-A4x10 PWM 4-pin
 12 V (40 × 40 × 10) at Z = 1.6..11.6, held captive by <strong>4 forks at
@@ -457,14 +465,13 @@ in both SKUs; a bay-side sensor would be a proxy at best.</li>
 master on the I²C bus at boot; none present → the ESP32 becomes master
 and drives the PCA9685. No mode-detect pin.</li>
 </ul>
-<p><strong>Thread spec — single-start, TOP M70×3 / BOTTOM
-M72×3:</strong></p>
+<p><strong>Thread spec — single-start, M88×3 at both ends:</strong></p>
 <ul>
-<li>Pitch 3 mm, ~3.3 turns engagement (10 mm THREAD_LEN per cap)</li>
+<li>Pitch 3 mm; 10 mm of external thread on the cylinder, <strong>7 mm
+of internal thread in each ring</strong> (~2.3 turns)</li>
 <li>External thread on cylinder; internal thread on each cap.
-<strong>TOP (head-cap) = M70×3; BOTTOM (end-cap/extension) =
-M72×3</strong> (<code>THREAD_MAJOR</code> = 70 and
-<code>THREAD_MAJOR_BOT</code> = 72 in <a
+<strong>Both ends M88×3</strong> (<code>THREAD_MAJOR</code> =
+<code>THREAD_MAJOR_BOT</code> = <code>CYL_OD</code> + 2 = 88 in <a
 href="../cad/freecad/lumi_wand_cyl_v1.py"><code>lumi_wand_cyl_v1.py</code></a>)</li>
 <li><strong>Square-profile thread</strong> (1.4 mm radial depth, NOT the
 ISO 1.84 mm) — easier to print at 0.12 mm layer height with thread axis
@@ -3145,8 +3152,10 @@ V+/GND/PWM)</td>
 </tr>
 <tr>
 <td>I2C address</td>
-<td><strong>0x40</strong> (default, confirmed live on Ultra). 6 solder
-address-select jumpers → chainable up to <strong>62 boards / 992
+<td><strong>0x41</strong>: pad <strong>A0 bridged</strong> (2026-10-17),
+all other pads open; factory default is 0x40, which collides with the
+Waveshare HAT's INA219. Firmware <code>ADDR_PCA9685 0x41</code>. 6
+solder address-select jumpers → chainable up to <strong>62 boards / 992
 outputs</strong> on one bus. <strong>See address-range note
 below.</strong></td>
 </tr>
@@ -3217,14 +3226,11 @@ totem-pole.</td>
 <blockquote>
 <p><strong>I²C address-range note:</strong> the vendor listing for this
 clone states a <em>"7-bit address between 0x60–0x80, selectable with
-jumpers."</em> That wording is garbled — the NXP PCA9685
-software-addressable range is <strong>0x40–0x7F</strong> (base 0x40, all
-6 address jumpers open), and <strong>our unit answers at 0x40</strong>
-(confirmed via <code>i2cdetect -y 1</code>, §13). Trust the live
-<code>i2cdetect</code> result, not the listing text. 0x40 is reserved
-for the Lumi Wand across the fleet (it is the "DO NOT USE" row in
-<code>EXTERNAL_SENSOR_INTEGRATION_PLAN.md</code> §2 — INA226
-deliberately takes 0x44 to avoid it).</p>
+jumpers."</em> That wording is garbled. The NXP PCA9685
+software-addressable range is <strong>0x40–0x7F</strong> (base 0x40 with
+all 6 pads open). <strong>Our wand runs at 0x41: pad A0 bridged</strong>
+(§21), because 0x40 is the Waveshare HAT's INA219 on every robot bus.
+Trust the live <code>i2cdetect</code> result, not the listing text.</p>
 </blockquote>
 <h4
 id="630-vcc-vs-v-vs-oe--the-three-pins-this-boards-labelling-hides-written-2026-09-01">6.3.0
@@ -3317,7 +3323,8 @@ catch it.</p>
 dangerous case is already covered.</strong> At power-on every duty
 register is zero, so outputs sit LOW and the LEDs are off; and the
 genuinely hazardous state — PCA <em>unpowered</em> while the 13.8 V
-driver rail is live — is what the 4.7 kΩ pull-downs handle (<a
+driver rail is live — is what the 1 kΩ pull-downs (0805 on every KESHY,
+§10.5.9) handle (<a
 href="#62a-pwm-polarity--bench-resolution-2026-09-01">§6.2a</a>). So:
 leave <code>OE</code> grounded (or trust the on-board pull-down) and
 treat routing it to a spare GPIO as a nice-to-have second kill path, not
@@ -3339,10 +3346,10 @@ alt="SunFounder PCA9685 — back/silk view. Vendor spec silk: &quot;PCA9685 16-C
 <h4
 id="632-pad-modifications--committed-2026-05-23-none-on-the-pca9685">6.3.2
 Pad modifications — committed (2026-05-23): NONE on the PCA9685</h4>
-<p>This board needs <strong>no soldering or desoldering</strong> for its
-role in our system. Both decisions are deliberate; here's why for each
-pad group, <strong>keeping the INA226 (0x44) and TMP102 (0x48)
-coexistence in mind</strong>:</p>
+<p>This board needs <strong>one solder bridge (pad A0) and nothing
+else</strong> for its role in our system. Here's why for each pad group,
+<strong>keeping the HAT INA219 (0x40), INA226 (0x44 / 0x45 / 0x47) and
+TMP102 (0x48 / 0x49) in mind</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -3355,17 +3362,13 @@ coexistence in mind</strong>:</p>
 <tr>
 <td><strong>6 I²C address pads (A5–A0)</strong> silk
 "(Open=0/Closed=1)"</td>
-<td><strong>LEAVE ALL OPEN</strong> (factory default)</td>
-<td>All-open = base address <strong>0x40</strong> — the address the wand
-has always been on (live-verified via <code>i2cdetect</code>), the
-address the LumiAI software is hard-coded to
-(<code>pca9685_driver.py</code>), and explicitly
-<strong>reserved</strong> for the wand in
-<code>EXTERNAL_SENSOR_INTEGRATION_PLAN.md</code> §2. INA226 deliberately
-moved to 0x44 (A1=VS, A0=GND on its own pads — see EXTERNAL doc §2
-pad-mod recipe) and TMP102 stays at factory 0x48 specifically to avoid
-clashing with this 0x40. <strong>Touching the PCA9685 address pads =
-changing the wand's address = breaking the bus.</strong> Do not.</td>
+<td><strong>BRIDGE A0 ONLY; leave A5–A1 OPEN</strong> →
+<strong>0x41</strong></td>
+<td>Factory all-open = 0x40, which is the <strong>Waveshare HAT's
+INA219</strong> on every robot bus. Bridging A0 moves the wand to 0x41
+(2026-10-17), matching firmware <code>ADDR_PCA9685 0x41</code> and §21.
+<strong>Bridge A0 and reflash in the same bench session</strong> (old
+firmware looks for 0x40). Recipe: §21 step 1.</td>
 </tr>
 <tr>
 <td><strong>Onboard I²C SDA/SCL pull-ups</strong> (typically 10 kΩ on
@@ -3401,11 +3404,11 @@ us.</td>
 </tr>
 </tbody>
 </table>
-<p>Bench check after the no-op: power up,
+<p>Bench check after the A0 bridge: power up,
 <code>docker exec ArmPiUltra i2cdetect -y 1</code> must show
-<strong>0x40 (PCA9685) + 0x44 (INA226) + 0x48 (TMP102)</strong> all
-three on the same bus. Any missing → something disturbed the shared
-SDA/SCL path.</p>
+<strong>0x41 (PCA9685) + 0x44 (INA226-MAIN) + 0x48 (bay TMP102) + 0x49
+(wand TMP102)</strong>, plus 0x40 (HAT INA219) and 0x45 / 0x47 where
+fitted. A 0x40-only PCA (no 0x41) = the A0 bridge didn't take.</p>
 <h3 id="64-cooling-fan--40--40--10-mm-12-v-4-pin-pwm">6.4 Cooling Fan —
 40 × 40 × 10 mm 12 V 4-pin PWM</h3>
 <p>The wand v9.3 active topology mounts a <strong>40 × 40 × 10 mm 4-pin
@@ -4103,8 +4106,8 @@ Clamshell Handle (v9 ACTIVE, 3D printed in 2 halves)</h3>
 <tbody>
 <tr>
 <td>Shape</td>
-<td>Hollow cylinder, <strong>Ø70 OD / Ø64 ID / 106 mm tall</strong>,
-split along the XZ plane into +Y and −Y halves — v9.8, was Ø64/Ø58</td>
+<td>Hollow cylinder, <strong>Ø86 OD / Ø80 ID / 106 mm tall</strong>,
+split along the XZ plane into +Y and −Y halves</td>
 </tr>
 <tr>
 <td>Material</td>
@@ -4393,12 +4396,9 @@ fuses to the shell. It is therefore the same form the extension's twin
 already used: <code>CYL_ID/2 + JST_F_ROOT</code> =
 <strong>33.00</strong>, leaving <strong>2.00 mm</strong> of outer skin
 instead of 1.60.</p>
-<p>✅ <strong>The corner chamfer on the board nearly disappears with
-it.</strong> At the new outer edge (r = 28.72) the bore is clear out to
-<strong>t = ±14.11</strong>, so the cut is from (28.72, ±13.00) to
-(27.72, ±15.24) — <strong>1.0 mm radial × 2.24 mm tangential</strong>,
-barely more than a corner break, and it no longer reaches the pin row at
-all.</p>
+<p>✅ <strong>No corner chamfer is needed:</strong> at Ø86 the board's
+far corner sits at r 32.51 against the r 40 bore (7.49 clear; CAD
+16edfec4).</p>
 <p>⚠️ <strong>The board is flat and the bore is round</strong>, so every
 hole in it must satisfy <code>hypot(r, t) ≤ CYL_ID/2</code> =
 <strong>32</strong>. Check a flat board, not an arc-clipped ear.</p>
@@ -4509,7 +4509,7 @@ it loses engagement — the 0.5 it contributes is the board standing
 <strong>proud</strong> of the rim, not recessed into it. That costs
 nothing here because the rim is <strong>not</strong> the bearing face:
 at this meridian (90°, the fork-free gap) the wand's bore is empty from
-Z = 0 up to the wand cradle at Z = 3.5, the end plate belongs to the
+Z = 0 up to the wand cradle at Z = 0.5, the end plate belongs to the
 Ultra SKU which has no extension, and the connector standing on that
 board is 7 mm proud of it anyway. The proud 0.5 mm simply enters the
 bore.</p>
@@ -4521,7 +4521,7 @@ check saying so. Two companions: the female slot must be deep enough to
 swallow the engagement (8.0 vs 4.0), and the proud extension board must
 still clear the wand's own cradle (Z 0.5 vs 3.5).</p>
 <p>⬜ <strong>Still unverified on the bench:</strong> I do not have the
-XH's internal contact-engagement depth, so 4.0 mm of a 7.0 mm body is
+XH's internal contact-engagement depth, so 4.0 mm of the 8.0 mm shell is
 the operator's number, not a datasheet's. <strong>Pull-test the first
 assembled pair</strong> — withdrawal goes through the wand-side glue and
 the extension-side screws, and those screws are only 2.5 mm deep.</p>
@@ -4784,12 +4784,9 @@ href="../cad/freecad/lumi_wand_cyl_v1.py"><code>lumi_wand_cyl_v1.py</code></a>).
 <tr>
 <td>Depth / opening</td>
 <td><strong>8 mm deep</strong> (<code>JST_F_SLOT_DEEP</code>), opening
-DOWN at <strong><code>JST_F_Z_BOT</code> = 2.0</strong> — <strong>raised
-off the wand bottom in v9.11.2, trimmed 0.5 mm in v9.11.4 to buy
-engagement</strong>, so the cradle occupies Z 2.0..10.0 and the board
-sits at 11.5..13.1. The male enters from below, now guided at
-<strong>two</strong> points: the end-plate opening and the female
-housing</td>
+DOWN at <strong><code>JST_F_Z_BOT</code> = 0.5</strong>: slot Z 0.5–8.5,
+the stripboard Z 8.5–10.1, the lower driver row at Z 15.0 (CAD 16edfec4,
+<code>lumi_wand_cyl_v1.py</code>)</td>
 </tr>
 <tr>
 <td>Housing</td>
@@ -5055,11 +5052,10 @@ summary (v9)</h3>
 path:</strong></p>
 <ul>
 <li><strong>Cap retention:</strong> single-start threads on both ends of
-the cylinder (external) — <strong>TOP M70×3 (head-cap), BOTTOM M72×3
-(end-cap/extension)</strong> — mate with the matching internal threads
-on the head-cap and end-cap. Tool-less hand-tight; ~3.3 turns
-engagement; PLA-HT prints clean at 0.12 mm layer height with thread axis
-vertical. See <a
+the cylinder (external) — <strong>M88×3 at both ends</strong> — mate
+with the internal threads in the head ring and end ring (7 mm each).
+Tool-less hand-tight; ~2.3 turns engagement; PLA-HT prints clean at 0.12
+mm layer height with thread axis vertical. See <a
 href="#44-v9-threaded-modular-revision-landed-in-cad-2026-05-28">§4.4</a>.</li>
 <li><strong>Fan retention:</strong> Noctua NF-A4x10 PWM (40 × 40 × 10
 mm) is held captive by <strong>4 side forks at the ±X clamshell split
@@ -5105,7 +5101,7 @@ See <a href="#1056-mounting-posts">§10.5.6</a>.</li>
 <tbody>
 <tr>
 <td><strong>v9 (threaded)</strong></td>
-<td><strong>0</strong> (M70×3 top / M72×3 bottom threads)</td>
+<td><strong>0</strong> (M88×3 threads at both ends)</td>
 <td><strong>0</strong> (captive forks)</td>
 <td><strong>0</strong> (friction + L-tab radial constraint)</td>
 <td><strong>0</strong> ✅</td>
@@ -5230,12 +5226,12 @@ W).</p>
 End-to-end diagram (power bay → arm → gripper → wand)</h3>
 <blockquote>
 <p>The tether is <strong>two independent cables up the arm</strong> — a
-<strong>power leg</strong> (13.8 V / <code>GND-power</code> /
-<code>GND-logic</code>, 22 AWG) off the HL-PBB, and a <strong>signal
-leg</strong> (SDA / SCL / 3V3) off the G469 — because they come from
-different sources. But they <strong>terminate in ONE 6-pin
-JST-XH</strong> at the wand's <strong>END PLATE</strong>, pins 1/2/6 and
-3/4/5 respectively (<a
+<strong>power leg, TETHER-P</strong> (13.8 V / <code>GND-power</code>,
+22 AWG) off the HL-PBB, and a <strong>signal leg, TETHER-S</strong> (SDA
+/ SCL / 3V3 + <code>GND-logic</code>) off the G469 — because they come
+from different sources. But they <strong>terminate in ONE 6-pin
+JST-XH</strong> at the wand's <strong>END PLATE</strong>, pins 1/2 and
+3/4/5/6 respectively (<a
 href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>).</p>
 </blockquote>
 <blockquote>
@@ -5686,21 +5682,20 @@ at the wand's 6-pin shell.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>Power</strong> (→ 6-pin <strong>pins 1, 2 and
-6</strong>)</td>
-<td><strong>22 AWG</strong> × 3, one continuous run each — all crimp
-straight into the XH</td>
+<td><strong>Power</strong> (TETHER-P → 6-pin <strong>pins 1 and
+2</strong>)</td>
+<td><strong>22 AWG</strong> × 2, one continuous run each</td>
 <td><strong>pin 1</strong> = 13.8 V, <strong>pin 2</strong> =
-<code>GND-power</code>, <strong>pin 6</strong> =
-<code>GND-logic</code></td>
+<code>GND-power</code></td>
 </tr>
 <tr>
-<td><strong>Signal</strong> (→ 6-pin <strong>pins 3, 4 and
-5</strong>)</td>
-<td>24–26 AWG</td>
-<td><strong>pin 3</strong> = SDA, <strong>pin 4</strong> = SCL,
-<strong>pin 5</strong> = 3V3 <em>(returns via <code>GND-logic</code> in
-the power leg)</em></td>
+<td><strong>Signal</strong> (TETHER-S → 6-pin <strong>pins 3, 4, 5 and
+6</strong>)</td>
+<td>3 × 26 AWG + 1 × 22 AWG (GND-logic)</td>
+<td><strong>pin 3</strong> = SDA (G469 3), <strong>pin 4</strong> = SCL
+(G469 5), <strong>pin 5</strong> = 3V3 (G469 1), <strong>pin 6</strong>
+= <code>GND-logic</code> (G469 9), so the I²C return runs beside its
+signals</td>
 </tr>
 </tbody>
 </table>
@@ -5792,12 +5787,12 @@ pinout is fixed by the wand↔︎extension board-to-board joint this shares
 href="Lumi_Wand_Flashlight_Variant.html#384-p-ground-bus-board-40--locked-2026-09-19">Flashlight
 §3.8.4, E8</a>: V+ = pin 1, <code>GND-power</code> = pin 2,
 <strong><code>GND-logic</code> = pin 6</strong>).</p>
-<p>⚡ <strong>Note which leg each pin belongs to — they
-INTERLEAVE.</strong> The power leg takes pins <strong>1, 2 and
-6</strong>; the signal leg takes <strong>3, 4 and 5</strong>.
-<code>GND-logic</code> rides the power cable but lands on <strong>Pi
-ground</strong>, not the HL-PBB. Crimp by <strong>net label</strong>,
-never by leg order.</p>
+<p>⚡ <strong>Note which leg each pin belongs to.</strong> The power leg
+(TETHER-P) takes pins <strong>1 and 2</strong>; the signal leg
+(TETHER-S) takes <strong>3, 4, 5 and 6</strong>. <code>GND-logic</code>
+rides the signal cable and lands on <strong>Pi ground</strong> (G469 9),
+never the HL-PBB. Crimp by <strong>net label</strong>, never by leg
+order.</p>
 <blockquote>
 <h3 id="zap-why-there-are-two-grounds--gnd-power-and-gnd-logic">⚡ Why
 there are two grounds — <code>GND-power</code> and
@@ -6058,7 +6053,7 @@ cable</h5>
 <p>The TMP102 carries a <strong>4-pin male</strong> on its 0.1″ row,
 silk <code>GND / 3V3 / SDA / SCL</code> (front face; the <strong>back
 view is mirrored</strong>: <code>ALERT · SCL · SDA · 3V3 · GND</code>).
-<strong>One 4-pin female at each end</strong>, ~60 mm (<a
+<strong>One 4-pin female at each end</strong>, cut 130 (<a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
 <code>TMP</code>):</p>
 <table>
@@ -6214,7 +6209,7 @@ PCA header, so <strong>meter the board in your hand.</strong></p>
 <h5 id="10545-the-joint-seats-the-same-way-on-both-sides">10.5.4.5 The
 joint seats the same way on both sides</h5>
 <p><img src="images/hardware/joint_seating.png"
-alt="Section of the +Y joint connector on the tangential–axial plane, drawn at 13 px/mm from the live CAD values, with BOTH halves on one Z scale — the assembled frame, in which the extension&#39;s top face (EXT_H = 172) is wand Z = 0. Left: the wand side, cradle opening DOWN at Z = 3.5, the 8 mm female XHP-6 glued in and exactly filling the 8 mm slot, the 3 × 12 stripboard capping it at Z = 11.5 with two M2 screws through it, and 1.9 mm of air to the lower driver row. Right: the extension side, cradle recessed into the rim, the same board landing in the ear seat 0.5 mm proud, and all 7.0 mm of the male B6B-XH-A standing on its top face. The red band between them is the 4.0 mm of engagement. Below: what actually retains each piece, and the warnings that go with it." /></p>
+alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell, BONDED into its spigot pocket, stands on its board (underside at Z −2.5) with its tip at Z 5.5; the board&#39;s two M2 go up into the spigot. The red band between them is the 4.0 mm of engagement." /></p>
 <blockquote>
 <h3
 id="warning-the-vendors-malefemale-are-the-opposite-of-this-repos--read-by-part-2026-10-03">⚠️
@@ -6282,7 +6277,7 @@ until 2026-09-24, wrong twice over — both inputs were pre-6-pin, and
 <tbody>
 <tr>
 <td>Cradle opening</td>
-<td>DOWN at <strong><code>JST_F_Z_BOT</code> = 2.0</strong></td>
+<td>DOWN at <strong><code>JST_F_Z_BOT</code> = 0.5</strong></td>
 <td>UP, a <strong>PROUD SPIGOT</strong> standing in the wand's bore,
 <code>JST_M_Z_SLOT_BOT</code> = <strong>171.0</strong> to
 <code>JST_M_Z_TOP</code> = <strong>173.5</strong>, hung from a 1.0 mm
@@ -6396,8 +6391,8 @@ into a board <strong>screwed</strong> to the wand's ears. The
 extension's two M2 self-taps are only <strong>2.5 mm</strong> deep —
 they and the bond are the weakest links, and they see that load on every
 pack change. ⬜ <strong>Pull-test the first assembled pair</strong>,
-especially now that engagement is <strong>4.0 mm of a 7.0 mm
-body</strong> by the operator's choice rather than a datasheet's.</p>
+especially now that engagement is <strong>4.0 mm of the 8.0 mm
+shell</strong> by the operator's choice rather than a datasheet's.</p>
 <p>⚠️ <strong>A friction fit gives no audible click, and this mate is
 blind.</strong> Seating cannot be confirmed by feel — confirm it by
 continuity across all six nets after the ring is tight, before
@@ -6495,8 +6490,9 @@ cradle.</li>
 </ul>
 <p><strong>Assembly order — both sides, non-negotiable:</strong></p>
 <ol type="1">
-<li>Cut the board to <strong>3 × 12</strong> and <strong>chamfer its two
-outer corners</strong>, on the bench, outside any printed shell.</li>
+<li>Cut the board to <strong>3 × 12</strong>, on the bench, outside any
+printed shell. No corner chamfer (it clears the r 40 / r 43 bores by ≥
+7.49).</li>
 <li>Build the board: the <strong>pin header</strong> (wand — posts up
 through the OUTER row from underneath, soldered on the board's
 <strong>top</strong> face, body hanging below) or the six crimped
@@ -6505,19 +6501,24 @@ OUTER row, soldered <strong>underneath</strong>); the pigtails into the
 MIDDLE row (⚠️ solder to the <strong>pad and pin tail</strong> — see the
 box in <a
 href="#10544-the-y-cradle--what-lands-on-it">§10.5.4.4</a>).</li>
-<li>Tie each bundle off to a spare hole at the free end of the board,
-<strong>by leg</strong> — power is pins 1, 2, 6; signal is 3, 4, 5.
-<strong>This is the strain relief and it is the only one.</strong></li>
-<li>Continuity-check <strong>end to end AND column to column</strong>,
-then drop the finished assembly into its cradle and <strong>screw it
-down</strong> — both halves, DOWN into the ears from the board face.
-Gently on the extension: those pilots are only 2.5 mm deep.</li>
-<li><strong>Extension only:</strong> epoxy the shell to its board's top
-face. Cure. Only then mate the joint.</li>
+<li>Tie the pigtails off to spare holes (columns 1, 3, 10, 12), two
+groups per board: <strong>wand</strong> = S30 (pins 3, 4, 5, 6) and the
+P pigtails (pins 1, 2); <strong>extension</strong> = E8 (pins 1, 2, 6)
+and E9 (pins 3, 4, 5). <strong>This is the strain relief and it is the
+only one.</strong></li>
+<li>Continuity-check <strong>end to end AND column to
+column</strong>.</li>
+<li><strong>Extension only:</strong> epoxy the <code>XHP-6</code> shell
+into its spigot pocket (Assembly Guide §15.4), a bead on the two end
+walls, <strong>before</strong> the screws.</li>
+<li>Screw the board down: <strong>wand</strong> DOWN into the ears from
+the board face; <strong>extension</strong> UP into the spigot from
+underneath, 2.0 mm of thread (the pilot is drilled 2.5), gently: the
+screws are the depth stop for the wet bond. Extension: cure fully, only
+then mate the joint.</li>
 </ol>
-<p><em>Step 1 is not a preference</em> — you cannot chamfer a board that
-is already inside a shell, and without the chamfers it will not enter
-the Ø64 bore at all.</p>
+<p><em>Build it on the bench:</em> nothing inside a closed shell can be
+reworked.</p>
 <h4 id="1055-cable-specs">10.5.5 Cable specs</h4>
 <table>
 <thead>
@@ -6530,25 +6531,27 @@ the Ø64 bore at all.</p>
 </thead>
 <tbody>
 <tr>
-<td>Tether — <strong>power leg</strong> (bay → the wand's <strong>6-pin
-end-plate inlet</strong>, pins <strong>1, 2 and 6</strong>) —
+<td>Tether — <strong>power leg, TETHER-P</strong> (bay → the wand's
+<strong>6-pin end-plate inlet</strong>, pins <strong>1 and 2</strong>) —
 <strong>its own cable, not bundled</strong></td>
-<td>60-80 cm</td>
-<td>3× <strong>22 AWG</strong> (13.8 V / <code>GND-power</code> /
-<code>GND-logic</code>; continuous — <a
+<td>Assembly §16g.3</td>
+<td>2× <strong>22 AWG</strong> (13.8 V / <code>GND-power</code>;
+continuous — <a
 href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>)</td>
-<td>bay end = 13.8 V + GND-power ferruled into the HL-PBB block,
-<strong>GND-logic ferruled into G469 pin 9</strong> / wand end =
-<strong>3 of the 6 contacts</strong> in the shared 6-pin female</td>
+<td>bay end = 13.8 V + GND-power ferruled into the HL-PBB block A2 / B2
+/ wand end = <strong>3 of the 6 contacts</strong> in the shared 6-pin
+female</td>
 </tr>
 <tr>
-<td>Tether — <strong>signal leg</strong> (bay → the same inlet, pins
-<strong>3, 4 and 5</strong>) — <strong>its own cable, routed apart from
-the power leg</strong></td>
-<td>60-80 cm</td>
-<td>3× (SDA / SCL / 3V3, 24-26 AWG)</td>
-<td>bay end = bare wires to the G469 / wand end = <strong>the other 3
-contacts</strong> in the same 6-pin female</td>
+<td>Tether — <strong>signal leg, TETHER-S</strong> (bay → the same
+inlet, pins <strong>3, 4, 5 and 6</strong>) — <strong>its own cable,
+routed apart from the power leg</strong></td>
+<td>Assembly §16g.3</td>
+<td>3× 26 AWG (SDA / SCL / 3V3) + 1× 22 AWG
+(<code>GND-logic</code>)</td>
+<td>bay end = G469 3 / 5 / 1 / 9, each in an AIRIC violet with its I²C
+chain conductor / wand end = <strong>the other 4 contacts</strong> in
+the same 6-pin female</td>
 </tr>
 <tr>
 <td>⚠️ <strong>Both legs terminate in ONE 6-pin housing</strong> — they
@@ -6634,8 +6637,10 @@ number</strong>, and meter each one end to end before the first
 power-up. The 5th <code>ALERT</code> pad on the board is left
 unconnected.</p>
 <p>✅ <strong>One 4-pin cable:</strong> the four nets are adjacent
-strips, so a single 4-pin berg at col 13 takes all of them — ~60 mm,
-4-pin female at the board, 4-pin female onto the rail's male berg.</p>
+strips, so a single 4-pin berg at col 13 takes all of them — cut 130 (<a
+href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
+TMP row), 4-pin female at the board, 4-pin female onto the rail's male
+berg.</p>
 <p>TMP102 is a parallel I²C slave on the SAME bus as the PCA9685. Rail
 30° carries SDA and SCL on strips 1-2, fed by the S30 logic pigtail at
 col 7, and both devices land on it. Pi5 (or ESP32 in flashlight mode)
@@ -6709,93 +6714,106 @@ Cree XPE spec with no wiring change).</p>
 <table>
 <thead>
 <tr>
-<th>Driver #</th>
+<th>PCA channel</th>
+<th>Seat</th>
 <th>LED star</th>
-<th>Channel</th>
-<th>Output+ wire color (recommended)</th>
-<th>Output− wire color</th>
+<th>Colour</th>
+<th>LED+ wire</th>
+<th>LED− wire</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
+<td>CH0</td>
+<td>60°-Hi</td>
 <td>LED1</td>
 <td>R</td>
 <td>red</td>
 <td>white</td>
 </tr>
 <tr>
-<td>2</td>
+<td>CH1</td>
+<td>120°-Hi</td>
 <td>LED1</td>
 <td>G</td>
 <td>green</td>
 <td>white</td>
 </tr>
 <tr>
-<td>3</td>
+<td>CH2</td>
+<td>60°-Lo</td>
 <td>LED1</td>
 <td>B</td>
 <td>blue</td>
 <td>white</td>
 </tr>
 <tr>
-<td>4</td>
+<td>CH3</td>
+<td>120°-Lo</td>
 <td>LED1</td>
 <td>W</td>
 <td>yellow</td>
 <td>white</td>
 </tr>
 <tr>
-<td>5</td>
+<td>CH4</td>
+<td>180°-Hi</td>
 <td>LED2</td>
 <td>R</td>
 <td>red</td>
 <td>white</td>
 </tr>
 <tr>
-<td>6</td>
+<td>CH5</td>
+<td>240°-Hi</td>
 <td>LED2</td>
 <td>G</td>
 <td>green</td>
 <td>white</td>
 </tr>
 <tr>
-<td>7</td>
+<td>CH6</td>
+<td>180°-Lo</td>
 <td>LED2</td>
 <td>B</td>
 <td>blue</td>
 <td>white</td>
 </tr>
 <tr>
-<td>8</td>
+<td>CH7</td>
+<td>240°-Lo</td>
 <td>LED2</td>
 <td>W</td>
 <td>yellow</td>
 <td>white</td>
 </tr>
 <tr>
-<td>9</td>
+<td>CH8</td>
+<td>300°-Hi</td>
 <td>LED3</td>
 <td>R</td>
 <td>red</td>
 <td>white</td>
 </tr>
 <tr>
-<td>10</td>
+<td>CH9</td>
+<td>0°-Hi</td>
 <td>LED3</td>
 <td>G</td>
 <td>green</td>
 <td>white</td>
 </tr>
 <tr>
-<td>11</td>
+<td>CH10</td>
+<td>300°-Lo</td>
 <td>LED3</td>
 <td>B</td>
 <td>blue</td>
 <td>white</td>
 </tr>
 <tr>
-<td>12</td>
+<td>CH11</td>
+<td>0°-Lo</td>
 <td>LED3</td>
 <td>W</td>
 <td>yellow</td>
@@ -6804,9 +6822,10 @@ Cree XPE spec with no wiring change).</p>
 </tbody>
 </table>
 <p><strong>Wire</strong>: 26 AWG silicone-insulated (current per channel
-~700 mA — well within 26 AWG capacity), ~50-90 mm length per pair
-(depending on which driver Z position and which LED star angular
-position).</p>
+~700 mA — well within 26 AWG capacity), cut 70–130 per pair, per seat
+(<a
+href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
+DL column).</p>
 <p><strong>Driver end</strong>: <strong>soldered</strong> to the
 driver's <code>LED+</code> / <code>LED−</code> pads (<a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
@@ -6990,22 +7009,32 @@ col 12 and <code>FAN</code> at col 14 (strips 5-6). No solder in cols
 3–5 / 16–18. <strong>Rail 150°:</strong> driver strips +
 <code>PWR IN</code> only. <strong>Rail 270°: no berg</strong> (its plugs
 foul the PCA); its DP and P270 leads solder straight into the holes. No
-JST-XH on any rail.</li>
+JST-XH on any rail. <strong>Leave empty:</strong> rail 150's and rail
+270's logic strips (1–4) take nothing; every berg pin that is fitted is
+used.</li>
 <li><strong>Cut and terminate the leads</strong> per §10.5.9.</li>
-<li><strong>Install the rails</strong> — before the LED drivers are
-VHB-mounted. Each rail sits on <strong>2</strong> printed inner-wall
-posts at its meridian (30° / 150° / 270°), <strong>2× M2</strong>
-self-tap each.</li>
-<li><strong>Solder each driver's leads first</strong> (§10.5.9 build
-card), then <strong>VHB-mount the drivers</strong> per §13 steps 3-4.
-Each driver's DP lead plugs onto <strong>one column</strong> of its
-rail's driver berg (rail 270°: soldered); its single DW lead goes to its
+<li><strong>Mount rails 30° and 150°</strong> on their printed posts
+(<strong>2× M2</strong> self-tap each), before any driver goes in.</li>
+<li><strong>Rail 270° goes in as one bench-soldered unit with its 4
+drivers</strong> (240°-Lo/Hi, 300°-Lo/Hi). Its copper faces the wall, so
+<strong>on the bench</strong> solder those four drivers' leads (§10.5.9
+card) and their DP leads plus <strong>P270</strong> into rail 270 from
+its copper face. Then screw rail 270 to its posts (<strong>2×
+M2</strong>) and VHB its four drivers into their pockets.</li>
+<li><strong>The other 8 drivers:</strong> solder each one's leads first
+(§10.5.9 card), then VHB it into its pocket (~14 × 21 mm VHB pad, press
+5 s, terminals toward the cavity). Each DP lead plugs onto <strong>one
+column</strong> of its rail's driver berg; each DW lead goes to its
 star's 4-pin housing on the PCA.</li>
-<li><strong>Fit the pigtails from the cradle board</strong> (lap-jointed
-on its strip top faces): power <strong>P30 / P150</strong> plug into
-<code>PWR IN</code> (col 12) on rails 30° and 150°, <strong>P270 is
-soldered</strong> into rail 270°, and the <strong>only signal pigtail,
-S30, plugs into rail 30's <code>SIG IN</code></strong> (col 7).</li>
+<li><strong>The cradle board (W10)</strong> at +Y: build it on the bench
+per <a href="Electronics_Assembly_Guide.html">Assembly Guide §14a.2</a>
+(B6B-XH-A in the outer row, one pin per net column, each pigtail
+lap-jointed on the top face of its net's strip), then screw it into the
+cradle's ears with <strong>2× M2</strong> self-tap. Its pigtails:
+<strong>P30 / P150</strong> plug into <code>PWR IN</code> (col 12) on
+rails 30° and 150°; <strong>P270</strong> is already soldered into rail
+270 (step 6) and lap-jointed here; the <strong>only signal pigtail,
+S30</strong>, plugs into rail 30's <code>SIG IN</code> (col 7).</li>
 <li><strong>Connect the PCA9685 and the TMP102</strong> — one 4-pin
 each, onto <code>PCA</code> (col 11) and <code>TMP</code> (col 13) on
 rail 30°. ⚠️ Both cables are <strong>NOT 1:1</strong> — build to <a
@@ -7020,10 +7049,15 @@ continuity on every conductor end to end, then the five
 <code>3V3 ↔︎ GND-logic</code>, <code>GND-logic ↔︎ GND-power</code>,
 <code>GND-power ↔︎ 13.8 V</code> — all must read <strong>OPEN</strong>.
 They are open by construction, so a short is a solder bridge. Then power
-up and I²C-scan from the Pi5 (<strong>wand PCA at 0x41, wand TMP102 at
+up and I²C-scan (<strong>wand PCA at 0x41, wand TMP102 at
 0x49</strong>).</li>
-<li><strong>Fit the end plate and ring</strong>, then close the cylinder
-halves per §13 step 6+.</li>
+<li><strong>Ties:</strong> the 24-wire LED bundle (DL) runs up the
+heatsink annulus (13 mm at Ø86) and gets one zip tie at the L-tab shelf;
+the DW runs and the S30 / P pigtails are tied to the rail they serve,
+clear of the fan forks.</li>
+<li><strong>Close it up</strong> per §13 Step 4 steps 6-8: fan into its
+forks, heatsink in, halves closed, then the end plate + end ring, lens
+plate, head ring.</li>
 </ol>
 <h4
 id="1059-wand-harness-build-list--every-route-by-id-2026-10-24">10.5.9
@@ -7188,8 +7222,8 @@ channel pads</td>
 <td><strong>Soldered</strong></td>
 <td><strong>Soldered</strong> to the MCPCB pad (<a
 href="#10552-led-driver--led-pcb-wiring-the-24-wire-bundle">§10.5.5.2</a>)</td>
-<td>Up the 5 mm heatsink annulus. A driver and its LED pair are now one
-soldered subassembly.</td>
+<td>Up the heatsink annulus (13 mm at Ø86). A driver and its LED pair
+are now one soldered subassembly.</td>
 </tr>
 <tr>
 <td><strong>PCA</strong></td>
@@ -7218,7 +7252,8 @@ href="#10551-tmp102--noctua-fan-auxiliary-wiring-plug-and-play-no-soldering">§1
 </tr>
 <tr>
 <td><strong>FAN-P</strong></td>
-<td>2, Noctua stock (yellow / black)</td>
+<td>2, the fan's stock V+ / GND (Noctua yellow / black; ChaoPu ⏳
+photo)</td>
 <td>fan → rail 30 <code>FAN</code>, col 14, strips 6 / 5</td>
 <td><strong>110</strong> (cut the stock lead)</td>
 <td>—</td>
@@ -7227,12 +7262,12 @@ href="#10551-tmp102--noctua-fan-auxiliary-wiring-plug-and-play-no-soldering">§1
 </tr>
 <tr>
 <td><strong>FAN-W</strong></td>
-<td><strong>1</strong>, Noctua stock (blue)</td>
+<td><strong>1</strong>, the fan's stock PWM wire (Noctua blue)</td>
 <td>fan PWM → PCA <strong>CH13 PWM pin only</strong></td>
 <td><strong>110</strong></td>
 <td>—</td>
 <td>1-pin Dupont F</td>
-<td>TACH (green) clipped and insulated.</td>
+<td>TACH clipped and insulated.</td>
 </tr>
 </tbody>
 </table>
@@ -7395,10 +7430,10 @@ the first build.</em></p>
 <li><strong>22 AWG</strong> (power: DP 2.10 m + P 0.78 m) ≈ <strong>2.9
 m</strong>; <strong>26 AWG</strong> (DW 1.22 m, DL 2.52 m, S30 0.56 m,
 PCA 0.44 m, TMP 0.52 m) ≈ <strong>5.3 m</strong>.</li>
-<li>Dupont housings: 2-pin × 10 (DP 8 on rails 30 / 150, P 2), 4-pin × 6
-(DW 3, S30, PCA rail end, TMP rail end), 1-pin × 1 (FAN-W), and FAN-P's
-2-pin. Rail 270 and the PCA I/O end are soldered (CAD results 3 and
-5).</li>
+<li>Dupont housings: <strong>19</strong> = 2-pin × 11 (DP 8 on rails 30
+/ 150, P 2, FAN-P 1), 4-pin × 7 (DW 3, S30, PCA rail end, TMP both
+ends), 1-pin × 1 (FAN-W). Rail 270 and the PCA I/O end are soldered (CAD
+results 3 and 5).</li>
 <li>Pull-downs: <strong>none to fit</strong> — all 12 KESHYs carry the 1
 kΩ 0805 (2026-09-07); a spare B without one gets a 1 kΩ
 <code>PWM</code>→<code>VIN−</code>.</li>
@@ -7464,9 +7499,11 @@ driver leads (Soldering Guide §12a)</h5>
 <ol type="1">
 <li><strong>Board 1: beep the header</strong> (table above): each pin to
 its net, before clipping.</li>
-<li><strong>Bench-test first:</strong> the §7.3 / <a
-href="Wand_Bench_Test_Phases.html">Bench Phase</a> driver checks plug onto
-the full-length pins, so run them <strong>before</strong> clipping.</li>
+<li><strong>Bench-test each driver first:</strong> the §7.3 per-driver
+checks (current at 100 %, dimming) plug onto the full-length pins, so
+run them <strong>before</strong> clipping. <a
+href="Wand_Bench_Test_Phases.html">Bench Phases</a> 2–3 come later and run
+on the clipped, soldered drivers.</li>
 <li>⬜ <strong>Board 1: caliper the header</strong> — how far its
 plastic body overhangs the board edge, the body height, and the pin
 height above the board — and note which long edge carries the header
@@ -7507,9 +7544,12 @@ VHB-mount the driver (§13).</li>
 6-pin header, bridge <code>OE</code>→<code>GND</code> at the pads, and
 solder the 4-conductor PCA lead (GND / VCC / SDA / SCL). At install,
 <strong>seat each DW 4-pin housing FULLY</strong> on the PWM row.</li>
-<li><strong>Rail 270:</strong> fit no berg strips. Solder P270 and the
-four 240° / 300° DP leads straight into its strip holes (13.8 V strip 6,
-<code>GND-power</code> strip 5) at cols 7–10 and 12.</li>
+<li><strong>Rail 270, on the bench, BEFORE it is mounted</strong>
+(§10.5.8 step 6): fit no berg strips. Solder P270 and the four 240° /
+300° DP leads straight into its strip holes (13.8 V strip 6,
+<code>GND-power</code> strip 5) at cols 7–10 and 12, from its copper
+face (the face that ends up toward the wall). Then the rail goes on its
+posts and its four drivers are VHB'd.</li>
 </ol>
 <h5
 id="white_check_mark-cad-envelope-check--results-cad-fdda60c-2026-10-24-no-geometry-changed">✅
@@ -7890,103 +7930,66 @@ PCA9685 is captured by 4 radial fork wedges at its top and bottom edges;
 the fan is held by side forks with no screws at all.</p>
 </blockquote>
 <ol type="1">
-<li><p><strong>3D-print the 4 parts</strong> in their assigned materials
-per <a href="3D_Printing_Guide.html#3-parts-summary">3D_Printing_Guide.md
-row 2/3/3a</a>:</p>
+<li><strong>3D-print the parts</strong> in their assigned materials per
+<a href="3D_Printing_Guide.html#3-parts-summary">3D_Printing_Guide.md row
+2/3/3a</a>: 2× cylinder shell halves (PLA-HT) from
+<code>lumi_wand_cyl_half_plus.stl</code> /
+<code>lumi_wand_cyl_half_minus.stl</code> (PCA support tabs and L-tabs
+fused in); the <strong>end plate + end ring</strong> (PLA-HT); the
+<strong>head ring + lens plate</strong> (<strong>NylonX</strong>, dried
+per §3.1 of the print guide).</li>
+<li><strong>Cut 12× ~14 × 21 mm VHB pads</strong> (one per driver
+pocket; <a
+href="#96-vhb-mounting-tape-spec-single-source-of-truth">§9.6</a>).</li>
+<li><strong>Rails, drivers, cradle board, PCA9685 and TMP102:</strong>
+<a href="#1058-hand-assembly-sequence">§10.5.8</a> steps 1-11, in that
+order. Every driver lead is soldered to the KESHY's clipped header stubs
+(≤ 2.0 mm, §10.5.9); each driver sends <strong>one PWM
+conductor</strong> to the PCA, no ground (§10.5.9 rule 2).</li>
+<li><strong>Seat the PCA9685</strong> in its corner wedges (PCB plane
+parallel to the split plane); the 4 radial support tabs pinch it when
+the halves close. No adhesive.</li>
+<li><strong>The tether / extension enters through the END
+PLATE:</strong> the 6-pin JST-XH male push-fits up through the plate's
+opening at <strong>+Y, r ≈ 30</strong>, into the cradle board's B6B-XH-A
+(<a
+href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>).</li>
+<li><strong>Fan:</strong> lay the 40 × 40 × 10 mm 4-pin PWM fan into the
+±X side forks (Z = 1.6 .. 11.6, no screws). Power from rail 30's
+<code>FAN</code> berg (col 14), PWM from <strong>PCA9685 ch13</strong>;
+TACH is clipped and insulated.</li>
+<li><strong>Heatsink BEFORE the halves close:</strong> the heatsink (LED
+stars and TMP102 already bonded, Step 3) seats on its 3 L-tab shelves at
+30° / 150° / 270°; the slot in the puck rim keys onto the 30° tab. The
+closed shell is what holds it.</li>
+<li><strong>Close the clamshell</strong>, then:
 <ul>
-<li>2× cylinder shell halves (PLA-HT, Bambu Lab) from
-<code>lumi_wand_cyl_half_plus.stl</code> and
-<code>lumi_wand_cyl_half_minus.stl</code>. PCA-support tabs and L-tabs
-are fused in by the macro; no separate parts.</li>
-<li>1× <strong>end plate + end ring</strong> (PLA-HT) from
-<code>lumi_wand_cyl_endcap_plate.stl</code> +
-<code>lumi_wand_cyl_endcap_ring.stl</code>.</li>
-<li>1× <strong>head ring + lens plate</strong> (<strong>NylonX</strong>,
-dried per §3.1 of the print guide) from
-<code>lumi_wand_cyl_head_ring.stl</code> +
-<code>lumi_wand_cyl_lens_plate.stl</code>.</li>
+<li>seat the <strong>END PLATE</strong> on its 3 keys and spin the
+<strong>END RING</strong> on (<strong>M88×3</strong>, 7 mm thread,
+hand-tight);</li>
+<li>place the lens cups on the stars (<a
+href="#91-head-ring--lens-plate-v99-active-3d-printed">§9.1</a>);</li>
+<li>drop the <strong>LENS PLATE</strong> onto its 3 key pegs, then
+thread the <strong>HEAD RING</strong> down onto it
+(<strong>M88×3</strong>, 7 mm thread); its lip clamps the plate.</li>
 </ul></li>
-<li><p><strong>Cut 12× ~14 × 21 mm 3M 4910 VHB pads</strong> (one per
-driver pocket). Peel one liner and press tape to the 36 × 20 mm flat
-pocket floor (pocket is sunk 2.5 mm into the wall — board sits flush
-with the cylinder ID when bonded).</p></li>
-<li><p><strong>Install drivers, 6 per half</strong> (12 total). For each
-pocket: peel the second VHB liner, lower the driver board (KESHY 3W —
-either fits) into the pocket with the inboard edge facing the cylinder
-centre, press 5 sec. Component side faces inward for wiring access. For
-KESHY: straighten the 7-pin right-angle header to vertical before
-bonding so pins point UP into the central cavity.</p></li>
-<li><p><strong>Insert the PCA9685</strong> vertically into the open
-cylinder interior of one half-shell (PCB plane parallel to the XZ split
-plane). The 4 radial support tabs (2 in each half at the PCA top and
-bottom edges) will pinch the PCB in X/Y when the halves come together.
-Top edge of the PCB sits against the heatsink underside once the
-heatsink is installed; bottom edge rests against the end-cap bottom
-plate. No adhesive.</p></li>
-<li><p><strong>Fit the three rails and wire the drivers to them</strong>
-— full procedure in <a href="#1058-hand-assembly-sequence">§10.5.8</a>.
-Each rail mounts on its 2 posts at 30° / 150° / 270° with 2× M2×4
-self-tap, and each driver's 2-pin power plug goes onto <strong>one
-column</strong> of the nearest rail's driver berg.</p></li>
-<li><p><strong>Wire PCA9685 → driver DIM pins</strong> with 12× 3-pin
-servo-style pigtails (PWM + GND only; V+ unused). Route radially from
-the PCA9685 output headers to each driver's DIM/GND pin pair. With no
-mid-disc obstructing the centre any more, these short pigtails fan out
-cleanly.</p></li>
-<li><p><strong>Wire driver LED-OUT → LED stars</strong> with the 24-wire
-bundle (12 pairs, 26 AWG silicone). Route up through the <strong>open
-cylinder interior</strong> (no mid-disc plane to cross), past the
-central PCA9685, into the 2 mm heatsink annulus, and out to the assigned
-LED pad on each star.</p></li>
-<li><p><strong>Bring the tether in through the END PLATE.</strong> Its
-<strong>6-pin JST-XH male push-fits UP</strong> through the plate's
-opening at <strong>+Y, r ≈ 30</strong>, into the cradle the wand already
-carries (13.8 V, <code>GND-power</code>, SDA, SCL, 3V3,
-<code>GND-logic</code> — <a
-href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>).
-From the cradle, <strong>three pigtails run as a star</strong>, one
-straight up to each rail.</p></li>
-<li><p><strong>Mount the fan</strong> — a <strong>40 × 40 × 10 mm 4-pin
-PWM</strong> unit at <strong>Z = 1.6 .. 11.6 inside the
-cylinder</strong>, held captive by side forks at the ±X seam. <strong>No
-screws.</strong> Power comes from rail 30's <code>FAN</code> berg (col
-14) at 13.8 V; PWM comes from <strong>PCA9685 ch13</strong>; TACH is
-clipped and insulated.</p></li>
-<li><p><strong>Close the clamshell.</strong> Bring both shell halves
-together around the populated interior. The PCA fork wedges, the fan
-forks, L-tabs and gripper flats all key the halves' alignment. At the
-bottom, seat the <strong>END PLATE</strong> on its 3 keys at 30/150/270°
-and spin the <strong>END RING</strong> on (<strong>M72×3</strong>,
-hand-tight, tool-less). At the top, spin the <strong>HEAD RING</strong>
-on (<strong>M70×3</strong>) over the heatsink that carries the 3 LED
-stars from Step 3, then the <strong>LENS PLATE</strong>.</p></li>
-</ol>
-<p><strong>Fastener count: 6 — the M2 self-taps that hold the three
-rails to their posts, and nothing else.</strong> Caps thread, the fan
-and the PCA are fork-held, the heatsink sits on its L-tab shelves, and
-<strong>both ends of the wand are tool-less</strong>. Full list: <a
-href="#94-whole-wand-fastener-summary-v9">§9.4</a>.</p>
-<p><strong>Field replacement of a single driver:</strong> unbolt both
-caps, separate the halves, peel the failed board off its VHB pad (slip a
-thin spudger under the inboard short edge — less SMD density there),
-apply a fresh VHB pad, press in replacement. ~3 min per swap, no other
-boards disturbed.</p>
-<h3 id="step-5-final-assembly">Step 5: Final Assembly</h3>
-<ol type="1">
-<li><strong>Drop the heatsink onto its 3 L-tab shelves</strong> at
-30°/150°/270°; the milled slot in the puck rim keys onto the tab at 30°,
-which clocks it. <strong>No screws</strong> — the L-tab vertical legs
-constrain it radially and the head ring traps it axially.</li>
-<li>Place the lens cups onto the LED stars (one per LED) — see <a
-href="#91-head-ring--lens-plate-v99-active-3d-printed">§9.1</a> for the
-two optic families.</li>
-<li><strong>Spin the head ring on (M70×3) and fit the lens
-plate</strong> — the plate is keyed so it does <strong>not</strong> turn
-with the ring.</li>
-<li>Bench-test: power up at <strong>13.8 V</strong>,
+<li><strong>Bench-test:</strong> power up at <strong>13.8 V</strong>,
 <code>i2cdetect -y 1</code> → <strong>0x41 and 0x49</strong>, exercise
 all 12 channels and the ch13 fan.</li>
 </ol>
+<p><strong>Fastener count: 8 — 2× M2 self-tap on each of the three rails
+and 2× M2 on the cradle board (W10).</strong> Caps thread, the fan and
+the PCA are fork-held, the heatsink sits on its L-tab shelves, and
+<strong>both ends of the wand are tool-less</strong>. Full list: <a
+href="#94-whole-wand-fastener-summary-v9">§9.4</a>.</p>
+<p><strong>Field replacement of a single driver:</strong> unthread both
+caps, separate the halves, peel the failed board off its VHB pad (a thin
+spudger under the inboard short edge), fit a fresh pad, press in the
+replacement, and re-solder its leads to the new board's clipped
+stubs.</p>
+<h3 id="step-5-final-assembly">Step 5: Final assembly</h3>
+<p>Folded into Step 4 steps 7-9 above (the heatsink must go in before
+the halves close).</p>
 <h3 id="step-6-gripper-integration">Step 6: Gripper Integration</h3>
 <ol type="1">
 <li>Route the tether along the arm links with adhesive cable clips —
@@ -8064,8 +8067,9 @@ construction, so a short is a solder bridge</td>
 <tr>
 <td>12</td>
 <td><strong>M2 hole isolation</strong> (per rail, before mounting)</td>
-<td>Strip 5 is dead end to end; strips 4 and 6 still continuous past
-both holes (0.49 mm nominal clearance)</td>
+<td>The holes sit between strips 3 and 4: <code>3V3 ↔︎ GND-logic</code>
+reads <strong>OPEN</strong>, and strips 3 and 4 are each continuous end
+to end past both holes (§10.5.8 step 2)</td>
 </tr>
 <tr>
 <td>10</td>
@@ -8626,15 +8630,10 @@ a single failed contact can drop the I²C reference
 the SAME connector the wand↔︎extension joint uses, so a change here is a
 change in both SKUs.</li>
 <li><strong>24-wire bundle in the heatsink annulus.</strong> All 24
-wires (12 LED+ / 12 LED−) route in the <strong>5 mm radial gap</strong>
-between the <strong>Ø54 heatsink and the Ø64 cylinder ID</strong> —
-fanning around the ~200 mm circumference, ~2 % fill. Lots of room; the 5
-mm annulus is the design invariant. History: v9 spec was 2 mm; bumped
-2026-05-28 to 3 mm by shrinking heatsink Ø50→Ø48; bumped 2026-05-29 to 5
-mm by the Ø60→Ø64 cyl OD enlargement; v9.8 (2026-09-17) grew both
-together (Ø48→Ø54 heatsink + Ø58→Ø64 cyl ID) to hold the 5 mm annulus
-after the CYL_OD 64→70 bump. No through-heatsink wire holes (was
-v7).</li>
+wires (12 LED+ / 12 LED−) route in the <strong>13 mm radial gap</strong>
+between the <strong>Ø54 heatsink and the Ø80 cylinder bore</strong>
+(<code>(CYL_ID − HEATSINK_OD) / 2</code> at <code>CYL_OD</code> 86),
+with one zip tie at the L-tab shelf (§10.5.8 step 11).</li>
 <li><strong>Cable routing past arm joints.</strong> 60-80 cm tether
 needs slack loops at each joint. Bench-test full sweep before
 flight.</li>
@@ -8752,10 +8751,9 @@ href="Lumi_Wand_Integration.html#202-4-pin-jst-xh-pcb-mount-header-solder-for-th
 <td>6-pin male I²C header (VCC/GND/SDA/SCL/OE/V+) —
 <strong>pre-soldered</strong> on one edge. 16× 3-pin output headers
 (V+/GND/PWM) — <strong>pre-soldered</strong>. 6 address-select
-solder-bridge pads — bare (no action needed; 0x40 = all open factory
-default).</td>
-<td><strong>NO</strong> — plug-and-play. Crimp JST-XH 6-pin female + 2×
-2-pin females per channel and they all just plug in.</td>
+solder-bridge pads, bare (factory all open = 0x40).</td>
+<td><strong>YES, one bridge:</strong> pad <strong>A0 → 0x41</strong>
+(§21 step 1). Nothing else on the board.</td>
 </tr>
 <tr>
 <td><strong>LED driver modules</strong> (see §6.2 &amp; §7.1)</td>
@@ -8773,9 +8771,10 @@ No sense-resistor change.</td>
 270°)</td>
 <td><strong>BusBoard ST1 stripboard</strong>, cut <strong>6 strips wide
 × 20 holes, 17 × 50 mm as cut</strong>. Buses are the etched copper
-strips: <strong>one net per strip, ZERO track cuts, zero link
-wires.</strong> Strip 5 carries no net and takes both M2 holes.
-<strong>2 blanks make 3 rails</strong>, one rail's worth spare. <a
+strips: <strong>one net per strip (all six live), ZERO track cuts, zero
+link wires.</strong> The two M2 holes are drilled <strong>between strips
+3 and 4</strong> at cols 4 and 17 (§10.5.8 step 2). <strong>One ST1
+board makes all 3 rails</strong> (§10.5.8 step 1). <a
 href="#1053-the-three-rails--one-board-built-three-times">Layout</a></td>
 <td></td>
 </tr>
@@ -8797,13 +8796,16 @@ Aluminum substrate sinks heat → 380–400 °C iron + patient dwell required
 </tr>
 </tbody>
 </table>
-<p>| <strong>Noctua NF-A4x10 fan</strong> | Stock 4-pin connector
-(yellow/black/green/blue) — <strong>pre-installed</strong> at the fan
-body. | <strong>NO</strong> soldering, but the <strong>stock connector
-gets cut off and the wires re-crimped</strong> into a <strong>2-pin
-Dupont female</strong> for the rail's <code>FAN</code> berg plus a
-<strong>2-pin JST-XH female</strong> for PCA ch13 (<a
-href="#24-wand-fan--noctua-nf-a4x10-pwm-40--40--10-mm-connector-re-crimp-bench">§24</a>).
+<p>| <strong>Wand fan</strong> (ChaoPu ACP4010-12-PWM primary, Noctua
+NF-A4x10 PWM alternate) | Stock 4-pin lead and connector, pre-installed
+at the fan body. | <strong>NO</strong> soldering: the stock connector is
+cut off and the lead re-crimped into a <strong>2-pin Dupont
+female</strong> (FAN-P, rail 30 <code>FAN</code> berg) and a
+<strong>1-pin Dupont female</strong> (FAN-W, PCA ch13 PWM pin), both cut
+<strong>110</strong> from the fan body (<a
+href="#24-wand-fan--noctua-nf-a4x10-pwm-40--40--10-mm-connector-re-crimp-bench">§24</a>,
+<a
+href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>).
 |</p>
 <p><strong>Summary by count (wand):</strong> soldering is needed on the
 wand TMP102 (4-pin header into the bare through-hole row, §20.2), the
@@ -8854,8 +8856,8 @@ mod worked, bay TMP102 disconnected" (only 0x49 shows). Both should
 appear together once everything is right.</p>
 </blockquote>
 <h3
-id="202-4-pin-jst-xh-pcb-mount-header-solder-for-the-tmp-berg-cable">20.2
-4-pin JST-XH PCB-mount header solder (for the <code>TMP</code> berg
+id="202-4-pin-male-header-on-the-tmp102s-01-row-for-the-tmp-cable">20.2
+4-pin male header on the TMP102's 0.1″ row (for the <code>TMP</code>
 cable)</h3>
 <blockquote>
 <p>✅ <strong>One 4-pin male.</strong> Rail 30° carries
@@ -8868,9 +8870,12 @@ href="#1053-the-three-rails--one-board-built-three-times">§10.5.3</a>).</p>
 href="Electronics_Soldering_Guide.html"><code>Electronics_Soldering_Guide.md</code></a>
 §7.2.</strong></p>
 <p>Quick reference: same technique as §6.1, with a single
-<strong>4-pin</strong> male on the module's 0.1″ row. No ALERT line is
-used for the wand TMP102 — ch 13 PWM is the actuator, not an
-interrupt.</p>
+<strong>4-pin</strong> male on the module's 0.1″ row; the
+<code>TMP</code> cable's 4-pin Dupont female plugs onto it. ⏳ Which
+4-pin male is fitted on the wand TMP102 in hand (a JST-XH header, per
+the photo caption above, or a plain berg) is to be confirmed from a
+photo (operator); either takes the Dupont female. No ALERT line is used
+for the wand TMP102 — ch 13 PWM is the actuator, not an interrupt.</p>
 <h3 id="203-thermal-bond-to-heatsink-underside">20.3 Thermal bond to
 heatsink underside</h3>
 <p>Use <strong>MG Chemicals 8329TCM</strong> 2-part thermal-conductive
@@ -8898,13 +8903,15 @@ Don't power up during cure (heat would set the epoxy unevenly).</li>
 </ol>
 <h3 id="204-4-pin-cable-tmp102--the-tmp-berg-col-13">20.4 4-pin cable,
 TMP102 → the <code>TMP</code> berg (col 13)</h3>
-<p>✅ <strong>One 4-pin cable, ~60 mm.</strong> 4-pin female at the
-module, 4-pin female onto rail 30's <code>TMP</code> male berg at
-<strong>col 13, strips 1-4</strong>. ⚠️ <strong>It is NOT 1:1</strong> —
-the module's silk row is <code>GND / 3V3 / SDA / SCL</code> and the
-rail's logic group is <code>SDA / SCL / 3V3 / GND-logic</code>, so crimp
-the rail end in module-pin order <strong>3 · 4 · 2 · 1</strong> and
-label every conductor by NET. Table: <a
+<p>✅ <strong>One 4-pin cable, cut 130 (<a
+href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
+TMP row).</strong> 4-pin female at the module, 4-pin female onto rail
+30's <code>TMP</code> male berg at <strong>col 13, strips 1-4</strong>.
+⚠️ <strong>It is NOT 1:1</strong> — the module's silk row is
+<code>GND / 3V3 / SDA / SCL</code> and the rail's logic group is
+<code>SDA / SCL / 3V3 / GND-logic</code>, so crimp the rail end in
+module-pin order <strong>3 · 4 · 2 · 1</strong> and label every
+conductor by NET. Table: <a
 href="#10551-tmp102--noctua-fan-auxiliary-wiring-plug-and-play-no-soldering">§10.5.5.1</a>.</p>
 <p>⚡ <strong>The <code>GND</code> conductor lands on
 <code>GND-logic</code> (strip 4), never <code>GND-power</code> (strip
@@ -8994,9 +9001,9 @@ over the tether before closing the cylinder halves.</p>
 id="24-wand-fan--noctua-nf-a4x10-pwm-40--40--10-mm-connector-re-crimp-bench">24.
 Wand Fan — Noctua NF-A4x10 PWM (40 × 40 × 10 mm) connector re-crimp
 (bench)</h2>
-<p><strong>Goal:</strong> the stock Noctua 4-pin connector gets cut and
-re-terminated: <strong>fan power</strong> (2-pin Dupont) onto rail 30's
-<code>FAN</code> berg at col 14, <strong>fan PWM</strong> (1-pin Dupont)
+<p><strong>Goal:</strong> the fan's stock 4-pin connector gets cut and
+re-terminated: <strong>FAN-P</strong> (2-pin Dupont) onto rail 30's
+<code>FAN</code> berg at col 14, <strong>FAN-W</strong> (1-pin Dupont)
 onto PCA9685 ch13's PWM pin. TACH is disconnected and insulated.</p>
 <p>Per <a
 href="Lumi_Wand_Integration.html"><code>Lumi_Wand_Integration.md</code></a>
@@ -9005,20 +9012,25 @@ Noctua NF-A4x10 PWM premium alternate; wiring is identical for
 both).</p>
 <p><strong>Procedure:</strong></p>
 <ol type="1">
-<li>Cut the stock 4-pin connector off the Noctua, leaving ~5 cm of wire
-from the fan body.</li>
+<li>Cut the stock 4-pin connector off the fan, leaving <strong>110
+mm</strong> of lead from the fan body (FAN-P / FAN-W cut, <a
+href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>).</li>
 <li>Separate the 4 wires.</li>
-<li><strong>Fan power — 2-pin Dupont female</strong> for rail 30's
-<code>FAN</code> berg (col 14): yellow (V+) → strip 6 (13.8 V), black
-(GND) → strip 5 (<code>GND-power</code>).</li>
-<li><strong>Fan PWM — 1-pin Dupont female, blue (PWM) ONLY</strong>,
+<li><strong>FAN-P — 2-pin Dupont female</strong> for rail 30's
+<code>FAN</code> berg (col 14): V+ → strip 6 (13.8 V), GND → strip 5
+(<code>GND-power</code>). <strong>Identify each wire by the fan's own
+datasheet or by meter, not by colour:</strong> the colours here (V+
+yellow, GND black, PWM blue, TACH green) are Noctua's; the ChaoPu is the
+primary fan and its colours are ⏳ to be read from a photo of its lead
+(operator).</li>
+<li><strong>FAN-W — 1-pin Dupont female, the PWM wire ONLY</strong>,
 onto the <strong>PWM pin</strong> of PCA9685 ch13's 3-pin output row (<a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
 FAN-W). No GND conductor with it: the fan's ground is its power
 ground.</li>
-<li><strong>Green (TACH)</strong>: clip the wire flush with the fan
-body, then add a small piece of heat-shrink over the stub for
-insulation. Reserved for startup-failure detection in a future rev.</li>
+<li><strong>TACH</strong>: clip the wire flush with the fan body, then
+add a small piece of heat-shrink over the stub for insulation. Reserved
+for startup-failure detection in a future rev.</li>
 </ol>
 <p>The fan-PWM end is a 1-pin Dupont on ch13's PWM pin; the fan-power
 end is a <strong>2-pin Dupont female on rail 30's <code>FAN</code> berg
