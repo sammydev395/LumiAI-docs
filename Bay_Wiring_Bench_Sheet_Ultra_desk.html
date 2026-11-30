@@ -111,8 +111,10 @@ heat-shrink).</li>
 black, SIG blue / yellow). Solder a 2-pin JST-PH housing on one end of
 each: it plugs into the cooler's own PWR and SIG plugs. The other ends
 land in the G469 in step 14.</li>
-<li>Screw on INA3, the Mus-14 and the TMP102, and fit the F1 fuse holder
-into its saddles (no screws).</li>
+<li>Screw on INA3, the Mus-14 and the TMP102. <strong>The F1 fuse holder
+waits for step 12:</strong> fitted now, its saddles leave only ~5.5 mm
+in front of the HL-PBB back-row clamps (A4–B6), and a ferruled wire
+needs ≥ 16.8 (22 AWG) or 19.6 (the B6 twin).</li>
 <li><strong>INA-MAIN, INA-BATT, the breakout + G469 and the HL-PBB wait
 for step 7:</strong> wires are tied under and beside them first (step
 6), and INA-MAIN sits over a carrier bar screw that goes in at step
@@ -171,14 +173,12 @@ AWG jumper to IN− (the pack side), in the clamp beside the ferrule; IN−
 = battery + coming from the fuse (#7); IN+ = battery + going on to the
 PSU's CH2 (#8); <strong>GND screw stays EMPTY</strong> (its ground comes
 on the I²C wire).</li>
-<li>The back-row wires (A4–B6) run straight out over the F1 fuse holder:
-its top sits a few mm below the back-row entries, so they pass over it
-and do not rest on it.</li>
-</ul>
-<p><img
-src="images/hardware/ultra_build/ultra_hlpbb_back_row_over_f1_holder_2026-11-29.png"
-alt="Ultra&#39;s HL-PBB back row with the F1 fuse holder in front of it: the back-row wires pass out over the holder." /></p>
-<ul>
+<li><strong>Land the HL-PBB back row (A4 / B4, A5 / B5, A6 / B6) with
+the F1 fuse holder NOT fitted:</strong> <strong>no wire ever lies in a
+saddle or under the holder</strong> (it runs warm at 10 A). The back-row
+clamps enter sideways, toward the holder, so check the dressing before
+the holder goes in; if any wire would have to pass under it, stop and
+tell CAD (CAD's gate after tonight's run sets the route).</li>
 <li><strong>HL-PBB (power block):</strong> IN-A / IN-B = block input + /
 − (#5); A1 / B1 = buck input (#9); A3 / B3 and A4 / B4 = fan power
 (#13); A5 / B5 = Mus-14 input (#12); A2 / B2 stay empty (no wand tether
@@ -246,6 +246,9 @@ test-crimp pin 17's pair once before the build.</li>
 <ul>
 <li>Measure the pack's factory pigtail, then cut and solder the XT30
 (unfused stub ≤ 150 including the pigtail).</li>
+<li>Fit the F1 fuse holder into its saddles now (no screws). Check
+first: no back-row wire in a saddle or under where the holder sits (step
+7).</li>
 <li>#6: pack + → the F1 fuse holder's pigtail, tied at F16 and F18.
 Solder the F1 fuse joints, Ø5 heat-shrink over each.</li>
 <li>#7 (fuse → INA-BATT IN−) and #8 (INA-BATT IN+ → PSU) were tied in
