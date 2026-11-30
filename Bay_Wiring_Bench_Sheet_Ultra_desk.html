@@ -54,7 +54,7 @@ at fit; covers both G469 pin-1 cases): #20 FAN-SIG <strong>225</strong>,
 #21 I²C hop 1 <strong>160</strong>, #23 I²C hop 3 (INA-BATT → TMP102)
 <strong>145</strong>, #17 SPS30 and ZE15 <strong>210</strong> each (+
 the sensor drop at fit); the HL-PBB runs <strong>#12 MUS-IN 360, #13
-FAN1-P 130 and FAN2-P 175, #15 PHONE-IN 410</strong> (their routes go
+FAN1-P 130, #27 FAN2-P 175, #15 PHONE-IN 410</strong> (their routes go
 round the block and over the F1 holder). Every other cut as Assembly
 §16f.3.</p></li>
 <li><p><strong>Base:</strong> PSU moved back and screwed down (2 new
@@ -146,10 +146,12 @@ point, snug):</p>
 <ul>
 <li>F5: FAN-SIG (#20).</li>
 <li>F19: battery + after the fuse (#7), battery to the PSU's CH2 (#8),
-fan 1's lead (#18), fan 2's lead (#19), I²C hop INA-BATT → TMP102
-(#23).</li>
-<li>F14: #8, buck input (#9), #18, #19, #23.</li>
-<li>F15: CH1 (#3), #8, #9, Mus-14 input (#12), fan power (#13).</li>
+fan 1's lead (#18), fan 2's lead (#19), I²C hop INA-BATT → TMP102 (#23),
+and the three HL-PBB back-row runs on their way over the F1 fuse holder:
+Mus-14 input (#12), phone-charger feed (#15), fan 2 power (#27). Lay
+those three now, both ends free.</li>
+<li>F14: #8, #18, #19, #23.</li>
+<li>F15: CH1 (#3), #8.</li>
 </ul></li>
 <li><p><strong>The four late boards: screw them on, then land their
 POWER wires</strong> (the I²C signal wires are step 8):</p>
@@ -189,16 +191,17 @@ src="images/hardware/ultra_build/ultra_hlpbb_back_row_over_f1_holder_2026-11-29.
 alt="Ultra&#39;s HL-PBB back row with the F1 fuse holder in front of it: the back-row wires pass out over the holder." /></p>
 <ul>
 <li><strong>HL-PBB (power block):</strong> IN-A / IN-B = block input + /
-− (#5); A1 / B1 = buck input (#9); A3 / B3 and A4 / B4 = fan power
-(#13); A5 / B5 = Mus-14 input (#12); A2 / B2 stay empty (no wand tether
-on the desk build); A6 = phone charger + (#15); B6 = phone charger −
-(#15) and the rocker's LAMP wire together in one E7508 ferrule.</li>
+− (#5); A1 / B1 = buck input (#9); A3 / B3 = fan 1 power (#13); A4 / B4
+= fan 2 power (#27); A5 / B5 = Mus-14 input (#12); A2 / B2 stay empty
+(no wand tether on the desk build); A6 = phone charger + (#15); B6 =
+phone charger − (#15) and the rocker's LAMP wire together in one E7508
+ferrule.</li>
 </ul></li>
 <li><p><strong>I²C signal wires (#21–#24):</strong></p>
 <ul>
 <li>#21: G469 end into its SCREW terminals with E0208 ferrules: pins 3
 (SDA), 5 (SCL), 1 (3.3 V), 9 (GND). Other end: its 4-pin housing onto
-INA-MAIN's header. Tie it at F9.</li>
+INA-MAIN's header. No deck tie.</li>
 <li>#22: housing onto INA-MAIN's header, the other housing onto
 INA-BATT's header.</li>
 <li>#23: its housing onto INA-BATT's header (the TMP102 end is soldered,
@@ -217,9 +220,10 @@ goes onto the DC rocker's LINE blade, its LAMP flag onto the LAMP blade
 <li><p><strong>Phone charger (#15, #16):</strong></p></li>
 </ol>
 <ul>
-<li>PHONE-IN (#15): tie at F11 and F12, along the mains edge at F4, then
-at F7 and F8 (it runs 1.9 mm clear of the buck's IN end, so the buck
-still drops in). <strong>F4 must be tied before the buck.</strong></li>
+<li>PHONE-IN (#15), on from its step-6 tie: tie it at F24, and along the
++X strip at F4, F7 and F8 (it runs 1.9 mm clear of the buck's IN end, so
+the buck still drops in). <strong>F4 must be tied before the
+buck.</strong></li>
 <li>Solder #15 to the IP6518's DC-jack back legs (+ = the centre-pin
 leg; meter it). Cover the jack's mouth with a ~12 × 12 square of stock
 VHB 5952: the jack is live, nothing may ever be plugged into it.</li>
@@ -235,9 +239,10 @@ up to the lid window. No tie point.</li>
 stretch posts F6 and F1 to the Mus-14 (pads soldered in step 3).</li>
 <li>Fan 1's lead (#18): also at F10 and F9. Fan 2's lead (#19): also at
 F24 and F10.</li>
-<li>Fan power (#13): also at F10. Splice it to the fans' stock leads
-(fan 1 on A3 / B3, fan 2 on A4 / B4): Ø3 heat-shrink on each joint,
-joints staggered at least 10 mm.</li>
+<li>Fan 1 power (#13, A3 / B3): also at F10. Fan 2 power (#27, A4 / B4):
+on from its step-6 tie to fan 2's splice. Splice each to its fan's stock
+lead: Ø3 heat-shrink on each joint, joints staggered at least 10
+mm.</li>
 <li>FAN-SIG (#20): from its step-6 tie up to the stretch post F6, then
 to the G469: both PWM wires into pin 32 (one AIRIC violet ferrule); fan
 1's TACH into 29 and fan 2's into 31, each in one AIRIC violet
@@ -272,14 +277,19 @@ ever mates.</strong></li>
 </ol>
 <ul>
 <li>Drop it on the seat, M3 × 12 ×4.</li>
-<li>Buck input (#9): tie it at F11, then onto the buck's IN+ / IN− (its
-other ties were step 6).</li>
+<li>Buck input (#9): no deck tie on its route; onto the buck's IN+ /
+IN−.</li>
 <li><strong>INA3's four screws</strong> (from the buck end to the
 front-wall end: VBUS, IN+, IN−, GND): VBUS = a short 22 AWG jumper to
-IN+, in the clamp beside the wire; IN+ = HV6a (#11) from the buck's OUT+
-(tie F2, closing it from the side); IN− = HV6's + wire (the + leg, #26
-on the map): from IN− round INA3's +X end, then along to the buck's
-front edge; <strong>GND screw stays EMPTY</strong>.</li>
+IN+, in the clamp beside the wire; IN+ = HV6a (#11) from the buck's
+OUT+; tie F2 (closing it from the side) holds HV6a and the HV6+ leg
+(#26) together; IN− = HV6's + wire (the + leg, #26 on the map): from IN−
+round INA3's +X end, then along to the buck's front edge; <strong>GND
+screw stays EMPTY</strong>. <strong>HV6a dressing:</strong> from the
+buck's OUT+ straight down, then along INA3's buck-side edge into IN+
+from +X; keep it off INA3's terminal screws and off its header end. It
+lies beside the HV6+ leg (both on the + side of the shunt, millivolts
+apart).</li>
 <li>HV6's − wire (the − leg, #25 on the map): from the buck's OUT−
 screw, ~4 mm to the buck's front edge. There the + and − pair up (no
 splice, the same two wires) and run on as HV6 (#10) up the opening.
