@@ -3515,7 +3515,7 @@ vs the carrier's 20.3 grid, ADD0 → GND, pull-ups</td>
 later</td>
 </tr>
 <tr>
-<td>F1 holder (uxcell 6×30) + 10 A glass fuse</td>
+<td>Battery fuse holder (uxcell 6×30) + 10 A glass fuse</td>
 <td>1</td>
 <td>Stock</td>
 <td>Fuse out until the swap</td>
@@ -3645,8 +3645,9 @@ fit</td>
 <td>—</td>
 <td>—</td>
 <td>—</td>
-<td>All 4 × 5 V → <strong>pin 2</strong> and all 4 × GND → <strong>pin
-6</strong>: <strong>one AIRIC violet each</strong></td>
+<td>All 4 × 5 V → <strong>G469 terminal 2 (printed 5V)</strong> and all
+4 × GND → <strong>terminal 6 (printed GND)</strong>: <strong>one AIRIC
+violet each</strong></td>
 <td>No Ys</td>
 </tr>
 <tr>
@@ -3779,7 +3780,12 @@ servos). <strong>G469</strong> = the Pi's screw-terminal board.
 AIRIC violet</strong> = ferrule sizes (the metal sleeve crimped onto a
 wire end before it goes under a screw). <strong>#n</strong> = a wire's
 number on the ceiling map. <strong>Fn</strong> = a zip-tie point on the
-map.</p>
+map (F1 is a tie point, not the fuse). <strong>Battery fuse
+holder</strong> = the fuse holder in the battery + wire. <strong>G469
+numbers</strong> here are Pi header pins 1 to 40; the board prints
+signal names or GPIO numbers, so each terminal is written "terminal 12
+(printed 18)": go by the printed text. INA screws are written as
+printed: VBUS · ISENSE+ · ISENSE− · GND.</p>
 <ol type="1">
 <li><strong>Fence on the bench:</strong>
 <ul>
@@ -3798,7 +3804,7 @@ IN− pads; slide 3 mm heat-shrink on first.</li>
 <li>Solder the TMP102 ends of the I²C hops #27 (from INA-BATT) and #28
 (to INA3) into the TMP102's 0.1-inch row, by signal.</li>
 <li>Screw on INA3 and the Mus-14.</li>
-<li>Push the F1 fuse holder into its saddles.</li>
+<li>Push the battery fuse holder into its saddles.</li>
 </ul></li>
 <li><strong>Join the unit:</strong>
 <ul>
@@ -3815,14 +3821,14 @@ mains.</li>
 <li><strong>Mains on the carrier and fence</strong> (#1, #2), PSU end
 left long:
 <ul>
-<li>Zip-tie the live leg at <strong>F26 (Z 30)</strong> and <strong>F27
-(Z 52)</strong>.</li>
+<li>Zip-tie the live leg at <strong>F26</strong> (the low lug on the
+fence) and <strong>F27</strong> (the high lug).</li>
 <li>Zip-tie the mains bundle at the tie caps <strong>F23 (C1), F25, F20,
 F21, F17, F13</strong>, one tie each.</li>
 </ul></li>
 <li><strong>Lay and zip-tie the wires that go under their
-boards.</strong> Leave the board ends free and flagged. One zip tie per
-tie point, snug:
+boards.</strong> Label each board end with its # and leave it free. One
+zip tie per tie point, snug:
 <ul>
 <li>At <strong>F3:</strong> the back-left PIR lead (PIR-BL, #18).
 <strong>Then screw on the front-left PIR</strong> (M2 × 10 + nut
@@ -3834,13 +3840,13 @@ PIR-FR (#21), and the fan speed wires FAN-SIG (#24).</li>
 <li>At <strong>F19:</strong> battery + after the fuse and battery to the
 PSU (#7, #8), the PIR leads #20 and #21, fan 1's lead (#22), fan 2's
 lead (#23), the I²C hop #27, and the back-row wires Mus-14 input (#12)
-and fan 2 power (#31) on their way over the F1 fuse holder (lay them
-now, ends free).
+and fan 2 power (#31) on their way over the battery fuse holder (lay
+them now, ends free).
 <ul>
 <li>If the F19 tie won't close snug (the bundle is about 8.0 mm against
-the anchor's 7.35 mm: a named exception), take Mus-14 (#12) and fan 2
-power (#31) out of it and zip them to the bundle just behind F19 with a
-second tie (bundle to bundle, no anchor).</li>
+the anchor's 7.35 mm), take Mus-14 (#12) and fan 2 power (#31) out of it
+and zip them to the bundle just behind F19 with a second tie (bundle to
+bundle, no anchor).</li>
 </ul></li>
 <li>At <strong>F14:</strong> #8, #20, #21, #22, #23, #27.</li>
 <li>At <strong>F15:</strong> CH1 (#3) and #8.</li>
@@ -3853,8 +3859,9 @@ wires</strong> (the I²C signal wires are step 7):
 <li>Push <strong>the new FFC ribbon's carrier end into the breakout,
 blue stripe up, with 30 mm or more of slack</strong> (its top end goes
 in at the swap, Part 3 step 10).</li>
-<li>INA-MAIN, VBUS screw: clamp one end of a short 22 AWG jumper (it
-gives the voltage reading); its other end goes into ISENSE+.</li>
+<li>INA-MAIN, VBUS screw: clamp one end of a short 22 AWG jumper, cut to
+reach, bare twisted end, no ferrule (it gives the voltage reading); its
+other end goes into ISENSE+.</li>
 <li>INA-MAIN, ISENSE+ screw: CH1 + (#3) in an E1008 ferrule, with the
 jumper's other end in the clamp beside the ferrule.</li>
 <li>INA-MAIN, ISENSE− screw: the DC rocker's LINE wire (#4), in an E1008
@@ -3862,21 +3869,23 @@ ferrule.</li>
 <li>INA-MAIN, GND screw: CH1 − (#3) and the block-input − (#5) together
 in ONE E2508 ferrule.</li>
 <li>INA-BATT, VBUS screw: clamp one end of a short insulated 22 AWG
-jumper; its other end goes into IN− (the pack side).</li>
-<li>INA-BATT, IN− screw: battery + from the fuse (#7) in an E1008
+jumper, cut to reach, bare twisted end, no ferrule; its other end goes
+into ISENSE− (the pack side).</li>
+<li>INA-BATT, ISENSE− screw: battery + from the fuse (#7) in an E1008
 ferrule, with the jumper's other end beside it.</li>
-<li>INA-BATT, IN+ screw: battery + on to the PSU's CH2 (#8), in an E1008
-ferrule.</li>
+<li>INA-BATT, ISENSE+ screw: battery + on to the PSU's CH2 (#8), in an
+E1008 ferrule.</li>
 <li>INA-BATT, GND screw: leave it EMPTY (its ground comes on the I²C
 wire).</li>
 <li><strong>Back-row wiring (A4 to B6):</strong> push each wire straight
-into its clamp. Make the first bend at least 17.6 mm out from the clamp
-face for 22 AWG (21.2 mm for 16 AWG).</li>
-<li>Run each back-row wire straight out over the F1 fuse holder (about
-3.7 mm above its collar), then down to the deck behind the holder.</li>
+into its clamp. Make the first bend about 18 mm out from the clamp face
+for 22 AWG (about 21 mm for 16 AWG).</li>
+<li>Run each back-row wire straight out over the battery fuse holder
+(about 4 mm above its collar), then down to the deck behind the
+holder.</li>
 <li>Give them <strong>one zip tie there, at the carrier anchor behind
-the F1 fuse holder</strong> (CAD names the anchor). <strong>No tie over
-the holder:</strong> the back-row wires lift by hand for a fuse
+the battery fuse holder</strong> (CAD names the anchor). <strong>No tie
+over the holder:</strong> the back-row wires lift by hand for a fuse
 change.</li>
 <li>Bring the rocker's LAMP wire into B6 from behind, like the
 others.</li>
@@ -3898,21 +3907,29 @@ E1508 ferrules.</li>
 <li>HL-PBB, B6 screw: the rocker's LAMP wire alone, in its own E0508
 ferrule.</li>
 </ul></li>
-<li><strong>I²C chain (#25 to #28) and the tether's G469 end:</strong>
+<li><strong>I²C chain (#25 to #28) and the tether's G469 end.</strong>
+Each INA takes ONE 4-way Dupont housing on its header, in the printed
+order GND · SCL · SDA · VCC. Where two hops meet at a board, crimp the
+matching wire of each hop into ONE contact (two wires per contact)
+before the contact goes into the housing.
 <ul>
-<li>G469 pins 3 (SDA), 5 (SCL), 1 (3.3 V), 9 (GND) take <strong>two
-wires each</strong>: #25's wire and the tether signal wire TETHER-S's
-(#15), together in ONE AIRIC violet ferrule per pin.</li>
-<li>TETHER-S into the G469: the 22 AWG GND-logic wire into pin 9; the 26
-AWG SDA into 3, SCL into 5, 3V3 into 1.</li>
-<li>#25, other end: push its housing onto INA-MAIN's header (no deck
+<li>G469 terminals 3 (printed SDA), 5 (printed SCL), 1 (printed 3V3), 9
+(printed GND) take <strong>two wires each</strong>: #25's wire and the
+tether signal wire TETHER-S's (#15), together in ONE AIRIC violet
+ferrule per pin.</li>
+<li>TETHER-S into the G469: the 22 AWG GND-logic wire into terminal 9
+(printed GND); the 26 AWG SDA into terminal 3 (printed SDA), SCL into
+terminal 5 (printed SCL), 3V3 into terminal 1 (printed 3V3).</li>
+<li>#25, other end: crimp each wire into one contact with the matching
+wire of #26; into INA-MAIN's housing and onto its header (no deck
 tie).</li>
-<li>#26: push one housing onto INA-MAIN's header and the other onto
-INA-BATT's.</li>
-<li>#27: push its housing onto INA-BATT's header (the TMP102 end is
-soldered in step 2; it was tied in step 5).</li>
+<li>#26, other end: crimp each wire into one contact with the matching
+wire of #27; into INA-BATT's housing and onto its header.</li>
+<li>#27: its TMP102 end is soldered in step 2; it was zip-tied in step
+5.</li>
 <li>#28: from the TMP102 over the stretch posts <strong>F6</strong> and
-<strong>F1</strong>; push its housing onto INA3's header.</li>
+tie point <strong>F1</strong>. Crimp one contact per wire (INA3 is the
+end of the chain) into INA3's housing and onto its header.</li>
 </ul></li>
 <li><strong>The other ends of the step-6 wires:</strong>
 <ul>
@@ -3927,35 +3944,42 @@ and leave them long (they go on at the swap).</li>
 <li><strong>The rest of the deck:</strong>
 <ul>
 <li>Mus-14 input (#12), on from its step-5 tie: zip-tie at F11, then
-F10, then over the stretch posts F6 and F1 to the Mus-14 (pads soldered
-in step 2).</li>
+F10, then over the stretch posts F6 and tie point F1 to the Mus-14 (pads
+soldered in step 2).</li>
 <li>Fan 1's lead (#22): zip-tie also at F11 and F10.</li>
 <li>Fan 2's lead (#23): zip-tie also at <strong>F24</strong> and
 F11.</li>
 <li>Fan 1 power (#13): zip-tie at F11.</li>
 <li>Fan 2 power (#31): run it on from its step-5 tie to fan 2's
 splice.</li>
-<li>Splice each fan power pair to its fan's own lead: solder, 3 mm
-heat-shrink on each joint, joints 10 mm or more apart.</li>
-<li>Fan speed wires FAN-SIG (#24), on from its step-5 tie: up to the
-stretch post F6, then to the G469.</li>
-<li>Into G469 pin 32: both PWM wires, in ONE AIRIC violet ferrule.</li>
-<li>Into G469 pin 29: TACH1 and one leg of a 10 k resistor, in ONE AIRIC
-violet ferrule. Into pin 31: TACH2 and one leg of the other 10 k
-resistor, likewise.</li>
-<li>Into G469 pin 17: both resistors' other legs, in ONE AIRIC violet
-ferrule. Slide 3 mm heat-shrink over each resistor body (ferrule fill
-and the pin-17 test-crimp: Ultra bench sheet step 11).</li>
+<li>Each fan's own lead: yellow = V+, black = GND, blue = PWM, green =
+TACH.</li>
+<li>Splice each fan power pair to its fan's yellow (+) and black (−):
+solder, 3 mm heat-shrink on each joint, joints 10 mm or more apart.</li>
+<li>Fan speed wires FAN-SIG (#24): label its four wires PWM 1, PWM 2,
+TACH 1, TACH 2; splice them to each fan's blue (PWM) and green (TACH):
+solder, 3 mm heat-shrink, joints staggered.</li>
+<li>Run FAN-SIG on from its step-5 tie up to the stretch post F6, then
+to the G469.</li>
+<li>Into G469 terminal 32 (printed 12): PWM 1 and PWM 2, in ONE AIRIC
+violet ferrule.</li>
+<li>Into G469 terminal 29 (printed 5): TACH 1 and one leg of a 10 k
+resistor, in ONE AIRIC violet ferrule. Into terminal 31 (printed 6):
+TACH 2 and one leg of the other 10 k resistor, likewise.</li>
+<li>Into G469 terminal 17 (printed 3V3): both resistors' other legs, in
+ONE AIRIC violet ferrule. Slide 3 mm heat-shrink over each resistor body
+(ferrule fill and the pin-17 test-crimp: Ultra bench sheet step
+11).</li>
 <li>PIR leads to the G469: zip-tie PIR-BR (#19) at <strong>F6</strong>
 and <strong>F4</strong>; run PIR-FL (#20) and PIR-FR (#21) through
 <strong>F10</strong> and <strong>F11</strong> (#21 also at
 <strong>F24</strong>).</li>
-<li>Into the G469: the PIR signal (OUT) wires into 36 (front-left), 11
-(front-right), 38 (back-left), 40 (back-right), an E0208 ferrule
-each.</li>
-<li>Into G469 pin 2: all four PIR 5 V wires, in ONE AIRIC violet
-ferrule. Into G469 pin 6: all four PIR GND wires, in ONE AIRIC violet
-ferrule.</li>
+<li>Into the G469: the PIR signal (OUT) wires into terminal 36 (printed
+16, front-left), 11 (printed 17, front-right), 38 (printed 20,
+back-left), 40 (printed 21, back-right), an E0208 ferrule each.</li>
+<li>Into G469 terminal 2 (printed 5V): all four PIR 5 V wires, in ONE
+AIRIC violet ferrule. Into G469 terminal 6 (printed GND): all four PIR
+GND wires, in ONE AIRIC violet ferrule.</li>
 <li>Tether power TETHER-P (#14), on from its step-5 ties: zip-tie at
 F11, then F6, then up to the riser.</li>
 <li>Tether signal TETHER-S (#15) runs free beside it (its G469 end is in
@@ -3969,10 +3993,14 @@ swap (Part 3 step 10).</li>
 </ul></li>
 <li><strong>Battery wires on the carrier:</strong>
 <ul>
-<li>#6: from the pack + to the F1 fuse holder; zip-tie at
-<strong>F16</strong> and <strong>F18</strong>. Fit its pack-end
-connector to match Halo's pack.</li>
-<li>Solder the two joints at the F1 fuse holder's leads; 5 mm
+<li>#6: from the pack + to the battery fuse holder's lead at its battery
+end; zip-tie at <strong>F16</strong> and <strong>F18</strong>. Fit its
+pack-end connector to match Halo's pack (the opposite half to the pack's
+own).</li>
+<li>Measure first: the pack's own lead + #6 + the battery fuse holder's
+battery-end lead must stay 150 mm or less together; if longer, shorten
+#6.</li>
+<li>Solder the two joints at the battery fuse holder's leads; 5 mm
 heat-shrink over each.</li>
 <li>The pack − wire (one black 18 AWG wire): from the same pack-end
 connector, CH2 end left long. It goes straight to the PSU's CH2 BAT−,
@@ -3984,22 +4012,23 @@ never through INA-BATT.</li>
 <li>Dry-fit it: try the 4 screws and the screwdriver's path to the
 terminals. Then screw it down with <strong>M3 × 12 ×4</strong>.</li>
 <li>Buck input HV5 (#9): screw it into the buck's IN+ and IN−.</li>
-<li>INA3's terminal screws run from the buck end to the front-wall end:
-VBUS, IN+, IN−, GND.</li>
-<li>INA3, VBUS screw: clamp one end of a short 22 AWG jumper; its other
-end goes into IN+.</li>
-<li>INA3, IN+ screw: HV6a (#11) from the buck's OUT+ (not tied: it drops
-past post F2).</li>
-<li>Zip-tie <strong>F2</strong> (close it from the side): it holds the
-HV6 + leg (#30).</li>
-<li>INA3, IN− screw: HV6's + wire (the + leg, #30 on the map). From IN−,
-run it round INA3's +X end to the buck's front edge.</li>
+<li>INA3's screws run from the buck end to the front-wall end: VBUS,
+ISENSE+, ISENSE−, GND.</li>
+<li>INA3, VBUS screw: clamp one end of a short 22 AWG jumper, cut to
+reach, bare twisted end, no ferrule; its other end goes into
+ISENSE+.</li>
+<li>INA3, ISENSE+ screw: HV6a (#11) from the buck's OUT+ (not tied: it
+drops past post F2).</li>
+<li>INA3, ISENSE− screw: HV6's red + wire (drawn on the map as #30).
+From ISENSE−, run it round INA3's +X end to the buck's front edge.</li>
+<li>Zip-tie <strong>F2</strong> (close it from the side): it holds that
++ wire (#30).</li>
 <li>INA3, GND screw: leave it EMPTY.</li>
 <li><strong>HV6a route:</strong> from the buck's OUT+ straight down,
-then along INA3's buck-side edge into IN+ from +X. Keep it off INA3's
-terminal screws and off its header end. It lies beside the HV6 + leg
-(both on the + side of the shunt, millivolts apart).</li>
-<li>HV6's − wire (the − leg, #29 on the map): from the buck's OUT−,
+then along INA3's buck-side edge into ISENSE+ from +X. Keep it off
+INA3's terminal screws and off its header end. It lies beside HV6's +
+wire (both on the + side of the shunt, millivolts apart).</li>
+<li>HV6's black − wire (drawn on the map as #29): from the buck's OUT−,
 about 4 mm to the buck's front edge. There the two pair up (no splice)
 and run on as HV6 (#10); zip-tie it at <strong>F4</strong>. Cut lengths:
 + 490 mm, − 450 mm (§16f.3).</li>
@@ -4125,7 +4154,7 @@ M3 holes from the rear studs, tray screwed down first, pack centred
 between the studs). Check the PSU-to-pack gap.</li>
 <li><strong>Lower in the new unit</strong> (fence + bars + carrier)
 straight down onto the 6 posts, over the PSU and the pack. Feed the
-pack's lead up beside the F1 fuse holder as it goes down.</li>
+pack's lead up beside the battery fuse holder as it goes down.</li>
 <li><strong>The landings that could only be made on the robot:</strong>
 <ul>
 <li>screw the pre-crimped <strong>mains L / N / ⏚</strong> forks and
@@ -4133,10 +4162,13 @@ ring onto the PSU, and <strong>CH1</strong>'s forks onto +V / −V (screw
 down only);</li>
 <li>connect <strong>BATT #8</strong> to the PSU's <strong>CH2
 BAT+</strong> lead, and the pack − wire straight to the <strong>CH2
-BAT−</strong> lead (never through INA-BATT);</li>
+BAT−</strong> lead (never through INA-BATT): if the CH2 lead ends in a
+connector, fit its matching half (named from Ultra's PSC-100 at its
+build); if it ends bare, solder end to end with 5 mm heat-shrink over
+each joint;</li>
 <li>mate <strong>BATT #6</strong> to the pack's lead (after the polarity
 check, step 9);</li>
-<li>fit the fuse into the F1 fuse holder.</li>
+<li>fit the fuse into the battery fuse holder.</li>
 </ul></li>
 <li><strong>Meter before power:</strong>
 <ul>
@@ -4154,8 +4186,10 @@ plug (leave it unmated);</li>
 <li><strong>the new tether</strong> up the opening and along the arm's
 route, tied where the old one was; <strong>before the XHP-6 ever mates
 the wand, meter it by net</strong>: pin 1 ↔︎ HL-PBB A2 and pin 2 ↔︎ B2
-beep; pin 3 ↔︎ G469 3, pin 4 ↔︎ G469 5, pin 5 ↔︎ G469 1, pin 6 ↔︎ G469 9
-beep; pin 1 ↔︎ pin 2 not short. Then the XHP-6 into the wand;</li>
+beep; XHP-6 pin 3 ↔︎ G469 terminal 3 (printed SDA), pin 4 ↔︎ terminal 5
+(printed SCL), pin 5 ↔︎ terminal 1 (printed 3V3), pin 6 ↔︎ terminal 9
+(printed GND) beep; pin 1 ↔︎ pin 2 not short. Then the XHP-6 into the
+wand;</li>
 <li>the new FFC's top end into the elec-bay breakout in place of the old
 one (blue stripe up);</li>
 <li>the Mus-14 → HAT cable. Then lower the upper deck back onto the
