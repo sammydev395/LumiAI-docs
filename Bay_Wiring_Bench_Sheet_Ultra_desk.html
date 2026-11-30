@@ -129,18 +129,48 @@ Assembly §16f.3.</p></li>
 <li><p><strong>Lay and tie the runs under the four late boards</strong>
 (board ends free, flagged): F5 (#20), F19 (#7, #8, #18, #19, #23), F14
 (#8, #9, #18, #19, #23), F15 (#3, #8, #9, #12, #13).</p></li>
-<li><p><strong>The four late boards:</strong> breakout + G469, INA-MAIN
-on its adapter, INA-BATT on its posts, HL-PBB. Land their ends from
-above. <strong>Beside INA-MAIN's right post: battery, fan and I²C leads
-flat on the deck, at least 1 mm off the post, none over its top (the
-adapter's boss covers the post top exactly).</strong></p>
+<li><p><strong>The four late boards: screw them on, then land their
+POWER wires</strong> (the I²C signal wires are step 8):</p>
+<ul>
+<li>Screw on: breakout + G469 (M3 × 8 ×2, then the G469 with M2 × 8 ×2),
+INA-MAIN on its adapter, INA-BATT on its posts, HL-PBB (M3 × 8 ×2).
+<strong>Beside INA-MAIN's right post: battery, fan and I²C leads flat on
+the deck, at least 1 mm off the post, none over its top (the adapter's
+boss covers the post top exactly).</strong></li>
+</ul>
 <p><img
 src="images/hardware/ultra_build/ultra_bay_boards_placed_top_2026-11-29.png"
-alt="Ultra&#39;s boards placed on the carrier, NOT yet screwed down, top view (fans away, PSU end toward you)." /></p></li>
-<li><p><strong>I²C chain</strong> (#21–#24), housings onto each
-board.</p></li>
-<li><p><strong>CH1</strong> (#3), <strong>ROCKER</strong> (#4),
-<strong>BLK-IN</strong> (#5), LAMP into B6.</p></li>
+alt="Ultra&#39;s boards placed on the carrier, NOT yet screwed down, top view (fans away, PSU end toward you)." /></p>
+<ul>
+<li><strong>INA-MAIN power screws:</strong> ISENSE+ = CH1 + from the PSU
+(#3); ISENSE− = the wire to the DC rocker's LINE blade (#4); GND = CH1 −
+(#3) and the block-input − (#5) together in one E2508 ferrule.</li>
+<li><strong>INA-BATT power screws:</strong> IN− = battery + coming from
+the fuse (#7); IN+ = battery + going on to the PSU's CH2 (#8).</li>
+<li><strong>HL-PBB (power block):</strong> IN-A / IN-B = block input + /
+− (#5); A1 / B1 = buck input (#9); A3 / B3 and A4 / B4 = fan power
+(#13); A5 / B5 = Mus-14 input (#12); A6 = phone charger + (#15); B6 =
+phone charger − (#15) and the rocker's LAMP wire together in one E7508
+ferrule.</li>
+</ul></li>
+<li><p><strong>I²C signal wires (#21–#24): push each 4-pin housing onto
+its board's header:</strong></p>
+<ul>
+<li>#21: G469 pins 3 (SDA), 5 (SCL), 1 (3.3 V), 9 (GND) → INA-MAIN's
+header; tie it at F9.</li>
+<li>#22: INA-MAIN's header → INA-BATT's header.</li>
+<li>#23: INA-BATT's header → the TMP102 (already tied in step 6).</li>
+<li>#24: the TMP102 → INA3's header, over the stretch posts F6 and
+F1.</li>
+</ul></li>
+<li><p><strong>The other ends of the step-7 wires:</strong></p>
+<ul>
+<li>CH1 (#3): forks on the PSU's +V / −V; tie it also at F10.</li>
+<li>ROCKER (#4): tie it at the DC rocker's tower, F22. Its LINE flag
+goes onto the DC rocker's LINE blade, its LAMP flag onto the LAMP blade
+(the LAMP wire's other end is already in B6, step 7).</li>
+<li>BLK-IN (#5): its + flag goes onto the DC rocker's LOAD blade.</li>
+</ul></li>
 <li><p><strong>PHONE-IN</strong> (#15): tie F4 before the buck. Solder
 to the IP6518's DC jack rear legs (+ = centre-pin leg), cover the jack's
 mouth with stock VHB 5952 (it is live: nothing may ever be plugged into
