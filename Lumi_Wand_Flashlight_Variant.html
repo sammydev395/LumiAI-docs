@@ -4864,7 +4864,7 @@ href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a
 alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell, BONDED into its spigot pocket, stands on its board (underside at Z −2.5) with its tip at Z 5.5; the board&#39;s two M2 go up into the spigot. The red band between them is the 4.0 mm of engagement." /></p>
 <p><strong>The board both halves are built on:</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Both outer corners are broken back about 1 by 2 mm to clear the wand&#39;s 64 mm bore; since the joint body moved inboard on 2026-10-03 the cut no longer reaches the outer row, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, how the corners are cut, and the two different populations the one pattern carries." /></p>
+alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The corners are square: the board clears the wand&#39;s Ø80 bore and the extension&#39;s Ø86 by at least 7.49 mm, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, why the corners need no cut, and the two different populations the one pattern carries." /></p>
 <table>
 <thead>
 <tr>
@@ -5770,10 +5770,10 @@ the split P− ground bus with its E14 star, the USB panel, and the
 extension's cut lengths.</p>
 <ol start="0" type="1">
 <li><strong>Cartridge connectors</strong> (§3.6.1.4a): XT30 FEMALE on
-the cartridge (18 AWG; the <code>B−</code> / <code>B4</code> sense
-soldered to the lead ~5 mm behind each cup), XH-5 female for balance.
-<strong>Polarity check before the first mate</strong>, then mate XT30
-first and the XH-5 last.</li>
+the cartridge (E16 PK+ / PK−, 18 AWG; E17 BAL to the XH-5; the
+<code>B−</code> / <code>B4</code> sense soldered to the lead ~5 mm
+behind each cup), XH-5 female for balance. <strong>Polarity check before
+the first mate</strong>, then mate XT30 first and the XH-5 last.</li>
 <li><strong>Ground-bus board first, on the bench</strong> (§3.8.4): cut
 strip 3 at hole 3 and meter <strong>P−power ↔︎ P−logic OPEN</strong>. Fit
 the E13 divider at its holes (R1 100 kΩ strip 4 h8 → strip 6 h8; R2 20
@@ -5785,15 +5785,16 @@ islands</strong>. Meter jack-GND ↔︎ jack-GND <strong>OPEN</strong>
 (§3.8.3).</li>
 <li><strong>Cut every run to the table above</strong> and label both
 ends with its E-number.</li>
-<li><strong>Assembly order</strong> as below (pack + BMS → rocker E1–E3
-→ buck E4–E5 → the board ends of E7, E8 and the E13 tap (far ends left
-free, taped) → <strong>E14 last on the board</strong> (BMS
-<code>P−</code> across the cut, Soldering §4.11; E3 and E5 return only
-through it) → <strong>5.00 V ± 0.1 loaded gate</strong> and the
-rocker-lamp check → E6–E7 <strong>soldered onto LiLyGO L12 /
-L11</strong> (sleeved), E13 as a 2-way housing on <strong>L4 +
-L3</strong> → PD trigger <strong>15 V gate</strong> → E10 → panel
-E11–E12 → E8's joint end / E9 / the E13 tap's GPIO 3 end).</li>
+<li><strong>Assembly order</strong> as below (pack + BMS with E15 (XT30
+− → BMS B−) → rocker E1–E3 → buck E4–E5 → the board ends of E7, E8 and
+the E13 tap (far ends left free, taped) → <strong>E14 last on the
+board</strong> (BMS <code>P−</code> across the cut, Soldering §4.11; E3
+and E5 return only through it) → <strong>5.00 V ± 0.1 loaded
+gate</strong> and the rocker-lamp check → E6–E7 <strong>soldered onto
+LiLyGO L12 / L11</strong> (sleeved), E13 as a 2-way housing on
+<strong>L4 + L3</strong> → PD trigger <strong>15 V gate</strong> → E10 →
+panel E11–E12 → the joint board with its six E18 tails (Assembly §14a.2)
+→ E8's joint end / E9 / the E13 tap's GPIO 3 end).</li>
 <li><strong>Before first power with the LCD in:</strong> E14 is the only
 P−power ↔︎ P−logic path: meter P−power ↔︎ P−logic continuous now (step 1
 proved it open before E14 went on); the divider tap reads ≈ 1/6 of the

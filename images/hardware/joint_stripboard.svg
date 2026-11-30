@@ -3,7 +3,7 @@
 <text x="40" y="44" font-size="21" text-anchor="start" font-weight="700"  fill="#111">THE JOINT STRIPBOARD — one pattern, built TWICE (wand FEMALE · extension MALE)</text>
 <text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">3 strips × 12 columns · 6.85 × 30.48 mm (inner edge trimmed) · strips run ACROSS the rows, so every COLUMN is one net · ZERO track cuts</text>
 <text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="#2d6a4f">3 strips × 12 columns · 6.85 × 30.48 mm (inner edge trimmed) · strips run ACROSS the rows, so every COLUMN is one net · ZERO track cuts</text>
-<polygon points="257.0,240.9 332.8,207.0 1213.2,207.0 1289.0,240.9 1289.0,465.0 257.0,465.0" fill="#f3e4cf" stroke="#b08a5a" stroke-width="2"/>
+<polygon points="257.0,207.0 332.8,207.0 1213.2,207.0 1289.0,207.0 1289.0,465.0 257.0,465.0" fill="#f3e4cf" stroke="#b08a5a" stroke-width="2"/>
 <rect x="290.0" y="222.0" width="20" height="228.0" rx="3" fill="#c98a45" opacity="0.45"/>
 <rect x="376.0" y="222.0" width="20" height="228.0" rx="3" fill="#c98a45" opacity="0.45"/>
 <rect x="462.0" y="222.0" width="20" height="228.0" rx="3" fill="#c98a45" opacity="0.45"/>
@@ -157,8 +157,8 @@
 <text x="1160" y="210" font-size="11.5" text-anchor="middle" font-weight="700"  fill="#7a3fb0">Ø2.2</text>
 <text x="1315" y="181" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6.85 × 30.48 mm (inner edge trimmed)</text>
 <text x="1315" y="181" font-size="12" text-anchor="start" font-weight="700"  fill="#8a6a42">6.85 × 30.48 mm (inner edge trimmed)</text>
-<text x="1315" y="199" font-size="11" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">corners chamfered to the Ø64 bore</text>
-<text x="1315" y="199" font-size="11" text-anchor="start" font-weight="400"  fill="#8a6a42">corners chamfered to the Ø64 bore</text>
+<text x="1315" y="199" font-size="11" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">square corners: ≥ 7.49 clear of the Ø80 / Ø86 bores</text>
+<text x="1315" y="199" font-size="11" text-anchor="start" font-weight="400"  fill="#8a6a42">square corners: ≥ 7.49 clear of the Ø80 / Ø86 bores</text>
 <text x="40" y="575" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">EVERY COLUMN IS ONE NET, THREE HOLES LONG — and that is the whole design.</text>
 <text x="40" y="575" font-size="12" text-anchor="start" font-weight="700"  fill="#2d6a4f">EVERY COLUMN IS ONE NET, THREE HOLES LONG — and that is the whole design.</text>
 <text x="40" y="594" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">The strips run across the rows, not along them, so the board needs no track cuts at all: the strips are already separate from each other. The connector lands in the OUTER row, the three outgoing pigtails land in the MIDDLE row,</text>
@@ -201,6 +201,6 @@
 <text x="40" y="1031" font-size="12" text-anchor="start" font-weight="700"  fill="#b03030">PIN 1 IS DEFINED BY THE SHELL, NOT BY THE BOARD: on BOTH halves it is the column nearest the wand's 0° meridian.</text>
 <text x="40" y="1050" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">The two boards face each other across the joint, so if you lay them side by side copper-up their pin 1 ends are at OPPOSITE ends. That is correct, and it is the one thing on this board that is easy to build backwards.</text>
 <text x="40" y="1050" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">The two boards face each other across the joint, so if you lay them side by side copper-up their pin 1 ends are at OPPOSITE ends. That is correct, and it is the one thing on this board that is easy to build backwards.</text>
-<text x="40" y="1088" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">ALL TWELVE COLUMNS ARE THREE HOLES LONG NOW — the chamfer no longer reaches the OUTER row. ⛔ Columns 1, 2, 11 and 12 lost their outer hole to the old 3 mm wedge until 2026-10-03.</text>
-<text x="40" y="1088" font-size="12" text-anchor="start" font-weight="700"  fill="#111">ALL TWELVE COLUMNS ARE THREE HOLES LONG NOW — the chamfer no longer reaches the OUTER row. ⛔ Columns 1, 2, 11 and 12 lost their outer hole to the old 3 mm wedge until 2026-10-03.</text>
+<text x="40" y="1088" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">ALL TWELVE COLUMNS ARE THREE HOLES LONG: square corners, no chamfer at Ø86.</text>
+<text x="40" y="1088" font-size="12" text-anchor="start" font-weight="700"  fill="#111">ALL TWELVE COLUMNS ARE THREE HOLES LONG: square corners, no chamfer at Ø86.</text>
 </svg>
