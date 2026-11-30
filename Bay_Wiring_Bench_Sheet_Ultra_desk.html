@@ -55,8 +55,10 @@ at fit; covers both G469 pin-1 cases): #20 FAN-SIG <strong>225</strong>,
 <strong>145</strong>, #17 SPS30 and ZE15 <strong>210</strong> each (+
 the sensor drop at fit); the HL-PBB runs <strong>#12 MUS-IN 360, #13
 FAN1-P 130, #27 FAN2-P 175, #15 PHONE-IN 410</strong> (their routes go
-round the block and over the F1 holder). Every other cut as Assembly
-§16f.3.</p></li>
+round the block and over the F1 holder); the PSU-strip runs <strong>#2
+MAINS L 330 / N 275 / ⏚ 295, #3 CH1 155, #8 BATT + 165, BATT −
+375</strong> (they reach the PSC-100 strip at Y 22.0; BATT − goes round
+the F1 holder). Every other cut as Assembly §16f.3.</p></li>
 <li><p><strong>Base:</strong> PSU moved back and screwed down (2 new
 holes). Pack about 3.8 mm (3.3–4.3) from the PSU's back face; below 3.0,
 stop and tell CAD.</p>
@@ -277,8 +279,9 @@ Solder the F1 fuse joints, Ø5 heat-shrink over each.</li>
 <li>#7 (fuse → INA-BATT IN−) and #8 (INA-BATT IN+ → PSU) were tied in
 step 6 and landed at INA-BATT in step 7. Now #8's PSU end: onto the
 PSU's CH2 BAT+ lead, through the terminal slot.</li>
-<li>Pack − (1 × 18 black, 340): from the XT30's − cup straight to the
-PSU's CH2 BAT− lead. <strong>Never through INA-BATT.</strong></li>
+<li>Pack − (1 × 18 black, 375): from the XT30's − cup straight to the
+PSU's CH2 BAT− lead, round the F1 fuse holder (never through it).
+<strong>Never through INA-BATT.</strong></li>
 <li>(How #8 and the pack − join the CH2 leads waits on the CH2 lead end:
 see "Not settled" above.)</li>
 <li><strong>Meter the whole lead end to end for polarity before the XT30
