@@ -5772,16 +5772,18 @@ extension's cut lengths.</p>
 <p>Words used below: <strong>E1 … E18</strong> = the extension's wire
 numbers (the cut table above). <strong>BMS</strong> = the battery
 protection board. <strong>+X side</strong> = the BMS side of the
-extension (0°). <strong>SXH</strong> = the crimp contact that seats in
-the XHP-6 joint shell. <strong>XHF ferrule</strong> = a ferrule from the
-XHF kit, sized for the wire. <strong>VBAT_CAL</strong> = the firmware's
-battery-reading trim, set from a meter reading. <strong>Phone
-app</strong> = the Lumi wand app on the phone. <strong>LiLyGO header
-rows:</strong> position 1 is the end AWAY from the USB-C; the LEFT row
-reads 3V · 1 · 2 · 3 · 10 · 11 · 12 · 13 · NC · NC · GND · 5V, the RIGHT
-row GND · GND · 43 · 44 · 18 · 17 · 21 · 16 · NC · GND · GND · 3V (seen
-from the component side). <strong>P−power / P−logic</strong> = the two
-halves of the ground-bus board's ground strip. <strong>PD
+extension (0°). <strong>XHP-6</strong> = the 6-way plastic crimp shell
+of the wand joint; <strong>SXH</strong> = the crimp contact that seats
+in it. <strong>XHF ferrule</strong> = a ferrule from the XHF kit, sized
+for the wire. <strong>VBAT_CAL</strong> = the firmware's battery-reading
+trim, set from a meter reading. <strong>Web UI</strong> = the LiLyGO's
+own control page, opened in the phone's browser over the wand's own
+Wi-Fi access point (there is no native phone app in v1). <strong>LiLyGO
+header rows:</strong> position 1 is the end AWAY from the USB-C; the
+LEFT row reads 3V · 1 · 2 · 3 · 10 · 11 · 12 · 13 · NC · NC · GND · 5V,
+the RIGHT row GND · GND · 43 · 44 · 18 · 17 · 21 · 16 · NC · GND · GND ·
+3V (seen from the component side). <strong>P−power / P−logic</strong> =
+the two halves of the ground-bus board's ground strip. <strong>PD
 trigger</strong> = the USB-C board that asks a charger for 15 V.
 <strong>LiLyGO</strong> = the LCD board. <strong>XT30 / XH-5</strong> =
 the battery plug / the balance plug. <strong>AWG</strong> = wire
@@ -5836,9 +5838,8 @@ far ends free, taped.</li>
 <li><strong>E14 last on the board:</strong> from the BMS's
 <code>P−</code> across the cut (Soldering §4.11). E3 and E5 return only
 through it.</li>
-<li>Test the buck, output open: <strong>5.00 V ± 0.1</strong>. Then
-again with a load on it, still <strong>5.00 V ± 0.1</strong> (the docs
-specify no load value).</li>
+<li>Test the buck with its output open: <strong>5.00 V ±
+0.1</strong>.</li>
 <li>Check the rocker lamp lights.</li>
 <li>E6 and E7 to the LiLyGO: soldered onto its pins, sleeved (each
 wire's card gives the pin).</li>
@@ -5875,10 +5876,12 @@ voltage.</li>
 <ul>
 <li>Run an I²C scan from the LiLyGO: it shows <strong>exactly 0x41 +
 0x49</strong>.</li>
-<li>The wand dims from the phone app on pack power.</li>
+<li>On pack power, open the web UI in the phone's browser (join the
+wand's own Wi-Fi access point) and dim the wand from it.</li>
 <li>The pack charges from a PD charger with the rocker OFF.</li>
-<li>The LCD's pack reading agrees with a meter after
-<code>VBAT_CAL</code>.</li>
+<li>Meter the pack voltage; set <code>VBAT_CAL</code> in the firmware's
+battery.h so the LCD's pack reading matches the meter (default 1.000);
+reflash and check they agree.</li>
 </ul></li>
 <li><strong>Strain relief, before the extension closes:</strong>
 <ul>
