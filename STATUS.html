@@ -2208,16 +2208,17 @@ decides it): LV builds USB-only until the 12-min bench test passes (EBD
 §3.7); Halo HV feeds it from the 12.0 V servo-rail buck. E6 USB cable:
 the core's USB-C needs a downward C exit; every A→C in stock bends
 sideways or is straight (CAD trying a sideways exit / rotating the
-core). CAD models the e-bay wiring from it. The one owned iFLYTEK kit
-stays on Ultra or Halo until the reSpeaker replaces it; its record
-follows. Earlier POC record: Electrical plan committed
-(Electronics_Bay_Design §3.4 two-cable update, BringUp <strong>Phase
-7.5</strong>, UPS 5 V row): UAC cable → Pi5 blue #2 via the
-CableCreation extension, serial CH340 → black #2 (<strong>Pi5 USB now
-FULL</strong> — mic POC needs exactly 2 ports; the kit's "USB TO AUDIO"
-sound-card stick for speech OUTPUT is a <strong>3rd</strong> USB device,
-so the speaker/AEC phase forces the Ultra-style hub+NVMe HAT swap),
-bus-powered 0.4 A max, 16×10 grommeted cover slot,
+core). CAD models the e-bay wiring from it. Audio per robot (operator
+2026-11-30): Nova = this reSpeaker set + 5090 (nothing to buy); Halo =
+the owned iFLYTEK kit; Ultra (Creator) = its WonderEcho Pro (EBD §3.7).
+The iFLYTEK record follows. Earlier POC record: Electrical plan
+committed (Electronics_Bay_Design §3.4 two-cable update, BringUp
+<strong>Phase 7.5</strong>, UPS 5 V row): UAC cable → Pi5 blue #2 via
+the CableCreation extension, serial CH340 → black #2 (<strong>Pi5 USB
+now FULL</strong> — mic POC needs exactly 2 ports; the kit's "USB TO
+AUDIO" sound-card stick for speech OUTPUT is a <strong>3rd</strong> USB
+device, so the speaker/AEC phase forces the Ultra-style hub+NVMe HAT
+swap), bus-powered 0.4 A max, 16×10 grommeted cover slot,
 <code>/dev/iflytek_halo</code> udev pin,
 <code>usb_max_current_enable=1</code> check. Kit ON HAND, full bundle
 photographed: ring + <strong>ring-only white casing</strong> + R818 on
