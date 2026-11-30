@@ -2771,19 +2771,24 @@ tower 50</td>
 </tr>
 </tbody>
 </table>
-<h3 id="h2s-27-27-bay-v3-carrier---h2s-s1-blue-hs-petg">H2S 27: 27 Bay
-v3 carrier - H2S S1 blue HS PETG</h3>
-<p><strong>REBOOKED 2026-11-29 on the HV carrier, CAD 8dfa5f24
-(3dPrint/CAD, CTO order; CTO OK; installed H2S 375FF8A2 at 07:14,
-3DPrinter gates PASS):</strong> 4h 27m 51s; 72.87 g; no supports in the
-G-code; no break-aways; gated on 3dPrint/CAD's prepush (H2S 146 / 146),
-zero Studio warnings. Same orientation, supports, brims and break-away
-blocks as the previous book (book diff: mesh only, no setting
-changed).</p>
-<p><img src="images/print_expect/h2s_29.png"
-alt="H2S 29 supports from the G-code" /></p>
-<p><strong>READY (LumiAI CTO 2026-11-29), UNPROVEN on the new mesh (CAD
-8dfa5f24).</strong></p>
+<h3
+id="h2s-27-27-unproven---bay-v3-carrier-halo--nova-636c33a0---h2s-s1-blue-hs-petg">H2S
+27: 27 UNPROVEN - Bay v3 carrier, Halo + Nova (636c33a0) - H2S S1 blue
+HS PETG</h3>
+<p><strong>REBOOKED 2026-11-30 on the HV carrier, CAD 636c33a0 (the F19
+tie post re-anchored +0.34 X; operator order via LumiAI CTO, CTO OK on
+the picture 61fd17a0):</strong> HALO then NOVA, this one plate printed
+TWICE, back to back. Book diff: plate 27 only (name, mesh, source).
+3dPrint/CAD prepush H2S 27 / 27 PASS, zero Studio warnings; 4h 27m 30s;
+72.87 g; no supports in the G-code; no break-aways. Same orientation,
+settings, slot and brim as Ultra's 11-25 print (H2S 29 @ 37838726, CAD
+b6a53ce7, Print_Log ok); the same bounding box 142.84 x 245.80 x
+31.01.</p>
+<p><img src="images/print_expect/h2s_27.png"
+alt="H2S 27 supports from the G-code" /></p>
+<p><strong>UNPROVEN until printed:</strong> the mesh differs from the
+11-25 print (INA226-MAIN posts at the adapter spot, the G469 post
+notches, the hole-wall rev, F19).</p>
 <table>
 <tbody>
 <tr>
@@ -2792,7 +2797,7 @@ alt="H2S 29 supports from the G-code" /></p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>4h 27m 30s total, 260.4 min model; 72.82 g</td>
+<td>4h 27m 30s total; 72.87 g</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2804,9 +2809,9 @@ alt="H2S 29 supports from the G-code" /></p>
 </tr>
 <tr>
 <td><code>lumi_powerbay_carrier_HV.stl</code></td>
-<td>supports off; brim outer_only 10; source @ f9d5881c 2026-11-26 1134;
-differs: export STL changed since the 2026-11-25 print (log
-6f1ad90f9e5c0c7f, now 679b079cf8f05d2c)</td>
+<td>supports off; brim outer_only 10; hole compensation 0; source @
+636c33a0 2026-11-30 0832; differs from the 2026-11-25 print (Print_Log
+6f1ad90f9e5c0c7f)</td>
 </tr>
 <tr>
 <td>Supports</td>
@@ -2815,15 +2820,13 @@ differs: export STL changed since the 2026-11-25 print (log
 <tr>
 <td>EXPECTED</td>
 <td>No supports (support off; hole compensation 0 on the object, so the
-pilots print to size). UNPROVEN, Halo's carrier for Saturday: differs
-from the 11-25 Ultra print (b6a53ce7, Print_Log 1cd0f411 / cdcdddb5) in
-the INA226-MAIN posts moved to the adapter spot (built into the deck)
-and the G469 posts notched on their inside faces (CAD f9d5881c). Item 2
-(front INA226 / INA3 moved) is closed by the operator: "Leave the front
-mask and the INA as is. Let's not keep making changes. They work fine"
-(to CAD, ~11:0x), and INA3 keeps its straight 2.54 header and straight
-Dupont ("plenty of room", via Electronics). So this is the COMPLETE Halo
-revision (items 1 and 3), UNPROVEN until printed</td>
+pilots print to size). HALO then NOVA from this one plate (one mesh:
+Nova's PSC-100 sits flush to the PSC-150's back face under the same
+slot). Differs from the 11-25 Ultra print (b6a53ce7) in the INA226-MAIN
+posts (built into the deck at the adapter spot), the G469 posts notched
+on their inside faces, the hole-wall rev (&gt;= 2.0 round every hole)
+and the F19 tie post (+0.34 X). INA3 and the Mus-14 stay as printed
+(operator 11-26). UNPROVEN until printed</td>
 </tr>
 <tr>
 <td>Layer 1 speeds (moves)</td>
