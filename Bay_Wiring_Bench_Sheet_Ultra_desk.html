@@ -107,8 +107,10 @@ alt="Ultra&#39;s rear fence, seen from behind the robot, not a top view: both fa
 heat-shrink).</li>
 <li>Solder the TMP102 ends of the I²C hops #23 (from INA-BATT) and #24
 (to INA3) to the TMP102's 0.1" row.</li>
-<li>Solder the 2-pin JST-PH housings onto the Pi cooler's two pigtails
-(PWR red / black, SIG blue / yellow).</li>
+<li>Make the Pi cooler's extension: two 26 AWG pigtails (PWR red /
+black, SIG blue / yellow). Solder a 2-pin JST-PH housing on one end of
+each: it plugs into the cooler's own PWR and SIG plugs. The other ends
+land in the G469 in step 14.</li>
 <li>Screw on INA3, the Mus-14, the TMP102 and the F1 fuse holder.</li>
 <li><strong>INA-MAIN, INA-BATT, the breakout + G469 and the HL-PBB wait
 for step 7:</strong> wires are tied under and beside them first (step
@@ -170,9 +172,9 @@ PSU's CH2 (#8); <strong>GND screw stays EMPTY</strong> (its ground comes
 on the I²C wire).</li>
 <li><strong>HL-PBB (power block):</strong> IN-A / IN-B = block input + /
 − (#5); A1 / B1 = buck input (#9); A3 / B3 and A4 / B4 = fan power
-(#13); A5 / B5 = Mus-14 input (#12); A6 = phone charger + (#15); B6 =
-phone charger − (#15) and the rocker's LAMP wire together in one E7508
-ferrule.</li>
+(#13); A5 / B5 = Mus-14 input (#12); A2 / B2 stay empty (no wand tether
+on the desk build); A6 = phone charger + (#15); B6 = phone charger −
+(#15) and the rocker's LAMP wire together in one E7508 ferrule.</li>
 </ul></li>
 <li><p><strong>I²C signal wires (#21–#24):</strong></p>
 <ul>
@@ -222,8 +224,12 @@ joints staggered at least 10 mm.</li>
 to the G469: both PWM wires into pin 32 (one AIRIC violet ferrule); fan
 1's TACH into 29 and fan 2's into 31, each in one AIRIC violet
 <strong>with one leg of a 10 k resistor</strong>; both resistors' other
-legs into pin 17 (one AIRIC violet). Ø3 sleeve over each resistor
-body.</li>
+legs into pin 17 (one AIRIC violet). Ø3 sleeve over each resistor body.
+<strong>Ferrule fill:</strong> the AIRIC violet is bench-proven with 4 ×
+26 AWG (0.52 mm²). Pins 29 / 31 hold a 26 AWG wire and one resistor leg
+(about 0.41 mm² with a Ø0.6 leg): inside it. Pin 17 holds two resistor
+legs: inside it only if the legs are Ø0.55 or less, so caliper a leg and
+test-crimp pin 17's pair once before the build.</li>
 </ul>
 <ol start="12" type="1">
 <li><strong>Battery (#6, #7, #8, pack −):</strong></li>
@@ -272,8 +278,10 @@ never over the Pi's cooler.</li>
 10 / 20, ZE15 on 4 / 25 / 24 / 21 (E0208 each). <strong>Pin 4 takes both
 5 V wires and the cooler's red in ONE AIRIC violet
 ferrule.</strong></li>
-<li>Pi cooler lead: red → 4 (in that shared ferrule), black → 14, blue
-(PWM) → 12, yellow (tach) → 18 (E0208).</li>
+<li>Pi cooler extension's G469 ends (the JST-PH ends plug into the
+cooler): red → G469 4 (in that shared ferrule), black → 14, blue (PWM) →
+12, yellow (tach) → 18, E0208 each. <strong>Pin 4's AIRIC violet holds 3
+× 26 AWG (0.39 mm²), inside the bench-proven 4 × 26.</strong></li>
 </ul>
 <h2 id="2-ina226-addresses-godiymodules-board">2. INA226 addresses
 (GODIYMODULES board)</h2>

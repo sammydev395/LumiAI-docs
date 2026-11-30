@@ -3695,17 +3695,19 @@ fan screws ×4 each, straight into the bores), and 3 of the 4 PIRs (M2 ×
 <li><strong>Carrier on the bench, boards that go on first</strong> (§16f
 C1):
 <ul>
-<li>solder MUS-IN to the Mus-14 pads and I²C #27 / #28 to the TMP102's
-0.1" row (or crimp its housing);</li>
-<li>mount INA3, the Mus-14, F1's holder.</li>
+<li>solder MUS-IN (#12) to the Mus-14's IN+ / IN− pads (Ø3
+heat-shrink);</li>
+<li>solder the TMP102 ends of I²C #27 (from INA-BATT) and #28 (to INA3)
+to the TMP102's 0.1" row;</li>
+<li>mount INA3, the Mus-14 and the F1 fuse holder.</li>
 </ul></li>
 <li><strong>Marry the unit:</strong> the bars into the fence (back bar
 first, slid 25.5 back, then the front bar 10.5 forward; <strong>M3 × 16
 ×4</strong> through the pads), then the carrier: 2 front-ear screws (M3
-× 10, <strong>left first</strong>) and the <strong>4 carrier → bar M3 ×
-8, each with 2 M3 washers under the head</strong> (or bare M3 × 8 once
-you've checked no tip comes through the bar; slim driver, right pair
-before the mains).</li>
+× 10, <strong>left first</strong>) and the <strong>4 carrier → bar
+screws: bare M3 × 8 ×4</strong>, checked with a light that no tip comes
+through the bar (M3 × 6 is too short to hold; slim driver; the right
+pair before the mains).</li>
 <li><strong>Mains on the carrier and fence</strong> (#1, #2), PSU end
 left long:
 <ul>
@@ -3714,65 +3716,117 @@ left long:
 <li>tie caps <strong>F23 (C1), F25, F20, F21, F17, F13</strong>.</li>
 </ul></li>
 <li><strong>The under-board runs, tied before their boards</strong>
-(ends free, flagged):
+(ends free, flagged; one zip tie per tie point, snug):
 <ul>
-<li><strong>F3:</strong> #18 PIR-BL, <strong>then mount the front-left
+<li><strong>F3:</strong> PIR-BL (#18), <strong>then mount the front-left
 PIR</strong> (M2 × 10 + nut ×2).</li>
-<li><strong>F5:</strong> #19 PIR-BR, #20 PIR-FL, #21 PIR-FR, #24
-FAN-SIG.</li>
-<li><strong>TMP102 standoff ties F7 / F9 / F8:</strong> #20, #21, #14
-TETHER-P.</li>
-<li><strong>F19:</strong> #7 / #8 BATT, #20, #21, #22 FAN1, #23 FAN2,
-#27 I²C.</li>
-<li><strong>F14:</strong> #8, <strong>#9 HV5</strong>, #20, #21, #22,
-#23, #27. HV5 also at <strong>F12</strong> (close from the side).</li>
-<li><strong>F15:</strong> #3 CH1, #8, #9, #12 MUS-IN, #13 FAN-P, #14
-TETHER-P.</li>
+<li><strong>F5:</strong> PIR-BR (#19), PIR-FL (#20), PIR-FR (#21),
+FAN-SIG (#24).</li>
+<li><strong>TMP102 standoff ties:</strong> F7 = PIR-FL (#20); F9 =
+PIR-FR (#21); F8 = TETHER-P (#14).</li>
+<li><strong>F19:</strong> BATT #7 / #8, #20, #21, FAN1 (#22), FAN2
+(#23), I²C #27.</li>
+<li><strong>F14:</strong> #8, HV5 (#9), #20, #21, #22, #23, #27. HV5
+(#9) also at <strong>F12</strong> (close from the side).</li>
+<li><strong>F15:</strong> CH1 (#3), #8, #9, MUS-IN (#12), FAN-P (#13),
+TETHER-P (#14).</li>
 </ul></li>
-<li><strong>Now the five boards:</strong>
+<li><strong>Now the five boards: screw them on, then land their POWER
+wires</strong> (the I²C signal wires are step 7):
 <ul>
-<li>breakout + G469; INA226-MAIN; INA226-BATT; <strong>TMP102</strong>
-(M2.5 × 8 ×4); HL-PBB.</li>
-<li>Land their ends as §16f E3, <strong>without A6</strong>, LAMP alone
-at B6, HV5 at A1 / B1.</li>
+<li>Screw on: breakout + G469; INA226-MAIN on its posts; INA226-BATT;
+<strong>TMP102</strong> (M2.5 × 8 ×4); HL-PBB.</li>
+<li><strong>The new FFC's carrier end into the breakout, blue stripe up,
+≥ 30 mm slack</strong> (its top end goes in at the swap, Part 3 step
+10).</li>
+<li><strong>INA-MAIN's four screws:</strong> VBUS = a short 22 AWG
+jumper to ISENSE+, in the clamp beside the ferrule (it gives the voltage
+reading); ISENSE+ = CH1 + (#3); ISENSE− = ROCKER's LINE wire (#4); GND =
+CH1 − (#3) and BLK-IN − (#5) together in one E2508.</li>
+<li><strong>INA-BATT's four screws:</strong> VBUS = a short insulated 22
+AWG jumper to IN− (the pack side), in the clamp beside the ferrule; IN−
+= battery + from the fuse (#7); IN+ = battery + on to the PSU's CH2
+(#8); <strong>GND screw stays EMPTY</strong> (its ground comes on the
+I²C wire).</li>
+<li><strong>HL-PBB (power block):</strong> IN-A / IN-B = BLK-IN + / −
+(#5); A1 / B1 = HV5 (#9); A2 / B2 = TETHER-P + / − (#14), E0508; A3 / B3
+and A4 / B4 = FAN-P (#13); A5 / B5 = MUS-IN (#12); A6 stays empty (no
+phone charger on Halo); B6 = the rocker's LAMP wire alone, its own
+E0508.</li>
 </ul></li>
-<li><strong>I²C chain</strong> (#25–28): #25 at <strong>F10</strong>;
-#28 on the stretch posts <strong>F6 / F1</strong>.</li>
-<li><strong>ROCKER</strong> (#4) at <strong>F22</strong>; ROCKER +
-BLK-IN flags on the DC rocker. <strong>CH1</strong> (#3) at
-<strong>F11</strong>, PSU forks left long.</li>
+<li><strong>I²C chain (#25–28) and the tether's G469 end:</strong>
+<ul>
+<li><strong>G469 pins 3 (SDA), 5 (SCL), 1 (3.3 V), 9 (GND): two wires
+per pin</strong>, #25's conductor and TETHER-S's (#15) together in one
+AIRIC violet each (TETHER-S: 22 AWG GND-logic → 9, its 26 AWG SIG wires
+→ 3 / 5 / 1). #25's other end: its housing onto INA-MAIN's header. Tie
+#25 at <strong>F10</strong>.</li>
+<li>#26: housing onto INA-MAIN's header, the other housing onto
+INA-BATT's.</li>
+<li>#27: its housing onto INA-BATT's header (the TMP102 end is soldered,
+step 2; tied in step 5).</li>
+<li>#28: from the TMP102 over the stretch posts <strong>F6</strong> and
+<strong>F1</strong>; its housing onto INA3's header.</li>
+</ul></li>
+<li><strong>The other ends of the step-6 wires:</strong>
+<ul>
+<li>ROCKER (#4): tie it at <strong>F22</strong>. Its LINE flag onto the
+DC rocker's LINE blade, its LAMP flag onto the LAMP blade.</li>
+<li>BLK-IN (#5): its + flag onto the DC rocker's LOAD blade.</li>
+<li>CH1 (#3): tie it at <strong>F11</strong>; its PSU forks are crimped
+and left long (they land at the swap).</li>
+</ul></li>
 <li><strong>The rest of the deck:</strong>
 <ul>
-<li><strong>MUS-IN</strong> (#12): F15 → F11 → F10 → F6 / F1 → the
-Mus-14.</li>
+<li><strong>MUS-IN</strong> (#12), on from its step-5 tie: F11 → F10 →
+F6 / F1 → the Mus-14 (pads soldered in step 2).</li>
 <li><strong>Fans:</strong> FAN1 (#22) also at F11 / F10; FAN2 (#23) also
-at <strong>F24</strong> / F11; <strong>FAN-P</strong> (#13) at F11;
-splices Ø3, staggered.</li>
-<li><strong>FAN-SIG</strong> (#24): F5 → F6 → G469 29 / 31 / 32 /
-17.</li>
+at <strong>F24</strong> / F11; FAN-P (#13) at F11. Splice FAN-P to the
+fans' stock leads, Ø3 heat-shrink each, staggered ≥ 10.</li>
+<li><strong>FAN-SIG</strong> (#24), on from its step-5 tie: up to the
+stretch post F6, then to the G469: both PWM wires into pin 32 (one AIRIC
+violet); TACH1 into 29 and TACH2 into 31, each in one AIRIC violet
+<strong>with one leg of a 10 k resistor</strong>; both resistors' other
+legs into pin 17 (one AIRIC violet). Ø3 sleeve over each resistor body
+(ferrule fill and the pin-17 test-crimp: Ultra bench sheet step
+11).</li>
 <li><strong>PIRs to the G469:</strong> PIR-BR (#19) on <strong>F6 /
-F4</strong>; PIR-FL / FR through <strong>F10 / F11</strong> (FR also
-<strong>F24</strong>). OUT → 36 / 11 / 38 / 40, 5 V → 2, GND → 6.</li>
-<li><strong>TETHER-P</strong> (#14): F15 → F11 → F8 → F6 → the riser.
-<strong>TETHER-S</strong> (#15): free, beside it. <strong>A new
-tether</strong> (the old one stays in the old bay): wand-end XHP-6
-crimped to the length measured on the running Halo; the outside run is
-coiled and bagged until it's routed along the arm at the swap (Part 3
-step 10).</li>
+F4</strong>; PIR-FL (#20) and PIR-FR (#21) through <strong>F10 /
+F11</strong> (#21 also <strong>F24</strong>). G469: signal (OUT) wires
+into 36 (FL), 11 (FR), 38 (BL), 40 (BR), E0208 each; all four 5 V wires
+into pin 2 (one AIRIC violet); all four GND wires into pin 6 (one AIRIC
+violet).</li>
+<li><strong>TETHER-P</strong> (#14), on from its step-5 ties: F11 → F6 →
+the riser. <strong>TETHER-S</strong> (#15) runs free beside it (its G469
+end is in step 7). <strong>A new tether</strong> (the old one stays in
+the old bay): wand-end XHP-6 crimped to the length measured on the
+running Halo (TETHER-P → pins 1 / 2; TETHER-S GND-logic → 6, SIG → 3 / 4
+/ 5); the outside run is coiled and bagged until it's routed along the
+arm at the swap (Part 3 step 10).</li>
 </ul></li>
 <li><strong>BATT on the carrier:</strong>
 <ul>
-<li>#6 pack → F1 at <strong>F16 / F18</strong>, with its pack-end
-connector fitted to match Halo's pack;</li>
-<li>F1 joints (Ø5);</li>
-<li>#7 / #8 already tied, CH2 end long.</li>
+<li>#6: pack + → the F1 fuse holder, tied at <strong>F16 / F18</strong>,
+with its pack-end connector fitted to match Halo's pack;</li>
+<li>the F1 fuse joints (Ø5 heat-shrink);</li>
+<li>the pack − wire (1 × 18 black), from the same pack-end connector,
+CH2 end long: it goes straight to the PSU's CH2 BAT−, never through
+INA-BATT;</li>
+<li>#7 / #8 already tied (step 5), CH2 end long.</li>
 </ul></li>
 <li><strong>Buck</strong> (when a unit has passed its §5c gate):
 <ul>
 <li>dry-fit (4 screws + the terminal-driver path), then <strong>M3 × 12
 ×4</strong>;</li>
-<li>land HV5 at IN, <strong>HV6a</strong> (#11, tie <strong>F2</strong>
-from the side), <strong>HV6</strong> (#10) at <strong>F4</strong>;</li>
+<li>HV5 (#9) onto the buck's IN+ / IN−;</li>
+<li><strong>INA3's four screws</strong> (from the buck end to the
+front-wall end: VBUS, IN+, IN−, GND): VBUS = a short 22 AWG jumper to
+IN+; IN+ = HV6a (#11) from the buck's OUT+ (tie <strong>F2</strong>,
+closing it from the side); IN− = the + wire of HV6 (#10); <strong>GND
+screw stays EMPTY</strong>;</li>
+<li>HV6 (#10)'s − wire from the buck's OUT−; HV6 tied at
+<strong>F4</strong>. (The HV6 wording is final once CAD's HV6 split
+lands.)</li>
 <li>Deans + STM32 leg left long for the swap.</li>
 </ul></li>
 <li><strong>USB-C</strong> (#16) at <strong>F4</strong>, cable end free.
@@ -3894,15 +3948,17 @@ M3 holes from the rear studs, tray screwed down first, pack centred
 between the studs). Check the PSU-to-pack gap.</li>
 <li><strong>Lower in the new unit</strong> (fence + bars + carrier)
 straight down onto the 6 posts, over the PSU and the pack. Feed the
-pack's lead up beside F1 as it goes down.</li>
+pack's lead up beside the F1 fuse holder as it goes down.</li>
 <li><strong>The landings that could only be made on the robot:</strong>
 <ul>
 <li>land the pre-crimped <strong>mains L / N / ⏚</strong> forks + ring
 at the PSU and <strong>CH1</strong> at +V / −V (screw down only);</li>
-<li>connect <strong>BATT #8</strong> to the PSU's CH2 lead, and mate
-<strong>BATT #6</strong> to the pack's lead (after the polarity check,
-step 9);</li>
-<li>fit F1's fuse.</li>
+<li>connect <strong>BATT #8</strong> to the PSU's <strong>CH2
+BAT+</strong> lead, and the pack − wire straight to the <strong>CH2
+BAT−</strong> lead (never through INA-BATT);</li>
+<li>mate <strong>BATT #6</strong> to the pack's lead (after the polarity
+check, step 9);</li>
+<li>fit the fuse into the F1 fuse holder.</li>
 </ul></li>
 <li><strong>Meter before power:</strong>
 <ul>
@@ -3930,8 +3986,8 @@ posts. Deans left unmated.</li>
 <li><strong>Pi-side checks:</strong>
 <ul>
 <li>G469 3V3 / 5V;</li>
-<li><code>i2cdetect</code> 0x44 / 0x45 / 0x47 / 0x48 + 0x49 with the
-wand;</li>
+<li><code>i2cdetect</code>: 0x40 (HAT INA219), 0x44 MAIN, 0x45 BATT,
+0x47 INA3, 0x48 TMP102, + 0x41 / 0x49 with the wand;</li>
 <li>fans' PWM / tach;</li>
 <li>each PIR toggles;</li>
 <li>INA3 positive with the arm powered;</li>
