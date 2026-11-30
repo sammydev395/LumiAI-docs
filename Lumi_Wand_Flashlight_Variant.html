@@ -5554,7 +5554,8 @@ table (positions above; LiLyGO default · Waveshare alt)</h5>
 </tr>
 <tr>
 <td><strong>E17</strong> BAL</td>
-<td><strong>3 × 24 + 2 × 24 (holes drilled) or 2 × 26</strong></td>
+<td><strong>B2, B−, B4: 24; B1 / B3: 24 (cap holes hand-drilled) or 26
+(holes as printed)</strong></td>
 <td><strong>70 / 80 / 100</strong></td>
 <td>same</td>
 <td><strong>cartridge side:</strong> <strong>B1 / B3 (+X valley) 70: 24
@@ -5643,15 +5644,15 @@ string-measure the first build</td>
 <td>1 × 22</td>
 <td><strong>80</strong></td>
 <td>80</td>
-<td>PD terminal <code>VBUS</code> → <strong>rocker LINE, beside
-E1</strong> (= pack B+, unswitched)</td>
+<td>PD terminal <code>VOUT+</code> → <strong>rocker LINE, in one Faston
+with E1</strong> (= pack B+, unswitched)</td>
 </tr>
 <tr>
 <td><strong>E10−</strong></td>
 <td>1 × 22</td>
 <td><strong>80</strong></td>
 <td>80</td>
-<td>PD terminal <code>GND</code> → <strong>BMS <code>P−</code>
+<td>PD terminal <code>VOUT−</code> → <strong>BMS <code>P−</code>
 pad</strong></td>
 </tr>
 <tr>
@@ -5788,8 +5789,11 @@ XT30 first and the XH-5 last.</li>
 </ul></li>
 <li><strong>Ground-bus board first, on the bench</strong> (§3.8.4):
 <ul>
+<li>Drill the four mounting holes (strips 2 and 5, holes 1 and 9) out to
+2.2 mm.</li>
 <li>Cut strip 3 at hole 3. Meter <strong>P−power ↔︎ P−logic:
-OPEN</strong>.</li>
+OPEN</strong> (strip 3 is open across the cut: holes 1–2 one side, 4–8
+the other).</li>
 <li>Fit the E13 divider: R1 100 kΩ from strip 4 h8 to strip 6 h8; R2 20
 kΩ from strip 1 h7 to strip 3 h7; C1 100 nF from strip 1 h6 to strip 3
 h6; the insulated jumper from strip 1 h5 to strip 6 h5.</li>
@@ -5799,25 +5803,36 @@ h6; the insulated jumper from strip 1 h5 to strip 6 h5.</li>
 <li><strong>USB panel:</strong> two jacks, <strong>two separate ground
 islands</strong>. Meter jack-GND ↔︎ jack-GND: <strong>OPEN</strong>
 (§3.8.3).</li>
-<li><strong>Cut every wire to the table above.</strong> Label both ends
-with its E-number.</li>
+<li><strong>Cut every wire to the cut table (§4.1.1, just above this
+card).</strong> Label both ends with its E-number.</li>
 <li><strong>Assembly order:</strong>
 <ul>
 <li>The pack and the BMS, with E15 (XT30 − to the BMS's B− pad).</li>
-<li>The rocker wires E1–E3.</li>
+<li>The rocker wires E1–E3. Crimp E1 and E10+ together into ONE Faston
+on the rocker's LINE blade (beep the blades first: LOAD is the centre);
+leave E10+'s other end free and taped until the PD trigger is
+tested.</li>
 <li>The buck wires E4–E5.</li>
-<li>The board ends of E7, E8 and the E13 tap. Leave their far ends free,
-taped.</li>
+<li>The ground-bus ends of E7, E8 and the E13 tap wire. Leave their far
+ends free, taped.</li>
 <li><strong>E14 last on the board:</strong> from the BMS's
 <code>P−</code> across the cut (Soldering §4.11). E3 and E5 return only
 through it.</li>
-<li>Test the buck: <strong>5.00 V ± 0.1 loaded</strong>, and check the
-rocker lamp.</li>
+<li>Test the buck, output open: <strong>5.00 V ± 0.1</strong>, then
+again with a load on it (the docs name no load value: use one that draws
+a known current), still <strong>5.00 V ± 0.1</strong>. Check the rocker
+lamp lights.</li>
 <li>E6–E7: <strong>solder onto the LiLyGO's L12 / L11 pins</strong>
 (sleeved).</li>
 <li>E13: a 2-way housing on <strong>L4 + L3</strong>.</li>
-<li>Test the PD trigger: <strong>15 V</strong>.</li>
-<li>E10.</li>
+<li>Set the PD trigger's DIP switches to CFG1 = 1, CFG2 = 0, CFG3 = 0
+(15 V). Plug a PD charger into its USB-C and meter VOUT+ to VOUT−:
+<strong>15 V</strong>. Unplug the charger.</li>
+<li>E10, the PD trigger's output pair. E10+: screw its free end into the
+PD trigger's VOUT+ terminal (XHF ferrule, or bare stranded, never
+tinned).</li>
+<li>E10−: from the PD trigger's VOUT− terminal (XHF ferrule, or bare
+stranded) to the BMS's P− pad, soldered.</li>
 <li>The USB panel wires E11–E12.</li>
 <li>The joint board with its six E18 tails (Assembly §14a.2).</li>
 <li>E8's joint end, E9, and the E13 tap's GPIO 3 end.</li>
