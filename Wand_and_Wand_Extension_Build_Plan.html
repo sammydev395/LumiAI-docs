@@ -767,11 +767,14 @@ href="Lumi_Wand_Flashlight_Variant.html#39a-internal-y-board-to-board-jst-xh-at-
 href="Wand_Bench_Test_Phases.html#after-phase-3--the-one-way-steps-in-order">Bench
 Phases</a>) and first happens at week-4 integration, inside a closed
 shell. Each half needs a <strong>3 × 12 stripboard, 6.85 × 30.48 mm,
-with its two outer corners chamfered</strong> (≈3 × 7 mm off each) or it
-will not enter the wand's Ø64 bore; the <strong>wand</strong> carries a
-pin header soldered to it (no glue), the <strong>extension</strong> six
-<code>SXH</code> crimps into an <code>XHP-6</code> shell bonded to its
-board's top face. Full procedure: <a
+corners square</strong> (no chamfer: at the Ø80 bore its far corner sits
+at r 32.51, 7.49 mm inside the wall; in the extension's Ø86 socket,
+10.49) <em>(⛔ 2026-11-29: this line used to call for ≈3 × 7 mm chamfers
+off both outer corners, for the old Ø64 bore)</em>; the
+<strong>wand</strong> carries a pin header soldered to it (no glue), the
+<strong>extension</strong> six <code>SXH</code> crimps into an
+<code>XHP-6</code> shell bonded to its board's top face. Full procedure:
+<a
 href="Electronics_Soldering_Guide.html#95-the-two-y-joint-boards--6-pin-one-on-each-side-of-the-seam">Soldering
 §9.5</a>. Cut, populate, continuity-check and bag both in week 1 —
 discovering a mis-cut board on integration day costs a cycle you will
@@ -1948,17 +1951,27 @@ href="Lumi_Wand_Integration.html#1058-hand-assembly-sequence">Integration
 href="Lumi_Wand_Integration.html#step-4-handle-assembly">§13 Step 4</a>
 (v9 mechanics — ignore its stale v8 text)</em></p>
 <ol type="1">
-<li><strong>VHB-mount the 12 drivers</strong> (<a
+<li>Mount <strong>rails 30° and 150°</strong> on their printed posts —
+<strong>2× M2 self-tap each</strong>, into the Ø7 posts (<a
+href="Lumi_Wand_Integration.html#1056-mounting-posts">Integration
+§10.5.6</a>) — <strong>before</strong> any driver goes in. Each rail
+sits in the gap between two driver pairs (0.74 mm a side) and covers no
+driver pocket.</li>
+<li><strong>Rail 270° goes in as one bench-soldered unit with its 4
+drivers</strong> (240°-Lo/Hi, 300°-Lo/Hi). Its copper faces the wall,
+and those drivers' DP leads and P270 solder into it from that face, so
+solder them on the bench first; then screw the rail to its posts and VHB
+its 4 drivers. 2a. <strong>VHB-mount the other 8 drivers</strong> (<a
 href="Lumi_Wand_Integration.html#96-vhb-mounting-tape-spec-single-source-of-truth">Integration
 §9.6 VHB spec</a>; <a
 href="Electronics_Assembly_Guide.html#152-vhb-foam-tape--3m-vhb-5952-or-equivalent">Assembly
 Guide §15.2</a>): ~14 × 21 mm pads (packed VHB 5952 substitutes for 4910
-— same acrylic-foam class), press 5 s each, onto the 12 wall pockets.
-Terminals face the central cavity.</li>
-<li>Mount <strong>all three</strong> rails on their printed posts —
-<strong>2× M2 self-tap each</strong>, into the Ø7 posts at 30°/150°/270°
-(<a href="Lumi_Wand_Integration.html#1056-mounting-posts">Integration
-§10.5.6</a>) — <strong>before</strong> connecting cables.</li>
+— same acrylic-foam class), press 5 s each, onto their 8 wall pockets.
+Terminals face the central cavity. Their leads are soldered first (<a
+href="Lumi_Wand_Integration.html#1058-hand-assembly-sequence">Integration
+§10.5.8</a> step 6). <em>(⛔ 2026-11-29: steps 1–2 used to say
+"VHB-mount the 12 drivers" first, then mount all three rails; that order
+cannot reach rail 270's wall-facing solder joints.)</em></li>
 <li><strong>Clean the PCA9685 board slots first.</strong> Some PCA wedge
 pockets print over tree supports: each half's pocket at the board's
 upper end, and the +Y half's lower pocket. After snapping the supports
@@ -1992,11 +2005,13 @@ screws — <a
 href="Lumi_Wand_Integration.html#44-v9-threaded-modular-revision-landed-in-cad-2026-05-28">Integration
 §4.4 change #2</a>); route the 24-wire bundle down the 5 mm heatsink
 annulus, zip-tie at the L-tab shelf.</li>
-<li><strong>Head: lens plate first, THEN the head ring.</strong> Drop
-the <strong>lens plate</strong> onto the wand's three key pegs (any of
-the 3 orientations — the keying is 3-fold), then thread the <strong>head
-ring</strong> (M70×3) down onto it; the ring's lip clamps the plate
-before the thread runs out. (<a
+<li><strong>Head: heatsink in before the halves close, then the lens
+plate, THEN the head ring.</strong> The heatsink (LED stars + TMP102
+bonded) seats in the top step and is held only by the two shell halves
+closing on it. After closure, drop the <strong>lens plate</strong> onto
+the wand's three key pegs (any of the 3 orientations — the keying is
+3-fold), then thread the <strong>head ring</strong> (M70×3) down onto
+it; the ring's lip clamps the plate before the thread runs out. (<a
 href="Lumi_Wand_Integration.html#91-head-ring--lens-plate-v99-active-3d-printed">Integration
 §9.1</a>). Then the <strong>end-cap</strong> (M72×3). Threads validated;
 a drop of WD-40 eases fresh FDM threads.</li>
