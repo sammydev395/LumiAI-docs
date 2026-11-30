@@ -2753,17 +2753,30 @@ pigtail first</strong></td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22, twisted</td>
-<td><strong>270</strong></td>
+<td><strong>360</strong> (routed 314: over the F1 holder → behind it →
+lane X 208 → the nose lane)</td>
 <td>HL-PBB <strong>A5 / B5: E0508</strong></td>
 <td>Mus-14 IN+ / IN− pads (iron, Ø3)</td>
 <td>—</td>
 </tr>
 <tr>
-<td><strong>#13 FAN1-P / FAN2-P</strong></td>
-<td>2 × 22 each</td>
-<td><strong>75</strong> each · LONG</td>
-<td>HL-PBB <strong>A3 / B3, A4 / B4: E0508</strong></td>
-<td>Splice to the fan's stock lead (iron, Ø3 each, staggered ≥ 10)</td>
+<td><strong>#13 FAN1-P</strong> (fan 1)</td>
+<td>2 × 22</td>
+<td><strong>130</strong> · LONG (routed 92: splice → deck lane Y 34.5 →
+up into the front-row clamp)</td>
+<td>HL-PBB <strong>A3 / B3</strong> (front row):
+<strong>E0508</strong></td>
+<td>Splice to fan 1's stock lead (iron, Ø3 each, staggered ≥ 10)</td>
+<td>String-check against the splice point</td>
+</tr>
+<tr>
+<td><strong>#13 FAN2-P</strong> (fan 2)</td>
+<td>2 × 22</td>
+<td><strong>175</strong> · LONG (routed 136: splice → lane X 206.5 →
+deck behind the F1 holder → up and over it into the back-row clamp)</td>
+<td>HL-PBB <strong>A4 / B4</strong> (back row):
+<strong>E0508</strong></td>
+<td>Splice to fan 2's stock lead (iron, Ø3 each, staggered ≥ 10)</td>
 <td>String-check against the splice point</td>
 </tr>
 <tr>
@@ -2848,7 +2861,8 @@ G469 (operator 2026-11-18). Free: no hold on the map</td>
 <tr>
 <td><strong>#15 PHONE-IN</strong></td>
 <td>2 × 22, red / black, twisted</td>
-<td><strong>280</strong></td>
+<td><strong>410</strong> (routed 363: the +X strip to Y 17 → round the
+block's −X end → lane X 205 → behind the F1 holder → over it)</td>
 <td>HL-PBB <strong>A6: E0508</strong> (+); <strong>B6: E7508 with
 LAMP</strong> (−)</td>
 <td>IP6518 DC jack's rear legs (iron), on the bench, before the IP6518
@@ -2925,8 +2939,8 @@ leg 0.20, 6a 0.06. Stock ~4 m each</td>
 </tr>
 <tr>
 <td><strong>22 AWG</strong></td>
-<td><strong>~1.62 m</strong></td>
-<td>LAMP 0.22, MUS-IN 0.54, FAN-P 0.30, PHONE-IN 0.56</td>
+<td><strong>~2.37 m</strong></td>
+<td>LAMP 0.22, MUS-IN 0.72, FAN1-P 0.26, FAN2-P 0.35, PHONE-IN 0.82</td>
 </tr>
 <tr>
 <td><strong>26 AWG</strong></td>
@@ -3069,11 +3083,17 @@ adapter's boss covers the post top exactly).</strong></li>
 <li>INA-MAIN: ISENSE+ (CH1), ISENSE− (ROCKER), GND (CH1 − + BLK-IN −,
 one E2508);</li>
 <li>INA-BATT: IN− / IN+;</li>
-<li>HL-PBB (the back-row wires (A4–B6) run straight out over the F1 fuse
-holder: its top sits a few mm below the back-row entries, so they pass
-over it and do not rest on it.): IN-A / IN-B (BLK-IN), A1 / B1 (HV5), A3
-/ B3 + A4 / B4 (FAN-P), A5 / B5 (MUS-IN), A6 (PHONE-IN +), B6 (PHONE-IN
-− + LAMP, one E7508).</li>
+<li>HL-PBB (<strong>Back-row dressing (A4–B6):</strong> each wire lands
+straight into its clamp (the first bend at least 17.6 mm out from the
+clamp face for 22 AWG, 21.2 for 16 AWG), runs straight out over the F1
+fuse holder (about 3.7 mm above its collar), then drops to the deck
+behind the holder and gets <strong>one tie there, at the carrier anchor
+behind the F1 fuse holder</strong> (CAD names the anchor). <strong>No
+tie over the holder:</strong> the back-row wires lift by hand for a fuse
+change. The B6 LAMP wire lands B6 from behind like the others. Mains
+stay ≥ 8 mm from every LV wire (§3 meter check).): IN-A / IN-B (BLK-IN),
+A1 / B1 (HV5), A3 / B3 + A4 / B4 (FAN-P), A5 / B5 (MUS-IN), A6 (PHONE-IN
++), B6 (PHONE-IN − + LAMP, one E7508).</li>
 </ul></li>
 </ul></li>
 <li><p><strong>I²C chain</strong> (#21–24), plugging its housings onto
@@ -3541,10 +3561,10 @@ PIR cuts grow</strong> past §16c's (routed + strips + ~20).</p>
 <tr>
 <td><strong>#14 TETHER-P</strong></td>
 <td>2 × 22 red / black</td>
-<td><strong>1.17 m</strong> each · wand end LONG</td>
+<td><strong>1.21 m</strong> each · wand end LONG</td>
 <td>HL-PBB <strong>A2 / B2: E0508</strong></td>
 <td>Wand <strong>XHP-6 pins 1 / 2</strong> (PEBA, XH dies)</td>
-<td>194 in the bay. String-run on Halo before the wand end is
+<td>232 in the bay. String-run on Halo before the wand end is
 crimped</td>
 </tr>
 <tr>
@@ -3682,8 +3702,8 @@ A5 / B5, B6), E1008 ×6, E2508 ×1, no E7508, E1508 ×10 (all crimped in
 </tr>
 <tr>
 <td>22 AWG</td>
-<td><strong>~4.45 m</strong></td>
-<td>+ TETHER-P 2.34 + GND-logic 1.05; − PHONE-IN 0.56</td>
+<td><strong>~4.97 m</strong></td>
+<td>+ TETHER-P 2.42 + GND-logic 1.13; − PHONE-IN 0.82</td>
 </tr>
 <tr>
 <td>26 AWG</td>
@@ -3790,9 +3810,15 @@ AWG jumper to IN− (the pack side), in the clamp beside the ferrule; IN−
 = battery + from the fuse (#7); IN+ = battery + on to the PSU's CH2
 (#8); <strong>GND screw stays EMPTY</strong> (its ground comes on the
 I²C wire).</li>
-<li>The back-row wires (A4–B6) run straight out over the F1 fuse holder:
-its top sits a few mm below the back-row entries, so they pass over it
-and do not rest on it.</li>
+<li><strong>Back-row dressing (A4–B6):</strong> each wire lands straight
+into its clamp (the first bend at least 17.6 mm out from the clamp face
+for 22 AWG, 21.2 for 16 AWG), runs straight out over the F1 fuse holder
+(about 3.7 mm above its collar), then drops to the deck behind the
+holder and gets <strong>one tie there, at the carrier anchor behind the
+F1 fuse holder</strong> (CAD names the anchor). <strong>No tie over the
+holder:</strong> the back-row wires lift by hand for a fuse change. The
+B6 LAMP wire lands B6 from behind like the others. Mains stay ≥ 8 mm
+from every LV wire (§3 meter check).</li>
 <li><strong>HL-PBB (power block):</strong> IN-A / IN-B = BLK-IN + / −
 (#5); A1 / B1 = HV5 (#9); A2 / B2 = TETHER-P + / − (#14), E0508; A3 / B3
 and A4 / B4 = FAN-P (#13); A5 / B5 = MUS-IN (#12); A6 stays empty (no

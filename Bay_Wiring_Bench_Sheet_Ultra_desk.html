@@ -53,7 +53,10 @@ shortest path to a powered bay</h2>
 at fit; covers both G469 pin-1 cases): #20 FAN-SIG <strong>225</strong>,
 #21 I²C hop 1 <strong>160</strong>, #23 I²C hop 3 (INA-BATT → TMP102)
 <strong>145</strong>, #17 SPS30 and ZE15 <strong>210</strong> each (+
-the sensor drop at fit). Every other cut as Assembly §16f.3.</p></li>
+the sensor drop at fit); the HL-PBB runs <strong>#12 MUS-IN 360, #13
+FAN1-P 130 and FAN2-P 175, #15 PHONE-IN 410</strong> (their routes go
+round the block and over the F1 holder). Every other cut as Assembly
+§16f.3.</p></li>
 <li><p><strong>Base:</strong> PSU moved back and screwed down (2 new
 holes). Pack about 3.8 mm (3.3–4.3) from the PSU's back face; below 3.0,
 stop and tell CAD.</p>
@@ -171,9 +174,15 @@ AWG jumper to IN− (the pack side), in the clamp beside the ferrule; IN−
 = battery + coming from the fuse (#7); IN+ = battery + going on to the
 PSU's CH2 (#8); <strong>GND screw stays EMPTY</strong> (its ground comes
 on the I²C wire).</li>
-<li>The back-row wires (A4–B6) run straight out over the F1 fuse holder:
-its top sits a few mm below the back-row entries, so they pass over it
-and do not rest on it.</li>
+<li><strong>Back-row dressing (A4–B6):</strong> each wire lands straight
+into its clamp (the first bend at least 17.6 mm out from the clamp face
+for 22 AWG, 21.2 for 16 AWG), runs straight out over the F1 fuse holder
+(about 3.7 mm above its collar), then drops to the deck behind the
+holder and gets <strong>one tie there, at the carrier anchor behind the
+F1 fuse holder</strong> (CAD names the anchor). <strong>No tie over the
+holder:</strong> the back-row wires lift by hand for a fuse change. The
+B6 LAMP wire lands B6 from behind like the others. Mains stay ≥ 8 mm
+from every LV wire (§3 meter check).</li>
 </ul>
 <p><img
 src="images/hardware/ultra_build/ultra_hlpbb_back_row_over_f1_holder_2026-11-29.png"
