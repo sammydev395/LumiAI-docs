@@ -1146,22 +1146,22 @@ both already commit these four PIR signal pins):</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>FL</strong> (front-left)</td>
+<td><strong>BL</strong> (back-left)</td>
 <td><strong>GPIO 16</strong></td>
 <td>bitmask bit 0</td>
 </tr>
 <tr>
-<td><strong>FR</strong> (front-right)</td>
+<td><strong>BR</strong> (back-right)</td>
 <td><strong>GPIO 17</strong></td>
 <td>bitmask bit 1</td>
 </tr>
 <tr>
-<td><strong>BL</strong> (back-left)</td>
+<td><strong>FL</strong> (front-left)</td>
 <td><strong>GPIO 20</strong></td>
 <td>bitmask bit 2</td>
 </tr>
 <tr>
-<td><strong>BR</strong> (back-right)</td>
+<td><strong>FR</strong> (front-right)</td>
 <td><strong>GPIO 21</strong></td>
 <td>bitmask bit 3</td>
 </tr>
@@ -1177,6 +1177,14 @@ both already commit these four PIR signal pins):</p>
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>PIR IDs follow front = the PSU end</strong> (operator top
+view, 2026-11-30): FL / FR = the PSU-end pair, BL / BR = the fan-side
+pair. Each GPIO stays on its physical sensor (no wire moved); the rest
+of this plan's PIR prose (baffles, quadrant bits, the macro's E31 / E36
+notes) still uses the older frame (FRONT = the fan wall) until it is
+reworked.</p>
+</blockquote>
 <blockquote>
 <p><strong>GPIO map — reconciled 2026-05-18:</strong> an early PIR
 mapping (in the now-retired <code>PIR_Sensor_Integration.md</code> §6.1,
@@ -1465,10 +1473,10 @@ as Fan-1.</td>
 <td></td>
 </tr>
 <tr>
-<td>PIR-FL</td>
+<td>PIR-BL</td>
 <td>36</td>
 <td>GPIO16</td>
-<td>HC-SR501 FL</td>
+<td>HC-SR501 BL</td>
 <td><code>OUT</code> (centre pin of 3)</td>
 <td>3.3 V TTL direct-connect (no level shift). <strong>Per-unit bench
 setup:</strong> jumper H (retriggerable), delay pot ~3 s (min+ε),
@@ -1476,26 +1484,26 @@ sensitivity pot LOW. <a
 href="#e-pir-subsystem--full-design-detail">Appendix E</a>.</td>
 </tr>
 <tr>
-<td>PIR-FR</td>
+<td>PIR-BR</td>
 <td>11</td>
 <td>GPIO17</td>
-<td>HC-SR501 FR</td>
+<td>HC-SR501 BR</td>
 <td><code>OUT</code></td>
-<td>Same as PIR-FL.</td>
+<td>Same as PIR-BL.</td>
 </tr>
 <tr>
-<td>PIR-BL</td>
+<td>PIR-FL</td>
 <td>38</td>
 <td>GPIO20</td>
-<td>HC-SR501 BL</td>
+<td>HC-SR501 FL</td>
 <td><code>OUT</code></td>
 <td>Same.</td>
 </tr>
 <tr>
-<td>PIR-BR</td>
+<td>PIR-FR</td>
 <td>40</td>
 <td>GPIO21</td>
-<td>HC-SR501 BR</td>
+<td>HC-SR501 FR</td>
 <td><code>OUT</code></td>
 <td>Same.</td>
 </tr>
@@ -2042,7 +2050,7 @@ we need is present as a named screw terminal:</p>
 <code>SCL</code></td>
 </tr>
 <tr>
-<td>PIR FL / FR / BL / BR (GPIO16/17/20/21)</td>
+<td>PIR BL / BR / FL / FR (GPIO16/17/20/21)</td>
 <td><code>IO16</code> / <code>IO17</code> / <code>IO20</code> /
 <code>IO21</code></td>
 </tr>

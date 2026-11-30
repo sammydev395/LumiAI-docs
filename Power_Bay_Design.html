@@ -4118,9 +4118,9 @@ SDA 3, 5V 4, SCL 5, GND 6. So the <strong>I²C chain + TETHER-S
 (1/3/5/9), the PIR 5 V/GND (2/6) and the SPS30/ZE15 5 V (4)</strong> are
 all nearest the +X end. CAD may want those landings at +X, not at the −X
 climb.</li>
-<li><strong>The −X end holds 33–40:</strong> PIR-BR's OUT (40) + PIR-BL
-(38) + PIR-FL (36), fan PWM 32.</li>
-<li>So <strong>PIR-BR, landing at the +X/riser end (option B), runs the
+<li><strong>The −X end holds 33–40:</strong> PIR-FR's OUT (40) + PIR-FL
+(38) + PIR-BL (36), fan PWM 32.</li>
+<li>So <strong>PIR-FR, landing at the +X/riser end (option B), runs the
 full row (~50 mm) to pin 40 at −X.</strong> That's fine electrically, as
 approved; just dress it along the even-row edge.</li>
 </ul></li>
@@ -4523,32 +4523,32 @@ INA226-BATT IN− … IN+ → PSU CH2 BAT+; pack − → CH2 BAT−
 <strong>direct</strong> (never the INA226-BATT GND screw)</td>
 </tr>
 <tr>
-<td>PIR-FL</td>
-<td>PIR front-left</td>
+<td>PIR-BL</td>
+<td>PIR back-left</td>
 <td>3</td>
 <td>26</td>
 <td>PIR lead INDIVIDUALLY → G469 OUT <strong>36</strong> (GPIO16); 5 V →
 pin 2, GND → pin 6 (4-into-1 ferrules, no Ys)</td>
 </tr>
 <tr>
-<td>PIR-FR</td>
-<td>PIR front-right</td>
+<td>PIR-BR</td>
+<td>PIR back-right</td>
 <td>3</td>
 <td>26</td>
 <td>PIR lead INDIVIDUALLY → G469 OUT <strong>11</strong> (GPIO17); 5 V →
 pin 2, GND → pin 6 (4-into-1 ferrules, no Ys)</td>
 </tr>
 <tr>
-<td>PIR-BL</td>
-<td>PIR back-left</td>
+<td>PIR-FL</td>
+<td>PIR front-left</td>
 <td>3</td>
 <td>26</td>
 <td>PIR lead INDIVIDUALLY → G469 OUT <strong>38</strong> (GPIO20); 5 V →
 pin 2, GND → pin 6 (4-into-1 ferrules, no Ys)</td>
 </tr>
 <tr>
-<td>PIR-BR</td>
-<td>PIR back-right</td>
+<td>PIR-FR</td>
+<td>PIR front-right</td>
 <td>3</td>
 <td>26</td>
 <td>PIR lead INDIVIDUALLY → G469 OUT <strong>40</strong> (GPIO21); 5 V →
@@ -5957,11 +5957,11 @@ check the right-angle end clears at the wall spot (CAD)</td>
 </tr>
 <tr>
 <td>16</td>
-<td><strong>PIR-FL / FR / BL / BR</strong></td>
+<td><strong>PIR-BL / BR / FL / FR</strong></td>
 <td><strong>3 × 26 AWG silicone, built from scratch</strong>, lightly
 twisted</td>
 <td><strong>237 / 285 / 50 / 244</strong> (ceiling wired bay, CAD
-34233681; FL / FR = the fan-side pair at centre 68; BL / BR at centre
+34233681; BL / BR = the fan-side pair at centre 68; FL / FR at centre
 25)</td>
 <td><strong>270 / 320 / 80 / 280</strong></td>
 <td>PIR: <strong>Dupont 3-way female</strong>, crimped by net (read the

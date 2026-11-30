@@ -3639,7 +3639,7 @@ violet</strong> with its chain conductor</td>
 TETHER-P until the shell</td>
 </tr>
 <tr>
-<td><strong>#18 PIR-BL</strong></td>
+<td><strong>#18 PIR-FL</strong></td>
 <td>3 × 26, lightly twisted</td>
 <td><strong>145</strong> · cut long (both G469 pin-1 cases); trim at
 fit</td>
@@ -3649,7 +3649,7 @@ HC-SR501 silk)</td>
 <td>Routed 66–124 (by G469 pin-1 end)</td>
 </tr>
 <tr>
-<td><strong>#19 PIR-BR</strong></td>
+<td><strong>#19 PIR-FR</strong></td>
 <td>3 × 26</td>
 <td><strong>330</strong> · cut long (both G469 pin-1 cases); trim at
 fit</td>
@@ -3658,7 +3658,7 @@ fit</td>
 <td>Routed 253–308</td>
 </tr>
 <tr>
-<td><strong>#20 PIR-FL</strong></td>
+<td><strong>#20 PIR-BL</strong></td>
 <td>3 × 26</td>
 <td><strong>325</strong> · cut long (both G469 pin-1 cases); trim at
 fit</td>
@@ -3667,7 +3667,7 @@ fit</td>
 <td>Routed 244–304</td>
 </tr>
 <tr>
-<td><strong>#21 PIR-FR</strong></td>
+<td><strong>#21 PIR-BR</strong></td>
 <td>3 × 26</td>
 <td><strong>375</strong> · cut long (both G469 pin-1 cases); trim at
 fit</td>
@@ -3825,21 +3825,20 @@ board that shares out 12 V). <strong>INA-MAIN / INA-BATT / INA3</strong>
 servos). <strong>G469</strong> = the Pi's screw-terminal board.
 <strong>PSU</strong> = the power supply under the carrier.
 <strong>PIR</strong> = a motion sensor. <strong>PIR names:</strong>
-front = the PSU end, back = the fan side. The older harness IDs run the
-other way: <strong>PIR-BL / PIR-BR are the FRONT (PSU-end) pair, PIR-FL
-/ PIR-FR the BACK (fan-side) pair</strong>; the G469 terminal follows
-the ID (<a href="EXTERNAL_SENSOR_INTEGRATION_PLAN.html">sensor plan
-§2</a>). <strong>AWG</strong> = wire size (18 is thicker than 22).
-<strong>E1008, E0508, E2508, E1508, E0208, AIRIC violet</strong> =
-ferrule sizes (the metal sleeve crimped onto a wire end before it goes
-under a screw). <strong>#n</strong> = a wire's number on the ceiling
-map. <strong>Fn</strong> = a zip-tie point on the map (F1 is a tie
-point, not the fuse). <strong>Battery fuse holder</strong> = the fuse
-holder in the battery + wire. <strong>G469 numbers</strong> here are Pi
-header pins 1 to 40; the board prints signal names or GPIO numbers, so
-each terminal is written "terminal 12 (printed 18)": go by the printed
-text. INA screws are written as printed: VBUS · ISENSE+ · ISENSE− ·
-GND.</p>
+front = the PSU end, back = the fan side, and the IDs follow it:
+<strong>PIR-FL / PIR-FR = the front (PSU-end) pair, PIR-BL / PIR-BR =
+the back (fan-side) pair</strong>; each one's G469 terminal is in the <a
+href="EXTERNAL_SENSOR_INTEGRATION_PLAN.html">sensor plan §2</a>.
+<strong>AWG</strong> = wire size (18 is thicker than 22). <strong>E1008,
+E0508, E2508, E1508, E0208, AIRIC violet</strong> = ferrule sizes (the
+metal sleeve crimped onto a wire end before it goes under a screw).
+<strong>#n</strong> = a wire's number on the ceiling map.
+<strong>Fn</strong> = a zip-tie point on the map (F1 is a tie point, not
+the fuse). <strong>Battery fuse holder</strong> = the fuse holder in the
+battery + wire. <strong>G469 numbers</strong> here are Pi header pins 1
+to 40; the board prints signal names or GPIO numbers, so each terminal
+is written "terminal 12 (printed 18)": go by the printed text. INA
+screws are written as printed: VBUS · ISENSE+ · ISENSE− · GND.</p>
 <ol type="1">
 <li><strong>Fence on the bench:</strong>
 <ul>
@@ -3891,14 +3890,14 @@ F21, F17, F13</strong>, one tie each.</li>
 boards.</strong> Label each board end with its # and leave it free. One
 zip tie per tie point, snug:
 <ul>
-<li>At <strong>F3:</strong> the front-left PIR's lead (PIR-BL, #18).
+<li>At <strong>F3:</strong> the front-left PIR's lead (PIR-FL, #18).
 <strong>Then screw on the front-left PIR</strong> (M2 × 10 + nut
 ×2).</li>
-<li>At <strong>F5:</strong> the PIR leads PIR-BR (#19, front-right),
-PIR-FL (#20, back-left), PIR-FR (#21, back-right), and the fan speed
+<li>At <strong>F5:</strong> the PIR leads PIR-FR (#19, front-right),
+PIR-BL (#20, back-left), PIR-BR (#21, back-right), and the fan speed
 wires FAN-SIG (#24).</li>
-<li>At the TMP102 standoff ties: F7 holds PIR-FL (#20, back-left, fan
-side); F9 holds PIR-FR (#21, back-right, fan side); F8 holds the tether
+<li>At the TMP102 standoff ties: F7 holds PIR-BL (#20, back-left, fan
+side); F9 holds PIR-BR (#21, back-right, fan side); F8 holds the tether
 power wires TETHER-P (#14).</li>
 <li>At <strong>F19:</strong> battery + after the fuse and battery to the
 PSU (#7, #8), the PIR leads #20 and #21, fan 1's lead (#22), fan 2's
@@ -4031,15 +4030,15 @@ TACH 2 and one leg of the other 10 k resistor, likewise.</li>
 ONE AIRIC violet ferrule. Slide 3 mm heat-shrink over each resistor body
 (ferrule fill and the pin-17 test-crimp: Ultra bench sheet step
 11).</li>
-<li>PIR leads to the G469: zip-tie PIR-BR (#19) at <strong>F6</strong>
-and <strong>F4</strong>; run PIR-FL (#20) and PIR-FR (#21) through
+<li>PIR leads to the G469: zip-tie PIR-FR (#19) at <strong>F6</strong>
+and <strong>F4</strong>; run PIR-BL (#20) and PIR-BR (#21) through
 <strong>F10</strong> and <strong>F11</strong> (#21 also at
 <strong>F24</strong>).</li>
 <li>Into the G469, the PIR signal (OUT) wires, an E0208 ferrule each:
-G469 terminal 38 (printed 20) ← PIR-BL (#18, front-left, PSU end);
-terminal 40 (printed 21) ← PIR-BR (#19, front-right, PSU end); terminal
-36 (printed 16) ← PIR-FL (#20, back-left, fan side); terminal 11
-(printed 17) ← PIR-FR (#21, back-right, fan side).</li>
+G469 terminal 38 (printed 20) ← PIR-FL (#18, front-left, PSU end);
+terminal 40 (printed 21) ← PIR-FR (#19, front-right, PSU end); terminal
+36 (printed 16) ← PIR-BL (#20, back-left, fan side); terminal 11
+(printed 17) ← PIR-BR (#21, back-right, fan side).</li>
 <li>Into G469 terminal 2 (printed 5V): all four PIR 5 V wires, in ONE
 AIRIC violet ferrule. Into G469 terminal 6 (printed GND): all four PIR
 GND wires, in ONE AIRIC violet ferrule.</li>
