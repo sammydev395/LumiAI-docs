@@ -711,13 +711,14 @@ with the use.</p></li>
 <li><p>✅ <strong>Eleven terminals share a ferrule — and that is a
 non-issue.</strong> Every terminal is badged with its conductor count:
 <strong>×2</strong> on pins 1, 2, 4, 6, 9, 29, 31, 32 and
-<strong>×3</strong> on <code>SDA</code> (3), <code>SCL</code> (5) and
-<code>3V3</code> (17).</p>
-<p>⚠️ <strong>The 3V3 rail carries five loads across its two
-screws</strong> — <strong>pin 1</strong> takes INA226 VCC + the wand,
-<strong>pin 17</strong> takes bay TMP102 VCC + both 10 kΩ tach pull-up
-legs (it is 6 rows from the tach screws, pin 1 is 14). The whole rail
-draws ~11 mA, so the constraint is conductors per screw, not load.</p>
+<strong>×3</strong> on <code>SDA</code> (3) and <code>SCL</code> (5);
+<code>3V3</code> (17) takes the two tach pull-up legs.</p>
+<p>⚠️ <strong>The 3V3 rail has two screws</strong> — <strong>pin
+1</strong> takes the I²C chain's VCC (INA226s and the bay TMP102, all on
+the one chain wire) + the wand, <strong>pin 17</strong> takes both 10 kΩ
+tach pull-up legs (it is 6 rows from the tach screws, pin 1 is 14). The
+whole rail draws ~11 mA, so the constraint is conductors per screw, not
+load.</p>
 <p>⚡ <strong><code>GND</code> (pin 9) is the wand's star
 ground.</strong> Without a separate logic return, the wand's SDA/SCL/3V3
 would come home on the power leg's 22 AWG GND beside the 2.4 A LED
@@ -2222,56 +2223,50 @@ would be the phase-2 add. Current design uses this one sensor as the
 bay-average thermal proxy for the <code>bay_thermal_node</code> fan-PWM
 control loop.</p>
 <h3 id="65-cable-to-g469">6.5 Cable to G469</h3>
+<p>The bay TMP102 has <strong>no wire of its own to the G469</strong>:
+it sits in the <strong>I²C chain</strong> (G469 → INA-MAIN → INA-BATT →
+<strong>TMP102</strong> → INA3, §16c row 13). Two hops land in its 0.1"
+row, by net: hop 3 from INA-BATT and hop 4 on to INA3.</p>
 <table>
 <thead>
 <tr>
 <th>TMP102 pin</th>
-<th>G469 screw terminal</th>
-<th>Wire AWG</th>
+<th>What lands (both hops, by net)</th>
+<th>Reaches the G469 as</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>3V3</td>
-<td>3V3 — <strong>pin 17</strong> (pin 1 is the INA226 + wand-SIG 3V3
-node; TMP102-bay's is pin 17 per the landing map,
-operator-confirmed)</td>
-<td>26 AWG <em>(signal palette; v1 as-built: 24, MECCANIXITY
-roll)</em></td>
+<td>hop 3 VCC + hop 4 VCC</td>
+<td>the chain's VCC → <strong>pin 1</strong> (3V3)</td>
 </tr>
 <tr>
 <td>GND</td>
-<td>GND — <strong>pin 14</strong> (per the landing map)</td>
-<td>26 AWG <em>(signal palette; v1 as-built: 24, MECCANIXITY
-roll)</em></td>
+<td>hop 3 GND + hop 4 GND</td>
+<td>the chain's GND → <strong>pin 9</strong></td>
 </tr>
 <tr>
 <td>SDA</td>
-<td>SDA (pin 3)</td>
-<td>26 AWG <em>(signal palette; v1 as-built: 24, MECCANIXITY
-roll)</em></td>
+<td>hop 3 SDA + hop 4 SDA</td>
+<td>the chain's SDA → <strong>pin 3</strong></td>
 </tr>
 <tr>
 <td>SCL</td>
-<td>SCL (pin 5)</td>
-<td>26 AWG <em>(signal palette; v1 as-built: 24, MECCANIXITY
-roll)</em></td>
+<td>hop 3 SCL + hop 4 SCL</td>
+<td>the chain's SCL → <strong>pin 5</strong></td>
 </tr>
 <tr>
 <td>ALERT</td>
-<td>(unused — leave the JST-XH 5th pin empty)</td>
+<td>nothing (unused)</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
-<p>Wire: 26 AWG silicone — the signal palette gauge <em>(v1 as-built:
-cut from the MECCANIXITY 24 AWG 6-cond bonded parallel roll)</em> (see
-<a
-href="EXTERNAL_SENSOR_INTEGRATION_PLAN.html#master-connection-map-single-source-of-truth--every-pi-side-gpio--ic--uart"><code>EXTERNAL_SENSOR_INTEGRATION_PLAN.md</code>
-§2 fleet cable stock</a>) — peel off 2 unused conductors flush at each
-end.</p>
-<p>JST-XH 5-pin female on the TMP102 end (mates to the soldered
-PCB-mount male from §6.1).</p>
+<p>Wire: 26 AWG, the signal palette. The row's order differs from the
+INA226 header's: match each wire by its signal, not its position. Solder
+both hops into the row by net (or crimp them into a housing if a header
+was fitted per §6.1).</p>
 <p><strong>Bench check:</strong> <code>i2cdetect -y 1</code> must show
 <strong>0x48</strong> alongside the INA226's 0x44.</p>
 <hr />
@@ -2590,8 +2585,7 @@ inline in ~50 mm of 26 AWG hookup wire, heat-shrink over the resistor
 body)</td>
 <td>—</td>
 <td><strong>Untinned ends, each crimped into the shared ferrule at its
-landing</strong> (pin 29 with fan #1 tach; pin 17 with pigtail #2 +
-TMP102-bay VCC)</td>
+landing</strong> (pin 29 with fan #1 tach; pin 17 with pigtail #2)</td>
 <td>One end in G469 <code>GPIO5</code> (<strong>pin 29</strong>), other
 end in <code>3V3</code> <strong>pin 17</strong>.
 <strong>REQUIRED</strong> — see "TACH pull-ups" below.</td>
@@ -2604,10 +2598,10 @@ end in <code>3V3</code> <strong>pin 17</strong>.
 landing</strong> (pin 31 with fan #2 tach; pin 17 as above)</td>
 <td>One end in G469 <code>GPIO6</code> (<strong>pin 31</strong>), other
 end in <code>3V3</code> <strong>pin 17</strong>. ⚠️ <strong>Both
-pigtails land on pin 17, together with bay TMP102 VCC — three
-conductors, one ferrule.</strong> The G469 has exactly
-<strong>two</strong> <code>3V3</code> screws (pins 1 and 17), and pin 1
-is spoken for by INA226 VCC + the wand tether.</td>
+pigtails land on pin 17: two conductors, one ferrule.</strong> The G469
+has exactly <strong>two</strong> <code>3V3</code> screws (pins 1 and
+17); pin 1 is the I²C chain's VCC (+ the wand tether on ceiling
+builds).</td>
 </tr>
 </tbody>
 </table>

@@ -2618,13 +2618,14 @@ stays on its own printed posts.</strong> Every cut below is final: CAD's
 desk wired bay with MAIN in this spot passes (0 FAIL; route gates pass
 desk + ceiling).</p>
 </blockquote>
-<p>Cuts are §16c's, checked against CAD's desk wired bay (24 runs, MAIN
-on its adapter). Every cut covers its desk length + strips + ~20. The
-PSU-strip ends (MAINS, #3 CH1, #8 to CH2) include the leg to the PSC-100
-strip at Y 22.0 (13–22 mm past CAD's route end), and BATT − its path
-round the F1 holder (+17). <strong>Colour:</strong> red = +, black = −.
-Mains: L brown, N blue, E green / yellow. Signals: any stock colour,
-named on the flag. <strong>Twist</strong> = 1 twist per ~25 mm.</p>
+<p>Cuts are §16c's, checked against CAD's desk wired bay (MAIN on its
+adapter); the desk map draws 26 runs (#1–#27, #17 unused). Every cut
+covers its desk length + strips + ~20. The PSU-strip ends (MAINS, #3
+CH1, #8 to CH2) include the leg to the PSC-100 strip at Y 22.0 (13–22 mm
+past CAD's route end), and BATT − its path round the F1 holder (+17).
+<strong>Colour:</strong> red = +, black = −. Mains: L brown, N blue, E
+green / yellow. Signals: any stock colour, named on the flag.
+<strong>Twist</strong> = 1 twist per ~25 mm.</p>
 <table>
 <thead>
 <tr>
@@ -3017,7 +3018,7 @@ stay ≤ 150</td>
 cinched</strong> on silicone. Trim flush, tail away from any wire.</li>
 <li>Slack goes at the ends, in a short loop within 30–50 mm of each
 terminal. <strong>Taut spans between holds</strong> (≤ 3 mm sag).</li>
-<li><strong>Fn = the desk map's holds</strong> (24 runs, 27 holds); the
+<li><strong>Fn = the desk map's holds</strong> (26 runs, 27 holds); the
 ceiling map's numbers don't apply.</li>
 <li><strong>Close these from the side, not from above</strong> (a board
 edge sits over the tie head): <strong>F2</strong> (INA3), <strong>F7 /
@@ -3325,7 +3326,7 @@ Halo's carrier is NOT READY.</strong> The carrier → bar screw at (174.6,
 <p>Route numbers (<strong>#n</strong>) and holds (<strong>Fn</strong>)
 are the <strong>ceiling</strong> map's, <a
 href="images/power_bay/carrier_routing_ceiling.html"><code>carrier_routing_ceiling.html</code></a>
-(28 runs, 27 holds). <strong>They differ from the desk map's</strong>,
+(31 runs, 27 holds). <strong>They differ from the desk map's</strong>,
 so use this section for Halo only. Anything not listed here works as in
 <a
 href="#16f-creator-desk-build-pack-ultra-carrier-b6a53ce7--desk-fence-bench-order">§16f</a>.
@@ -3882,10 +3883,12 @@ zip tie per tie point, snug:
 <li>At <strong>F3:</strong> the front-left PIR's lead (PIR-BL, #18).
 <strong>Then screw on the front-left PIR</strong> (M2 × 10 + nut
 ×2).</li>
-<li>At <strong>F5:</strong> the PIR leads PIR-BR (#19), PIR-FL (#20),
-PIR-FR (#21), and the fan speed wires FAN-SIG (#24).</li>
-<li>At the TMP102 standoff ties: F7 holds PIR-FL (#20); F9 holds PIR-FR
-(#21); F8 holds the tether power wires TETHER-P (#14).</li>
+<li>At <strong>F5:</strong> the PIR leads PIR-BR (#19, front-right),
+PIR-FL (#20, back-left), PIR-FR (#21, back-right), and the fan speed
+wires FAN-SIG (#24).</li>
+<li>At the TMP102 standoff ties: F7 holds PIR-FL (#20, back-left, fan
+side); F9 holds PIR-FR (#21, back-right, fan side); F8 holds the tether
+power wires TETHER-P (#14).</li>
 <li>At <strong>F19:</strong> battery + after the fuse and battery to the
 PSU (#7, #8), the PIR leads #20 and #21, fan 1's lead (#22), fan 2's
 lead (#23), and the back-row wires Mus-14 input (#12) and fan 2 power

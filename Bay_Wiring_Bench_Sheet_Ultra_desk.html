@@ -404,14 +404,17 @@ soldered in step 3).</li>
 <li>Fan 1 power (#13, from A3 / B3): zip-tie also at F10.</li>
 <li>Fan 2 power (#27, from A4 / B4): run it on from its step-6 tie to
 fan 2's splice.</li>
-<li>Each fan's own lead: yellow = V+, black = GND, blue = PWM, green =
-TACH.</li>
-<li>Splice each fan power pair to its fan's yellow (+) and black (−):
-solder, 3 mm heat-shrink on each joint, joints at least 10 mm
-apart.</li>
+<li>Each fan's own lead: identify V+, GND, PWM and TACH with the meter
+first (Power_Bay §11.2.0a test 1: these Sunon fans have no datasheet,
+never trust the colours). The expected colours are yellow = V+, black =
+GND, blue = PWM, green = TACH; label each wire by what the meter
+showed.</li>
+<li>Splice each fan power pair to its fan's V+ (+) and GND (−) wires, as
+identified: solder, 3 mm heat-shrink on each joint, joints at least 10
+mm apart.</li>
 <li>Fan speed wires FAN-SIG (#20): label its four wires "PWM 1", "PWM
-2", "TACH 1", "TACH 2". Splice them to each fan's blue (PWM) and green
-(TACH): solder, 3 mm heat-shrink, joints staggered.</li>
+2", "TACH 1", "TACH 2". Splice them to each fan's PWM and TACH wires, as
+identified: solder, 3 mm heat-shrink, joints staggered.</li>
 <li>Run FAN-SIG from its step-6 tie up to the stretch post F6, then to
 the G469.</li>
 <li>Into G469 terminal 32 (printed 12): PWM 1 and PWM 2, in ONE AIRIC
