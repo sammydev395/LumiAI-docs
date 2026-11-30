@@ -4379,11 +4379,11 @@ screw (the single logic-to-power GND tie)</td>
 <tr>
 <td>ROCKER</td>
 <td>DC rocker (rear wall, upstream of the bus)</td>
-<td>3</td>
+<td>2</td>
 <td>18+22</td>
-<td>INA226-MAIN ISENSE− → LINE; LOAD → block input (via BLK-IN); LAMP
-(22) → <strong>B6</strong> (Creator: doubled with PHONE-IN GND in one
-E7508)</td>
+<td>INA226-MAIN ISENSE− → LINE; LOAD → block input is BLK-IN's + (its
+own run); LAMP (22) → <strong>B6</strong> (Creator: doubled with
+PHONE-IN GND in one E7508)</td>
 </tr>
 <tr>
 <td>BLK-IN</td>
@@ -5737,13 +5737,13 @@ GND</td>
 <tr>
 <td>3</td>
 <td><strong>ROCKER</strong></td>
-<td>2 × 18 + 1 × 22</td>
+<td>1 × 18 + 1 × 22</td>
 <td>LINE 136.9 / LOAD 137.5 / LAMP 137.2 (rocker rear, under fan 1)</td>
 <td><strong>215</strong> (incl. ~40 service loop)</td>
 <td>INA226-MAIN ISENSE− <strong>E1008</strong> (LINE)</td>
-<td>KCD1 LINE / LOAD / LAMP: <strong>flag 4.8 mm Fastons, red</strong>;
-LAMP (22) → <strong>B6</strong>: its own E0508, or on Creator builds
-inside PHONE-IN's GND <strong>E7508</strong></td>
+<td>KCD1 LINE / LAMP: <strong>flag 4.8 mm Fastons, red</strong> (LOAD
+takes BLK-IN's + flag); LAMP (22) → <strong>B6</strong>: its own E0508,
+or on Creator builds inside PHONE-IN's GND <strong>E7508</strong></td>
 <td>Upstream of the whole bus. LOAD continues as BLK-IN</td>
 </tr>
 <tr>
@@ -6009,8 +6009,8 @@ the bench (operator, 2026-11-24)</td>
 </tr>
 <tr>
 <td><strong>18 AWG</strong></td>
-<td><strong>~2.7 m (~9 ft)</strong></td>
-<td>MAINS 1.13 (5 pieces), CH1 0.28, ROCKER 0.43, BLK-IN 0.22, BATT
+<td><strong>~2.5 m (~8 ft)</strong></td>
+<td>MAINS 1.13 (5 pieces), CH1 0.28, ROCKER 0.215, BLK-IN 0.22, BATT
 0.68</td>
 </tr>
 <tr>
