@@ -2833,36 +2833,12 @@ single-crimped)</td>
 <td>INA226 order GND / SCL / SDA / VCC ≠ TMP102's: crimp by net</td>
 </tr>
 <tr>
-<td><strong>#17 SPS30</strong></td>
-<td>4 × 26 + vendor ZH1.5 pigtail</td>
-<td><strong>210</strong> · sensor end long · cut long (both G469 pin-1
-cases); trim at fit</td>
-<td>The sensor's own lead: staggered splices (solder; 3 mm
-heat-shrink)</td>
-<td>G469 <strong>4</strong> (violet, see below) / <strong>8 / 10 / 20:
-E0208</strong></td>
-<td>90 in the bay, <strong>free</strong> (no hold on the map): dressed
-along the G469's odd row to the opening. Drop below the opening measured
-at fit</td>
-</tr>
-<tr>
-<td><strong>#17 ZE15</strong></td>
-<td>4 × 26</td>
-<td><strong>210</strong> · sensor end long · cut long (both G469 pin-1
-cases); trim at fit</td>
-<td>Header pins (solder; 3 mm heat-shrink)</td>
-<td>G469 <strong>4</strong> (violet) / <strong>25 / 24 / 21:
-E0208</strong></td>
-<td>Same</td>
-</tr>
-<tr>
 <td><strong>Pi5 cooler</strong> (Ultra only)</td>
 <td>2 pigtails of 26 AWG: PWR red / black, SIG blue / yellow</td>
 <td>measured at fit · Pi end long</td>
 <td>A soldered <strong>2-pin JST-PH housing</strong> per lead (solder; 3
 mm heat-shrink), mating the cooler's own PWR and SIG PH females</td>
-<td>G469: red → <strong>4</strong> (5 V, in the violet with SPS30 +
-ZE15: 3 conductors, bench-proven up to 4 × 26), black →
+<td>G469: red → <strong>4</strong> (5 V, alone), black →
 <strong>14</strong>, blue → <strong>12</strong> PWM, yellow →
 <strong>18</strong> tach: <strong>E0208</strong> (ferrule crimper)</td>
 <td>Fed <strong>ferrule end first</strong> down the electronics-bay
@@ -2915,10 +2891,13 @@ off a plug)</td>
 </table>
 <p><strong>G469 ferrules, this build:</strong></p>
 <ul>
-<li><strong>E0208 ×14</strong> (single 26): 1, 3, 5, 9, 8, 10, 20, 25,
-24, 21, 12, 14, 18, plus 1 spare.</li>
-<li><strong>AIRIC violet ×6:</strong> 4 (3 × 5 V), 17 (2 × 10 k), 29,
-31, 32 (2 × PWM), plus 1 spare.</li>
+<li><strong>E0208 ×9</strong> (single 26): 1, 3, 5, 9, 4, 12, 14, 18,
+plus 1 spare.</li>
+<li><strong>AIRIC violet ×5:</strong> 17 (2 × 10 k), 29, 31, 32 (2 ×
+PWM), plus 1 spare.</li>
+<li><strong>No SPS30 / ZE15 and no PIRs on Creator</strong> (operator
+2026-11-30). Run number #17 is not used on this build; the later numbers
+stay as they are.</li>
 <li><strong>E0508 is banned at the G469.</strong></li>
 </ul>
 <p><strong>Totals, this build (cut × conductors; add ~20 % for strips
@@ -2955,8 +2934,8 @@ leg 0.20, 6a 0.06. Stock ~4 m each</td>
 </tr>
 <tr>
 <td><strong>26 AWG</strong></td>
-<td><strong>~5.02 m</strong> + the two sensor drops</td>
-<td>FAN-SIG 0.90, I²C 2.44, SPS30 + ZE15 1.68</td>
+<td><strong>~3.34 m</strong></td>
+<td>FAN-SIG 0.90, I²C 2.44</td>
 </tr>
 </tbody>
 </table>
@@ -3011,11 +2990,6 @@ stay ≤ 150</td>
 <tr>
 <td>BUCK-OUT, STM32 end + Deans</td>
 <td>The climb up the servo opening is measured at fit</td>
-<td>E10</td>
-</tr>
-<tr>
-<td>SPS30, ZE15, sensor ends</td>
-<td>Drops measured at fit</td>
 <td>E10</td>
 </tr>
 <tr>
@@ -3187,7 +3161,6 @@ coiled, never over the Pi's cooler</strong> (~165–210 mm; the rest of
 the 0.46 m is the climb from the lid window). If the loop won't lie flat
 under the lid, leave the extra below, tied at F3;</li>
 <li><strong>FFC</strong>: blue stripe up, ≥ 30 mm slack each end;</li>
-<li><strong>SPS30 / ZE15</strong> (#17), drops measured;</li>
 <li>the <strong>Pi5 cooler</strong> lead.</li>
 <li>Land them all on the G469.</li>
 </ul></li>
@@ -3335,8 +3308,8 @@ its gate.</li>
 <li>Halo, the <strong>ceiling build of bay v3</strong>: the ceiling
 fence with <strong>4 PIRs</strong> and the ceiling logo.</li>
 <li>The <strong>wand tether IN</strong> (rows 14–15). <strong>No
-phone.</strong> <strong>No SPS30 / ZE15</strong> (not wired on Halo
-today).</li>
+phone.</strong> <strong>SPS30 + ZE15 IN</strong> (#17; operator
+2026-11-30: hazard sensors on Halo and Nova, none on Creator).</li>
 <li><strong>Halo's own carrier: CAD's revision f9d5881c</strong>, not
 Ultra's b6a53ce7 print. INA-MAIN sits on <strong>native raised
 posts</strong> at the adapter's spot (X 165.5–186.5 / Y 40–65, seat
@@ -3378,8 +3351,9 @@ href="#16f-creator-desk-build-pack-ultra-carrier-b6a53ce7--desk-fence-bench-orde
 </tr>
 <tr>
 <td>Runs present</td>
-<td>Desk map #1–24 + Pi5 cooler</td>
-<td>Ceiling map #1–28 <strong>minus #17</strong> (SPS30 / ZE15)</td>
+<td>Desk map runs (no #17) + Pi5 cooler</td>
+<td>Ceiling map, every run, <strong>#17 SPS30 / ZE15
+included</strong></td>
 </tr>
 <tr>
 <td>PIRs</td>
@@ -3716,14 +3690,26 @@ tether conductors</td>
 <td>—</td>
 </tr>
 <tr>
-<td><strong>#17 SPS30 / ZE15</strong></td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
-<td><strong>Not in this build</strong> (not wired on Halo today,
-operator 2026-11-25): G469 4 / 8 / 10 / 20 / 21 / 24 / 25 stay
-empty</td>
+<td><strong>#17 SPS30</strong></td>
+<td>4 × 26 + vendor ZH1.5 pigtail</td>
+<td><strong>210</strong> · sensor end long · cut long (both G469 pin-1
+cases); trim at fit</td>
+<td>The sensor's own lead: staggered splices (solder; 3 mm
+heat-shrink)</td>
+<td>G469 <strong>4</strong> (violet, with ZE15's 5 V) / <strong>8 / 10 /
+20: E0208</strong></td>
+<td><strong>Free</strong> (no hold on the map): dressed along the G469's
+odd row to the opening. Drop below the opening measured at fit</td>
+</tr>
+<tr>
+<td><strong>#17 ZE15</strong></td>
+<td>4 × 26</td>
+<td><strong>210</strong> · sensor end long · cut long (both G469 pin-1
+cases); trim at fit</td>
+<td>Header pins (solder; 3 mm heat-shrink)</td>
+<td>G469 <strong>4</strong> (violet) / <strong>25 / 24 / 21:
+E0208</strong></td>
+<td>Same</td>
 </tr>
 <tr>
 <td><strong>#9 / #10 / #11 (buck runs)</strong></td>
@@ -3745,9 +3731,11 @@ empty</td>
 </table>
 <p><strong>G469 ferrules, this build:</strong></p>
 <ul>
-<li><strong>E0208 ×5:</strong> 11 / 36 / 38 / 40, + 1 spare.</li>
-<li><strong>AIRIC violet ×11:</strong> 1 / 3 / 5 / 9 (chain + tether), 2
-and 6 (4 PIRs each), 17, 29, 31, 32, + 1 spare.</li>
+<li><strong>E0208 ×11:</strong> 11 / 36 / 38 / 40, 8 / 10 / 20 (SPS30),
+21 / 24 / 25 (ZE15), + 1 spare.</li>
+<li><strong>AIRIC violet ×12:</strong> 1 / 3 / 5 / 9 (chain + tether), 2
+and 6 (4 PIRs each), 4 (SPS30 + ZE15 5 V), 17, 29, 31, 32, + 1
+spare.</li>
 </ul>
 <p><strong>Other ferrules:</strong> E0508 ×9 (A2 / B2, A3 / B3, A4 / B4,
 A5 / B5, B6), E1008 ×6, E2508 ×1, no E7508, E1508 ×10 (all crimped in
@@ -3786,8 +3774,8 @@ A5 / B5, B6), E1008 ×6, E2508 ×1, no E7508, E1508 ×10 (all crimped in
 </tr>
 <tr>
 <td>26 AWG</td>
-<td><strong>~8.70 m</strong></td>
-<td>+ PIRs 2.85, + TETHER-S 3.09, − SPS30 / ZE15 1.00</td>
+<td><strong>~10.38 m</strong></td>
+<td>+ PIRs 2.85, + TETHER-S 3.09, + SPS30 / ZE15 1.68</td>
 </tr>
 </tbody>
 </table>
@@ -4033,6 +4021,16 @@ back-left), 40 (printed 21, back-right), an E0208 ferrule each.</li>
 <li>Into G469 terminal 2 (printed 5V): all four PIR 5 V wires, in ONE
 AIRIC violet ferrule. Into G469 terminal 6 (printed GND): all four PIR
 GND wires, in ONE AIRIC violet ferrule.</li>
+<li>SPS30 lead (#17), drop measured, free (no hold): VDD into G469
+terminal 4 (printed 5V); RX into terminal 8 (printed TXD); TX into
+terminal 10 (printed RXD); GND into terminal 20 (printed GND). Its SEL
+wire stays unused.</li>
+<li>ZE15 lead (#17), drop measured: VCC into G469 terminal 4 (printed
+5V); RXD (its pin 7) into terminal 24 (printed CE0); TXD (its pin 8)
+into terminal 21 (printed MISO); GND into terminal 25 (printed
+GND).</li>
+<li>G469 terminal 4 takes both 5 V wires (SPS30 VDD, ZE15 VCC) in ONE
+AIRIC violet; terminals 8, 10, 20, 21, 24 and 25 an E0208 each.</li>
 <li>Tether power TETHER-P (#14), on from its step-5 ties: zip-tie at
 F11, then F6, then up to the riser.</li>
 <li>Tether signal TETHER-S (#15) runs free beside it (its G469 end is in

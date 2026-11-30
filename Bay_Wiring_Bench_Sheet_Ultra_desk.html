@@ -125,8 +125,9 @@ STM32 lead: two 16 AWG wires, 100 mm.</li>
 <li>Mus-14 USB-C cable (#14): factory, 0.46 m, not cut. Phone USB-C
 cable (#16): bought, 1.5 m, not cut.</li>
 <li>Phone-charger feed (#15): red + black 22 AWG, 410 mm each.</li>
-<li>SPS30 and ZE15 sensor leads (#17): four 26 AWG each, 210 mm, plus
-the sensor drop measured at fit.</li>
+<li>No air-sensor leads: Creator has no SPS30 / ZE15 and no PIRs
+(operator 2026-11-30). Run number 17 is skipped on this map, so the
+numbers after it stay the same.</li>
 <li>Fan leads (#18, #19): the fans' own leads, not cut.</li>
 <li>Fan speed wires FAN-SIG (#20): four 26 AWG, 225 mm each.</li>
 <li>I²C hops: #21 (G469 to INA-MAIN) 160 mm; #22 (INA-MAIN to INA-BATT)
@@ -505,22 +506,13 @@ lid; never over the Pi's cooler.</li>
 <li>FFC ribbon (from the breakout up to the Pi): blue stripe facing up
 (away from the board) at both ends; at least 30 mm of slack at each
 end.</li>
-<li>SPS30 lead (#17), drop measured: VDD into G469 terminal 4 (printed
-5V); RX into terminal 8 (printed TXD); TX into terminal 10 (printed
-RXD); GND into terminal 20 (printed GND). The SPS30's SEL wire stays
-unused.</li>
-<li>ZE15 lead (#17), drop measured: VCC into G469 terminal 4 (printed
-5V); RXD (its pin 7) into terminal 24 (printed CE0); TXD (its pin 8)
-into terminal 21 (printed MISO); GND into terminal 25 (printed
-GND).</li>
 <li>Pi cooler extension's G469 ends (the JST-PH ends plug into the
 cooler): red into G469 terminal 4 (printed 5V); black into terminal 14
 (printed GND); blue (PWM) into terminal 12 (printed 18); yellow (tach)
 into terminal 18 (printed 24).</li>
-<li>Ferrules: G469 terminal 4 takes three wires (SPS30 VDD, ZE15 VCC,
-the cooler's red) in ONE AIRIC violet ferrule (0.39 mm², inside the
-bench-proven four 26 AWG). Every other sensor and cooler wire gets its
-own E0208.</li>
+<li>Ferrules: each cooler wire gets its own E0208 (terminal 4 takes the
+cooler's red alone). G469 terminals 8, 10, 20, 21, 24 and 25 stay
+empty.</li>
 </ul>
 <h2 id="2-ina226-addresses-godiymodules-board">2. INA226 addresses
 (GODIYMODULES board)</h2>
