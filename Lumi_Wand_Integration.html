@@ -527,7 +527,7 @@ does not have.</li>
 <p><strong>Thermal sensing — wand-local TMP102:</strong></p>
 <p><img
 src="images/external_sensors/sparkfun_tmp102_qwiic_add0_mod_annotated.png"
-alt="Wand TMP102 ADD0 mod 0x48 → 0x49, FRONT — annotated: ① 4-pin JST-XH header row (GND/3V3/SDA/SCL, ALERT unused; header BODY on this component side, pins soldered on the back and trimmed flush — the BACK face epoxy-bonds to the heatsink per Assembly Guide §7.3), ② 4.7 kΩ I²C pull-ups KEEP, ③ ADD0 jumper zone (jumper itself is on the BACK): cut the factory 0x48 bridge, solder-bridge the 0x49 pair, verify by continuity against the header pins and a bus scan showing 0x49." /></p>
+alt="Wand TMP102 ADD0 mod 0x48 → 0x49, FRONT — annotated: ① the bare 0.1″ through-hole row (GND/3V3/SDA/SCL/ALERT), which takes the operator-soldered 4-pin 0.1″ berg male header (ALERT unused; header BODY on this component side, pins soldered on the back and trimmed flush — the BACK face epoxy-bonds to the heatsink per Assembly Guide §7.3), ② 4.7 kΩ I²C pull-ups KEEP, ③ ADD0 jumper zone (jumper itself is on the BACK): cut the factory 0x48 bridge, solder-bridge the 0x49 pair, verify by continuity against the header pins and a bus scan showing 0x49." /></p>
 <p><img
 src="images/external_sensors/sparkfun_tmp102_qwiic_back_addr_annotated.png"
 alt="Wand TMP102 ADD0 mod, BACK (the actionable side) — annotated: ① CUT the factory 0x48 bridge · ② BRIDGE the 0x49 pair · ③ 0x4A/0x4B row stays open · ④ I²C pull-up jumper stays bridged · ⑤ back view = mirrored header order (ALERT·SCL·SDA·3V3·GND)." /></p>
@@ -6372,11 +6372,11 @@ be there, the fallback is already in this project's vocabulary — see
 below.</p>
 <p>✅ <strong>Fallback if it does latch: mate the <code>XHP-6</code>
 onto a BARE 0.1″ header</strong> (a JST-XH female on a bare 0.1″ pin is
-friction only, no latch; the TMP102 cable relies on it). Replacing the
-<strong>wand's</strong> pin header with a plain 6-pin 0.1″ male makes
-the joint friction-only <strong>by construction</strong>. Cost: XH is
-2.50 mm and 0.1″ is 2.54, so the pins splay by <strong>0.20 mm</strong>
-cumulatively over six positions (<a
+friction only, no latch). Replacing the <strong>wand's</strong> pin
+header with a plain 6-pin 0.1″ male makes the joint friction-only
+<strong>by construction</strong>. Cost: XH is 2.50 mm and 0.1″ is 2.54,
+so the pins splay by <strong>0.20 mm</strong> cumulatively over six
+positions (<a
 href="#44-v9-threaded-modular-revision-landed-in-cad-2026-05-28">§4.4</a>).</p>
 <p>⚠️ <strong>What DOES deserve attention is the withdrawal force, not a
 clip.</strong> Every separation pulls the connector apart through its
@@ -6597,8 +6597,11 @@ connector options</strong>: the Qwiic JST-SH 4-pin (small,
 factory-installed) AND a <strong>bare 0.1″ through-hole row</strong> on
 the opposite edge, silk <code>GND / 3V3 / SDA / SCL / ALERT</code>.
 <strong>We use the 0.1″ row</strong> — no Qwiic adapter needed. ⚠️ It
-ships <strong>bare</strong>: a 4-pin JST-XH PCB-mount male header is
-<strong>operator-soldered</strong> into it (<a
+ships <strong>bare</strong> (the photo,
+<code>images/external_sensors/sparkfun_tmp102_qwiic_photo.png</code>:
+the 0.1″ row plus two Qwiic JST-SH sockets, no JST-XH): a <strong>4-pin
+0.1″ berg male header</strong> is <strong>operator-soldered</strong>
+into it (<a
 href="Electronics_Soldering_Guide.html#72-4-pin-berg-header-solder-wand-tmp102">Soldering
 Guide §7.2</a>) — header body on the <strong>front/component
 side</strong>, pins soldered on the back and trimmed flush, because the
@@ -7249,8 +7252,8 @@ href="#10551-tmp102--noctua-fan-auxiliary-wiring-plug-and-play-no-soldering">§1
 </tr>
 <tr>
 <td><strong>FAN-P</strong></td>
-<td>2, the fan's stock V+ / GND (Noctua yellow / black; ChaoPu ⏳
-photo)</td>
+<td>2, the fan's stock V+ / GND (ChaoPu red / black; Noctua yellow /
+black)</td>
 <td>fan → rail 30 <code>FAN</code>, col 14, strips 6 / 5</td>
 <td><strong>110</strong> (cut the stock lead)</td>
 <td>—</td>
@@ -7259,7 +7262,8 @@ photo)</td>
 </tr>
 <tr>
 <td><strong>FAN-W</strong></td>
-<td><strong>1</strong>, the fan's stock PWM wire (Noctua blue)</td>
+<td><strong>1</strong>, the fan's stock PWM wire (blue on both
+fans)</td>
 <td>fan PWM → PCA <strong>CH13 PWM pin only</strong></td>
 <td><strong>110</strong></td>
 <td>—</td>
@@ -7406,6 +7410,55 @@ DL)</h5>
 </tr>
 </tbody>
 </table>
+<p><strong>DL leads: which stars are re-used, which are new</strong>
+(operator, 2026-11-30: the stars wired 2026-09-07 have <strong>120
+mm</strong> leads on every pad; new stars with longer leads are fine).
+By the per-seat table, each star's <strong>W pair needs 130</strong>, so
+<strong>all three stars are new</strong>; no star has all four pairs ≤
+120. New stars' leads, cut per seat:</p>
+<table>
+<thead>
+<tr>
+<th>Star</th>
+<th>R pair</th>
+<th>G pair</th>
+<th>B pair</th>
+<th>W pair</th>
+<th>The as-built star</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LED1</strong> (90°)</td>
+<td>60°-Hi <strong>70</strong></td>
+<td>120°-Hi <strong>100</strong></td>
+<td>60°-Lo <strong>120</strong></td>
+<td>120°-Lo <strong>130</strong></td>
+<td>short on W (120 &lt; 130): <strong>new star</strong></td>
+</tr>
+<tr>
+<td><strong>LED2</strong> (210°, RGBWW)</td>
+<td>180°-Hi <strong>70</strong></td>
+<td>240°-Hi <strong>100</strong></td>
+<td>180°-Lo <strong>120</strong></td>
+<td>240°-Lo <strong>130</strong></td>
+<td>short on W: <strong>new star</strong></td>
+</tr>
+<tr>
+<td><strong>LED3</strong> (330°)</td>
+<td>300°-Hi <strong>70</strong></td>
+<td>0°-Hi <strong>100</strong></td>
+<td>300°-Lo <strong>120</strong></td>
+<td>0°-Lo <strong>130</strong></td>
+<td>short on W: <strong>new star</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The three as-built 120 mm stars become spares (their R / G / B pairs
+would fit, only the W pair is 10 mm short). Stock covers it: <strong>3
+more Ø20 stars</strong> (2 × RGBW, 1 × RGBWW) from the 10 RGBW + 10
+RGBWW in hand (BOM row 2), 7 RGBW and 9 RGBWW left after the first
+set.</p>
 <p><strong>Channel ↔︎ seat map (new, needed for the DW
 housings):</strong> each LED star takes the four drivers flanking it, so
 one PCA header block (4 channels) serves one star. <strong>LED1 (star
@@ -8866,13 +8919,10 @@ href="#1053-the-three-rails--one-board-built-three-times">§10.5.3</a>).</p>
 <p><strong>See <a
 href="Electronics_Soldering_Guide.html"><code>Electronics_Soldering_Guide.md</code></a>
 §7.2.</strong></p>
-<p>Quick reference: same technique as §6.1, with a single
-<strong>4-pin</strong> male on the module's 0.1″ row; the
-<code>TMP</code> cable's 4-pin Dupont female plugs onto it. ⏳ Which
-4-pin male is fitted on the wand TMP102 in hand (a JST-XH header, per
-the photo caption above, or a plain berg) is to be confirmed from a
-photo (operator); either takes the Dupont female. No ALERT line is used
-for the wand TMP102 — ch 13 PWM is the actuator, not an interrupt.</p>
+<p>Quick reference: same technique as §6.1, with a single <strong>4-pin
+0.1″ berg male</strong> on the module's bare 0.1″ row (the board has no
+JST-XH: its other connectors are the two Qwiic JST-SH sockets, unused);
+the <code>TMP</code> cable's 4-pin Dupont female plugs onto it.</p>
 <h3 id="203-thermal-bond-to-heatsink-underside">20.3 Thermal bond to
 heatsink underside</h3>
 <p>Use <strong>MG Chemicals 8329TCM</strong> 2-part thermal-conductive
@@ -9015,11 +9065,15 @@ href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>)
 <li>Separate the 4 wires.</li>
 <li><strong>FAN-P — 2-pin Dupont female</strong> for rail 30's
 <code>FAN</code> berg (col 14): V+ → strip 6 (13.8 V), GND → strip 5
-(<code>GND-power</code>). <strong>Identify each wire by the fan's own
-datasheet or by meter, not by colour:</strong> the colours here (V+
-yellow, GND black, PWM blue, TACH green) are Noctua's; the ChaoPu is the
-primary fan and its colours are ⏳ to be read from a photo of its lead
-(operator).</li>
+(<code>GND-power</code>). <strong>The wand fan is the 12 V ChaoPu
+ACP4010-12-PWM</strong> (§6.4.1; it runs from rail 30's 13.8 V
+<code>FAN</code> berg). Its lead is the standard 4-pin PWM set
+(<code>images/lumi_wand/fan_acp4010_12_pwm.png</code>): <strong>black =
+GND, red = +12 V, yellow = TACH, blue = PWM</strong>. <em>(The 5 V
+ACP4010-B5-PWM in the operator's 2026-11-29 listing has the same lead
+but is not the wand fan. The Noctua alternate is yellow +12 V, black
+GND, green TACH, blue PWM.)</em> Meter-check each wire before
+crimping.</li>
 <li><strong>FAN-W — 1-pin Dupont female, the PWM wire ONLY</strong>,
 onto the <strong>PWM pin</strong> of PCA9685 ch13's 3-pin output row (<a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
