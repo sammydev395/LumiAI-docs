@@ -1229,41 +1229,34 @@ distinguish "wand mod failed" (only 0x48 shows) from "wand mod worked,
 bay TMP102 disconnected" (only 0x49 shows). Both should appear together
 once everything is right.</p>
 </blockquote>
-<h3 id="72-4-pin-berg-header-solder-wand-tmp102">7.2 4-pin BERG Header
-Solder (wand TMP102)</h3>
+<h3 id="72-tmp-lead-soldered-into-the-wand-tmp102s-01-row-no-header">7.2
+TMP lead soldered into the wand TMP102's 0.1″ row (no header)</h3>
 <blockquote>
-<p>✅ <strong>ONE 4-pin, and it is a BERG, not a JST-XH.</strong> Rail
-30° carries <code>SDA · SCL · 3V3 · GND-logic</code> on <strong>adjacent
-strips 1-4</strong>, so the <code>TMP</code> landing at col 13 takes all
-four in one connector — and since that landing is a 0.1″ berg male, the
-module's header is a berg too and the cable is Dupont-to-Dupont.</p>
+<p>✅ <strong>No header</strong> (operator 2026-11-30: TMP102s don't go
+bad or get changed often). The <code>TMP</code> lead (4 × 26 AWG, cut
+130, Integration §10.5.9) solders straight into the bare 0.1″ row by
+net; its other end is the 4-pin Dupont on rail 30's <code>TMP</code>
+berg (col 13).</p>
 </blockquote>
-<p><strong>Technique:</strong> through-hole header solder (§4.1). Same
-as §6.1 but a single <strong>4-pin berg male</strong> — which is what
-the already-built bench unit already carries, so it needs no rework (no
-ALERT line for the wand TMP102 — fan PWM via PCA9685 ch 13 is the
-actuator, not a hardware alert).</p>
-<p><strong>Pinout (silk on the bottom 0.1″ row):</strong> GND / 3V3 /
-SDA / SCL. ⚠️ <strong>The cable is NOT 1:1</strong> — the rail's logic
-group runs <code>SDA / SCL / 3V3 / GND-logic</code>, so crimp the rail
-end in module-pin order <strong>3 · 4 · 2 · 1</strong> and label every
-conductor by NET (<a
-href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">layout</a>).
-⚡ <code>GND</code> lands on <strong><code>GND-logic</code> (strip
-4)</strong>, never <code>GND-power</code> (strip 6). No net is
-straddled.</p>
-<p><strong>Procedure (corrected 2026-08-27 — the earlier "front face
-bonds" wording here was wrong):</strong> the <strong>BACK of the board
-bonds to the heatsink</strong> (<a
-href="Lumi_Wand_Integration.html#203-thermal-bond-to-heatsink-underside"><code>Lumi_Wand_Integration.md</code>
-§20.3</a> — IC faces away; heat path is heatsink → PCB thermal vias →
-die). Therefore the <strong>header body sits on the FRONT (component
-side)</strong>, pins through the 0.1″ row, soldered on the back. Keep
-the 4 back-side joints <strong>low-profile and trim the pin stubs
-flush</strong> — and position the epoxy footprint per §7.3 so the
-header-row edge sits <strong>outside/overhanging the bond area</strong>,
-leaving the back's central region (under the IC's thermal vias) flat
-against the heatsink. Solder per §4.1.</p>
+<p><strong>Pinout (silk on the 0.1″ row, front):</strong> GND / 3V3 /
+SDA / SCL; ALERT stays empty. ⚠️ <strong>The lead is NOT 1:1</strong> at
+the rail end: the rail's logic group runs
+<code>SDA / SCL / 3V3 / GND-logic</code>, so crimp the rail end in
+module order <strong>3 · 4 · 2 · 1</strong> and label every conductor by
+NET.</p>
+<p><strong>Procedure (the BACK of the board bonds to the heatsink,
+Integration §20.3):</strong></p>
+<ol type="1">
+<li>Do the ADD0 mod (§7.1) first and read 0x49 on the bench.</li>
+<li>Strip each wire 2 mm, tin. Feed it in from the
+<strong>front</strong> (component side) into its hole by net.</li>
+<li>Solder on the back, 330 °C, then <strong>trim flush on the
+back</strong>: nothing may stand proud of the bond face.</li>
+<li>Ø1.5 heat-shrink on each wire at the board edge, then a dab of RTV
+81158 over the four entries on the front for strain relief.</li>
+<li>Meter each wire end to end to its rail-end Dupont pin, and GND ↔︎ 3V3
+not short.</li>
+</ol>
 <hr />
 <h2
 id="8-part-4-pt4115-sense-resistor-swap--retired-2026-06-18-historical-reference-only">8.

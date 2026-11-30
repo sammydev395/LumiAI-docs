@@ -527,7 +527,7 @@ does not have.</li>
 <p><strong>Thermal sensing — wand-local TMP102:</strong></p>
 <p><img
 src="images/external_sensors/sparkfun_tmp102_qwiic_add0_mod_annotated.png"
-alt="Wand TMP102 ADD0 mod 0x48 → 0x49, FRONT — annotated: ① the bare 0.1″ through-hole row (GND/3V3/SDA/SCL/ALERT), which takes the operator-soldered 4-pin 0.1″ berg male header (ALERT unused; header BODY on this component side, pins soldered on the back and trimmed flush — the BACK face epoxy-bonds to the heatsink per Assembly Guide §7.3), ② 4.7 kΩ I²C pull-ups KEEP, ③ ADD0 jumper zone (jumper itself is on the BACK): cut the factory 0x48 bridge, solder-bridge the 0x49 pair, verify by continuity against the header pins and a bus scan showing 0x49." /></p>
+alt="Wand TMP102 ADD0 mod 0x48 → 0x49, FRONT — annotated: ① the bare 0.1″ through-hole row (GND/3V3/SDA/SCL/ALERT), where the TMP lead&#39;s four wires solder straight in, no header (ALERT unused; header BODY on this component side, pins soldered on the back and trimmed flush — the BACK face epoxy-bonds to the heatsink per Assembly Guide §7.3), ② 4.7 kΩ I²C pull-ups KEEP, ③ ADD0 jumper zone (jumper itself is on the BACK): cut the factory 0x48 bridge, solder-bridge the 0x49 pair, verify by continuity against the header pins and a bus scan showing 0x49." /></p>
 <p><img
 src="images/external_sensors/sparkfun_tmp102_qwiic_back_addr_annotated.png"
 alt="Wand TMP102 ADD0 mod, BACK (the actionable side) — annotated: ① CUT the factory 0x48 bridge · ② BRIDGE the 0x49 pair · ③ 0x4A/0x4B row stays open · ④ I²C pull-up jumper stays bridged · ⑤ back view = mirrored header order (ALERT·SCL·SDA·3V3·GND)." /></p>
@@ -6049,17 +6049,20 @@ order. <strong>Crimp to the net, not the position.</strong> The
 multimeter is the authority, not any table.</p>
 <h5 id="10541-tmp102--one-4-pin-cable">10.5.4.1 TMP102 — one 4-pin
 cable</h5>
-<p>The TMP102 carries a <strong>4-pin male</strong> on its 0.1″ row,
-silk <code>GND / 3V3 / SDA / SCL</code> (front face; the <strong>back
-view is mirrored</strong>: <code>ALERT · SCL · SDA · 3V3 · GND</code>).
-<strong>One 4-pin female at each end</strong>, cut 130 (<a
+<p>The TMP lead is <strong>soldered straight into the TMP102's 0.1″ row
+by net</strong> (silk <code>GND / 3V3 / SDA / SCL</code>, front face;
+the <strong>back view is mirrored</strong>:
+<code>ALERT · SCL · SDA · 3V3 · GND</code>; ALERT stays empty), no
+header (operator 2026-11-30: these don't go bad or get changed).
+<strong>One 4-pin Dupont female at the rail end only</strong>, cut 130
+(<a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>
 <code>TMP</code>):</p>
 <table>
 <thead>
 <tr>
 <th>Conductor</th>
-<th>TMP102 header pin (front silk)</th>
+<th>TMP102 0.1″ hole (front silk)</th>
 <th>Net</th>
 <th>Rail landing (<code>TMP</code>, col 13)</th>
 </tr>
@@ -6599,17 +6602,17 @@ the opposite edge, silk <code>GND / 3V3 / SDA / SCL / ALERT</code>.
 <strong>We use the 0.1″ row</strong> — no Qwiic adapter needed. ⚠️ It
 ships <strong>bare</strong> (the photo,
 <code>images/external_sensors/sparkfun_tmp102_qwiic_photo.png</code>:
-the 0.1″ row plus two Qwiic JST-SH sockets, no JST-XH): a <strong>4-pin
-0.1″ berg male header</strong> is <strong>operator-soldered</strong>
-into it (<a
-href="Electronics_Soldering_Guide.html#72-4-pin-berg-header-solder-wand-tmp102">Soldering
-Guide §7.2</a>) — header body on the <strong>front/component
-side</strong>, pins soldered on the back and trimmed flush, because the
-<strong>back face is the epoxy bond surface</strong> (<a
-href="Lumi_Wand_Integration.html#203-thermal-bond-to-heatsink-underside">Assembly
-Guide §7.3</a>). <em>(This section previously said "pre-installed
-header, no soldering" and listed the row as
-<code>VCC, GND, SDA, ALT</code> — both wrong; corrected
+the 0.1″ row plus two Qwiic JST-SH sockets). <strong>No header: the TMP
+lead's four wires solder straight into the row by net</strong> (<a
+href="Electronics_Soldering_Guide.html">Soldering Guide §7.2</a>), each
+fed in from the <strong>front/component side</strong>, soldered and
+trimmed <strong>flush on the back</strong>, because the <strong>back
+face is the epoxy bond surface</strong> (<a
+href="#203-thermal-bond-to-heatsink-underside">§20.3</a>). Ø1.5
+heat-shrink on each wire at the board edge, and a dab of RTV over the
+four joints' entry on the front for strain relief. <em>(This section
+previously said "pre-installed header, no soldering" and listed the row
+as <code>VCC, GND, SDA, ALT</code> — both wrong; corrected
 2026-08-28.)</em></p>
 <p>|---|---|---| | TMP102 0.1″ pin (front silk) | Net | Wire | Lands on
 (<code>TMP</code> berg, <strong>col 13</strong>) | |---|---|---|---| |
@@ -7244,7 +7247,9 @@ as shipped (unused).</td>
 <td>4 × 26</td>
 <td>TMP102 (heatsink underside) → rail 30 <code>TMP</code>, col 13</td>
 <td><strong>130</strong></td>
-<td>4-pin female on the board's 4-pin male</td>
+<td><strong>SOLDERED by net into the TMP102's 0.1″ row</strong> (GND /
+3V3 / SDA / SCL; ALERT empty), wires from the front, trimmed flush on
+the back (the bond face)</td>
 <td>4-pin Dupont F</td>
 <td><code>GND</code> = <code>GND-logic</code> (strip 4), never
 <code>GND-power</code> (<a
@@ -7411,11 +7416,9 @@ DL)</h5>
 </tbody>
 </table>
 <p><strong>DL leads: which stars are re-used, which are new</strong>
-(operator, 2026-11-30: the stars wired 2026-09-07 have <strong>120
-mm</strong> leads on every pad; new stars with longer leads are fine).
-By the per-seat table, each star's <strong>W pair needs 130</strong>, so
-<strong>all three stars are new</strong>; no star has all four pairs ≤
-120. New stars' leads, cut per seat:</p>
+(operator, 2026-11-30): the wand gets <strong>three new stars</strong>,
+leads cut per seat. The stars wired 2026-09-07 (120 mm on every pad)
+were bench-test units only. New stars' leads, cut per seat:</p>
 <table>
 <thead>
 <tr>
@@ -7454,11 +7457,11 @@ By the per-seat table, each star's <strong>W pair needs 130</strong>, so
 </tr>
 </tbody>
 </table>
-<p>The three as-built 120 mm stars become spares (their R / G / B pairs
-would fit, only the W pair is 10 mm short). Stock covers it: <strong>3
-more Ø20 stars</strong> (2 × RGBW, 1 × RGBWW) from the 10 RGBW + 10
-RGBWW in hand (BOM row 2), 7 RGBW and 9 RGBWW left after the first
-set.</p>
+<p>The three 120 mm stars wired 2026-09-07 are <strong>bench-test
+stars</strong> (power testing only, never meant for the wand), not wand
+parts. Stock covers it: <strong>3 more Ø20 stars</strong> (2 × RGBW, 1 ×
+RGBWW) from the 10 RGBW + 10 RGBWW in hand (BOM row 2), 7 RGBW and 9
+RGBWW left after the first set.</p>
 <p><strong>Channel ↔︎ seat map (new, needed for the DW
 housings):</strong> each LED star takes the four drivers flanking it, so
 one PCA header block (4 channels) serves one star. <strong>LED1 (star
@@ -7480,10 +7483,10 @@ the first build.</em></p>
 <li><strong>22 AWG</strong> (power: DP 2.10 m + P 0.78 m) ≈ <strong>2.9
 m</strong>; <strong>26 AWG</strong> (DW 1.22 m, DL 2.52 m, S30 0.56 m,
 PCA 0.44 m, TMP 0.52 m) ≈ <strong>5.3 m</strong>.</li>
-<li>Dupont housings: <strong>19</strong> = 2-pin × 11 (DP 8 on rails 30
-/ 150, P 2, FAN-P 1), 4-pin × 7 (DW 3, S30, PCA rail end, TMP both
-ends), 1-pin × 1 (FAN-W). Rail 270 and the PCA I/O end are soldered (CAD
-results 3 and 5).</li>
+<li>Dupont housings: <strong>18</strong> = 2-pin × 11 (DP 8 on rails 30
+/ 150, P 2, FAN-P 1), 4-pin × 6 (DW 3, S30, PCA rail end, TMP rail end),
+1-pin × 1 (FAN-W). The PCA and TMP102 board ends are soldered. Rail 270
+and the PCA I/O end are soldered (CAD results 3 and 5).</li>
 <li>Pull-downs: <strong>none to fit</strong> — all 12 KESHYs carry the 1
 kΩ 0805 (2026-09-07); a spare B without one gets a 1 kΩ
 <code>PWM</code>→<code>VIN−</code>.</li>
@@ -8791,10 +8794,9 @@ href="Electronics_Assembly_Guide.html"><code>Electronics_Assembly_Guide.md</code
 <tr>
 <td><strong>TMP102 (wand)</strong> (SparkFun Qwiic)</td>
 <td>Same as bay TMP102 — bare 0.1″ through-hole row.</td>
-<td><strong>YES</strong> — solder a 4-pin <strong>0.1″ berg</strong>
-male header onto the bare row (no ALERT on the wand wiring per <a
-href="Lumi_Wand_Integration.html#202-4-pin-jst-xh-pcb-mount-header-solder-for-the-tmp-berg-cable">Integration
-§20.2</a>).</td>
+<td><strong>YES</strong> — the TMP lead's four wires solder straight
+into the bare row by net, no header (<a
+href="#202-tmp-lead-soldered-into-the-tmp102s-01-row">§20.2</a>).</td>
 </tr>
 <tr>
 <td><strong>PCA9685</strong> (SunFounder clone)</td>
@@ -8905,24 +8907,25 @@ distinguish "wand TMP102 mod failed" (only 0x48 shows) from "wand TMP102
 mod worked, bay TMP102 disconnected" (only 0x49 shows). Both should
 appear together once everything is right.</p>
 </blockquote>
-<h3
-id="202-4-pin-male-header-on-the-tmp102s-01-row-for-the-tmp-cable">20.2
-4-pin male header on the TMP102's 0.1″ row (for the <code>TMP</code>
-cable)</h3>
+<h3 id="202-tmp-lead-soldered-into-the-tmp102s-01-row">20.2 TMP lead
+soldered into the TMP102's 0.1″ row</h3>
 <blockquote>
-<p>✅ <strong>One 4-pin male.</strong> Rail 30° carries
-<code>SDA · SCL · 3V3 · GND-logic</code> on <strong>adjacent strips
-1-4</strong>, so the <code>TMP</code> landing at col 13 takes all four
-in one connector (<a
-href="#1053-the-three-rails--one-board-built-three-times">§10.5.3</a>).</p>
+<p>✅ <strong>No header</strong> (operator 2026-11-30: the TMP102s don't
+go bad or get changed often). The <code>TMP</code> lead (4 × 26 AWG, cut
+130, §10.5.9) solders straight into the bare 0.1″ row by net: GND, 3V3,
+SDA, SCL; ALERT stays empty. Its other end is the one 4-pin Dupont on
+rail 30's <code>TMP</code> berg (col 13).</p>
 </blockquote>
-<p><strong>See <a
+<p><strong>Technique:</strong> see <a
 href="Electronics_Soldering_Guide.html"><code>Electronics_Soldering_Guide.md</code></a>
-§7.2.</strong></p>
-<p>Quick reference: same technique as §6.1, with a single <strong>4-pin
-0.1″ berg male</strong> on the module's bare 0.1″ row (the board has no
-JST-XH: its other connectors are the two Qwiic JST-SH sockets, unused);
-the <code>TMP</code> cable's 4-pin Dupont female plugs onto it.</p>
+§7.2: wires in from the front, solder, trim flush on the back (the back
+face is the epoxy bond face), Ø1.5 heat-shrink at the board edge, RTV
+over the entry.</p>
+<p><strong>Heatsink lift-out:</strong> the lead is routed ~109 mm of its
+130 cut. To lift the heatsink out with the halves open, unplug the TMP
+lead's Dupont at rail 30 col 13; it comes away with the heatsink (the DL
+pairs are soldered at both ends too, so the heatsink, stars and drivers
+lift together).</p>
 <h3 id="203-thermal-bond-to-heatsink-underside">20.3 Thermal bond to
 heatsink underside</h3>
 <p>Use <strong>MG Chemicals 8329TCM</strong> 2-part thermal-conductive
