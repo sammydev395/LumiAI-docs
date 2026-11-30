@@ -6992,76 +6992,131 @@ Every lead: <strong><a
 href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a></strong>.
 The order below is the <em>wand</em> assembly order, not the board-build
 order.</p>
+<p>Words used below: <strong>rail</strong> = one of the three small
+stripboards on the wand wall (at 30°, 150° and 270°).
+<strong>Strip</strong> = a copper track along a rail;
+<strong>col</strong> = a hole column across it. <strong>Berg
+strip</strong> = a row of 0.1-inch header pins. <strong>Driver</strong>
+= one LED driver board (12 of them, named by angle and Lo / Hi).
+<strong>PCA</strong> = the PCA9685 PWM board. <strong>DP / DW /
+DL</strong> = a driver's power, PWM and LED leads. <strong>P30 / P150 /
+P270 / S30</strong> = the cradle board's power and signal leads to each
+rail. <strong>VHB</strong> = double-sided foam tape.
+<strong>AWG</strong> = wire size.</p>
 <ol type="1">
 <li><strong>Cut three rails</strong> from <strong>one</strong> BusBoard
-ST1 board — <strong>6 strips × 20 holes, 17 × 50 mm as cut</strong> each
-(1 strip waste). Score through hole centres and snap; sand square.</li>
-<li><strong>Drill the two M2 holes</strong> centred <strong>between
-strips 3 and 4</strong> at <strong>cols 4 and 17</strong>, Ø2.2. Then
-meter <code>3V3 ↔︎ GND-logic</code> <strong>OPEN</strong> and strips 3
-and 4 each continuous end to end. <strong>There is nothing else to
-cut.</strong></li>
-<li><strong>Fit the berg strips on rails 30° and 150°</strong>, bodies
+ST1 board:
+<ul>
+<li>Mark <strong>6 strips × 20 holes, 17 × 50 mm as cut</strong> for
+each rail (1 strip is waste).</li>
+<li>Score through the hole centres and snap; sand the edges square.</li>
+</ul></li>
+<li><strong>Drill the two M2 holes</strong> in each rail:
+<ul>
+<li>Centre them <strong>between strips 3 and 4</strong>, at <strong>cols
+4 and 17</strong>, with a 2.2 mm drill.</li>
+<li>Meter <code>3V3 ↔︎ GND-logic</code>: it must read
+<strong>OPEN</strong>.</li>
+<li>Meter strips 3 and 4: each continuous end to end. <strong>There is
+nothing else to cut.</strong></li>
+</ul></li>
+<li><strong>Fit the berg strips on rails 30° and 150°</strong>: bodies
 on the bare inner face, soldered on the copper (wall-facing) face.
-<strong>Rail 30°:</strong> <code>SIG IN</code> 4-pin at col 7,
-<code>PCA</code> at col 11 and <code>TMP</code> at col 13 (strips 1-4);
-the two 4-pin driver strips at cols 7-10, <code>PWR IN</code> 2-pin at
-col 12 and <code>FAN</code> at col 14 (strips 5-6). No solder in cols
-3–5 / 16–18. <strong>Rail 150°:</strong> driver strips +
-<code>PWR IN</code> only. <strong>Rail 270°: no berg</strong> (its plugs
-foul the PCA); its DP and P270 leads solder straight into the holes. No
-JST-XH on any rail. <strong>Leave empty:</strong> rail 150's and rail
-270's logic strips (1–4) take nothing; every berg pin that is fitted is
-used.</li>
-<li><strong>Cut and terminate the leads</strong> per §10.5.9.</li>
+<ul>
+<li><strong>Rail 30°</strong>, strips 1-4: <code>SIG IN</code> 4-pin at
+col 7, <code>PCA</code> at col 11, <code>TMP</code> at col 13.</li>
+<li><strong>Rail 30°</strong>, strips 5-6: the two 4-pin driver strips
+at cols 7-10, <code>PWR IN</code> 2-pin at col 12, <code>FAN</code> at
+col 14.</li>
+<li>Put no solder in cols 3–5 or 16–18.</li>
+<li><strong>Rail 150°:</strong> the driver strips and
+<code>PWR IN</code> only.</li>
+<li><strong>Rail 270°: no berg strip</strong> (its plugs would foul the
+PCA); its DP and P270 leads solder straight into the holes.</li>
+<li>No JST-XH on any rail.</li>
+<li><strong>Leave empty:</strong> rail 150's and rail 270's logic strips
+(1–4) take nothing. Every berg pin that is fitted is used.</li>
+</ul></li>
+<li><strong>Cut and finish the leads</strong> to the lengths and ends in
+§10.5.9.</li>
 <li><strong>Mount rails 30° and 150°</strong> on their printed posts
 (<strong>2× M2</strong> self-tap each), before any driver goes in.</li>
 <li><strong>Rail 270° goes in as one bench-soldered unit with its 4
 drivers</strong> (240°-Lo/Hi, 300°-Lo/Hi). Its copper faces the wall, so
-<strong>on the bench</strong> solder those four drivers' leads (§10.5.9
-card) and their DP leads plus <strong>P270</strong> into rail 270 from
-its copper face. Then screw rail 270 to its posts (<strong>2×
-M2</strong>) and VHB its four drivers into their pockets.</li>
-<li><strong>The other 8 drivers:</strong> solder each one's leads first
-(§10.5.9 card), then VHB it into its pocket (~14 × 21 mm VHB pad, press
-5 s, terminals toward the cavity). Each DP lead plugs onto <strong>one
-column</strong> of its rail's driver berg; each DW lead goes to its
-star's 4-pin housing on the PCA.</li>
-<li><strong>The cradle board (W10)</strong> at +Y: build it on the bench
-per <a href="Electronics_Assembly_Guide.html">Assembly Guide §14a.2</a>
-(B6B-XH-A in the outer row, one pin per net column, each pigtail
-lap-jointed on the top face of its net's strip), then screw it into the
-cradle's ears with <strong>2× M2</strong> self-tap. Its pigtails:
-<strong>P30 / P150</strong> plug into <code>PWR IN</code> (col 12) on
-rails 30° and 150°; <strong>P270</strong> is already soldered into rail
-270 (step 6) and lap-jointed here; the <strong>only signal pigtail,
-S30</strong>, plugs into rail 30's <code>SIG IN</code> (col 7).</li>
-<li><strong>Connect the PCA9685 and the TMP102</strong> — one 4-pin
-each: the PCA lead onto <code>PCA</code> (col 11) and the TMP lead onto
-<code>TMP</code> (col 13) on rail 30°. ⚠️ Both cables are <strong>NOT
-1:1</strong> — build to <a
-href="#1054-neither-the-pca-nor-the-tmp102-cable-is-11--build-to-this-table">§10.5.4</a>.
-The PCA lead is <strong>soldered</strong> to the PCA's top-end I/O pads
-(that header trimmed), with <code>OE</code> linked to <code>GND</code>
-at the pads, before the PCA goes on its forks.</li>
-<li><strong>Verify wiring</strong> before anything is powered:
-continuity on every conductor end to end, then the five
-<strong>adjacent-strip</strong> checks on each rail —
-<code>SDA ↔︎ SCL</code>, <code>SCL ↔︎ 3V3</code>,
-<code>3V3 ↔︎ GND-logic</code>, <code>GND-logic ↔︎ GND-power</code>,
-<code>GND-power ↔︎ 13.8 V</code> — all must read <strong>OPEN</strong>.
-They are open by construction, so a short is a solder bridge. Then power
-up and I²C-scan (<strong>wand PCA at 0x41, wand TMP102 at
-0x49</strong>).</li>
-<li><strong>Ties:</strong> the 24-wire LED bundle (DL) runs up the
-heatsink annulus (13 mm at Ø86) and gets one zip tie at the L-tab shelf;
-the DW runs and the S30 / P pigtails are tied to the rail they serve,
-clear of the fan forks.</li>
-<li><strong>Close it up</strong> per §13 Step 4 steps 6-8: fan into its
-forks with FAN-P onto rail 30 <code>FAN</code> (col 14) and FAN-W onto
-PCA CH13's PWM pin, heatsink in, halves closed, then the end plate + end
-ring, lens plate, head ring.</li>
+do this on the bench:
+<ul>
+<li>Solder those four drivers' leads (the §10.5.9 card).</li>
+<li>Solder their DP leads and <strong>P270</strong> into rail 270 from
+its copper face.</li>
+<li>Screw rail 270 to its posts (<strong>2× M2</strong>).</li>
+<li>Stick its four drivers into their pockets with VHB.</li>
+</ul></li>
+<li><strong>The other 8 drivers</strong>, one at a time:
+<ul>
+<li>Solder the driver's leads first (the §10.5.9 card).</li>
+<li>Stick it into its pocket with a VHB pad, about 14 × 21 mm; press 5
+s; terminals toward the cavity.</li>
+<li>Plug each DP lead onto <strong>one column</strong> of its rail's
+driver berg strip.</li>
+<li>Plug each DW lead into its star's 4-pin housing on the PCA.</li>
+</ul></li>
+<li><strong>The cradle board (W10)</strong> at +Y:
+<ul>
+<li>Build it on the bench per <a
+href="Electronics_Assembly_Guide.html">Assembly Guide §14a.2</a>: the
+B6B-XH-A socket in the outer row, one pin per net column, each lead
+lap-jointed on the top face of its net's strip.</li>
+<li>Screw it into the cradle's ears with <strong>2× M2</strong>
+self-tap.</li>
+<li>Plug <strong>P30</strong> and <strong>P150</strong> into
+<code>PWR IN</code> (col 12) on rails 30° and 150°.</li>
+<li><strong>P270</strong> is already soldered into rail 270 (step 6);
+lap-joint its other end here.</li>
+<li>Plug <strong>S30</strong>, the only signal lead, into rail 30's
+<code>SIG IN</code> (col 7).</li>
+</ul></li>
+<li><strong>Connect the PCA9685 and the TMP102</strong>, one 4-pin lead
+each:
+<ul>
+<li>Plug the PCA lead onto <code>PCA</code> (col 11) on rail 30°.</li>
+<li>Plug the TMP lead onto <code>TMP</code> (col 13) on rail 30°.</li>
+<li>⚠️ Neither cable is wired 1:1: build each to <a
+href="#1054-neither-the-pca-nor-the-tmp102-cable-is-11--build-to-this-table">§10.5.4</a>.</li>
+<li>Before the PCA goes on its forks: solder the PCA lead to the PCA's
+top-end I/O pads (that header trimmed), with <code>OE</code> linked to
+<code>GND</code> at the pads.</li>
+</ul></li>
+<li><strong>Verify wiring</strong> before anything is powered:</li>
 </ol>
+<ul>
+<li>Check continuity on every wire, end to end.</li>
+<li>On each rail, meter the five pairs of <strong>neighbouring
+strips</strong>: <code>SDA ↔︎ SCL</code>, <code>SCL ↔︎ 3V3</code>,
+<code>3V3 ↔︎ GND-logic</code>, <code>GND-logic ↔︎ GND-power</code>,
+<code>GND-power ↔︎ 13.8 V</code>. All must read <strong>OPEN</strong>.
+They are open by construction, so a short is a solder bridge.</li>
+<li>Then power up and run an I²C scan: <strong>wand PCA at 0x41, wand
+TMP102 at 0x49</strong>.</li>
+</ul>
+<ol start="11" type="1">
+<li><strong>Ties:</strong></li>
+</ol>
+<ul>
+<li>Run the 24-wire LED bundle (DL) up the heatsink annulus (13 mm at
+Ø86); give it one zip tie at the L-tab shelf.</li>
+<li>Keep the DW runs and the S30 / P leads tied to the rail they serve,
+clear of the fan forks.</li>
+</ul>
+<ol start="12" type="1">
+<li><strong>Close it up</strong> per §13 Step 4 steps 6-8:</li>
+</ol>
+<ul>
+<li>Push the fan into its forks; plug FAN-P onto rail 30's
+<code>FAN</code> (col 14) and FAN-W onto the PCA's CH13 PWM pin.</li>
+<li>Put the heatsink in; close the halves.</li>
+<li>Fit the end plate and end ring, then the lens plate and the head
+ring.</li>
+</ul>
 <h4
 id="1059-wand-harness-build-list--every-route-by-id-2026-10-24">10.5.9
 Wand harness build list — every route, by ID (2026-10-24)</h4>
