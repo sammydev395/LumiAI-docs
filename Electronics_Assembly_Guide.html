@@ -286,8 +286,8 @@ PIR leads, built from scratch: ~4.5 m per robot (3 × [460 + 510 + 240 +
 280] mm, carrier v18d); red 5 V, black GND, OUT FL yellow / FR white /
 BL blue / BR green (Power_Bay §16c row 16);</strong> tether SDA / SCL /
 3.3 V (§10.1 schedule), internal SDA / SCL / 3.3 V buses on rails
-(§9.3), 26 AWG signal cables. 6-color set lets you color-code per the
-schedule (e.g. blue = SDA, yellow = SCL, orange = 3.3 V).</td>
+(§9.3), 26 AWG signal cables. Colours per net: §16f.3 "Wire colours"
+(SDA blue, SCL yellow, 3V3 red, GND black).</td>
 <td>26 AWG, 6 × 25 ft</td>
 <td><strong>Stock 2026-09-30: 5 colors at 85 %+, black ~60
 %.</strong></td>
@@ -2628,6 +2628,98 @@ past CAD's route end), and BATT − its path round the F1 holder (+17).
 <strong>Colour:</strong> red = +, black = −. Mains: L brown, N blue, E
 green / yellow. Signals: any stock colour, named on the flag.
 <strong>Twist</strong> = 1 twist per ~25 mm.</p>
+<p><strong>Wire colours: one colour per net (operator
+2026-12-01).</strong> Every fan-out leg on the carrier and wand maps is
+drawn in this colour (the maps' generator and checker read the same
+rules, <code>docs/images/wire_colours.py</code>). From stock: 26 AWG in
+red, black, white, blue, green, yellow (§1); 18 / 22 / 16 AWG red and
+black.</p>
+<table>
+<thead>
+<tr>
+<th>Net</th>
+<th>Colour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every power <strong>+</strong> (CH1, #4 LINE, BLK-IN, BATT, HV5,
+HV6, HV6a, MUS-IN, FAN-P, PHONE-IN, TETHER-P)</td>
+<td><strong>red</strong></td>
+</tr>
+<tr>
+<td>Every power <strong>−</strong> / GND (incl. the pack −, TETHER-S
+GND-logic)</td>
+<td><strong>black</strong></td>
+</tr>
+<tr>
+<td>#4 <strong>LAMP</strong> (22, to the block's B row = GND)</td>
+<td><strong>black</strong></td>
+</tr>
+<tr>
+<td>Mains L / N / E</td>
+<td><strong>brown / blue / green-yellow</strong></td>
+</tr>
+<tr>
+<td>I²C (the chain #21–24 / #25–28, TETHER-S, the wand's S30 / PCA / TMP
+leads)</td>
+<td>GND <strong>black</strong> · 3V3 / VCC <strong>red</strong> · SDA
+<strong>blue</strong> · SCL <strong>yellow</strong></td>
+</tr>
+<tr>
+<td>Fan stock leads (Sunon / Noctua)</td>
+<td>V+ <strong>yellow</strong> · GND <strong>black</strong> · PWM
+<strong>blue</strong> · TACH <strong>green</strong></td>
+</tr>
+<tr>
+<td>FAN-SIG (#20)</td>
+<td>PWM (both) <strong>blue</strong> · TACH fan 1 <strong>green</strong>
+· TACH fan 2 <strong>white</strong>; the 10 k pull-ups land by their own
+leg</td>
+</tr>
+<tr>
+<td>PIR leads (Halo / Nova)</td>
+<td>5 V <strong>red</strong> · GND <strong>black</strong> · OUT FL
+<strong>yellow</strong> / FR <strong>white</strong> / BL
+<strong>blue</strong> / BR <strong>green</strong></td>
+</tr>
+<tr>
+<td>SPS30 / ZE15 leads (Halo / Nova)</td>
+<td>5 V <strong>red</strong> · GND <strong>black</strong> · Pi TXD →
+sensor RX <strong>white</strong> · sensor TX → Pi RXD
+<strong>green</strong></td>
+</tr>
+<tr>
+<td>Pi5 cooler (#31)</td>
+<td>PWR <strong>red</strong> / <strong>black</strong> · SIG PWM
+<strong>blue</strong> / tach <strong>yellow</strong></td>
+</tr>
+<tr>
+<td>Wand drivers</td>
+<td>DP VIN+ <strong>red</strong> / VIN− <strong>black</strong> · DW
+(PWM) <strong>white</strong> · DL LED+ <strong>red</strong> / LED−
+<strong>black</strong></td>
+</tr>
+<tr>
+<td>Wand rails and the 6-pin joint</td>
+<td>13.8 V <strong>red</strong> · GND-power <strong>black</strong> · SDA
+<strong>blue</strong> · SCL <strong>yellow</strong> · 3V3
+<strong>red</strong> · GND-logic <strong>black</strong></td>
+</tr>
+<tr>
+<td>Factory cables</td>
+<td>USB-C <strong>black</strong>; the FFC grey ribbon</td>
+</tr>
+<tr>
+<td>Not fixed yet (drawn grey)</td>
+<td>the extension's USB-C jack legs (E11 / E12) and the pack balance
+lead (E17, vendor colours)</td>
+</tr>
+</tbody>
+</table>
+<p>Where two legs on one board share a colour, the maps label them:
+every rocker / C14 blade leg carries "#n" + its blade, and other boards
+get a "#n" tag where each run's legs leave its bundle.</p>
 <table>
 <thead>
 <tr>
@@ -2694,7 +2786,7 @@ screw in <strong>one E2508 with BLK-IN −</strong> (ferrule crimper)</td>
 </tr>
 <tr>
 <td><strong>#4 ROCKER</strong></td>
-<td>1 × 18 red (LINE) + 1 × 22 (LAMP)</td>
+<td>1 × 18 red (LINE) + 1 × 22 black (LAMP)</td>
 <td><strong>215</strong> (incl. ~40 service loop)</td>
 <td>INA-MAIN ISENSE− <strong>E1008</strong> (LINE)</td>
 <td>DC rocker LINE / LAMP: <strong>red flags</strong> (flag crimper);
@@ -3550,7 +3642,8 @@ Part 1.</li>
 <p>Everything else is new.</p>
 <h3 id="16g3-crimp--cut-list-rows-that-differ-from-16f3">16g.3 Crimp +
 cut list (rows that differ from §16f.3)</h3>
-<p>All of it is cut, crimped and tied in Part 1 except the ends in
+<p>Wire colours: §16f.3's table (PIR, SPS30 / ZE15 and tether rows apply
+here). All of it is cut, crimped and tied in Part 1 except the ends in
 <em>Left long</em>. Lengths are CAD's ceiling wired bay. <strong>Three
 PIR cuts grow</strong> past §16c's (routed + strips + ~20).</p>
 <p><strong>Nova's PSU-strip cuts differ from Halo's (CAD
