@@ -4695,29 +4695,37 @@ per robot: Nova = this reSpeaker; Halo = the owned iFLYTEK kit; Ultra
 the reSpeaker (operator 2026-11-30)</td>
 </tr>
 <tr>
-<td><strong>~4″ capacitive DSI touchscreen, 480 × 800, on one fence side
-wall</strong> (operator idea via the CTO, 2026-11-30; <strong>Nova
+<td><strong>Small capacitive DSI touchscreen on one fence side wall:
+pick = Waveshare 2.8inch DSI LCD</strong> (480 × 640 IPS, 5-point touch,
+bonded glass; operator idea via the CTO, 2026-11-30; <strong>Nova
 only</strong>, not Ultra or Halo). Pi 5 MIPI DSI, no GPIO (GPIO 8 / 9
-are the ZE15 UART, so no SPI panel). <strong>Candidate A: Waveshare
-4inch DSI LCD (SKU 21687)</strong>, IPS, 5-point touch, bonded glass.
-From Waveshare's STEP: glass 104.4 × 65.4, back driver board 97 × 57;
-8.0 deep glass face to board back, 13.0 at its 15-pin 1.0 mm FPC socket
-(on the back, by one short edge, centred), ~15 at its pin header; 4×
-M2.5 on 58 × 49 (the Pi grid), 9.6 standoffs supplied. Power and touch
-both come over the DSI cable (3V3 pins 14 / 15, I²C pins 11 / 12, touch
-DIP left at I2C-0); 3V3 current not published. Overlay
-<code>vc4-kms-dsi-waveshare-panel,4_0_inch</code> (add
-<code>,dsi0</code> for the other connector); $49.99. <strong>Candidate
-B: Waveshare 4-DSI-TOUCH-A</strong>: ST7701S + GT911, 2-lane, 108.3 ×
-65.1 outline, 86.40 × 51.84 active, 350 cd/m², aluminium back; 22-pin
-0.5 mm FPC (100 and 200 mm FFCs supplied); 5 V from a Pi 5 V pin over an
-MX1.25 2-pin lead; $28.99. Thickness, FPC exit and holes not published:
-CAD needs its STEP before a frame. <strong>Cable:</strong> the same
-route as the GPIO FFC (E5, 500 mm): Pi → back-cover hole → base-servo
-hole → fence side wall, so a ~500 mm Pi 5 display FFC (A: 22-pin →
-15-pin; B: 22-pin → 22-pin); CAD sets the length. Keep it clear of the
-servo bus and the ZK-SJ20 pair. Bench-test the image at that length
-before committing</td>
+are the ZE15 UART, so no SPI panel). <strong>Why 2.8″:</strong> the side
+wall's flat face is 64.5 wide × ~85 tall (CAD), and a ≥ 2 frame leaves a
+module of ≤ ~56 × 80 (portrait). No 3.5″ DSI touch panel fits. The
+Waveshare 3.5″ (H) is 52.6 × 88.9 glass, too tall; the 3.5″ (E) is 77.3
+× 63.5, too wide. A 3.5″ HDMI panel is the same Pi-sized ~85 × 56 and
+costs a micro-HDMI cable plus a USB touch cable, so it is no fallback.
+Every 4″ is ~104–108 × 65. <strong>2.8″, from Waveshare's STEP:</strong>
+glass 52.9 × 71.3, 1.6 thick; the body behind it is 45.9 × 65.7 and runs
+to 8.0 behind the glass face; the 15-pin 1.0 mm FPC socket stands to
+9.5, is centred, and starts 8.75 in from one short edge; 4× Ø3.5 holes
+on 40.9 × 59.5; the supplied hex standoffs reach 11.2 (leave them off).
+Active area not published (~42.7 × 56.9 for a 2.8″ 3:4 panel). Power and
+touch both come over the DSI cable (3V3 pins 14 / 15, I²C pins 11 / 12;
+touch DIP left at I2C-0). Current not published: the 3.5″ siblings state
+150–180 mA at 3.3 V; meter it. Overlay
+<code>vc4-kms-dsi-waveshare-panel,2_8_inch</code> (add
+<code>,dsi0</code> for the other connector). The "DSI Cable-12cm" for
+the Pi 5 comes in the box. STEPs:
+<code>/data/lumi/scratch/dsi_panels/</code> (sent to CAD). <strong>Frame
+depth for CAD:</strong> either seat the 1.6 glass in a recess and cut a
+~46.9 × 66.7 window through the 4.0 wall, so the body and socket stand
+~4 proud inside the fence; or stand the whole module proud in a frame ≥
+9.5 deep. <strong>Cable:</strong> the same route as the GPIO FFC (E5,
+500 mm): Pi → back-cover hole → base-servo hole → fence side wall. A
+~500 mm Pi 5 22-pin → 15-pin display FFC; CAD sets the length from the
+MIPI socket position. Keep it clear of the servo bus and the ZK-SJ20
+pair. Bench-test the image at that length</td>
 <td>1</td>
 <td>Nova "shows" (no phone needed). <strong>Touch I²C is the DSI
 connector's own bus</strong> (Pi 5: <code>i2c-10</code> /
@@ -4725,7 +4733,8 @@ connector's own bus</strong> (Pi 5: <code>i2c-10</code> /
 clash with the I²C chain (0x40 / 41 / 44 / 45 / 47 / 48 / 49) and no
 G469 pin used. <strong>Nova's two MIPI connectors are both free</strong>
 (camera = OAK-D on USB; the HAT uses the separate PCIe connector). ⏳
-CAD: reach to the MIPI socket under the HAT / breakout stack</td>
+CAD: reach to the MIPI socket under the HAT / breakout stack. ⏳
+AliExpress listing (Waveshare store) and price</td>
 <td>🔵 <strong>PROPOSED, not bought</strong> (design only,
 2026-11-30)</td>
 </tr>
