@@ -1829,18 +1829,17 @@ saddles; never un-terminate (Power_Bay §11.3.9 mains route, item
 v18d, and the route IDs are the labels embossed on the carrier.</p>
 <p><img src="images/power_bay/carrier_wiring.png"
 alt="Power-bay carrier wiring schematic: every harness by its CAD route ID." /></p></li>
-<li><p><strong>Routing diagrams, one per build (CAD dae51147 routes;
-desk = Ultra's b6a53ce7 + the INA-MAIN adapter, ceiling = Halo's carrier
-revision f9d5881c):</strong> where each route runs on the carrier:
-lanes, holds (Fn), entries. <strong>Desk (Ultra, Creator):</strong>
-below. <strong>Ceiling (Halo):</strong> <a
+<li><p><strong>Routing diagrams, one per build (both builds on the
+current carrier, CAD 9e6d727f):</strong> where each route runs on the
+carrier: lanes, holds (Fn), entries. <strong>Desk (Ultra,
+Creator):</strong> below. <strong>Ceiling (Halo):</strong> <a
 href="images/power_bay/carrier_routing_ceiling.png">carrier_routing_ceiling.png</a>.
 Run and hold numbers differ between the two maps: wire from your build's
 own. Mounting points and the fit in the fence are in <a
 href="Power_Bay_Design.html#1139-power-bay-carrier--layout-requirements-in-design-2026-10-22">Power_Bay
 §11.3.9</a>.</p>
 <p><img src="images/power_bay/carrier_routing_desk.png"
-alt="Carrier wiring, desk build (b6a53ce7): every harness from terminal to terminal in CAD&#39;s wire colours, shared lanes drawn as parallel tracks, plain +Z top view, fans/back wall at the top." /></p></li>
+alt="Carrier wiring, desk build (carrier 9e6d727f): every harness from terminal to terminal in CAD&#39;s wire colours, shared lanes drawn as parallel tracks, plain +Z top view, fans/back wall at the top." /></p></li>
 </ul>
 <p><strong>Interactive versions:</strong> <a
 href="images/power_bay/carrier_routing_desk.html">carrier_routing_desk.html</a>
@@ -2008,22 +2007,27 @@ to 18 A.</p>
 each robot (HV_Bay B12). The STM32 board is bench-proven to 11 A
 only.</p>
 <h2
-id="16f-creator-desk-build-pack-ultra-carrier-b6a53ce7--desk-fence-bench-order">16f.
-Creator desk build pack: Ultra, carrier b6a53ce7 + desk fence (bench
+id="16f-creator-desk-build-pack-ultra-current-carrier--desk-fence-bench-order">16f.
+Creator desk build pack: Ultra, current carrier + desk fence (bench
 order)</h2>
 <p><strong>At the bench:</strong> the one-page <a
 href="Bay_Wiring_Bench_Sheet_Ultra_desk.html">Bay Wiring Bench Sheet
 (Ultra desk)</a>: wiring order, INA226 address pads + i2cdetect map,
 meter checks, first power.</p>
-<p><strong>The build:</strong> Ultra as the Creator desk unit:
-<strong>phone only, no wand tether</strong> (operator, 2026-11-25),
-<strong>no PIRs</strong> (desk fence, CAD 30eda168), PSC-100-12.
-<strong>Arm:</strong> the <strong>BigClaw gripper (HTS-25L servo, 85 mm
-jaw) replaces Ultra's stock gripper</strong> (operator, 2026-11-29). The
-carrier is CAD's release <strong>b6a53ce7</strong>, the fence the desk
-halves of rev <strong>11-25b (30eda168)</strong>. Route numbers
-(<strong>#n</strong>) and holds (<strong>Fn</strong>) are the
-<strong>desk</strong> routing map's, <a
+<p><strong>Carrier on the bench = TEST piece (operator
+2026-12-01):</strong> the carrier printed 11-25 is used to refine these
+maps and find carrier faults; nothing is wired on it for keeps. Ultra's
+own carrier is the current one (CAD 9e6d727f, <strong>H2S 27</strong>),
+third in the print queue after Halo and Nova. <strong>The
+build:</strong> Ultra as the Creator desk unit: <strong>phone only, no
+wand tether</strong> (operator, 2026-11-25), <strong>no PIRs</strong>
+(desk fence, CAD 30eda168), PSC-100-12. <strong>Arm:</strong> the
+<strong>BigClaw gripper (HTS-25L servo, 85 mm jaw) replaces Ultra's
+stock gripper</strong> (operator, 2026-11-29). The carrier is CAD's
+release <strong>b6a53ce7</strong>, the fence the desk halves of rev
+<strong>11-25b (30eda168)</strong>. Route numbers (<strong>#n</strong>)
+and holds (<strong>Fn</strong>) are the <strong>desk</strong> routing
+map's, <a
 href="images/power_bay/carrier_routing_desk.html"><code>carrier_routing_desk.html</code></a>
 (24 runs, 27 holds). The design data behind every line is <a
 href="Power_Bay_Design.html#16c-carrier-harness-build-list--every-harness-by-cad-route-id-carrier-builds-2026-10-23">Power_Bay
@@ -2145,7 +2149,7 @@ through the fence face's Ø4.0 bore into the fan's near flange
 PHONE-IN is soldered)</td>
 </tr>
 <tr>
-<td>Carrier (b6a53ce7)</td>
+<td>Carrier (9e6d727f, H2S 27)</td>
 <td>1</td>
 <td><strong>M3 × 10 pan self-tap ×2</strong> through the front ears into
 the fence's front pads + <strong>M3 × 8 + 2 × M3 washers (DIN 125, 0.5
@@ -3441,7 +3445,7 @@ href="images/power_bay/carrier_routing_ceiling.html"><code>carrier_routing_ceili
 (31 runs, 27 holds). <strong>They differ from the desk map's</strong>,
 so use this section for Halo only. Anything not listed here works as in
 <a
-href="#16f-creator-desk-build-pack-ultra-carrier-b6a53ce7--desk-fence-bench-order">§16f</a>.
+href="#16f-creator-desk-build-pack-ultra-current-carrier--desk-fence-bench-order">§16f</a>.
 <strong>Flags read <code>H</code> + route ID + end</strong> (e.g.
 <code>H HV5 A1</code>), and Halo's parts live in their own tray.</p>
 <table>
@@ -3540,12 +3544,11 @@ inventory)</h3>
 </thead>
 <tbody>
 <tr>
-<td><strong>Prints:</strong> Halo's carrier (revision f9d5881c, now on
-CAD 8dfa5f24, <strong>H2S 27</strong>; the copy printed 11-25 is Ultra's
-b6a53ce7, NOT for Halo); the ceiling fence front half (<strong>H2S
-28</strong>), back half (<strong>H2S 29</strong>) and rear cap
-(<strong>H2S 20</strong>); the <strong>short battery tray + notched back
-bar + L-tab front bar (X1C 12</strong>, the same set as Ultra)</td>
+<td><strong>Prints:</strong> Halo's carrier (the current carrier, CAD
+9e6d727f, <strong>H2S 27</strong>); the ceiling fence front half
+(<strong>H2S 28</strong>), back half (<strong>H2S 29</strong>) and rear
+cap (<strong>H2S 20</strong>); the <strong>short battery tray + notched
+back bar + L-tab front bar (X1C 12</strong>, the same set as Ultra)</td>
 <td>1 set</td>
 <td>Print books</td>
 <td>Snap the 4 pad gussets off before the bars; tray holes and fit as
@@ -5539,10 +5542,9 @@ for the battery bars, down through the fence pads (from above, through
 the whole bar end). <strong>M3 × 12 pan self-tap ×4</strong> for the
 ZK-SJ20 (into the seat's end bars + deck, no shims) and <strong>M3 × 10
 pan self-tap ×2</strong> for the carrier's front ears (into the fence's
-front pads, Ø2.5 pilots) (carrier release b6a53ce7; both in stock). The
-PSU is screwed to the base plate, not strapped. G469 stacked on the
-breakout header <strong>plus 2 carrier posts</strong> (operator:
-header-only was wobbly).</td>
+front pads, Ø2.5 pilots) (both in stock). The PSU is screwed to the base
+plate, not strapped. G469 stacked on the breakout header <strong>plus 2
+carrier posts</strong> (operator: header-only was wobbly).</td>
 <td>per robot</td>
 <td>Power-bay carrier</td>
 <td>M1.7 × 6 (XunLiu stainless, button head with washer, 100 pcs) and
