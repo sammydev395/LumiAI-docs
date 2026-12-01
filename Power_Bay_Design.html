@@ -521,8 +521,9 @@ interconnect</strong> (labor-heavy, pull-out-prone, no vibration rating)
 — hence ferrules on every landing (below). The G469 (~$12) has a
 sturdier build, <strong>per-GPIO</strong> terminals on 4 terminal blocks
 breaking out all 40 pins, plus a pass-through 2×20 male header. It drops
-onto the <strong>power-bay male 2×20 header</strong> — friction-fit, no
-bolts.</p>
+onto the <strong>power-bay male 2×20 header</strong> and is screwed to
+<strong>2 carrier support posts (M2 × 8 ×2)</strong>: header-only was
+wobbly (operator).</p>
 <p><strong>Product / sourcing:</strong> <a
 href="https://geekworm.com/products/g469">Geekworm G469 (official)</a> ·
 <a
@@ -1230,8 +1231,9 @@ elec-bay breakout → Pi5 I²C. This step is proven hardware, not plan.</p>
 <p><strong>Procedure:</strong></p>
 <ol type="1">
 <li>Push the G469's underside socket straight down onto the header —
-flush, no visible pin gap; friction fit is the only retention (do NOT
-use the M2.5 ears). Either way round.</li>
+flush, no visible pin gap. Either way round. Then <strong>M2 × 8
+×2</strong> through two of its corner holes into the carrier's two
+support posts (shim at fit, never force; §11.3.9).</li>
 <li><strong>Verify — three readings anchor all 40 terminals:</strong>
 bottom-left terminal (beside breakout silk 1) → any GND = <strong>3.3
 V</strong>; both bottom-right terminals → GND = <strong>5 V</strong>;
@@ -5691,13 +5693,30 @@ wires sharing a channel are tied together into one lane bundle.
 loaded, cuttable with it in place):</strong> PIR back-left → standoff
 (186.5, 3.5); PIR back-right → (186.5, 23.9); tether power → (186.5,
 3.5) at two sites. <strong>DC rocker run:</strong> tied on top of its
-retain tower. <strong>Mains:</strong> its own six tie caps (§11.3.9
-mains route, item 4); <strong>never tie mains with LV.</strong>
-<strong>Alternative to a lane tie:</strong> a heat-shrink band from the
-2:1 kit, slid on before the second end is crimped: <strong>Ø3</strong>
-for two 22 AWG; <strong>Ø5</strong> for three or four 22 AWG, or two or
-three 18 AWG; <strong>Ø8</strong> for four 18 AWG, or two to four 16
-AWG.</p>
+retain tower. <strong>Plug ends (CTO audit 2026-12-01):</strong> no
+plug-only end hangs on its plug alone (the bay is inverted on Halo /
+Nova). CAD adds three tie posts (⏳ next carrier; 4 × 10 × 4, 4.2 × 1.8
+tunnel): <strong>post A (179, 17)</strong> on the shared I²C deck line:
+G469 → INA-MAIN + INA-MAIN → INA-BATT; <strong>post B (just +X of 199.7,
+−6)</strong>: both TMP102 hops, re-pointed to share X 199.7 down to Y
+−6, ~12 from the TMP102 plug; <strong>post C (217, −100.5)</strong> on
+the buck-front lane: the Mus-14 USB-C, the TMP102 → INA3 hop and HV6
+BUCK-OUT in one tie, the USB-C between the I²C hop and BUCK-OUT. ⏳
+Asked of CAD as well: a post within ~15 of the INA-BATT header and of
+the INA3 header (posts A and C sit ~25 and ~40 along the run from them),
+and one for the SPS30 + ZE15 leads (ceiling) where they turn toward the
+G469 at ~(178, −74.5). The IP6518 phone cable (#16 desk) stays free: a
+factory cable, by ruling. <strong>Battery fuse holder (F1):</strong> one
+zip tie through each saddle post's tie slot, round the holder at that
+saddle (⏳ CAD adds the slots; the pack − wire beside it moves out 1.3,
+to Y 79.25, for the strap). <strong>Fuse change:</strong> snip the
+cap-side tie, change the fuse, re-tie. <strong>Mains:</strong> its own
+six tie caps (§11.3.9 mains route, item 4); <strong>never tie mains with
+LV.</strong> <strong>Alternative to a lane tie:</strong> a heat-shrink
+band from the 2:1 kit, slid on before the second end is crimped:
+<strong>Ø3</strong> for two 22 AWG; <strong>Ø5</strong> for three or
+four 22 AWG, or two or three 18 AWG; <strong>Ø8</strong> for four 18
+AWG, or two to four 16 AWG.</p>
 <table>
 <thead>
 <tr>
