@@ -60,7 +60,7 @@ prints signal names or GPIO numbers, so each terminal is written
 12 V. Its <strong>A</strong> screws are <strong>+</strong>, its
 <strong>B</strong> screws are <strong>−</strong>. Front row A1–B3, back
 row A4–B6; IN-A / IN-B = its feed. The far-end tower is unused.</li>
-<li><strong>INA-MAIN / INA-BATT / INA3</strong> = the three current
+<li><strong>INA-MAIN / INA-BATT / INA-SERVO</strong> = the three current
 sensors: main 12 V feed / battery / arm servos. Each has four screws,
 printed <strong>VBUS · ISENSE+ · ISENSE− · GND</strong>, and a 4-pin
 header printed <strong>GND · SCL · SDA · VCC</strong>.</li>
@@ -74,7 +74,7 @@ own wires, not on the screw strip).</li>
 <strong>HV5</strong> = the buck's input wires; <strong>HV6</strong> =
 its output wires to the STM32 (one pair: its + leg and − leg are drawn
 as two runs); <strong>HV6a</strong> = the short jumper from the buck's
-OUT+ to INA3.</li>
+OUT+ to INA-SERVO.</li>
 <li><strong>Battery fuse holder</strong> = the fuse holder on the
 carrier in the battery + wire (the map's yellow squares "fuse in" /
 "fuse out"). <strong>Tie point Fn</strong> = a zip-tie point on the map
@@ -132,8 +132,8 @@ carriers; the base plate's M4 sensor holes stay empty.</li>
 <li>Fan leads (#18, #19): the fans' own leads, not cut.</li>
 <li>Fan speed wires FAN-SIG (#20): four 26 AWG, 225 mm each.</li>
 <li>I²C hops: #21 (G469 to INA-MAIN) 160 mm; #22 (INA-MAIN to INA-BATT)
-105 mm; #23 (INA-BATT to the TMP102) 105 mm; #24 (TMP102 to INA3) 205
-mm. Four 26 AWG each.</li>
+105 mm; #23 (INA-BATT to the TMP102) 105 mm; #24 (TMP102 to INA-SERVO)
+205 mm. Four 26 AWG each.</li>
 </ul></li>
 <li><p><strong>Base:</strong></p>
 <ul>
@@ -197,7 +197,7 @@ pads; slide 3 mm heat-shrink on first.</li>
 3V3 / SDA / SCL holes (Ultra already has one); the ALERT hole stays
 bare.</li>
 <li>Crimp the TMP102 ends of the I²C hops #23 (from INA-BATT) and #24
-(to INA3) into ONE XHP-4 female housing, two wires per contact (XH
+(to INA-SERVO) into ONE XHP-4 female housing, two wires per contact (XH
 crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
 on.</li>
 <li>Make the Pi cooler's extension: two pairs of 26 AWG wire (PWR red /
@@ -209,8 +209,8 @@ cooler's own PWR and SIG plugs. The other ends go into the G469 in step
 10 k resistor leg, then crimp two legs into one AIRIC violet. Two legs
 fit only if each is 0.55 mm thick or less (the AIRIC violet is
 bench-proven with four 26 AWG wires, 0.52 mm²).</li>
-<li>Screw on INA3 (M1.7 × 6 ×2), the Mus-14 (M1.7 × 6 ×4) and the TMP102
-(M2.5 × 8 ×4).</li>
+<li>Screw on INA-SERVO (M1.7 × 6 ×2), the Mus-14 (M1.7 × 6 ×4) and the
+TMP102 (M2.5 × 8 ×4).</li>
 <li>Push the battery fuse holder into its saddles (no screws). Zip-tie
 it to both saddle posts: one tie through each post's slot, round the
 holder at that saddle (⏳ the slots land with CAD's next carrier). For a
@@ -370,11 +370,12 @@ beside INA-BATT).</li>
 <li>#23: its TMP102 end is crimped in step 3. Zip-tie it with #24 at tie
 post B (⏳ CAD, beside the TMP102 at 199.7, −6).</li>
 <li>#24: from the TMP102 (crimped in step 3), over the stretch posts F6
-and tie point F1. Crimp one contact per wire (INA3 is the end of the
-chain) into INA3's housing and onto INA3's header; zip-tie it at tie
-post C (⏳ CAD, at 217, −100.5) in one tie with BUCK-OUT and the USB-C
-cable (#14): BUCK-OUT against the post, the USB-C in the middle, #24
-outside. Post C is also the INA3 plug's hold (~34 along the hop).</li>
+and tie point F1. Crimp one contact per wire (INA-SERVO is the end of
+the chain) into INA-SERVO's housing and onto INA-SERVO's header; zip-tie
+it at tie post C (⏳ CAD, at 217, −100.5) in one tie with BUCK-OUT and
+the USB-C cable (#14): BUCK-OUT against the post, the USB-C in the
+middle, #24 outside. Post C is also the INA-SERVO plug's hold (~34 along
+the hop).</li>
 </ul></li>
 <li><p><strong>The other ends of the step-7 wires:</strong></p>
 <ul>
@@ -484,22 +485,23 @@ ever mates.</strong></li>
 <li>Drop it on its seat; screw it down with M3 × 12 ×4.</li>
 <li>Buck input HV5 (#9): no deck tie on its route; screw it into the
 buck's IN+ and IN−.</li>
-<li>INA3's screws run from the buck end to the front-wall end: VBUS,
-ISENSE+, ISENSE−, GND.</li>
-<li>INA3, VBUS screw: clamp one end of a short 22 AWG jumper, cut to
-reach, bare twisted end, no ferrule; its other end goes into ISENSE+, in
-the clamp beside the wire.</li>
-<li>INA3, ISENSE+ screw: HV6a (#11) from the buck's OUT+ (not tied: it
-drops past post F2).</li>
-<li>INA3, ISENSE− screw: HV6's red + wire (drawn as #26). From ISENSE−,
-run it round INA3's +X end, then along to the buck's front edge.</li>
+<li>INA-SERVO's screws run from the buck end to the front-wall end:
+VBUS, ISENSE+, ISENSE−, GND.</li>
+<li>INA-SERVO, VBUS screw: clamp one end of a short 22 AWG jumper, cut
+to reach, bare twisted end, no ferrule; its other end goes into ISENSE+,
+in the clamp beside the wire.</li>
+<li>INA-SERVO, ISENSE+ screw: HV6a (#11) from the buck's OUT+ (not tied:
+it drops past post F2).</li>
+<li>INA-SERVO, ISENSE− screw: HV6's red + wire (drawn as #26). From
+ISENSE−, run it round INA-SERVO's +X end, then along to the buck's front
+edge.</li>
 <li>Zip-tie F2 (close it from the side): it holds that + wire
 (#26).</li>
-<li>INA3, GND screw: leave it EMPTY.</li>
+<li>INA-SERVO, GND screw: leave it EMPTY.</li>
 <li><strong>HV6a route:</strong> from the buck's OUT+ straight down,
-then along INA3's buck-side edge into ISENSE+ from +X. Keep it off
-INA3's terminal screws and off its header end. It lies beside HV6's +
-wire (both on the + side of the shunt, millivolts apart).</li>
+then along INA-SERVO's buck-side edge into ISENSE+ from +X. Keep it off
+INA-SERVO's terminal screws and off its header end. It lies beside HV6's
++ wire (both on the + side of the shunt, millivolts apart).</li>
 <li>HV6's black − wire (drawn as #25): from the buck's OUT− screw, about
 4 mm to the buck's front edge.</li>
 <li>There the + and − pair up (no splice, the same two wires) and run on
@@ -566,7 +568,7 @@ remove any factory bridge in a row before adding yours.</p>
 <td><strong>U</strong> (A1 → VCC)</td>
 </tr>
 <tr>
-<td>INA3</td>
+<td>INA-SERVO</td>
 <td><strong>0x47</strong></td>
 <td><strong>L</strong> (A0 → SCL)</td>
 <td><strong>U</strong> (A1 → VCC)</td>
@@ -583,8 +585,8 @@ the full chain): only check it.</li>
 <code>docker exec ArmPiUltra i2cdetect -y 1</code></p>
 <p>Expected on the desk build: <strong>0x40</strong> (HAT INA219),
 <strong>0x44</strong> MAIN, <strong>0x45</strong> BATT,
-<strong>0x47</strong> INA3, <strong>0x48</strong> TMP102. (0x41 / 0x49
-are the wand's; not on the desk build.)</p>
+<strong>0x47</strong> INA-SERVO, <strong>0x48</strong> TMP102. (0x41 /
+0x49 are the wand's; not on the desk build.)</p>
 <table>
 <thead>
 <tr>
@@ -607,7 +609,7 @@ are the wand's; not on the desk build.)</p>
 </tr>
 <tr>
 <td>0x46 in place of 0x47</td>
-<td>INA3's top bridge went to A (SDA), not L</td>
+<td>INA-SERVO's top bridge went to A (SDA), not L</td>
 </tr>
 </tbody>
 </table>
@@ -636,8 +638,8 @@ A6 side.</li>
 <ul>
 <li>Meter each current sensor's shunt (IN+ to IN−): about 2 mΩ.</li>
 <li>INA-MAIN's GND to system ground: it beeps.</li>
-<li>Each I²C wire from INA3 back to its G469 pin (3 / 5 / 1 / 9): it
-beeps.</li>
+<li>Each I²C wire from INA-SERVO back to its G469 pin (3 / 5 / 1 / 9):
+it beeps.</li>
 <li>G469 pin 1 to the Pi's pin 1 through the FFC ribbon: it beeps.</li>
 </ul></li>
 </ol>
@@ -664,7 +666,7 @@ the XT30. INA-BATT (the battery current sensor) reads positive
 <ul>
 <li>G469 pin 1: 3.3 V. Pins 2 and 4: 5 V.</li>
 <li>Run i2cdetect: the address map above.</li>
-<li>INA3 (the arm-servo current sensor) reads positive with the arm
+<li>INA-SERVO (the arm-servo current sensor) reads positive with the arm
 powered.</li>
 </ul></li>
 </ol></body></html>

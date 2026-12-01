@@ -1805,7 +1805,8 @@ commit).</p></li>
 b6a53ce7):</strong></p>
 <ol type="1">
 <li>To reach the MECCANIXITY breakout screws: cut the stretch-post ties
-and lift the raised bundle (I²C TMP102 → INA3, Mus-14 in) aside.</li>
+and lift the raised bundle (I²C TMP102 → INA-SERVO, Mus-14 in)
+aside.</li>
 <li>To remove the carrier: undo the 2 front-ear screws (M3 × 10, from
 above); nothing to lift aside. No unsoldering.</li>
 <li>Mains: cut the mains tie caps' ties and lift the bundle off its
@@ -1844,9 +1845,9 @@ href="Power_Bay_Design.html#16c-carrier-harness-build-list--every-harness-by-cad
 <li><strong>Crimping the I²C daisy chain:</strong> each board's 4-way
 female housing takes TWO 26 AWG per contact (in + out). Strip both wires
 to the same length, twist them, crimp them together in one barrel (§3
-technique), then tug-test each wire separately. The end board (INA3) is
-single-wire. Crimp by NET: the INA226 and TMP102 header orders
-differ.</li>
+technique), then tug-test each wire separately. The end board
+(INA-SERVO) is single-wire. Crimp by NET: the INA226 and TMP102 header
+orders differ.</li>
 <li>Screws: the §17 carrier-screw row.</li>
 </ul>
 <h2 id="16d-ultra-mecanum-chassis--hiwonder-drawing-2026-11-15">16d.
@@ -1956,10 +1957,10 @@ pan self-tap. Every robot gets the same carrier; nothing goes on the
 front wall but the logo. Board data, photos and the HV numbers: <a
 href="HV_Bay_Design.html"><code>HV_Bay_Design.md</code> §1</a>. Wiring:
 block A1 / B1 → ZK IN, ZK OUT → STM32 blue terminal via the Deans, ZK
-OUT+ → INA3 (INA226 0x47, on the carrier) → on to the STM32. All three
-runs are <strong>16 AWG</strong> red / black silicone (stock, ~4 m each)
-with <strong>E1508</strong> ends; bare twisted strands where an E1508
-won't seat. Cuts: <a
+OUT+ → INA-SERVO (INA226 0x47, on the carrier) → on to the STM32. All
+three runs are <strong>16 AWG</strong> red / black silicone (stock, ~4 m
+each) with <strong>E1508</strong> ends; bare twisted strands where an
+E1508 won't seat. Cuts: <a
 href="Power_Bay_Design.html#16c-carrier-harness-build-list--every-harness-by-cad-route-id-carrier-builds-2026-10-23">Power_Bay
 §16c</a>.</p>
 <p><strong>Stock:</strong> 4 in total. Unit 1 arrives before Nov 28 and
@@ -1991,8 +1992,9 @@ href="Power_Bay_Design.html#5c-servo-rail-buck--zk-sj20-buck-boost-all-builds">P
 feed 18 A at 7.5 V); the CC is set by shorting the output and reading
 the display (the module has no setpoint view), proven at 5 A, then set
 to 18 A.</p>
-<p><strong>After install:</strong> read INA3 on real arm moves on each
-robot (HV_Bay B12). The STM32 board is bench-proven to 11 A only.</p>
+<p><strong>After install:</strong> read INA-SERVO on real arm moves on
+each robot (HV_Bay B12). The STM32 board is bench-proven to 11 A
+only.</p>
 <h2
 id="16f-creator-desk-build-pack-ultra-carrier-b6a53ce7--desk-fence-bench-order">16f.
 Creator desk build pack: Ultra, carrier b6a53ce7 + desk fence (bench
@@ -2176,7 +2178,7 @@ never the shunt pads</td>
 <td>Meter each mounting hole open to every pin</td>
 </tr>
 <tr>
-<td>INA3 (INA226, 0x47)</td>
+<td>INA-SERVO (INA226, 0x47)</td>
 <td>1</td>
 <td><strong>M1.7 × 6 ×2</strong> straight onto its posts (fit-checked
 2026-11-26)</td>
@@ -2243,7 +2245,7 @@ PIRs):</p>
 <tr>
 <td>INA226 (R002)</td>
 <td>6</td>
-<td>3 (MAIN, BATT, INA3)</td>
+<td>3 (MAIN, BATT, INA-SERVO)</td>
 <td>3</td>
 <td>No (0 left)</td>
 </tr>
@@ -2388,7 +2390,7 @@ lead)</td>
 <tr>
 <td>2.54 mm 4-way female housings + contacts (I²C chain,
 double-crimped)</td>
-<td>4 housings (INA-MAIN, INA-BATT, TMP102, INA3), 16 contacts</td>
+<td>4 housings (INA-MAIN, INA-BATT, TMP102, INA-SERVO), 16 contacts</td>
 </tr>
 <tr>
 <td>Straight insulated 4.8 mm Fastons, red (uxcell FDFN1-187)</td>
@@ -2518,9 +2520,9 @@ onto the TMP102's 4-pin XH header;</li>
 <li>the cooler pigtails' PH housings. The other ends hang free until E2
 / E4.</li>
 </ul></li>
-<li><p>Then <strong>INA3, Mus-14, TMP102</strong>, and <strong>the F1
-fuse holder</strong> in its saddles, each with its screws and pre-check
-(§16f.1).</p></li>
+<li><p>Then <strong>INA-SERVO, Mus-14, TMP102</strong>, and <strong>the
+F1 fuse holder</strong> in its saddles, each with its screws and
+pre-check (§16f.1).</p></li>
 <li><p><strong>Buck dry-fit</strong> (unit 1, in hand, before its gate;
 nothing else waits on it): set it on the seat and try <strong>all 4 M3 ×
 12</strong> and a <strong>2.5–3 mm flat driver on all 4 terminal
@@ -2814,9 +2816,9 @@ if it won't seat</td>
 <td><strong>#10 HV6 BUCK-OUT</strong></td>
 <td>2 × 16, red / black</td>
 <td><strong>+ 490 · − 450</strong> · cut long</td>
-<td>+ from INA3 <strong>IN−: E1508</strong>, round INA3's +X end (the +
-leg); − from ZK <strong>OUT−: E1508</strong> (the − leg, ~4 mm); the two
-pair up at the buck's front edge, no splice</td>
+<td>+ from INA-SERVO <strong>IN−: E1508</strong>, round INA-SERVO's +X
+end (the + leg); − from ZK <strong>OUT−: E1508</strong> (the − leg, ~4
+mm); the two pair up at the buck's front edge, no splice</td>
 <td>Deans (solder; 3 mm heat-shrink over each cup) → <strong>STM32
 leg</strong> 2 × 16, cut <strong>100</strong>: E1508 at the blue
 terminal</td>
@@ -2828,7 +2830,7 @@ Twist above the lid window</td>
 <td>1 × 16 red</td>
 <td><strong>60</strong></td>
 <td>ZK <strong>OUT+: E1508</strong></td>
-<td>INA3 <strong>IN+: E1508</strong> (bare if it won't seat)</td>
+<td>INA-SERVO <strong>IN+: E1508</strong> (bare if it won't seat)</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2922,8 +2924,8 @@ out), by net</td>
 <td><strong>105 / 105 / 205</strong> (hop 3 runs from INA-BATT's header:
 65.2 routed, CAD a38dc218, cut as hop 2; trim at fit; Halo's #27 the
 same)</td>
-<td>INA-MAIN → INA-BATT → TMP102 → <strong>INA3</strong> (chain end,
-single-crimped)</td>
+<td>INA-MAIN → INA-BATT → TMP102 → <strong>INA-SERVO</strong> (chain
+end, single-crimped)</td>
 <td>—</td>
 <td>INA226 order GND / SCL / SDA / VCC ≠ TMP102's: crimp by net.
 <strong>TMP102 end (#23 + #24): XH crimp contacts (SXH type), both hops
@@ -3118,9 +3120,10 @@ terminal. <strong>Taut spans between holds</strong> (≤ 3 mm sag).</li>
 <li><strong>Fn = the desk map's holds</strong> (26 runs, 27 holds); the
 ceiling map's numbers don't apply.</li>
 <li><strong>Close these from the side, not from above</strong> (a board
-edge sits over the tie head): <strong>F2</strong> (INA3), <strong>F7 /
-F8</strong> (beside the buck), <strong>F16</strong> (beside the HL-PBB).
-F11 and F12 hold nothing on this build (the routes moved off them).</li>
+edge sits over the tie head): <strong>F2</strong> (INA-SERVO),
+<strong>F7 / F8</strong> (beside the buck), <strong>F16</strong> (beside
+the HL-PBB). F11 and F12 hold nothing on this build (the routes moved
+off them).</li>
 </ul>
 <p><strong>E. Runs, in this order</strong></p>
 <ol type="1">
@@ -3248,9 +3251,9 @@ ever mates.</strong></li>
 <li><p><strong>Buck</strong>, after its §5c gate:</p>
 <ul>
 <li>drop it on the seat, <strong>M3 × 12 ×4</strong>;</li>
-<li>land #9 HV5 at IN (no deck tie), #11 HV6a OUT+ → INA3 IN+ (not
+<li>land #9 HV5 at IN (no deck tie), #11 HV6a OUT+ → INA-SERVO IN+ (not
 tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
-#10 HV6 OUT− and INA3 IN−.</li>
+#10 HV6 OUT− and INA-SERVO IN−.</li>
 </ul></li>
 <li><p><strong>Up through the opening:</strong></p>
 <ul>
@@ -3295,8 +3298,8 @@ side.</li>
 <ul>
 <li>INA226 shunts ~2 mΩ;</li>
 <li>INA-MAIN GND ↔︎ system GND: beep;</li>
-<li>each I²C net from INA3 back to the G469 pin it belongs to (3 / 5 / 1
-/ 9);</li>
+<li>each I²C net from INA-SERVO back to the G469 pin it belongs to (3 /
+5 / 1 / 9);</li>
 <li>G469 pin 1 ↔︎ Pi GPIO 1 through the FFC.</li>
 </ul></li>
 <li><strong>Buck:</strong> its <a href="Power_Bay_Design.html">Power_Bay
@@ -3330,9 +3333,9 @@ mate the Deans: the STM32 powers, then the Pi.</li>
 <li>G469 pin 1 = <strong>3.3 V</strong>, pins 2 / 4 = <strong>5
 V</strong>;</li>
 <li><code>i2cdetect -y 1</code> shows <strong>0x44</strong> (MAIN),
-<strong>0x45</strong> (BATT), <strong>0x47</strong> (INA3),
+<strong>0x45</strong> (BATT), <strong>0x47</strong> (INA-SERVO),
 <strong>0x48</strong> (TMP102);</li>
-<li><strong>INA3 reads positive</strong> with the arm powered.</li>
+<li><strong>INA-SERVO reads positive</strong> with the arm powered.</li>
 </ul></li>
 </ol>
 <h3 id="16f6-open-items-only-the-operator-can-close-at-the-bench">16f.6
@@ -3418,10 +3421,11 @@ phone.</strong> <strong>SPS30 + ZE15 IN</strong> (#17; operator
 Ultra's b6a53ce7 print. INA-MAIN sits on <strong>native raised
 posts</strong> at the adapter's spot (X 165.5–186.5 / Y 40–65, seat
 58.0), so <strong>no adapter</strong>: M1.7 × 6 ×2 straight into the
-posts. G469 posts relieved on the inside; INA3 + Mus-14 as on Ultra.
-<strong>Not printed yet (operator prints it ~Sat 11-28); until then
-Halo's carrier is NOT READY.</strong> The carrier → bar screw at (174.6,
-62.5) still sits under MAIN's footprint: drive it before MAIN.</li>
+posts. G469 posts relieved on the inside; INA-SERVO + Mus-14 as on
+Ultra. <strong>Not printed yet (operator prints it ~Sat 11-28); until
+then Halo's carrier is NOT READY.</strong> The carrier → bar screw at
+(174.6, 62.5) still sits under MAIN's footprint: drive it before
+MAIN.</li>
 <li>The same buck seat and the other screws as Ultra.</li>
 <li>Halo keeps <strong>its own base plate and its PSC-100</strong>.</li>
 </ul>
@@ -3556,7 +3560,7 @@ stripe up)</td>
 </tr>
 <tr>
 <td>INA226 (R002)</td>
-<td>3 (MAIN 0x44, BATT 0x45, INA3 0x47)</td>
+<td>3 (MAIN 0x44, BATT 0x45, INA-SERVO 0x47)</td>
 <td>Stock (6 − Ultra's 3 = 3)</td>
 <td>Set the address bridges + pull-ups per Power_Bay §5 / §16b.2</td>
 </tr>
@@ -3919,10 +3923,10 @@ the pack top (Z 40.0), the heatsink passes 3.5 mm over the PSU, and the
 deck clears the PSU by 11 mm. So the unit is fully assembled on the
 bench, bars included.</p>
 <p>Words used below: <strong>HL-PBB</strong> = the power block (the
-board that shares out 12 V). <strong>INA-MAIN / INA-BATT / INA3</strong>
-(INA226) = the three current sensors (main 12 V feed / battery / arm
-servos). <strong>G469</strong> = the Pi's screw-terminal board.
-<strong>PSU</strong> = the power supply under the carrier.
+board that shares out 12 V). <strong>INA-MAIN / INA-BATT /
+INA-SERVO</strong> (INA226) = the three current sensors (main 12 V feed
+/ battery / arm servos). <strong>G469</strong> = the Pi's screw-terminal
+board. <strong>PSU</strong> = the power supply under the carrier.
 <strong>PIR</strong> = a motion sensor. <strong>PIR names:</strong>
 front = the PSU end, back = the fan side, and the IDs follow it:
 <strong>PIR-FL / PIR-FR = the front (PSU-end) pair, PIR-BL / PIR-BR =
@@ -3959,10 +3963,10 @@ IN− pads; slide 3 mm heat-shrink on first.</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes; the ALERT hole stays bare.</li>
 <li>Crimp the TMP102 ends of the I²C hops #27 (from INA-BATT) and #28
-(to INA3) into ONE XHP-4 female housing, two wires per contact (XH
+(to INA-SERVO) into ONE XHP-4 female housing, two wires per contact (XH
 crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
 on.</li>
-<li>Screw on INA3 and the Mus-14.</li>
+<li>Screw on INA-SERVO and the Mus-14.</li>
 <li>Push the battery fuse holder into its saddles. Zip-tie it to both
 saddle posts: one tie through each post's slot, round the holder at that
 saddle (⏳ the slots land with CAD's next carrier). For a fuse change,
@@ -4091,12 +4095,12 @@ and #27 together at tie post D (⏳ CAD, beside INA-BATT).</li>
 <li>#27: its TMP102 end is crimped in step 2. Zip-tie it with #28 at tie
 post B (⏳ CAD, beside the TMP102 at 199.7, −6).</li>
 <li>#28: from the TMP102 over the stretch posts <strong>F6</strong> and
-tie point <strong>F1</strong>. Crimp one contact per wire (INA3 is the
-end of the chain) into INA3's housing and onto its header; zip-tie it at
-tie post C (⏳ CAD, at 217, −100.5) in one tie with BUCK-OUT and the
-USB-C cable (#16): BUCK-OUT against the post, the USB-C in the middle,
-#28 outside. Post C is also the INA3 plug's hold (~34 along the
-hop).</li>
+tie point <strong>F1</strong>. Crimp one contact per wire (INA-SERVO is
+the end of the chain) into INA-SERVO's housing and onto its header;
+zip-tie it at tie post C (⏳ CAD, at 217, −100.5) in one tie with
+BUCK-OUT and the USB-C cable (#16): BUCK-OUT against the post, the USB-C
+in the middle, #28 outside. Post C is also the INA-SERVO plug's hold
+(~34 along the hop).</li>
 </ul></li>
 <li><strong>The other ends of the step-6 wires:</strong>
 <ul>
@@ -4199,22 +4203,23 @@ tie's place awaits CAD's sag check.)</li>
 <li>Dry-fit it: try the 4 screws and the screwdriver's path to the
 terminals. Then screw it down with <strong>M3 × 12 ×4</strong>.</li>
 <li>Buck input HV5 (#9): screw it into the buck's IN+ and IN−.</li>
-<li>INA3's screws run from the buck end to the front-wall end: VBUS,
-ISENSE+, ISENSE−, GND.</li>
-<li>INA3, VBUS screw: clamp one end of a short 22 AWG jumper, cut to
-reach, bare twisted end, no ferrule; its other end goes into
+<li>INA-SERVO's screws run from the buck end to the front-wall end:
+VBUS, ISENSE+, ISENSE−, GND.</li>
+<li>INA-SERVO, VBUS screw: clamp one end of a short 22 AWG jumper, cut
+to reach, bare twisted end, no ferrule; its other end goes into
 ISENSE+.</li>
-<li>INA3, ISENSE+ screw: HV6a (#11) from the buck's OUT+ (not tied: it
-drops past post F2).</li>
-<li>INA3, ISENSE− screw: HV6's red + wire (drawn on the map as #30).
-From ISENSE−, run it round INA3's +X end to the buck's front edge.</li>
+<li>INA-SERVO, ISENSE+ screw: HV6a (#11) from the buck's OUT+ (not tied:
+it drops past post F2).</li>
+<li>INA-SERVO, ISENSE− screw: HV6's red + wire (drawn on the map as
+#30). From ISENSE−, run it round INA-SERVO's +X end to the buck's front
+edge.</li>
 <li>Zip-tie <strong>F2</strong> (close it from the side): it holds that
 + wire (#30).</li>
-<li>INA3, GND screw: leave it EMPTY.</li>
+<li>INA-SERVO, GND screw: leave it EMPTY.</li>
 <li><strong>HV6a route:</strong> from the buck's OUT+ straight down,
-then along INA3's buck-side edge into ISENSE+ from +X. Keep it off
-INA3's terminal screws and off its header end. It lies beside HV6's +
-wire (both on the + side of the shunt, millivolts apart).</li>
+then along INA-SERVO's buck-side edge into ISENSE+ from +X. Keep it off
+INA-SERVO's terminal screws and off its header end. It lies beside HV6's
++ wire (both on the + side of the shunt, millivolts apart).</li>
 <li>HV6's black − wire (drawn on the map as #29): from the buck's OUT−,
 about 4 mm to the buck's front edge. There the two pair up (no splice)
 and run on as HV6 (#10); zip-tie it at <strong>F4</strong>. Cut lengths:
@@ -4394,10 +4399,10 @@ posts. Deans left unmated.</li>
 <ul>
 <li>G469 3V3 / 5V;</li>
 <li><code>i2cdetect</code>: 0x40 (HAT INA219), 0x44 MAIN, 0x45 BATT,
-0x47 INA3, 0x48 TMP102, + 0x41 / 0x49 with the wand;</li>
+0x47 INA-SERVO, 0x48 TMP102, + 0x41 / 0x49 with the wand;</li>
 <li>fans' PWM / tach;</li>
 <li>each PIR toggles;</li>
-<li>INA3 positive with the arm powered;</li>
+<li>INA-SERVO positive with the arm powered;</li>
 <li>re-check HOME. Then BringUp Phases 3–6.</li>
 </ul></li>
 </ol>
@@ -5514,8 +5519,8 @@ headroom): one added per fence post, between the plate stud and standoff
 2026-10-22; CAD self-tap-only gate): <strong>counts per robot:</strong>
 <strong>M1.7 × 6 button-head-with-washer self-tap ×12</strong>
 (INA226-MAIN × 4: adapter → posts 2 + board → adapter 2; INA226-BATT × 2
-on the carrier, INA226-DROK (INA3) × 2 on the carrier, Mus-14 × 4; Ø1.3
-pilots; <strong>dry-fit one screw per board</strong>: if the washer
+on the carrier, INA226-DROK (INA-SERVO) × 2 on the carrier, Mus-14 × 4;
+Ø1.3 pilots; <strong>dry-fit one screw per board</strong>: if the washer
 flange sits on the INA226 header plastic, use a plain M1.7 pan head or a
 nylon washer instead); <strong>M2.5 × 8 pan self-tap ×4</strong> for the
 one TMP102 (+ 2 for the IP6518 on the mains-side wall, Creator builds);
@@ -5822,10 +5827,10 @@ board as Halo's INA226-MAIN</td>
 <td>—</td>
 <td><strong>in transit</strong> (collected by carrier 2026-10-23)</td>
 <td>✅ Meets the spec (Electronics c52bde5): R002 confirmed from the
-listing photo's shunt body code. Holes fit the carrier's posts (INA3
-fit-checked 2026-11-26); BATT and INA3 go straight on; MAIN goes on a
-printed adapter for placement. INA226-BATT for Halo, Ultra, Nova + 1
-spare</td>
+listing photo's shunt body code. Holes fit the carrier's posts
+(INA-SERVO fit-checked 2026-11-26); BATT and INA-SERVO go straight on;
+MAIN goes on a printed adapter for placement. INA226-BATT for Halo,
+Ultra, Nova + 1 spare</td>
 </tr>
 <tr>
 <td><strong>HC-SR501 PIR</strong> (HC-SR501-BLUE, 10-pack)</td>

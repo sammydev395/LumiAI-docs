@@ -14,9 +14,9 @@ ZK-SJ20 servo-rail buck, AC inlet + 2× rockers, all harnessing).</p>
 2026-11-26:</strong> one printed power-bay carrier (Power_Bay §11.3.9),
 the HL-PBB block, the ZK-SJ20 servo-rail buck (7.50 V), F1 the only
 fuse, the DC rocker upstream of the whole 13.8 V bus. Bay I²C devices
-daisy-chain: <strong>0x44 MAIN · 0x45 BATT · 0x47 INA3 (buck output) ·
-0x48 TMP102</strong>. <strong>Build packs (parts, mount order, crimp +
-cut list, wiring, checks):</strong></p>
+daisy-chain: <strong>0x44 MAIN · 0x45 BATT · 0x47 INA-SERVO (buck
+output) · 0x48 TMP102</strong>. <strong>Build packs (parts, mount order,
+crimp + cut list, wiring, checks):</strong></p>
 <ul>
 <li><strong>Ultra = Creator desk build:</strong> phone (IP6518),
 <strong>no wand tether, no PIRs</strong> (operator 2026-11-25). <a
@@ -60,7 +60,7 @@ electronics build.</p>
 <tr>
 <td><strong>0</strong></td>
 <td>Power-up of the bay v3 carrier: 110 V AC → PSU 13.8 V → INA226-MAIN
-→ DC rocker → HL-PBB bus → ZK-SJ20 7.50 V → INA3 → STM32 → Pi5 (5 V
+→ DC rocker → HL-PBB bus → ZK-SJ20 7.50 V → INA-SERVO → STM32 → Pi5 (5 V
 port); Mus-14 5 V → HAT loads. Halo: the STM32 + Pi wait for its buck.
 Fans at 100 %. Ultra: IP6518 phone charger. Halo: wand tether
 energized.</td>
@@ -319,7 +319,7 @@ href="Power_Bay_Design.html#4-power-bay-g469-terminal-block--ffc-chain-mount">§
 step 5</a>): pin 1 = 3.3 V, pins 2 / 4 = 5 V vs GND. Any other reading
 fails Phase 0 and gates every downstream phase.</li>
 <li><code>i2cdetect -y 1</code>: <strong>0x44, 0x45, 0x47, 0x48</strong>
-(Halo + wand: also 0x49). INA3 (0x47) reads positive with the arm
+(Halo + wand: also 0x49). INA-SERVO (0x47) reads positive with the arm
 powered.</li>
 </ul>
 <p><strong>Hazards:</strong></p>

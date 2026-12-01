@@ -127,9 +127,9 @@ max, all rated ≥ 12.0 V</td>
 </tr>
 <tr>
 <td>B12</td>
-<td><strong>Arm peak current</strong> measured through INA3 on real HV
-moves: confirms the 18 A CC is headroom (servos ≤ 7–8 A) and watches the
-STM32 board, untested past 11 A</td>
+<td><strong>Arm peak current</strong> measured through INA-SERVO on real
+HV moves: confirms the 18 A CC is headroom (servos ≤ 7–8 A) and watches
+the STM32 board, untested past 11 A</td>
 <td>Electronics</td>
 <td>⏳ swap day</td>
 </tr>
@@ -157,8 +157,8 @@ pass the HL-PBB (16 A), the KCD1 rocker and its flags (10 A), F1 (10 A,
 battery) and PSU CH1 (7.5 A)</td>
 <td>operator</td>
 <td>✅ <strong>accepted by the operator's order (2026-11-24)</strong>:
-those parts stay as specified; INA3 / INA-MAIN on real moves (B12) give
-the true numbers</td>
+those parts stay as specified; INA-SERVO / INA-MAIN on real moves (B12)
+give the true numbers</td>
 </tr>
 <tr>
 <td>B16</td>
@@ -219,10 +219,10 @@ measured on unit 1 (Power_Bay §5c); terminal opening still to caliper
 (B16). Its runs are <strong>16 AWG with E1508 ferrules</strong>
 (Power_Bay §16c rows 5 / 6 / 6a). Wire and adjust it with the lid
 off.</li>
-<li><strong>INA3 (0x47)</strong> sits on the carrier at the buck's OUT
-end (Power_Bay §5b). With no front window, INA3 and <code>board_v</code>
-are the only view of the rail: fleet alerts on a reading above the
-setpoint (a moved pot or a failing supply).</li>
+<li><strong>INA-SERVO (0x47)</strong> sits on the carrier at the buck's
+OUT end (Power_Bay §5b). With no front window, INA-SERVO and
+<code>board_v</code> are the only view of the rail: fleet alerts on a
+reading above the setpoint (a moved pot or a failing supply).</li>
 <li><strong>PSU: PSC-150-12, 158.5 × 98 × 30</strong> (mounting holes
 153.5 apart, operator) on <strong>Halo HV only</strong> (Ultra, Halo and
 Nova take the PSC-100-12, 129 mm), front face 1 mm off the front slant
@@ -310,8 +310,8 @@ plus the HV check at 12.0 V: <strong>10 A for 10 min, port ≥ 11.1
 V</strong> (B5). The 11-16 board-port results (PASS, ~0.068–0.072 Ω
 path) were on the old DROK; only the board-path resistance carries
 over.</li>
-<li>⏳ <strong>Arm peak current</strong> through INA3 on real HV moves
-(B12).</li>
+<li>⏳ <strong>Arm peak current</strong> through INA-SERVO on real HV
+moves (B12).</li>
 <li>✅ <strong>Servo fuse:</strong> none (operator's order, 2026-11-24).
 Record on the bench what clears an OPP trip (latch or auto-retry).</li>
 <li>✅ <strong>PSU total power:</strong> accepted (B13); read
@@ -327,10 +327,10 @@ bay</h2>
 <p>Every build uses <a
 href="Power_Bay_Design.html"><code>Power_Bay_Design.md</code></a> as
 written: mains, battery with F1 and INA226-BATT, PSU CH1 → INA226-MAIN →
-rear DC rocker → HL-PBB, the ZK-SJ20 and INA3, Mus-14 HAT feed, fans,
-G469 map and I²C chain, both PIR pairs (fan side at 68, front at 25),
-wand tether, and the §16c cut list. <strong>No IP6518 / phone charger on
-Halo HV</strong> (not a Creator build).</p>
+rear DC rocker → HL-PBB, the ZK-SJ20 and INA-SERVO, Mus-14 HAT feed,
+fans, G469 map and I²C chain, both PIR pairs (fan side at 68, front at
+25), wand tether, and the §16c cut list. <strong>No IP6518 / phone
+charger on Halo HV</strong> (not a Creator build).</p>
 <h2 id="6-hv-record-moved-from-electronics_bay_design-1-2026-11-18">6.
 HV record (moved from Electronics_Bay_Design §1, 2026-11-18)</h2>
 <p>The one-rail rules, arbiter rules, acceptance and the 11-12…11-16

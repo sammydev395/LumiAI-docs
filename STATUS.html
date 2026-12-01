@@ -869,16 +869,16 @@ pack (operator measured 6-7; 5.6 keeps both front corners off the front
 slants), back face Y 41.98, LV X. Plate holes keep the PSC-100
 case-relative pattern (VERIFIED by the operator), at (272.606, 39.566) /
 (190.357, −113.434); no strap holes on HV. <strong>Fence:</strong> no
-DROK features, no INA3 on the wall, the bar pads, <strong>front PIRs up
-to centre 56</strong> (operator: the PSU front gets too close lower;
-envelope 5.50 off the PSU, bite at 25 reads 0.00).
+DROK features, no INA-SERVO on the wall, the bar pads, <strong>front
+PIRs up to centre 56</strong> (operator: the PSU front gets too close
+lower; envelope 5.50 off the PSU, bite at 25 reads 0.00).
 <strong>Carrier:</strong> deck forward into the freed DROK space to Y
 −131, outline from the real fence (innermost wall, ±3 smoothing, ≥ 1.5
-off: 1.75), notched to the wall round the front PIRs; INA3 + Mus-14 on
-the nose, the buck at Y −95..14 (IN lane 11 to the terminal slot), G469
-stack 12.5 back, TMP102 over the PSU; front mount = the 2 split stubs.
-76 / 0, deck one piece after a 1.0 erosion (fast raster, 0 / 200 vs
-isInside; 0.4-bridge bite splits). Bars + tray 67 PASS; fence
+off: 1.75), notched to the wall round the front PIRs; INA-SERVO + Mus-14
+on the nose, the buck at Y −95..14 (IN lane 11 to the terminal slot),
+G469 stack 12.5 back, TMP102 over the PSU; front mount = the 2 split
+stubs. 76 / 0, deck one piece after a 1.0 erosion (fast raster, 0 / 200
+vs isInside; 0.4-bridge bite splits). Bars + tray 67 PASS; fence
 OVERALL_OK; LV straps unchanged (regression PASS). <strong>Routes +
 posts (2026-11-24):</strong> the HV route table
 <code>lumi_powerbay_hv_routes.py</code> (28 runs; route gates PASS, 4
@@ -957,12 +957,12 @@ position; Halo's f9d5881c line). The adapter's macro and exports
 (72f391d2) stay as the record of Ultra's part; the review STEP
 <code>cad/exports/step/lumi_ina226_adapter_MAIN_ASSY.step</code> shows
 it on the printed carrier b6a53ce7 with the drive order (the M3 × 8 bar
-screw FIRST, then adapter → posts, then board → adapter). INA3 and the
-Mus-14 stay <strong>as is</strong> (operator 2026-11-26: "they work
-fine"); INA3's straight Dupont is FIT-CHECKED on the printed carrier.
-<strong>Halo + Nova:</strong> carrier <code>636c33a0</code> (MAIN on
-raised posts at the adapter spot, BATT unchanged, the G469 post relief,
-the F19 re-anchor; carrier gate 109/0) is booked on <strong>H2S
+screw FIRST, then adapter → posts, then board → adapter). INA-SERVO and
+the Mus-14 stay <strong>as is</strong> (operator 2026-11-26: "they work
+fine"); INA-SERVO's straight Dupont is FIT-CHECKED on the printed
+carrier. <strong>Halo + Nova:</strong> carrier <code>636c33a0</code>
+(MAIN on raised posts at the adapter spot, BATT unchanged, the G469 post
+relief, the F19 re-anchor; carrier gate 109/0) is booked on <strong>H2S
 27</strong> (3dPrint 9a688e12), Halo then Nova, one mesh;
 <strong>UNPROVEN</strong> until it prints (the mesh differs from the
 last good print).</td>
@@ -1046,12 +1046,12 @@ slot 2). <strong>Hardware for the battery +5 mm:</strong> the plate-side
 brass standoffs under posts #5 / #6 must stop at Z ≥ 40 or the battery's
 back corners hit them. <strong>Known printgate false positive (3dPrint
 2026-11-15):</strong> <code>lumi_printgate.floating_islands</code>
-reports two islands on the front half's INA3 slab, h 11.90 (227 mm²) and
-h 56.30 (214 mm²), on <code>03990a13</code> and on the solid before it
-alike. They are not real: every sample point of each face (143 of 143,
-144 of 144) has solid 0.25 under it; the function misreads a layer whose
-section is near-identical to the one below. Do not chase them; the
-plate's island gate is <code>gate_floating.py</code>.</td>
+reports two islands on the front half's INA-SERVO slab, h 11.90 (227
+mm²) and h 56.30 (214 mm²), on <code>03990a13</code> and on the solid
+before it alike. They are not real: every sample point of each face (143
+of 143, 144 of 144) has solid 0.25 under it; the function misreads a
+layer whose section is near-identical to the one below. Do not chase
+them; the plate's island gate is <code>gate_floating.py</code>.</td>
 <td>the reprint the operator ordered; printing an old plate wastes
 ASA</td>
 </tr>
@@ -1137,9 +1137,9 @@ exports kept (<code>lumi_powerbay_psu_strap.py</code>).</td>
 <td></td>
 </tr>
 <tr>
-<td>🔶 <strong>FENCE: INA3 turned at the DROK's OUT end + front slots
-moved + 4 Creator desk-clamp slots (CAD 2026-11-15; back half plate 11
-released, FRONT half plate 12 released with the carrier, as a
+<td>🔶 <strong>FENCE: INA-SERVO turned at the DROK's OUT end + front
+slots moved + 4 Creator desk-clamp slots (CAD 2026-11-15; back half
+plate 11 released, FRONT half plate 12 released with the carrier, as a
 pair)</strong></td>
 <td><strong>Plate 12 (fence front half), X1C and H2S books, is released
 on this revision together with the power-bay carrier (X1C plate 21), as
@@ -1147,16 +1147,16 @@ a pair (CTO 2026-11-15); it prints once Karma passes both
 plates.</strong> <strong>Plate 11 (back half) is unaffected and stays
 released</strong> (its bodies are unchanged).
 <code>lumi_baseplate_fence.py</code> (gates PASS, 51 ok, 13 LEGACY
-must-FAILs still fail). <strong>INA3</strong> (INA226-DROK, 0x47): the
-DROK's OUT block is at its POT end (operator), FILE X ~264–271, entries
-facing out of the short end. INA3 is <strong>turned 90°</strong>
-(operator) on the straight front wall's OUT end: 25 along the wall at
-FILE X 236.0–261.0, 66.7–87.7 above the plate (7.0 over the DROK, 2.3
-under the fence top), header toward the LCD, screw terminals on its +X
-edge facing the OUT end. <strong>Ferrules on every DROK / D14a
-lead</strong> (E1008; operator: as on Halo and Ultra); each INA3 entry
-has 10.5 mm of straight run to the corner slant (Electronics: ≥ 10,
-gated, bitten). 2 printed standoffs 5.3 wide, 4 off the wall, M1.7
+must-FAILs still fail). <strong>INA-SERVO</strong> (INA226-DROK, 0x47):
+the DROK's OUT block is at its POT end (operator), FILE X ~264–271,
+entries facing out of the short end. INA-SERVO is <strong>turned
+90°</strong> (operator) on the straight front wall's OUT end: 25 along
+the wall at FILE X 236.0–261.0, 66.7–87.7 above the plate (7.0 over the
+DROK, 2.3 under the fence top), header toward the LCD, screw terminals
+on its +X edge facing the OUT end. <strong>Ferrules on every DROK / D14a
+lead</strong> (E1008; operator: as on Halo and Ultra); each INA-SERVO
+entry has 10.5 mm of straight run to the corner slant (Electronics: ≥
+10, gated, bitten). 2 printed standoffs 5.3 wide, 4 off the wall, M1.7
 pilots 4.9 deep (100 % wall), + a rest rib behind the terminal edge.
 <strong>Front slots:</strong> the 4 pointed slots (plate Z 47–86) moved
 8.2 toward the F1/F2 buttons (operator, option A) so the board clears
@@ -1181,8 +1181,8 @@ wall is the raised tower at 8.36). Jaw path gated 25 outside to 30 past
 the inner face. Slot roofs print on <strong>painted support
 enforcers</strong> (46 spans). <strong>Both halves reprint</strong> (the
 back half carries the rear, right and left slots, the front half the
-front slot and INA3); the <strong>rear cap does not</strong> (same mesh;
-71.7 clear of the rear jaw path in the assembly). Books: X1C / H2S
+front slot and INA-SERVO); the <strong>rear cap does not</strong> (same
+mesh; 71.7 clear of the rear jaw path in the assembly). Books: X1C / H2S
 <strong>11</strong> back as rebuilt on <code>0dc0842e</code> (its mesh
 unchanged since), <strong>12</strong> front rebuilt on
 <code>a3742963</code> (the front half as exported at
@@ -1227,18 +1227,18 @@ only.</td>
 <code>cad/Assemblies/Power Bay - Wired.step</code> (macro
 <code>9130e1a1</code>, cached stage runner, FreeCAD 2026.11.11 weekly;
 STEP pushed 11-16)</strong></td>
-<td><strong>Bare 18 AWG into the DROK and INA3 screw terminals, no
+<td><strong>Bare 18 AWG into the DROK and INA-SERVO screw terminals, no
 ferrules (operator 11-16, as on the Halo).</strong> The macro now builds
-the whole STEP, INA3 board and colours included (nothing hand-added).
-Staged run 11-16: <strong>53 / 53 gates PASS</strong> (57 min cold:
-parts 25, routes 10, gates 22, export 6 s). DROK IN: 1 mm bare lead-out
-+ inboard turn (inner R 2.5) clears the fence slant by
-<strong>3.47</strong> (bite: 48.9 mm³). INA3 board vs fence front half
-0.000 mm³ (bite 1195). OUT end: the leads run straight 6 off the block
-before turning (turning at 1 mm cut 68.5 mm³ into the DROK). Lengths,
-centreline per conductor: DROK-in 291.0 / 289.3, DROK-out 181.4 / 189.6,
-D14a 33.0 (to Electronics for rows 5/6). Fit: the printed fence front
-half takes the INA3 and the DROK (operator via Karma 11-16).
+the whole STEP, INA-SERVO board and colours included (nothing
+hand-added). Staged run 11-16: <strong>53 / 53 gates PASS</strong> (57
+min cold: parts 25, routes 10, gates 22, export 6 s). DROK IN: 1 mm bare
+lead-out + inboard turn (inner R 2.5) clears the fence slant by
+<strong>3.47</strong> (bite: 48.9 mm³). INA-SERVO board vs fence front
+half 0.000 mm³ (bite 1195). OUT end: the leads run straight 6 off the
+block before turning (turning at 1 mm cut 68.5 mm³ into the DROK).
+Lengths, centreline per conductor: DROK-in 291.0 / 289.3, DROK-out 181.4
+/ 189.6, D14a 33.0 (to Electronics for rows 5/6). Fit: the printed fence
+front half takes the INA-SERVO and the DROK (operator via Karma 11-16).
 <strong>Cached build (<code>lumi_stages.py</code>, 21 stages + boolean
 memo):</strong> cold 51 min; reload 9 s; gate edit 7 s; part edit 9.6
 min; route edit 9.4 min (route gates 28 s, all memo); cached and
@@ -4608,8 +4608,8 @@ dropped), and the <strong>ZK-SJ20</strong> servo-rail buck replacing the
 DROK on every build (7.50 V LV / 12.0 V HV, CC 18 A, display version; 4
 ordered, unit 1 before Nov 28 takes the bench gate, 3 more the first
 week of December). Buck runs in 16 AWG red / black from stock (E1508).
-INA3 on the carrier; nothing on the front wall but the logo; rear DC/AC
-rocker pair; IP6518 upright on the mains-side lower wall (Creator
+INA-SERVO on the carrier; nothing on the front wall but the logo; rear
+DC/AC rocker pair; IP6518 upright on the mains-side lower wall (Creator
 builds). <strong>Only the PSU differs:</strong> Ultra, Halo and Nova
 take the PSC-100-12 (Nova on its new base plate), Halo HV the
 PSC-150-12. <strong>F1 is the only fuse; HL-PBB, rocker, F1 and PSU
@@ -4634,10 +4634,10 @@ href="HV_Bay_Design.html">HV_Bay_Design.md</a> (Electronics owns) tracks
 the Halo HV bay:</strong> ZK-SJ20 buck-boost servo supply (ordered, est.
 Nov 29 – Dec 5; replaces the front-wall DROK on HV), carrier stepped
 down over the PSU, front fence = plain air-slot grill (no LCD window,
-pot or button cut-outs), front PIRs up to 68, INA3 stays on the front
-wall. No HV CAD work yet. HV battery +3–4 mm puts A3 5.57 / 4.57 mm off
-the pack: operator overrides the 8 mm rule ("i am overriding that 8m
-rule right now"). Blockers list B1–B14 at the top of the HV doc.</li>
+pot or button cut-outs), front PIRs up to 68, INA-SERVO stays on the
+front wall. No HV CAD work yet. HV battery +3–4 mm puts A3 5.57 / 4.57
+mm off the pack: operator overrides the 8 mm rule ("i am overriding that
+8m rule right now"). Blockers list B1–B14 at the top of the HV doc.</li>
 <li>2026-11-18 (operator via CAD): e20ae589's
 <code>Power Bay - Wired.step</code> was internally inconsistent: the
 tabbed straps at +15 on the 10-19 plate with the OLD strap holes (the
@@ -4689,20 +4689,21 @@ HL-PBB pin within 0.5 mm of the TMP102 in plan, nearest ~1.0).
 design of record: reads the STM32 board's total draw (servos + motors +
 Pi), GND screw empty, chained MAIN → DROK → BATT (Power_Bay §5b);
 position: <strong>on the fence front wall, directly above the DROK's OUT
-end</strong> (operator; fence CAD 03990a13): INA3 rotated 90° above the
-DROK at its OUT (pot) end, bare 18 AWG at every DROK and INA3 terminal,
-no ferrules or forks (operator 2026-11-16, as on Halo); D14a OUT+ → IN+
-jumper 33 mm plan, 70 cut (the only separate loop piece); I²C hops MAIN
-→ INA3 → BATT ~334 plan / 420 cut each, up the front wall, the DROK-OUT
-pair stays twisted, chain G469 → MAIN → INA3 → BATT → TMP102.
-<strong>Block terminals may double up</strong> (≤ 3 conductors in one
-ferrule sized by total cross-section): <strong>Ultra Creator runs the
-wand tether (rows 14–15) AND the phone charger (15a/15b)</strong>,
-PHONE-IN on A6 + B6 (B6 shared with LAMP in one E1508); far-end input
-block = alternative (block moves 15–20 mm −X). Caps sum ~12.6 A vs the
-PSC-100's ~7.7 A or the PSC-150's 7.5 A with wand + phone: the pack
-carries the excess, measure at bring-up. §11.3.5 step 7 fixed for the v2
-rocker. Ultra's Pi 5 cooler: 5 V from header pin 4 only.</li>
+end</strong> (operator; fence CAD 03990a13): INA-SERVO rotated 90° above
+the DROK at its OUT (pot) end, bare 18 AWG at every DROK and INA-SERVO
+terminal, no ferrules or forks (operator 2026-11-16, as on Halo); D14a
+OUT+ → IN+ jumper 33 mm plan, 70 cut (the only separate loop piece); I²C
+hops MAIN → INA-SERVO → BATT ~334 plan / 420 cut each, up the front
+wall, the DROK-OUT pair stays twisted, chain G469 → MAIN → INA-SERVO →
+BATT → TMP102. <strong>Block terminals may double up</strong> (≤ 3
+conductors in one ferrule sized by total cross-section): <strong>Ultra
+Creator runs the wand tether (rows 14–15) AND the phone charger
+(15a/15b)</strong>, PHONE-IN on A6 + B6 (B6 shared with LAMP in one
+E1508); far-end input block = alternative (block moves 15–20 mm −X).
+Caps sum ~12.6 A vs the PSC-100's ~7.7 A or the PSC-150's 7.5 A with
+wand + phone: the pack carries the excess, measure at bring-up. §11.3.5
+step 7 fixed for the v2 rocker. Ultra's Pi 5 cooler: 5 V from header pin
+4 only.</li>
 <li>2026-11-16 (operator): <strong>HV DROK setpoint 12.0 V</strong> (at
 the board's 12 V max; HV servos 9–12.6 V), <strong>HV overvolt trip 12.6
 V</strong>. Acceptance on a spare board: 8 A for 10 min on port 1, PASS,

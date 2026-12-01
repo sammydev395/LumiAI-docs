@@ -164,7 +164,7 @@ no shims (carrier release b6a53ce7); IN end toward the block, OUT end
 toward the front (§5c)</td>
 </tr>
 <tr>
-<td><strong>INA226-DROK (INA3)</strong></td>
+<td><strong>INA226-DROK (INA-SERVO)</strong></td>
 <td>On the carrier at the buck's OUT end, on the OUT+ lead (§5b)</td>
 </tr>
 <tr>
@@ -649,7 +649,7 @@ so the G469 pinout diagram (reference images above) applies. Land wires
 on the G469's matching <strong>labeled</strong> terminals.</p>
 <p><strong>Never tin stranded wire for screw/clamp terminals</strong> —
 solder cold-flows and pulls out; use a ferrule, or bare twisted strands
-where the doc says so (INA3's IN+ / IN−, §5b.4). Full write-up:
+where the doc says so (INA-SERVO's IN+ / IN−, §5b.4). Full write-up:
 <code>memory/project_halo_ina226_bringup.md</code>.</p>
 </blockquote>
 <h3 id="every-wire-that-lands-on-the-g469--one-drawing-2026-09-23">Every
@@ -1071,7 +1071,7 @@ ferrule won't seat (operator 2026-11-16)</td>
 one won't seat (§5c)</td>
 </tr>
 <tr>
-<td>INA3 (INA226-DROK) IN+ / IN−</td>
+<td>INA-SERVO (INA226-DROK) IN+ / IN−</td>
 <td>16 AWG</td>
 <td><strong>E1508</strong>, or bare twisted strands if it won't seat
 (§5b.4)</td>
@@ -1390,8 +1390,8 @@ to Master Power Switch input). Never cut on the GND side, never cut
 between battery and BMS.</li>
 <li><strong>Mount the INA226 on the carrier</strong> through the board's
 <strong>two small corner holes at the header end</strong> (dead), never
-the live shunt pads (§11.3.9): INA3 straight onto its posts (M1.7 × 6
-×2); INA226-BATT straight onto its own posts too; INA226-MAIN on the
+the live shunt pads (§11.3.9): INA-SERVO straight onto its posts (M1.7 ×
+6 ×2); INA226-BATT straight onto its own posts too; INA226-MAIN on the
 carrier's <strong>native raised posts</strong> (X 165.5–186.5 / Y 40–65,
 seat 58.0, header −Y, terminals +Y), <strong>M1.7 × 6 ×2</strong>; no
 adapter on new builds. <strong>Ultra only:</strong> its b6a53ce7 carrier
@@ -1710,7 +1710,7 @@ peak on a short 18 AWG run is well inside palette ampacity. <strong>Keep
 the battery leads short (&lt; 20 cm)</strong> per the UPS doc.</li>
 <li><strong>Mounting (§11.3.9):</strong> each INA226 mounts through its
 <strong>two small corner holes at the header end</strong> (dead, NOT the
-live ISENSE± shunt pads): INA3 and INA226-BATT straight onto their
+live ISENSE± shunt pads): INA-SERVO and INA226-BATT straight onto their
 carrier posts, MAIN on a printed adapter over its own (§11.3.9), so
 there are no live screw heads and the nylon-only + ≥ 3 mm live-head
 rules don't apply to the mount; ✅ <strong>the two boards go SIDE BY
@@ -1892,9 +1892,9 @@ before INA226-BATT existed. After the early-November parity upgrade,
 Ultra runs THIS procedure exactly like Halo.</li>
 </ol>
 <h2
-id="5b-ina226-drok-ina3--third-ina226-on-the-servo-rail-buck-output-all-builds">5b.
-INA226-DROK (INA3) — third INA226 on the servo-rail buck output (all
-builds)</h2>
+id="5b-ina226-drok-ina-servo--third-ina226-on-the-servo-rail-buck-output-all-builds">5b.
+INA226-DROK (INA-SERVO) — third INA226 on the servo-rail buck output
+(all builds)</h2>
 <p>The name is historical: it reads the ZK-SJ20's output (§5c), which
 replaced the DROK on every build.</p>
 <h3 id="5b1-what-it-measures">5b.1 What it measures</h3>
@@ -1909,8 +1909,8 @@ final current limit (§5c).</p>
 <p>A1 = VS (bottom row, pad <strong>U</strong>), A0 = SCL (top row, pad
 <strong>L</strong>): one pad off INA226-BATT's 0x45. One bridge per row;
 continuity-check first (§5.2 recipe). Bus: 0x40 HAT INA219, 0x41
-PCA9685, 0x44 MAIN, 0x45 BATT, <strong>0x47 INA3</strong>, 0x48 / 0x49
-TMP102s.</p>
+PCA9685, 0x44 MAIN, 0x45 BATT, <strong>0x47 INA-SERVO</strong>, 0x48 /
+0x49 TMP102s.</p>
 <h3 id="5b3-pull-ups--lift-both-01c-like-53">5b.3 Pull-ups — lift both
 "01C" like §5.3</h3>
 <h3 id="5b4-power-wiring--in-the-buck-output--lead">5b.4 Power wiring —
@@ -1928,8 +1928,8 @@ two boards, so V reads the rail going to the board.</p>
 <h3 id="5b5-logic--on-the-bay-i²c-chain">5b.5 Logic — on the bay I²C
 chain</h3>
 <p>G469 → INA226-MAIN → INA226-BATT → TMP102-bay →
-<strong>INA3</strong>, double-crimped 4-way housings, crimped by net
-(§16c row 13). Still one conductor per net at the G469.</p>
+<strong>INA-SERVO</strong>, double-crimped 4-way housings, crimped by
+net (§16c row 13). Still one conductor per net at the G469.</p>
 <h3 id="5b6-position--on-the-carrier-at-the-bucks-out-end">5b.6 Position
 — on the carrier at the buck's OUT end</h3>
 <p>On the carrier beside the ZK-SJ20's OUT end (toward the front),
@@ -2024,7 +2024,7 @@ the two short ends, <strong>~2 mm from the holes</strong>: <strong>IN on
 the left end, seen with the LCD edge toward you</strong>, OUT on the
 right. ⏳ The opening for an E1508 on 16 AWG is still to caliper (HV_Bay
 B16). On the carrier the <strong>IN end faces the block (back)</strong>
-and the <strong>OUT end faces INA3 (front)</strong>. Buck runs are
+and the <strong>OUT end faces INA-SERVO (front)</strong>. Buck runs are
 <strong>16 AWG</strong> silicone (red / black) with
 <strong>E1508</strong> ferrules (caliper the terminal opening on
 arrival); see §16c rows 5 / 6 / 6a.</p>
@@ -2234,8 +2234,8 @@ control loop.</p>
 <h3 id="65-cable-to-g469">6.5 Cable to G469</h3>
 <p>The bay TMP102 has <strong>no wire of its own to the G469</strong>:
 it sits in the <strong>I²C chain</strong> (G469 → INA-MAIN → INA-BATT →
-<strong>TMP102</strong> → INA3, §16c row 13). Two hops land in its 0.1"
-row, by net: hop 3 from INA-BATT and hop 4 on to INA3.</p>
+<strong>TMP102</strong> → INA-SERVO, §16c row 13). Two hops land in its
+0.1" row, by net: hop 3 from INA-BATT and hop 4 on to INA-SERVO.</p>
 <table>
 <thead>
 <tr>
@@ -2850,7 +2850,7 @@ Wall AC (E) → C14 inlet E → PSU ⏚
 
 PSU CH1 +13.8 V → INA226-MAIN (ISENSE+ → shunt → ISENSE−) → DC rocker LINE → DC rocker LOAD → HL-PBB IN-A (fed end)
 PSU CH1 −V      → INA226-MAIN GND ───────────────────────────────────────────────→ HL-PBB IN-B (GND is never switched)
-   A1 / B1: ZK-SJ20 IN (16 AWG) → ZK OUT → INA3 → Deans → STM32 blue terminal → servos; STM32 5 V port → Pi5
+   A1 / B1: ZK-SJ20 IN (16 AWG) → ZK OUT → INA-SERVO → Deans → STM32 blue terminal → servos; STM32 5 V port → Pi5
    A2 / B2: wand tether
    A3 / B3: fan #1          A4 / B4: fan #2
    A5 / B5: Mus-14 → HAT    A6: PHONE-IN V+ (Creator)    B6: DC rocker LAMP (+ PHONE-IN GND on Creator)
@@ -3007,8 +3007,8 @@ screw terminal (locked 2026-08-07):</strong></p>
 landing goes <strong>bare</strong> (twisted strands, never tinned).
 <strong>The ZK-SJ20's IN and OUT terminals take E2508 ferrules on the
 doubled 18 AWG</strong> (bare twisted strands if one won't seat), and
-<strong>INA3's IN+ / IN− take bare twisted 2 × 18</strong> (§5b.4). For
-the forks (size-matched to the screw stud; check the fork stud hole
+<strong>INA-SERVO's IN+ / IN− take bare twisted 2 × 18</strong> (§5b.4).
+For the forks (size-matched to the screw stud; check the fork stud hole
 against the screw shank before crimping), with the <strong>fork bent
 60–90° upward after install</strong> to clear the tight lateral gap
 between the fence and the PSU / battery / DROK. Install sequence, in
@@ -3332,20 +3332,20 @@ pull-up pigtails GPIO5→3V3 and GPIO6→3V3</td>
 </tr>
 <tr>
 <td><strong>D14</strong></td>
-<td>ZK-SJ20 <strong>OUT+</strong> → <strong>INA3 IN+</strong>; INA3
-<strong>IN−</strong> → <strong>Deans (T-plug)</strong> (+) → STM32
-controller <strong>blue terminal V+</strong> (up through the base-servo
-hole into the electronics bay)</td>
+<td>ZK-SJ20 <strong>OUT+</strong> → <strong>INA-SERVO IN+</strong>;
+INA-SERVO <strong>IN−</strong> → <strong>Deans (T-plug)</strong> (+) →
+STM32 controller <strong>blue terminal V+</strong> (up through the
+base-servo hole into the electronics bay)</td>
 <td><strong>16 AWG</strong> red, twisted with D15</td>
-<td><strong>E1508</strong> at ZK OUT+ and at INA3 IN+ / IN− (bare if it
-won't seat); Deans solder joint; <strong>E1508</strong> at the STM32
-terminal (bare if it won't seat). The OUT+ → INA3 IN+ hop is §16c row
-6a</td>
+<td><strong>E1508</strong> at ZK OUT+ and at INA-SERVO IN+ / IN− (bare
+if it won't seat); Deans solder joint; <strong>E1508</strong> at the
+STM32 terminal (bare if it won't seat). The OUT+ → INA-SERVO IN+ hop is
+§16c row 6a</td>
 </tr>
 <tr>
 <td><strong>D15</strong></td>
 <td>ZK-SJ20 <strong>OUT−</strong> → Deans (−) → STM32 controller
-<strong>blue terminal GND</strong> (direct, not through INA3)</td>
+<strong>blue terminal GND</strong> (direct, not through INA-SERVO)</td>
 <td><strong>16 AWG</strong> black</td>
 <td><strong>E1508</strong> at ZK OUT− and at the STM32 terminal (bare if
 it won't seat); Deans solder joint</td>
@@ -3523,8 +3523,8 @@ Noctua PWM input is floating (no signal wire yet) so it defaults to 100
 % duty. Loud but expected. Fan tach output is also floating (no
 readout).</li>
 <li>ZK-SJ20 output at 7.50 V LV / 12.0 V HV (set and bench-gated before
-it goes on the robot, §5c) → INA3 → STM32 blue terminal → STM32 boots →
-Pi5 boots off STM32's 5 V/5 A external port</li>
+it goes on the robot, §5c) → INA-SERVO → STM32 blue terminal → STM32
+boots → Pi5 boots off STM32's 5 V/5 A external port</li>
 <li>No I²C traffic yet (no G469 signal wiring); no PWM control (fans
 stuck at 100 %); no tach readback; no sensor readouts</li>
 </ol>
@@ -3675,7 +3675,7 @@ fuse, no branch fuses; HV B9 closed).</p>
                                           │
                                           ▼
                                HL-PBB-2-6-MINI IN-A (fed end)
-   branches (all unfused):  A1 ──► ZK-SJ20 IN ──► OUT ──► INA3 ──► STM32 board ──► servos (7.50 V LV, 12.0 V HV)
+   branches (all unfused):  A1 ──► ZK-SJ20 IN ──► OUT ──► INA-SERVO ──► STM32 board ──► servos (7.50 V LV, 12.0 V HV)
                             A2 ──► wand tether     A3 / A4 ──► fans
                             A5 ──► Mus-14 dual-USB-C buck ──► HAT POWER
                             A6 ──► IP6518 phone charger (Creator builds)
@@ -3808,8 +3808,8 @@ B15)</li>
 <li>The ZK-SJ20's 18 A CC is headroom, not load. Where the 18 A case
 exceeds the HL-PBB (16 A), the DC rocker and its flags (10 A), F1 (10 A)
 or PSU CH1, those limits are <strong>accepted by the operator's order
-(2026-11-24)</strong>; INA3 / INA-MAIN readings on real moves give the
-true numbers.</li>
+(2026-11-24)</strong>; INA-SERVO / INA-MAIN readings on real moves give
+the true numbers.</li>
 <li><strong>PSU CH1:</strong> PSC-100-12 rated 5 A (bench, battery
 disconnected: 95 W at 7 A, cuts out at 8 A; with the pack connected it
 did not trip to 10 A, the pack most likely covering the excess);
@@ -3957,7 +3957,7 @@ above</td>
 </tr>
 <tr>
 <td><strong>INA226-MAIN + INA226-BATT</strong> (side by side) +
-<strong>INA3</strong></td>
+<strong>INA-SERVO</strong></td>
 <td><strong>25 × 21</strong> (operator caliper, one R002 board,
 2026-11-26). Header pins <strong>project 5 past the header edge</strong>
 (an edge / horizontal header); terminal blocks <strong>flush with the
@@ -3965,15 +3965,15 @@ opposite 21 mm edge</strong></td>
 <td><strong>Two small mounting holes at the header-end corners</strong>,
 ~Ø1.5 (approximate; an M1.7 passes), hole edge **~2 from the header-end
 edge**. The carrier's posts (Ø1.3 pilots, 17.5 c-c, CAD) are
-<strong>fit-checked on the real board</strong>: INA3 screws onto its two
-posts cleanly. 🚫 <strong>NEVER the other pair near the terminal
+<strong>fit-checked on the real board</strong>: INA-SERVO screws onto
+its two posts cleanly. 🚫 <strong>NEVER the other pair near the terminal
 blocks:</strong> those are the big square <strong>ISENSE+ / ISENSE−
 shunt pads</strong> (silk "V+ / V−", R002 between them), carrying bus
 voltage + full load current. They are the LIVE holes Halo's cover mount
 uses (nylon hardware only, §5.1).</td>
 <td>1.6 mm; header + terminal pins below → <strong>post ≥ 4
 mm</strong></td>
-<td><strong>INA3: straight onto its posts, M1.7 × 6 ×2.</strong>
+<td><strong>INA-SERVO: straight onto its posts, M1.7 × 6 ×2.</strong>
 <strong>BATT: straight onto its posts, M1.7 × 6 ×2. MAIN: on a printed
 adapter</strong> over its two existing posts (no carrier reprint), at X
 165.5–186.5 / Y 40–65, seat 58.0. As printed, the two header ends face
@@ -4132,8 +4132,8 @@ approved; just dress it along the even-row edge.</li>
 <li><strong>PIRs:</strong> the front pair sits low at centre Z 25 (board
 Z 9–41, under the deck); the fan-side pair (FL / FR) at centre 68,
 beside the fan grilles (operator, 2026-11-24: front PIRs stay low).</li>
-<li><strong>TMP102 (0x48):</strong> mid-chain (TMP102 → INA3, 171 mm).
-It joins with <strong>ONE XHP-4 housing on its 4-pin JST-XH
+<li><strong>TMP102 (0x48):</strong> mid-chain (TMP102 → INA-SERVO, 171
+mm). It joins with <strong>ONE XHP-4 housing on its 4-pin JST-XH
 header</strong> (§6.1), hop in + hop out double-crimped per contact.
 Crimp by NET (the INA226 header and TMP102 orders differ) and meter each
 net to the G469 before first power. Halo v1 as built keeps its downward
@@ -4415,9 +4415,9 @@ PHONE-IN GND in one E7508)</td>
 <td>STM32 power</td>
 <td>2</td>
 <td>16</td>
-<td>ZK-SJ20 OUT+ → <strong>INA3 IN+ … IN−</strong> → Deans; OUT− → Deans
-<strong>direct</strong>; Deans pair (twisted) → STM32, up the servo-base
-opening</td>
+<td>ZK-SJ20 OUT+ → <strong>INA-SERVO IN+ … IN−</strong> → Deans; OUT− →
+Deans <strong>direct</strong>; Deans pair (twisted) → STM32, up the
+servo-base opening</td>
 </tr>
 <tr>
 <td>MUS-IN</td>
@@ -4512,8 +4512,8 @@ cradle</td>
 <td>4</td>
 <td>26</td>
 <td>G469 <strong>3 / 5 / 1 / 9</strong> → INA226-MAIN → INA226-BATT →
-TMP102-bay → INA3 (double-crimped housings; INA3 at the chain end, on
-the carrier)</td>
+TMP102-bay → INA-SERVO (double-crimped housings; INA-SERVO at the chain
+end, on the carrier)</td>
 </tr>
 <tr>
 <td>BATT</td>
@@ -4608,13 +4608,13 @@ the no-fuse ruling: <a
 href="Electronics_Bay_Design.html#365-phone-charger--creator-edition-musrock-ip6518-candidate-operator-rulings-2026-10-27">Electronics_Bay_Design
 §3.6.5</a>.</p>
 <p><img src="images/power_bay/carrier_wiring.png"
-alt="Power-bay carrier wiring schematic: every harness by its route ID. Power chain PSU CH1 → INA226-MAIN → rear DC rocker → HL-PBB; ZK-SJ20 → INA3 → STM32; Mus-14 → HAT, every power branch unfused; battery pack → F1 → INA226-BATT → CH2; mains in its own lane; the bay I²C chain G469 → INA-MAIN → INA-BATT → TMP102 → INA3." /></p>
+alt="Power-bay carrier wiring schematic: every harness by its route ID. Power chain PSU CH1 → INA226-MAIN → rear DC rocker → HL-PBB; ZK-SJ20 → INA-SERVO → STM32; Mus-14 → HAT, every power branch unfused; battery pack → F1 → INA226-BATT → CH2; mains in its own lane; the bay I²C chain G469 → INA-MAIN → INA-BATT → TMP102 → INA-SERVO." /></p>
 <p><strong>Routing map and mounting figures:</strong> ⏳ regenerated
 from CAD's carrier layout
 (<code>lumi_powerbay_carrier_HV_layout.json</code>); per-conductor
 lengths and cuts are in §16c.</p>
 <p><strong>Bay I²C daisy chain (operator rule, 2026-10-23):</strong>
-G469 → INA226-MAIN → INA226-BATT → TMP102 → INA3, one 4-wire 26 AWG
+G469 → INA226-MAIN → INA226-BATT → TMP102 → INA-SERVO, one 4-wire 26 AWG
 chain.</p>
 <ul>
 <li><strong>Better for the bus than a star:</strong> a linear trunk with
@@ -4997,7 +4997,7 @@ HAT</strong></td>
 <td>INA226 not in series — verify wiring direction</td>
 </tr>
 <tr>
-<td>ZK-SJ20 output (to INA3 → STM32 → Pi5 + servo bus)</td>
+<td>ZK-SJ20 output (to INA-SERVO → STM32 → Pi5 + servo bus)</td>
 <td>7.50 V LV / 12.0 V HV</td>
 <td>Mis-set CV pot, output OFF (power-on default), CC limiting or OPP
 trip</td>
@@ -5524,8 +5524,8 @@ design</strong>, so VBUS reads pack voltage. Record it</td>
 every terminal)</td>
 <td>✅ <strong>Done on one board (operator, 2026-11-26):</strong> 25 ×
 21, two ~Ø1.5 corner holes at the header end, hole edge ~2 from that
-edge; the carrier's posts fit (INA3 fit-checked). Never mount through a
-hole that's live</td>
+edge; the carrier's posts fit (INA-SERVO fit-checked). Never mount
+through a hole that's live</td>
 </tr>
 <tr>
 <td>Headers</td>
@@ -5544,7 +5544,7 @@ holes. Every described feature matches this doc's GODIYMODULES reference
 IIC Address" box, same orange V+(VBUS)/ISENSE+ + green ISENSE−/GND pair,
 same header order, same square-ISENSE± and corner-hole layout).
 <strong>So the §5a math (CAL 2560) and the 0x45 recipe carry
-over.</strong> The mounting holes fit the carrier's posts (INA3
+over.</strong> The mounting holes fit the carrier's posts (INA-SERVO
 fit-checked, 2026-11-26). <strong>Arrival checks still owed:</strong>
 read the shunt code on the part in hand; meter the mounting pair dead;
 continuity-ID the A0/A1 pads per §5.2 before bridging. Electronics
@@ -5702,19 +5702,19 @@ INA-MAIN + INA-MAIN → INA-BATT; <strong>post B (just +X of 199.7,
 −6)</strong>: both TMP102 hops, re-pointed to share X 199.7 down to Y
 −6, ~12 from the TMP102 plug; <strong>post C (217, −100.5)</strong> on
 the buck-front lane: one tie, laid up BUCK-OUT against the post, the
-Mus-14 USB-C in the middle, the TMP102 → INA3 hop outside; <strong>post
-D</strong> beside the INA-BATT header: both its hops (MAIN → BATT runs
-on the deck to Y 51.5); <strong>post F (ceiling only)</strong>: the
-SPS30 + ZE15 bundle, on its drop at X 174 before the fork. <strong>INA3
-header (the chain end):</strong> held by post C, ~34 along its hop (it
-rises over the Mus-14 for ~22 before any deck; CTO 2026-12-01). The
-IP6518 phone cable (#16 desk) stays free: a factory cable, by ruling.
-<strong>Battery fuse holder (F1):</strong> one zip tie through each
-saddle post's tie slot, round the holder at that saddle (⏳ CAD adds the
-slots; the pack − wire beside it moves out 1.3, to Y 79.25, for the
-strap). <strong>Fuse change:</strong> snip the cap-side tie, change the
-fuse, re-tie. <strong>Mains:</strong> its own six tie caps (§11.3.9
-mains route, item 4); <strong>never tie mains with LV.</strong>
+Mus-14 USB-C in the middle, the TMP102 → INA-SERVO hop outside;
+<strong>post D</strong> beside the INA-BATT header: both its hops (MAIN
+→ BATT runs on the deck to Y 51.5); <strong>post F (ceiling
+only)</strong>: the SPS30 + ZE15 bundle, on its drop at X 174 before the
+fork. <strong>INA-SERVO header (the chain end):</strong> held by post C,
+~34 along its hop (it rises over the Mus-14 for ~22 before any deck; CTO
+2026-12-01). The IP6518 phone cable (#16 desk) stays free: a factory
+cable, by ruling. <strong>Battery fuse holder (F1):</strong> one zip tie
+through each saddle post's tie slot, round the holder at that saddle (⏳
+CAD adds the slots; the pack − wire beside it moves out 1.3, to Y 79.25,
+for the strap). <strong>Fuse change:</strong> snip the cap-side tie,
+change the fuse, re-tie. <strong>Mains:</strong> its own six tie caps
+(§11.3.9 mains route, item 4); <strong>never tie mains with LV.</strong>
 <strong>Alternative to a lane tie:</strong> a heat-shrink band from the
 2:1 kit, slid on before the second end is crimped: <strong>Ø3</strong>
 for two 22 AWG; <strong>Ø5</strong> for three or four 22 AWG, or two or
@@ -5807,26 +5807,27 @@ one won't seat)</td>
 <td>6</td>
 <td><strong>BUCK-OUT</strong></td>
 <td><strong>2 × 16 AWG</strong>, red / black</td>
-<td>+ leg 45.5 (INA3 IN− round INA3's +X end to the join at the buck's
-front edge, X 245) + 109.4; − leg 4.5 (OUT− to the join) + 115.7 (CAD
-55f533c2)</td>
+<td>+ leg 45.5 (INA-SERVO IN− round INA-SERVO's +X end to the join at
+the buck's front edge, X 245) + 109.4; − leg 4.5 (OUT− to the join) +
+115.7 (CAD 55f533c2)</td>
 <td><strong>+ 490, − 450</strong> (bay + the climb up the servo opening,
 est. ~280; Assembly §16f.3)</td>
 <td>ZK-SJ20 <strong>OUT−: E1508</strong> (direct); OUT+ via row 6a</td>
 <td><strong>Deans (T-plug)</strong> solder joint → STM32 blue terminal
 <strong>E1508</strong> (bare if it won't seat)</td>
-<td>+ leg: INA3 IN− → Deans. Keep + and − side by side, twisted above
-the lid window. Rises beside the tether, FFC on the far side</td>
+<td>+ leg: INA-SERVO IN− → Deans. Keep + and − side by side, twisted
+above the lid window. Rises beside the tether, FFC on the far side</td>
 </tr>
 <tr>
 <td>6a</td>
-<td><strong>INA3 hop</strong></td>
+<td><strong>INA-SERVO hop</strong></td>
 <td>1 × 16 AWG red</td>
 <td>24.1</td>
 <td><strong>60</strong></td>
 <td>ZK-SJ20 <strong>OUT+: E1508</strong></td>
-<td>INA3 <strong>IN+: E1508</strong> (bare if it won't seat, §5b.4)</td>
-<td>INA3 IN− continues as BUCK-OUT's + leg</td>
+<td>INA-SERVO <strong>IN+: E1508</strong> (bare if it won't seat,
+§5b.4)</td>
+<td>INA-SERVO IN− continues as BUCK-OUT's + leg</td>
 </tr>
 <tr>
 <td>7</td>
@@ -5910,12 +5911,12 @@ pull-up; pull-ups' other ends → <strong>17</strong></td>
 <td>4 × 26 per hop</td>
 <td>G469 → INA-MAIN 65.4–68.1 · INA-MAIN → INA-BATT 62.4–67.6 (Dupont
 back (176, 21) → (192.5, 57)) · INA-BATT → TMP102 65.2 (from INA-BATT's
-header, CAD a38dc218) · TMP102 → INA3 171</td>
+header, CAD a38dc218) · TMP102 → INA-SERVO 171</td>
 <td><strong>105 / 105 / 105 / 205</strong></td>
 <td>G469 <strong>3 SDA / 5 SCL / 1 3V3 / 9 GND</strong> (shared ferrules
 per the landing map)</td>
 <td>Each board: <strong>female 2.54 mm 4-way housing, each contact
-DOUBLE-CRIMPED</strong> (in + out); INA3 is the chain end</td>
+DOUBLE-CRIMPED</strong> (in + out); INA-SERVO is the chain end</td>
 <td>Crimp by net: the INA226 header (GND / SCL / SDA / VCC) and TMP102
 orders differ</td>
 </tr>
@@ -6044,9 +6045,10 @@ Assembly Guide §16f):</strong> the Cut column × conductor count.</p>
 <td><strong>16 AWG</strong></td>
 <td><strong>~1.2 m</strong> (red ~0.69, black ~0.59)</td>
 <td>BUCK-IN 0.30, BUCK-OUT 0.36 to the lid window (the + leg runs ~40
-longer, round INA3), 6a 0.06; <strong>estimated:</strong> BUCK-OUT's
-climb to the STM32 ~0.56 (2 × ~0.28). Four builds use ~2.6 m red / ~2.4
-m black of the ~4 m each at the bench (operator, 2026-11-24)</td>
+longer, round INA-SERVO), 6a 0.06; <strong>estimated:</strong>
+BUCK-OUT's climb to the STM32 ~0.56 (2 × ~0.28). Four builds use ~2.6 m
+red / ~2.4 m black of the ~4 m each at the bench (operator,
+2026-11-24)</td>
 </tr>
 <tr>
 <td><strong>18 AWG</strong></td>
@@ -6091,8 +6093,8 @@ pan head self-tap</strong> down into the fence's front pads), then the
 its bench gate (§5c); then rows 5, 6 and 6a.</li>
 <li><strong>§16.1 pre-power checks</strong> (incl. the AC input-side
 termination tug-test), then the §16.2 power-up. INA226-BATT must read
-<strong>positive</strong> on first charge; INA3 must read positive with
-the arm powered.</li>
+<strong>positive</strong> on first charge; INA-SERVO must read positive
+with the arm powered.</li>
 </ol>
 <p><strong>Which rows per build:</strong> every ceiling build: rows 1–13
 and 16–19 (desk builds drop 16: the desk fence has no PIRs). <strong>Pro

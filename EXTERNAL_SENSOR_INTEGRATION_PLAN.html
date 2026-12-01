@@ -1283,8 +1283,9 @@ pull-ups.</strong></td>
 <td>TMP102-bay (0x48)</td>
 <td><code>SDA</code> / <code>SCL</code>, the <strong>third board of the
 bay I²C chain</strong> (G469 → INA-MAIN → INA-BATT →
-<strong>TMP102</strong> → INA3; <strong>INA3 is the chain end</strong>):
-hop in + hop out land on its 0.1" row by net, two wires per pin</td>
+<strong>TMP102</strong> → INA-SERVO; <strong>INA-SERVO is the chain
+end</strong>): hop in + hop out land on its 0.1" row by net, two wires
+per pin</td>
 <td><strong>KEEP the 4.7 kΩ pull-ups intact</strong> — this device is
 the SOLE pull-up on the bay node (INA226's are cut). No pad work
 required.</td>
