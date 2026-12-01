@@ -522,10 +522,15 @@ with A4 in one blue-band straight 4.8 × 0.8 Faston at the C14 N blade
 wire (LINE ← #4 LINE, LOAD ← #5 BLK-IN +, LAMP ← #4 LAMP, a GND return
 that has no ground at the back wall to share), so a piggyback merges
 nothing and saves no run; at the AC rocker every blade also has one
-wire, and the only shared blade is the C14 N (#2 N + A4a), where a
-piggyback would only replace the double crimp with an extra Faston,
-~10–12 mm more depth and a bare male tab on a mains conductor. Spare
-bench stock only.</td>
+wire, and the only shared blade is the C14 N (#2 N + A4a). <strong>Fit,
+operator test 2026-12-01:</strong> one on each blade position, rocker
+slid into the fence back wall: it fits, with room for the other
+insulated Fastons; heat-shrink over the male tab. <strong>Why the LAMP
+can't share LINE / LOAD:</strong> in a 3-pin lit rocker the lamp sits
+between LOAD and the LAMP blade, so LAMP must go to the return (DC: GND
+at the block's B6; AC: neutral at the C14 N). On LOAD it would be
+shorted and never light; on LINE it would glow with the switch OFF.
+Spare bench stock only.</td>
 <td>Piggyback 4.8 × 0.8 mm (operator 2026-12-01) / 18-22 AWG barrel</td>
 <td><strong>Spare</strong> — 25 in stock, none spec'd.</td>
 </tr>
@@ -2222,7 +2227,7 @@ holes once</td>
 <td>F1 fuse holder (uxcell 6×30, 10 A glass)</td>
 <td>1</td>
 <td>In its two saddles, no screws; one zip tie through each saddle
-post's slot, round the holder (⏳ CAD adds the slots)</td>
+post's slot, round the holder</td>
 <td>Fuse <strong>out</strong> until power-up step 4</td>
 </tr>
 <tr>
@@ -2971,7 +2976,7 @@ into it (live, about 13.8 V)</td>
 <td>factory</td>
 <td>Mus-14 USB-C</td>
 <td>HAT POWER</td>
-<td>102 in the bay, held at tie post C (⏳ CAD) and F3; ~150–195 climbs
+<td>102 in the bay, held at <strong>F28</strong> and F3; ~150–195 climbs
 to the HAT (lid window → arm-base cavity → back panel → HAT POWER),
 leaving **~165–210 of slack**: one flat loop (~100 × 40 × 9) over the
 STM32 core board, under the lid</td>
@@ -3204,11 +3209,12 @@ IN-B (BLK-IN), A1 / B1 (HV5), A3 / B3 + A4 / B4 (FAN-P), A5 / B5
 </ul></li>
 <li><p><strong>I²C chain</strong> (#21–24), plugging its housings onto
 each board: #24 on the Z 64 stretch posts <strong>F6</strong> and
-<strong>F1</strong>. Plug-end ties (⏳ CAD adds the posts, Power_Bay
-§11.3.9 holds): #21 + #22 at post A (179, 17); #22 + #23 at post D
-(beside INA-BATT); #23 + #24 at post B (199.7, −6); #24 at post C (217,
-−100.5) in one tie with BUCK-OUT and the USB-C (#14): BUCK-OUT against
-the post, the USB-C in the middle, #24 outside.</p></li>
+<strong>F1</strong>. Plug-end ties (Power_Bay §11.3.9 holds): #21 + #22
+at <strong>F30</strong>; #22 + #23 at <strong>F31</strong>; #23 + #24 at
+<strong>F29</strong>; #24 at <strong>F28</strong> in one tie with
+BUCK-OUT (#10) and the USB-C (#14), closed with them in step 10:
+BUCK-OUT against the post, the USB-C in the middle, #24
+outside.</p></li>
 <li><p><strong>CH1</strong> (#3, also at <strong>F10</strong>): forks on
 PSU +V / −V. <strong>ROCKER</strong> (#4) on the DC rocker's retain
 tower tie <strong>F22</strong>. ROCKER + BLK-IN (#5) flags on the DC
@@ -3267,13 +3273,14 @@ tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
 <li><strong>BUCK-OUT</strong> (#10): tied at the stretch post
 <strong>F3</strong> with USB-C, climb measured, Deans soldered, STM32
 leg 100; Deans left unmated;</li>
-<li><strong>USB-C</strong> (#14): zip-tied at tie post C (⏳ CAD, at
-217, −100.5), then held at <strong>F3</strong>. <strong>Push the slack
-up through the lid window; in the electronics bay lay it as one flat
-loop over the STM32 core board, under the lid. Not coiled, never over
-the Pi's cooler</strong> (~165–210 mm; the rest of the 0.46 m is the
-climb from the lid window). If the loop won't lie flat under the lid,
-leave the extra below, tied at F3;</li>
+<li><strong>USB-C</strong> (#14): zip-tied at <strong>F28</strong> in
+one tie with BUCK-OUT (#10) and #24 (BUCK-OUT against the post, the
+USB-C in the middle, #24 outside), then held at <strong>F3</strong>.
+<strong>Push the slack up through the lid window; in the electronics bay
+lay it as one flat loop over the STM32 core board, under the lid. Not
+coiled, never over the Pi's cooler</strong> (~165–210 mm; the rest of
+the 0.46 m is the climb from the lid window). If the loop won't lie flat
+under the lid, leave the extra below, tied at F3;</li>
 <li><strong>FFC</strong>: blue stripe up, ≥ 30 mm slack each end;</li>
 <li>the <strong>Pi5 cooler</strong> lead.</li>
 <li>Land them all on the G469.</li>
@@ -3976,8 +3983,7 @@ on.</li>
 <li>Screw on INA-SERVO and the Mus-14.</li>
 <li>Push the battery fuse holder into its saddles. Zip-tie it to both
 saddle posts: one tie through each post's slot, round the holder at that
-saddle (⏳ the slots land with CAD's next carrier). For a fuse change,
-snip the cap-side tie and re-tie.</li>
+saddle For a fuse change, snip the cap-side tie and re-tie.</li>
 </ul></li>
 <li><strong>Join the unit:</strong>
 <ul>
@@ -4095,19 +4101,17 @@ ferrule per pin.</li>
 terminal 5 (printed SCL), 3V3 into terminal 1 (printed 3V3).</li>
 <li>#25, other end: crimp each wire into one contact with the matching
 wire of #26; into INA-MAIN's housing and onto its header. Zip-tie #25
-and #26 together at tie post A (⏳ CAD, at 179, 17).</li>
+and #26 together at <strong>F31</strong>.</li>
 <li>#26, other end: crimp each wire into one contact with the matching
 wire of #27; into INA-BATT's housing and onto its header. Zip-tie #26
-and #27 together at tie post D (⏳ CAD, beside INA-BATT).</li>
-<li>#27: its TMP102 end is crimped in step 2. Zip-tie it with #28 at tie
-post B (⏳ CAD, beside the TMP102 at 199.7, −6).</li>
+and #27 together at <strong>F32</strong>.</li>
+<li>#27: its TMP102 end is crimped in step 2. Zip-tie it with #28 at
+<strong>F30</strong>.</li>
 <li>#28: from the TMP102 over the stretch posts <strong>F6</strong> and
 tie point <strong>F1</strong>. Crimp one contact per wire (INA-SERVO is
-the end of the chain) into INA-SERVO's housing and onto its header;
-zip-tie it at tie post C (⏳ CAD, at 217, −100.5) in one tie with
-BUCK-OUT and the USB-C cable (#16): BUCK-OUT against the post, the USB-C
-in the middle, #28 outside. Post C is also the INA-SERVO plug's hold
-(~34 along the hop).</li>
+the end of the chain) into INA-SERVO's housing and onto its header. Its
+plug's hold is the buck-lane tie in step 12 (~34 along the hop), closed
+once BUCK-OUT and the USB-C cable are in.</li>
 </ul></li>
 <li><strong>The other ends of the step-6 wires:</strong>
 <ul>
@@ -4160,8 +4164,8 @@ terminal 40 (printed 21) ← PIR-FR (#19, front-right, PSU end); terminal
 <li>Into G469 terminal 2 (printed 5V): all four PIR 5 V wires, in ONE
 AIRIC violet ferrule. Into G469 terminal 6 (printed GND): all four PIR
 GND wires, in ONE AIRIC violet ferrule.</li>
-<li>SPS30 and ZE15 leads (#17): zip-tie them together at tie post F (⏳
-CAD, on their drop at X 174, before the fork).</li>
+<li>SPS30 and ZE15 leads (#17): zip-tie them together at
+<strong>F29</strong>.</li>
 <li>SPS30 lead (#17), drop measured: VDD into G469 terminal 4 (printed
 5V); RX into terminal 8 (printed TXD); TX into terminal 10 (printed
 RXD); GND into terminal 20 (printed GND). Its SEL wire stays
@@ -4229,15 +4233,16 @@ INA-SERVO's terminal screws and off its header end. It lies beside HV6's
 + wire (both on the + side of the shunt, millivolts apart).</li>
 <li>HV6's black − wire (drawn on the map as #29): from the buck's OUT−,
 about 4 mm to the buck's front edge. There the two pair up (no splice)
-and run on as HV6 (#10); zip-tie it at <strong>F4</strong>. Cut lengths:
-+ 490 mm, − 450 mm (§16f.3).</li>
+and run on as HV6 (#10); its ties come in step 12, with the USB-C cable.
+Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
 <li>Leave the Deans plug and the STM32 lead long for the swap.</li>
 </ul></li>
-<li><strong>USB-C cable</strong> (#16): zip-tie it at tie post C (⏳
-CAD, at 217, −100.5: BUCK-OUT against the post, this cable in the
-middle, #28 outside), then at <strong>F4</strong>; the HAT end leaves
-through the lid window. Nothing else is left but the <em>Left long</em>
-ends.</li>
+<li><strong>USB-C cable</strong> (#16): zip-tie it at
+<strong>F28</strong> in one tie with BUCK-OUT (#10) and the TMP102 →
+INA-SERVO hop (#28): BUCK-OUT against the post, this cable in the
+middle, #28 outside (it is also #28's plug hold). Then this cable and
+#10 together at <strong>F4</strong>; the HAT end leaves through the lid
+window. Nothing else is left but the <em>Left long</em> ends.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>

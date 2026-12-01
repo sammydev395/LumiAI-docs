@@ -213,8 +213,8 @@ bench-proven with four 26 AWG wires, 0.52 mm²).</li>
 TMP102 (M2.5 × 8 ×4).</li>
 <li>Push the battery fuse holder into its saddles (no screws). Zip-tie
 it to both saddle posts: one tie through each post's slot, round the
-holder at that saddle (⏳ the slots land with CAD's next carrier). For a
-fuse change, snip the cap-side tie and re-tie.</li>
+holder at that saddle For a fuse change, snip the cap-side tie and
+re-tie.</li>
 <li><strong>Wait for INA-MAIN, INA-BATT, the breakout + G469 and the
 HL-PBB:</strong> their wires are zip-tied under and beside them first
 (step 6), and INA-MAIN sits over a carrier bar screw that goes in when
@@ -362,20 +362,18 @@ terminal 3 (printed SDA), terminal 5 (printed SCL), terminal 1 (printed
 <li>#21, other end: crimp each wire into one contact together with the
 matching wire of #22; push the four contacts into INA-MAIN's housing
 (GND · SCL · SDA · VCC) and onto INA-MAIN's header. Zip-tie #21 and #22
-together at tie post A (⏳ CAD, at 179, 17).</li>
+together at <strong>F30</strong>.</li>
 <li>#22, other end: crimp each wire into one contact together with the
 matching wire of #23; push them into INA-BATT's housing and onto
-INA-BATT's header. Zip-tie #22 and #23 together at tie post D (⏳ CAD,
-beside INA-BATT).</li>
-<li>#23: its TMP102 end is crimped in step 3. Zip-tie it with #24 at tie
-post B (⏳ CAD, beside the TMP102 at 199.7, −6).</li>
+INA-BATT's header. Zip-tie #22 and #23 together at
+<strong>F31</strong>.</li>
+<li>#23: its TMP102 end is crimped in step 3. Zip-tie it with #24 at
+<strong>F29</strong>.</li>
 <li>#24: from the TMP102 (crimped in step 3), over the stretch posts F6
 and tie point F1. Crimp one contact per wire (INA-SERVO is the end of
-the chain) into INA-SERVO's housing and onto INA-SERVO's header; zip-tie
-it at tie post C (⏳ CAD, at 217, −100.5) in one tie with BUCK-OUT and
-the USB-C cable (#14): BUCK-OUT against the post, the USB-C in the
-middle, #24 outside. Post C is also the INA-SERVO plug's hold (~34 along
-the hop).</li>
+the chain) into INA-SERVO's housing and onto INA-SERVO's header. Its
+plug's hold is the buck-lane tie in step 14 (~34 along the hop), closed
+once BUCK-OUT and the USB-C cable are in.</li>
 </ul></li>
 <li><p><strong>The other ends of the step-7 wires:</strong></p>
 <ul>
@@ -520,10 +518,12 @@ Mus-14 USB-C cable.</li>
 each cup.</li>
 <li>Cut the STM32 lead, two 16 AWG wires, 100 mm; E1508 ferrules at the
 STM32's blue terminal. Leave the Deans unmated.</li>
-<li>Mus-14 USB-C cable (#14): zip-tie it at tie post C (⏳ CAD, at 217,
-−100.5), then hold it at F3. Push the slack up through the lid window;
-lay it as one flat loop over the STM32 board, under the lid; never over
-the Pi's cooler.</li>
+<li>Mus-14 USB-C cable (#14): zip-tie it at <strong>F28</strong> in one
+tie with BUCK-OUT (#10) and the TMP102 → INA-SERVO hop (#24): BUCK-OUT
+against the post, the USB-C in the middle, #24 outside (it is also #24's
+plug hold). Then hold it at F3. Push the slack up through the lid
+window; lay it as one flat loop over the STM32 board, under the lid;
+never over the Pi's cooler.</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
 end.</li>
