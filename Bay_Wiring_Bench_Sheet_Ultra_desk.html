@@ -42,13 +42,10 @@ diameter. Ultra's rear studs are 3 brass standoffs joined to reach 90 mm
 aluminium standoff (Purchasing is looking; nothing bought).</li>
 </ul>
 <p><strong>Settled, no caliper needed:</strong> the M1.7 × 6 head is
-Ø4.7–4.85 with its washer flange (operator 2026-11-28). <strong>Ultra's
-INA-MAIN adapter is the copy on the bench</strong> (the adapter is
-Ultra-only): its 2 head holes drilled out by hand, and it works; use it.
-It goes onto INA-MAIN's two posts with <strong>HanTof M2 × 8 Phillips
-pan self-tap ×2</strong> (M1.7 × 6 was too short); the board goes onto
-it with M1.7 × 6 ×2. The ZE15-CO header's envelope is the printed
-carrier's slot (lumi_ze15co_carrier.py).</p>
+Ø4.7–4.85 with its washer flange (operator 2026-11-28). INA-MAIN goes
+straight onto the carrier's native raised posts with M1.7 × 6 ×2 (no
+adapter). The ZE15-CO header's envelope is the printed carrier's slot
+(lumi_ze15co_carrier.py).</p>
 <h2 id="words-used-on-this-sheet-and-on-the-map">Words used on this
 sheet and on the map</h2>
 <ul>
@@ -211,9 +208,10 @@ fit only if each is 0.55 mm thick or less (the AIRIC violet is
 bench-proven with four 26 AWG wires, 0.52 mm²).</li>
 <li>Screw on INA-SERVO (M1.7 × 6 ×2), the Mus-14 (M1.7 × 6 ×4) and the
 TMP102 (M2.5 × 8 ×4).</li>
-<li>Push the battery fuse holder into its saddles (no screws). Ultra's
-saddles have no tie slots: the holder is tied down in step 10, to the
-pack − wire beside it.</li>
+<li>Push the battery fuse holder into its saddles (no screws). Zip-tie
+it to both saddle posts: one tie through each post's slot, round the
+holder at that saddle For a fuse change, snip the cap-side tie and
+re-tie.</li>
 <li><strong>Wait for INA-MAIN, INA-BATT, the breakout + G469 and the
 HL-PBB:</strong> their wires are zip-tied under and beside them first
 (step 6), and INA-MAIN sits over a carrier bar screw that goes in when
@@ -285,11 +283,11 @@ POWER wires</strong> (the I²C signal wires are step 8):</p>
 <ul>
 <li>Screw on the breakout (M3 × 8 ×2), then the G469 onto it (M2 × 8
 ×2).</li>
-<li>Screw INA-MAIN onto its adapter, INA-BATT onto its posts, and the
-HL-PBB (M3 × 8 ×2).</li>
+<li>Screw INA-MAIN onto its raised posts, INA-BATT onto its posts, and
+the HL-PBB (M3 × 8 ×2).</li>
 <li><strong>Beside INA-MAIN's right post:</strong> keep the battery, fan
 and I²C leads flat on the deck, at least 1 mm off the post, none over
-its top (the adapter's boss covers the post top exactly).</li>
+its top.</li>
 </ul>
 <p><img
 src="images/hardware/ultra_build/ultra_bay_boards_placed_top_2026-11-29.png"
@@ -360,15 +358,19 @@ terminal 3 (printed SDA), terminal 5 (printed SCL), terminal 1 (printed
 3V3), terminal 9 (printed GND).</li>
 <li>#21, other end: crimp each wire into one contact together with the
 matching wire of #22; push the four contacts into INA-MAIN's housing
-(GND · SCL · SDA · VCC) and onto INA-MAIN's header.</li>
+(GND · SCL · SDA · VCC) and onto INA-MAIN's header. Zip-tie #21 and #22
+together at <strong>F30</strong>.</li>
 <li>#22, other end: crimp each wire into one contact together with the
 matching wire of #23; push them into INA-BATT's housing and onto
-INA-BATT's header.</li>
-<li>#23: its TMP102 end is crimped in step 3. It has no deck tie (it
-runs from INA-BATT's header straight to the TMP102).</li>
+INA-BATT's header. Zip-tie #22 and #23 together at
+<strong>F31</strong>.</li>
+<li>#23: its TMP102 end is crimped in step 3. Zip-tie it with #24 at
+<strong>F29</strong>.</li>
 <li>#24: from the TMP102 (crimped in step 3), over the stretch posts F6
 and tie point F1. Crimp one contact per wire (INA-SERVO is the end of
-the chain) into INA-SERVO's housing and onto INA-SERVO's header.</li>
+the chain) into INA-SERVO's housing and onto INA-SERVO's header. Its
+plug's hold is the buck-lane tie in step 14 (~34 along the hop), closed
+once BUCK-OUT and the USB-C cable are in.</li>
 </ul></li>
 <li><p><strong>The other ends of the step-7 wires:</strong></p>
 <ul>
@@ -408,8 +410,6 @@ front, up to the lid window. No tie point.</li>
 then up over the stretch posts F6 and tie point F1 to the Mus-14 (pads
 soldered in step 3).</li>
 <li>Fan 1's lead (#18): zip-tie also at F10 and F9.</li>
-<li>The I²C hop #22 (INA-MAIN → INA-BATT, plugged in step 8) passes F9:
-lay it in the same F9 tie, so INA-MAIN's plug is held there.</li>
 <li>Fan 2's lead (#19): zip-tie also at F24 and F10.</li>
 <li>Fan 1 power (#13, from A3 / B3): zip-tie also at F10.</li>
 <li>Fan 2 power (#27, from A4 / B4): run it on from its step-6 tie to
@@ -462,9 +462,7 @@ block, and past INA-BATT (never onto it).</li>
 on the holder's battery-end half: one round its narrow battery-end
 section, one round its 10 mm section between that half's saddle and the
 narrow end. Never round the 13 mm middle: the holder's two halves meet
-there and must unscrew for a fuse change. These two ties are also the
-holder's tie-down on Ultra (its saddles have no slots): pull them snug,
-so the holder can't lift out of its saddles. (CAD a38dc218; the second
+there and must unscrew for a fuse change. (CAD a38dc218; the second
 tie's place awaits CAD's sag check.)</li>
 <li>Join #8 to the PSU's own red CH2 battery lead (CH2 BAT+), and pack −
 to the black one (CH2 BAT−), through the terminal slot. If the CH2 lead
@@ -517,9 +515,12 @@ Mus-14 USB-C cable.</li>
 each cup.</li>
 <li>Cut the STM32 lead, two 16 AWG wires, 100 mm; E1508 ferrules at the
 STM32's blue terminal. Leave the Deans unmated.</li>
-<li>Mus-14 USB-C cable (#14): held at F3 only. Push the slack up through
-the lid window; lay it as one flat loop over the STM32 board, under the
-lid; never over the Pi's cooler.</li>
+<li>Mus-14 USB-C cable (#14): zip-tie it at <strong>F28</strong> in one
+tie with BUCK-OUT (#10) and the TMP102 → INA-SERVO hop (#24): BUCK-OUT
+against the post, the USB-C in the middle, #24 outside (it is also #24's
+plug hold). Then hold it at F3. Push the slack up through the lid
+window; lay it as one flat loop over the STM32 board, under the lid;
+never over the Pi's cooler.</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
 end.</li>

@@ -2172,21 +2172,14 @@ M3 × 6 is too short (tested: it does not hold)</td>
 <tr>
 <td>INA226-MAIN, INA226-BATT</td>
 <td>1 + 1</td>
-<td><strong>MAIN on a printed adapter</strong> over its two carrier
-posts, which re-places it: X 165.5–186.5 / Y 40–65, seat 58.0, header
-toward −Y. <strong>The adapter is Ultra-only</strong> (new builds have
-the carrier's native raised posts, no adapter): Ultra's printed copy on
-the bench, its 2 head holes drilled out by hand (works),
-<strong>fastened to MAIN's posts with HanTof M2 × 8 Phillips pan
-self-tap ×2</strong> (M1.7 × 6 was too short); the board onto it with
-M1.7 × 6 ×2. <strong>Order: the bar screw at (174.6, 62.5) first (D3,
-MAIN covers it), then the adapter (M1.7 × 6 ×2 into MAIN's two printed
-posts through Ø2.0, heads in counterbores), then the board (M1.7 × 6 ×2
-into the adapter's pilots).</strong> BATT and MAIN fit independently;
-neither covers the other's screws. <strong>BATT straight on its own
-printed posts, unchanged</strong> (M1.7 × 6 ×2). Screws through the
-board's <strong>two small corner holes at the header end</strong> only,
-never the shunt pads</td>
+<td><strong>MAIN on the carrier's native raised posts</strong> (X
+165.5–186.5 / Y 40–65, seat 58.0, header toward −Y), M1.7 × 6 ×2.
+<strong>Order: the bar screw at (174.6, 62.5) first (D3, MAIN covers
+it), then MAIN.</strong> BATT and MAIN fit independently; neither covers
+the other's screws. <strong>BATT straight on its own printed posts,
+unchanged</strong> (M1.7 × 6 ×2). Screws through the board's <strong>two
+small corner holes at the header end</strong> only, never the shunt
+pads</td>
 <td>Meter each mounting hole open to every pin</td>
 </tr>
 <tr>
@@ -2226,7 +2219,8 @@ holes once</td>
 <tr>
 <td>F1 fuse holder (uxcell 6×30, 10 A glass)</td>
 <td>1</td>
-<td>In its two saddles, no screws (Ultra's carrier sits upright)</td>
+<td>In its two saddles, no screws; one zip tie through each saddle
+post's slot, round the holder</td>
 <td>Fuse <strong>out</strong> until power-up step 4</td>
 </tr>
 <tr>
@@ -2348,17 +2342,16 @@ pre-built without it, and the swap waits for it (§16g)</strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Screw total, carrier + bay:</strong> M1.7 × 6 ×12 (Ultra:
-×10) · M2 × 8 ×2 (Ultra: ×4, +2 for the adapter → posts) · M2.5 × 8 ×6 ·
-<strong>M3 × 8 ×4</strong> (block 2, breakout 2) · <strong>M3 × 8 ×4 +
-M3 washers ×8</strong> (bar tabs; Ultra: bare M3 × 8 ×4, tips checked) ·
-<strong>M3 × 8 90° flat head (DIN 7991) ×2</strong> (tray; Ultra: M3 × 6
-×2, its counterbore tray) · M3 × 10 ×2 · M3 × 12 ×4 (buck) · <strong>M3
-× 16 ×4</strong> (bars → fence pads) · M3 pan self-tap ×2 (C14) · HanTof
-M4 × 12 pan self-tap ×8 (the 2 Sunon fans). <strong>Torque (all
-self-taps into print):</strong> drive until the head seats, then stop.
-M1.7 / M2 at fingertip torque. If a screw spins, stop: never re-drive a
-stripped pilot.</p>
+<p><strong>Screw total, carrier + bay:</strong> M1.7 × 6 ×10 · M2 × 8 ×2
+· M2.5 × 8 ×6 · <strong>M3 × 8 ×4</strong> (block 2, breakout 2) ·
+<strong>M3 × 8 ×4 + M3 washers ×8</strong> (bar tabs; Ultra: bare M3 × 8
+×4, tips checked) · <strong>M3 × 8 90° flat head (DIN 7991) ×2</strong>
+(tray; Ultra: M3 × 6 ×2, its counterbore tray) · M3 × 10 ×2 · M3 × 12 ×4
+(buck) · <strong>M3 × 16 ×4</strong> (bars → fence pads) · M3 pan
+self-tap ×2 (C14) · HanTof M4 × 12 pan self-tap ×8 (the 2 Sunon fans).
+<strong>Torque (all self-taps into print):</strong> drive until the head
+seats, then stop. M1.7 / M2 at fingertip torque. If a screw spins, stop:
+never re-drive a stripped pilot.</p>
 <p><strong>Consumables:</strong></p>
 <table>
 <thead>
@@ -2627,19 +2620,19 @@ PHONE-IN is soldered to it (E5).</li>
 id="16f3-crimp--cut-list-the-whole-loom-before-any-wire-is-run">16f.3
 Crimp + cut list: the whole loom before any wire is run</h3>
 <blockquote>
-<p><strong>INA226-MAIN sits on a printed adapter</strong> (X 165.5–186.5
-/ Y 40–65, seat 58.0, header −Y, terminals +Y); <strong>INA226-BATT
-stays on its own printed posts.</strong> Every cut below is final: CAD's
-desk wired bay with MAIN in this spot passes (0 FAIL; route gates pass
-desk + ceiling).</p>
+<p><strong>INA226-MAIN sits on the carrier's native raised
+posts</strong> (X 165.5–186.5 / Y 40–65, seat 58.0, header −Y, terminals
++Y); <strong>INA226-BATT stays on its own printed posts.</strong> Every
+cut below is final: CAD's desk wired bay with MAIN in this spot passes
+(0 FAIL; route gates pass desk + ceiling).</p>
 </blockquote>
-<p>Cuts are §16c's, checked against CAD's desk wired bay (MAIN on its
-adapter); the desk map draws 26 runs (#1–#27, #17 unused). Every cut
-covers its desk length + strips + ~20. The PSU-strip ends (MAINS, #3
-CH1, #8 to CH2) include the leg to the PSC-100 strip at Y 22.0 (13–22 mm
-past CAD's route end), and BATT − its path round the F1 holder (+17).
+<p>Cuts are §16c's, checked against CAD's desk wired bay (MAIN in that
+spot); the desk map draws 26 runs (#1–#27, #17 unused). Every cut covers
+its desk length + strips + ~20. The PSU-strip ends (MAINS, #3 CH1, #8 to
+CH2) include the leg to the PSC-100 strip at Y 22.0 (13–22 mm past CAD's
+route end), and BATT − its path round the F1 holder (+17).
 <strong>Colour:</strong> red = +, black = −. Mains: L brown, N blue, E
-green / yellow. Signals: any stock colour, named on the flag.
+green / yellow. Signals: the Wire colours table above.
 <strong>Twist</strong> = 1 twist per ~25 mm.</p>
 <p><strong>Wire colours: one colour per net (operator
 2026-12-01).</strong> Every fan-out leg on the carrier and wand maps is
@@ -2975,10 +2968,10 @@ into it (live, about 13.8 V)</td>
 <td>factory</td>
 <td>Mus-14 USB-C</td>
 <td>HAT POWER</td>
-<td>102 in the bay, held at F3; ~150–195 climbs to the HAT (lid window →
-arm-base cavity → back panel → HAT POWER), leaving **~165–210 of
-slack**: one flat loop (~100 × 40 × 9) over the STM32 core board, under
-the lid</td>
+<td>102 in the bay, held at <strong>F28</strong> and F3; ~150–195 climbs
+to the HAT (lid window → arm-base cavity → back panel → HAT POWER),
+leaving **~165–210 of slack**: one flat loop (~100 × 40 × 9) over the
+STM32 core board, under the lid</td>
 </tr>
 <tr>
 <td><strong>#16 PHONE-C</strong></td>
@@ -3179,15 +3172,15 @@ alt="Ultra&#39;s boards placed on the carrier, NOT yet screwed down, top view (f
 <ul>
 <li><strong>breakout + G469</strong> (M3 × 8 ×2, then the G469, 3V3/5V
 corner over silk-1, + M2 × 8 ×2);</li>
-<li><strong>INA226-MAIN</strong> on its printed adapter (§16f.1), after
-the bar screw at (174.6, 62.5) under MAIN's spot (D3), and
+<li><strong>INA226-MAIN</strong> on its raised posts (§16f.1), after the
+bar screw at (174.6, 62.5) under MAIN's spot (D3), and
 <strong>INA226-BATT</strong> on its own posts. Their runs are cut to
 §16f.3;</li>
 <li><strong>HL-PBB</strong> (M3 × 8 ×2, holes metered open to both buses
 first).</li>
 <li><strong>Beside INA-MAIN's right post: battery, fan and I²C leads
-flat on the deck, at least 1 mm off the post, none over its top (the
-adapter's boss covers the post top exactly).</strong></li>
+flat on the deck, at least 1 mm off the post, none over its
+top.</strong></li>
 <li>Then land their ends from above:
 <ul>
 <li>INA-MAIN: ISENSE+ (CH1), ISENSE− (ROCKER), GND (CH1 − + BLK-IN −,
@@ -3208,8 +3201,12 @@ IN-B (BLK-IN), A1 / B1 (HV5), A3 / B3 + A4 / B4 (FAN-P), A5 / B5
 </ul></li>
 <li><p><strong>I²C chain</strong> (#21–24), plugging its housings onto
 each board: #24 on the Z 64 stretch posts <strong>F6</strong> and
-<strong>F1</strong>. The other hops have no deck tie: Ultra's carrier
-sits upright, so no plug carries weight.</p></li>
+<strong>F1</strong>. Plug-end ties (Power_Bay §11.3.9 holds): #21 + #22
+at <strong>F30</strong>; #22 + #23 at <strong>F31</strong>; #23 + #24 at
+<strong>F29</strong>; #24 at <strong>F28</strong> in one tie with
+BUCK-OUT (#10) and the USB-C (#14), closed with them in step 10:
+BUCK-OUT against the post, the USB-C in the middle, #24
+outside.</p></li>
 <li><p><strong>CH1</strong> (#3, also at <strong>F10</strong>): forks on
 PSU +V / −V. <strong>ROCKER</strong> (#4) on the DC rocker's retain
 tower tie <strong>F22</strong>. ROCKER + BLK-IN (#5) flags on the DC
@@ -3268,7 +3265,9 @@ tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
 <li><strong>BUCK-OUT</strong> (#10): tied at the stretch post
 <strong>F3</strong> with USB-C, climb measured, Deans soldered, STM32
 leg 100; Deans left unmated;</li>
-<li><strong>USB-C</strong> (#14): held at <strong>F3</strong> only.
+<li><strong>USB-C</strong> (#14): zip-tied at <strong>F28</strong> in
+one tie with BUCK-OUT (#10) and #24 (BUCK-OUT against the post, the
+USB-C in the middle, #24 outside), then held at <strong>F3</strong>.
 <strong>Push the slack up through the lid window; in the electronics bay
 lay it as one flat loop over the STM32 core board, under the lid. Not
 coiled, never over the Pi's cooler</strong> (~165–210 mm; the rest of
@@ -3424,11 +3423,11 @@ fence with <strong>4 PIRs</strong> and the ceiling logo.</li>
 <li>The <strong>wand tether IN</strong> (rows 14–15). <strong>No
 phone.</strong> <strong>SPS30 + ZE15 IN</strong> (#17; operator
 2026-11-30: hazard sensors on Halo and Nova, none on Creator).</li>
-<li><strong>Halo's own carrier: CAD's revision f9d5881c</strong>, not
-Ultra's b6a53ce7 print. INA-MAIN sits on <strong>native raised
-posts</strong> at the adapter's spot (X 165.5–186.5 / Y 40–65, seat
-58.0), so <strong>no adapter</strong>: M1.7 × 6 ×2 straight into the
-posts. G469 posts relieved on the inside; INA-SERVO + Mus-14 as on
+<li><strong>Halo's carrier: the current carrier (CAD 9e6d727f, H2S 27),
+the same one every build gets.</strong> INA-MAIN sits on <strong>native
+raised posts</strong> at the adapter's spot (X 165.5–186.5 / Y 40–65,
+seat 58.0), so <strong>no adapter</strong>: M1.7 × 6 ×2 straight into
+the posts. G469 posts relieved on the inside; INA-SERVO + Mus-14 as on
 Ultra. <strong>Not printed yet (operator prints it ~Sat 11-28); until
 then Halo's carrier is NOT READY.</strong> The carrier → bar screw at
 (174.6, 62.5) still sits under MAIN's footprint: drive it before
@@ -5522,13 +5521,13 @@ headroom): one added per fence post, between the plate stud and standoff
 <tr>
 <td><strong>Power-bay carrier screws, self-tap only</strong> (operator
 2026-10-22; CAD self-tap-only gate): <strong>counts per robot:</strong>
-<strong>M1.7 × 6 button-head-with-washer self-tap ×12</strong>
-(INA226-MAIN × 4: adapter → posts 2 + board → adapter 2; INA226-BATT × 2
-on the carrier, INA226-DROK (INA-SERVO) × 2 on the carrier, Mus-14 × 4;
-Ø1.3 pilots; <strong>dry-fit one screw per board</strong>: if the washer
-flange sits on the INA226 header plastic, use a plain M1.7 pan head or a
-nylon washer instead); <strong>M2.5 × 8 pan self-tap ×4</strong> for the
-one TMP102 (+ 2 for the IP6518 on the mains-side wall, Creator builds);
+<strong>M1.7 × 6 button-head-with-washer self-tap ×10</strong>
+(INA226-MAIN × 2 on its raised posts; INA226-BATT × 2 on the carrier,
+INA226-DROK (INA-SERVO) × 2 on the carrier, Mus-14 × 4; Ø1.3 pilots;
+<strong>dry-fit one screw per board</strong>: if the washer flange sits
+on the INA226 header plastic, use a plain M1.7 pan head or a nylon
+washer instead); <strong>M2.5 × 8 pan self-tap ×4</strong> for the one
+TMP102 (+ 2 for the IP6518 on the mains-side wall, Creator builds);
 <strong>M2 × 8 pan self-tap ×2</strong> for the G469's 2 support posts
 (Ø1.6 pilots; posts stop 0.1–0.5 under the seated board, shim at fit);
 <strong>M3 × 8 pan self-tap ×4</strong> (the block: HL-PBB ×2, breakout
