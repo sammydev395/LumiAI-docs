@@ -2016,18 +2016,19 @@ href="Bay_Wiring_Bench_Sheet_Ultra_desk.html">Bay Wiring Bench Sheet
 meter checks, first power.</p>
 <p><strong>Carrier on the bench = TEST piece (operator
 2026-12-01):</strong> the carrier printed 11-25 is used to refine these
-maps and find carrier faults; nothing is wired on it for keeps. Ultra's
-own carrier is the current one (CAD 9e6d727f, <strong>H2S 27</strong>),
-third in the print queue after Halo and Nova. <strong>The
-build:</strong> Ultra as the Creator desk unit: <strong>phone only, no
-wand tether</strong> (operator, 2026-11-25), <strong>no PIRs</strong>
-(desk fence, CAD 30eda168), PSC-100-12. <strong>Arm:</strong> the
-<strong>BigClaw gripper (HTS-25L servo, 85 mm jaw) replaces Ultra's
-stock gripper</strong> (operator, 2026-11-29). The carrier is CAD's
-release <strong>b6a53ce7</strong>, the fence the desk halves of rev
-<strong>11-25b (30eda168)</strong>. Route numbers (<strong>#n</strong>)
-and holds (<strong>Fn</strong>) are the <strong>desk</strong> routing
-map's, <a
+maps and find carrier faults; nothing is wired on it for keeps. There is
+one carrier: every robot gets the current one (CAD 9e6d727f, <strong>H2S
+27</strong>), and builds differ only as the desk or the ceiling build
+(Ultra = desk, Halo = ceiling). Copies print in the order Halo, Nova,
+Ultra. <strong>The build:</strong> Ultra as the Creator desk unit:
+<strong>phone only, no wand tether</strong> (operator, 2026-11-25),
+<strong>no PIRs</strong> (desk fence, CAD 30eda168), PSC-100-12.
+<strong>Arm:</strong> the <strong>BigClaw gripper (HTS-25L servo, 85 mm
+jaw) replaces Ultra's stock gripper</strong> (operator, 2026-11-29). The
+carrier is the current one (<strong>9e6d727f</strong>), the fence the
+desk halves of rev <strong>11-25b (30eda168)</strong>. Route numbers
+(<strong>#n</strong>) and holds (<strong>Fn</strong>) are the
+<strong>desk</strong> routing map's, <a
 href="images/power_bay/carrier_routing_desk.html"><code>carrier_routing_desk.html</code></a>
 (24 runs, 27 holds). The design data behind every line is <a
 href="Power_Bay_Design.html#16c-carrier-harness-build-list--every-harness-by-cad-route-id-carrier-builds-2026-10-23">Power_Bay
@@ -2600,7 +2601,7 @@ off (2 + 2 screws).</li>
 </ol>
 <p><img
 src="images/hardware/ultra_build/ultra_bay_carrier_on_straps_top_2026-11-29_a.png"
-alt="Ultra&#39;s carrier sitting on the battery straps and short tray, top view, before any board goes on (photo turned: fans on the LEFT, PSU end on the right)." /></p>
+alt="The 11-25 test carrier sitting on the battery straps and short tray, top view, before any board goes on (photo turned: fans on the LEFT, PSU end on the right)." /></p>
 <p><img
 src="images/hardware/ultra_build/ultra_bay_carrier_on_straps_top_2026-11-29_b.png"
 alt="The same, second angle (fans on the LEFT)." /></p>
@@ -3398,9 +3399,9 @@ its parts)</td>
 </tbody>
 </table>
 <h2
-id="16g-halo-ceiling-build-pack-pre-build-off-the-robot-then-a-half-day-swap-halos-own-carrier--ceiling-fence">16g.
+id="16g-halo-ceiling-build-pack-pre-build-off-the-robot-then-a-half-day-swap-current-carrier--ceiling-fence">16g.
 Halo ceiling build pack: pre-build off the robot, then a half-day swap
-(Halo's own carrier + ceiling fence)</h2>
+(current carrier + ceiling fence)</h2>
 <blockquote>
 <p><strong>Halo can't run on the new bay until its ZK-SJ20 has passed
 its bench gate (est. 2026-12-06).</strong> The new carrier has no place
@@ -3427,15 +3428,14 @@ fence with <strong>4 PIRs</strong> and the ceiling logo.</li>
 <li>The <strong>wand tether IN</strong> (rows 14–15). <strong>No
 phone.</strong> <strong>SPS30 + ZE15 IN</strong> (#17; operator
 2026-11-30: hazard sensors on Halo and Nova, none on Creator).</li>
-<li><strong>Halo's carrier: the current carrier (CAD 9e6d727f, H2S 27),
-the same one every build gets.</strong> INA-MAIN sits on <strong>native
-raised posts</strong> at the adapter's spot (X 165.5–186.5 / Y 40–65,
-seat 58.0), so <strong>no adapter</strong>: M1.7 × 6 ×2 straight into
-the posts. G469 posts relieved on the inside; INA-SERVO + Mus-14 as on
-Ultra. <strong>Not printed yet (operator prints it ~Sat 11-28); until
-then Halo's carrier is NOT READY.</strong> The carrier → bar screw at
-(174.6, 62.5) still sits under MAIN's footprint: drive it before
-MAIN.</li>
+<li><strong>Carrier: the current one (CAD 9e6d727f, H2S 27), as on every
+build.</strong> INA-MAIN sits on <strong>native raised posts</strong> at
+the adapter's spot (X 165.5–186.5 / Y 40–65, seat 58.0), so <strong>no
+adapter</strong>: M1.7 × 6 ×2 straight into the posts. G469 posts
+relieved on the inside; INA-SERVO + Mus-14 as on Ultra. <strong>Not
+printed yet (operator prints it ~Sat 11-28); until then Halo's carrier
+is NOT READY.</strong> The carrier → bar screw at (174.6, 62.5) still
+sits under MAIN's footprint: drive it before MAIN.</li>
 <li>The same buck seat and the other screws as Ultra.</li>
 <li>Halo keeps <strong>its own base plate and its PSC-100</strong>.</li>
 </ul>
@@ -3544,11 +3544,11 @@ inventory)</h3>
 </thead>
 <tbody>
 <tr>
-<td><strong>Prints:</strong> Halo's carrier (the current carrier, CAD
-9e6d727f, <strong>H2S 27</strong>); the ceiling fence front half
-(<strong>H2S 28</strong>), back half (<strong>H2S 29</strong>) and rear
-cap (<strong>H2S 20</strong>); the <strong>short battery tray + notched
-back bar + L-tab front bar (X1C 12</strong>, the same set as Ultra)</td>
+<td><strong>Prints:</strong> the carrier (the current one, CAD 9e6d727f,
+<strong>H2S 27</strong>); the ceiling fence front half (<strong>H2S
+28</strong>), back half (<strong>H2S 29</strong>) and rear cap
+(<strong>H2S 20</strong>); the <strong>short battery tray + notched back
+bar + L-tab front bar (X1C 12</strong>, the same set as Ultra)</td>
 <td>1 set</td>
 <td>Print books</td>
 <td>Snap the 4 pad gussets off before the bars; tray holes and fit as
