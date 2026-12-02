@@ -2595,9 +2595,8 @@ a light that no tip comes through the bar; <strong>Ultra: bare M3 ×
 tabs, <strong>slim driver ≤ 6 mm</strong>: a fat handle meets the mains
 towers at the right pair. <strong>Drive the right pair before any mains
 goes in.</strong> The left-front one (<strong>174.6, 62.5</strong>) sits
-under INA226-MAIN's adapter, ~10 below the board with no angled access,
-so it must be in before E3. To reach it later, MAIN and its adapter come
-off (2 + 2 screws).</li>
+under INA226-MAIN with no angled access, so it must be in before E3. To
+reach it later, MAIN comes off (2 screws).</li>
 </ol>
 <p><img
 src="images/hardware/ultra_build/ultra_bay_carrier_on_straps_top_2026-11-29_a.png"
@@ -4193,9 +4192,12 @@ swap (Part 3 step 10).</li>
 <li><strong>Battery wires on the carrier:</strong>
 <ul>
 <li>#6: from the pack + to the battery fuse holder's lead at its battery
-end; zip-tie at <strong>F16</strong> and <strong>F18</strong>. Fit its
-pack-end connector to match Halo's pack (the opposite half to the pack's
-own).</li>
+end; zip-tie at <strong>F16</strong> and <strong>F18</strong>. Its
+pack-end connector is an <strong>XT30 male</strong>, as on Ultra: #6
+(red) and the pack − wire (black) soldered into its cups, 3 mm
+heat-shrink. If Halo's pack lead ends in a barrel, replace that barrel
+with an XT30 female first: a 5.5 mm barrel isn't rated for the ~13 A
+battery peak.</li>
 <li>Measure first: the pack's own lead + #6 + the battery fuse holder's
 battery-end lead must stay 150 mm or less together; if longer, shorten
 #6.</li>
@@ -4442,8 +4444,8 @@ printed drill template</strong> for the 2 holes</td>
 <td>Before the swap (template printed in Part 1)</td>
 </tr>
 <tr>
-<td>Halo's pack lead (XT30 or barrel) + factory pigtail length, measured
-on the running robot without unplugging</td>
+<td>Halo's pack lead factory pigtail length, measured on the running
+robot without unplugging (its connector is XT30: Part 1 step 10)</td>
 <td>Part 1 step 10</td>
 </tr>
 <tr>
@@ -4638,9 +4640,9 @@ still prints with supports ON (critical-only): Studio flags the left
 cover with them off.</li>
 <li><strong>Production material is ASA</strong> for structural prints
 (§17.6).</li>
-<li><strong>Fence fans mount with the fan maker's self-tapping fan
-screws</strong>, 4 per fan, driven straight into the fence's existing
-Ø4.0 bores; no insert. The fence is unchanged and there is no CAD
+<li><strong>Fence fans (Sunon) mount with HanTof M4 × 12 pan self-tap ×4
+per fan</strong>, from outside through the fence face's existing Ø4.0
+bores; no insert. The fence is unchanged and there is no CAD
 change.</li>
 <li>Not bought for Nova: the ArmPi hex servo base plate, the arm base
 plate and the STM32 (all come with the HiWonder arm kit), the APIELE,
@@ -5576,13 +5578,6 @@ PCB, nut on the PCB side)</td>
 <td><strong>Stock</strong> (HanTof kit)</td>
 </tr>
 <tr>
-<td>M4 SHCS + 2 mm foam pad (battery straps)</td>
-<td>4 + 2</td>
-<td>Base plate</td>
-<td>🟡 <strong>COUNT</strong> (nut side not modelled: Electronics to
-confirm)</td>
-</tr>
-<tr>
 <td>M3 × 10 pan self-tap</td>
 <td>4</td>
 <td>Base cover</td>
@@ -5721,10 +5716,10 @@ PSU</strong></li>
 <li>🟢 HL-PBB-2-6-MINI: 3 on hand (Ultra, Halo, Nova)</li>
 <li>🟢 Power-bay carrier self-taps <strong>M1.7 × 6</strong>: XunLiu
 stainless button head with washer, <strong>1 × 100 pcs, arrived
-2026-10-29</strong> (12 per robot with the MAIN adapter; plenty for
-Ultra, Halo and Nova). <strong>M2.5 × 8</strong> (CLAHJQX pan self-tap,
-304, 100 pcs): <strong>arrived 2026-10-29</strong> with it. The HL-PBB's
-2 × M3 × 8 come from stock.</li>
+2026-10-29</strong> (10 per robot: the Mus-14 ×4 + 3 INA226 ×2; plenty
+for Ultra, Halo and Nova). <strong>M2.5 × 8</strong> (CLAHJQX pan
+self-tap, 304, 100 pcs): <strong>arrived 2026-10-29</strong> with it.
+The HL-PBB's 2 × M3 × 8 come from stock.</li>
 <li>🟢 PIR leads built from scratch (Electronics 40e356f): ~4.5 m of 26
 AWG Fermerry silicone per robot (carrier v18d cuts 460/510/240/280) + 4
 Dupont 3-way housings + 12 female pins (PEBA kit), all in stock</li>
@@ -5818,8 +5813,8 @@ board as Halo's INA226-MAIN</td>
 <td>✅ Meets the spec (Electronics c52bde5): R002 confirmed from the
 listing photo's shunt body code. Holes fit the carrier's posts
 (INA-SERVO fit-checked 2026-11-26); BATT and INA-SERVO go straight on;
-MAIN goes on a printed adapter for placement. INA226-BATT for Halo,
-Ultra, Nova + 1 spare</td>
+MAIN goes on its native raised posts. INA226-BATT for Halo, Ultra, Nova
++ 1 spare</td>
 </tr>
 <tr>
 <td><strong>HC-SR501 PIR</strong> (HC-SR501-BLUE, 10-pack)</td>

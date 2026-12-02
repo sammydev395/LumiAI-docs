@@ -1393,13 +1393,8 @@ between battery and BMS.</li>
 the live shunt pads (§11.3.9): INA-SERVO straight onto its posts (M1.7 ×
 6 ×2); INA226-BATT straight onto its own posts too; INA226-MAIN on the
 carrier's <strong>native raised posts</strong> (X 165.5–186.5 / Y 40–65,
-seat 58.0, header −Y, terminals +Y), <strong>M1.7 × 6 ×2</strong>; no
-adapter on new builds. <strong>Ultra only:</strong> its b6a53ce7 carrier
-predates those posts, so MAIN sits on Ultra's own printed adapter (its 2
-head holes drilled out by hand), fastened to MAIN's two printed posts
-with <strong>HanTof M2 × 8 Phillips pan self-tap ×2</strong>, the board
-onto the adapter with M1.7 × 6 ×2. Bar screw (174.6, 62.5) first, then
-MAIN (and on Ultra its adapter first).</li>
+seat 58.0, header −Y, terminals +Y), <strong>M1.7 × 6 ×2</strong>. Bar
+screw (174.6, 62.5) first, then MAIN.</li>
 <li><strong>Wire the 4 screw terminals</strong> (keep leads short — the
 2 mΩ shunt is on-board, no external shunt or long sense-lead runs):
 <ul>
@@ -1711,11 +1706,10 @@ the battery leads short (&lt; 20 cm)</strong> per the UPS doc.</li>
 <li><strong>Mounting (§11.3.9):</strong> each INA226 mounts through its
 <strong>two small corner holes at the header end</strong> (dead, NOT the
 live ISENSE± shunt pads): INA-SERVO and INA226-BATT straight onto their
-carrier posts, MAIN on a printed adapter over its own (§11.3.9), so
-there are no live screw heads and the nylon-only + ≥ 3 mm live-head
-rules don't apply to the mount; ✅ <strong>the two boards go SIDE BY
-SIDE, each on its own printed posts</strong> (operator,
-2026-10-22).</li>
+carrier posts, MAIN on its native raised posts (§11.3.9), so there are
+no live screw heads and the nylon-only + ≥ 3 mm live-head rules don't
+apply to the mount; ✅ <strong>the two boards go SIDE BY SIDE, each on
+its own printed posts</strong> (operator, 2026-10-22).</li>
 </ul>
 <h3 id="5a5-logic-landing-g469">5a.5 Logic landing (G469)</h3>
 <table>
@@ -3921,8 +3915,8 @@ anchor and post (65.6 % bare; gate ≥ 50). Front mount = <strong>2 front
 ears</strong>, each <strong>M3 × 10 pan head self-tap</strong> straight
 down into the fence's flipped front pads (Ø2.5 × 6.5 pilots); the end
 stubs are retired (carrier release b6a53ce7). The <strong>PSU is screwed
-to the base plate</strong>; the battery is held by <strong>4 screwed
-wall pads</strong> (M3 × 12, <a
+to the base plate</strong>; the battery sits in its tray under <strong>2
+top bars</strong> screwed to <strong>4 fence pads</strong> (M3 × 16, <a
 href="HV_Bay_Design.html"><code>HV_Bay_Design.md</code></a> §2).
 <strong>Nothing mounts on the PSU cover.</strong> Electronics owns this
 layout spec; CAD owns the part and its layout file
@@ -3974,14 +3968,10 @@ uses (nylon hardware only, §5.1).</td>
 <td>1.6 mm; header + terminal pins below → <strong>post ≥ 4
 mm</strong></td>
 <td><strong>INA-SERVO: straight onto its posts, M1.7 × 6 ×2.</strong>
-<strong>BATT: straight onto its posts, M1.7 × 6 ×2. MAIN: on a printed
-adapter</strong> over its two existing posts (no carrier reprint), at X
-165.5–186.5 / Y 40–65, seat 58.0. As printed, the two header ends face
-each other on posts 5 mm apart, and with 5 mm of pins each they can't
-both seat or take housings; the adapter moves MAIN clear. Adapter: CAD
-ba0107c9, M1.7 × 6 ×2 into the posts + ×2 for the board.
-Continuity-check each mounting hole open to every terminal and header
-pin first</td>
+<strong>BATT: straight onto its posts, M1.7 × 6 ×2. MAIN: on the
+carrier's native raised posts</strong>, M1.7 × 6 ×2, at X 165.5–186.5 /
+Y 40–65, seat 58.0, clear of BATT's header. Continuity-check each
+mounting hole open to every terminal and header pin first</td>
 <td>With dead holes, <strong>no live screw heads</strong>: the
 nylon-only rule and the ≥ 3 mm live-head rule don't apply to the carrier
 INA226 mount (the terminal-block screws on top are still live, so keep
@@ -3994,12 +3984,12 @@ normal spacing between boards). Logic headers face the signal side.</td>
 <td>4 on a ~20.3 × 20.3 grid (0.1" inset), Qwiic-standard ~Ø3.3 ⏳</td>
 <td>1.6 mm; header pins below</td>
 <td>Yes</td>
-<td><strong>8 mm posts, chain end soldered to the 0.1" row (no header),
-OVER THE PSU, in its plume, on the exhaust (back-wall-fan) half — NOT in
-the I²C cluster over the battery.</strong> Not directly downstream of
-the Mus-14 heatsink: keep ≥ 20 mm lateral offset so it reads PSU air,
-not the buck's exhaust. Rationale + positions: "TMP102 intent"
-below</td>
+<td><strong>8 mm posts; a 4-pin JST-XH header soldered in and the chain
+plugged on with one XHP-4 housing, tied at the TMP102 tie post; OVER THE
+PSU, in its plume, on the exhaust (back-wall-fan) half — NOT in the I²C
+cluster over the battery.</strong> Not directly downstream of the Mus-14
+heatsink: keep ≥ 20 mm lateral offset so it reads PSU air, not the
+buck's exhaust. Rationale + positions: "TMP102 intent" below</td>
 </tr>
 <tr>
 <td><strong>MECCANIXITY breakout (male 2×20) + G469 STACKED on
@@ -4016,10 +4006,9 @@ CAD: re-confirm lid clearance WITH the stack (breakout + G469 ≈ post +
 <tr>
 <td><strong>Mus-14</strong> HAT buck</td>
 <td>30 × 24.8 × 5 mm (+ 10 × 10 × 4 heatsink on top)</td>
-<td>hole pattern ⏳ (may have none)</td>
+<td>4 holes, on the carrier's posts</td>
 <td>—</td>
-<td>If holes: yes. <strong>If none: a printed cradle +
-clip/VHB</strong></td>
+<td><strong>M1.7 × 6 ×4</strong></td>
 <td><strong>Over the PSU near the elec-bay feed</strong> (operator
 layout, 2026-10-22). Heatsink side in free air, in the bay airflow, and
 <strong>not directly upstream of the TMP102</strong> (≥ 20 mm lateral
@@ -4028,10 +4017,11 @@ the HAT route</td>
 </tr>
 <tr>
 <td><strong>F1 battery fuse</strong> (uxcell 6×30 inline holder, 10 A
-fast glass, factory 16 AWG pigtails) — <strong>ON the carrier in a
-printed cradle</strong> (operator, 2026-10-22)</td>
+fast glass, factory 16 AWG pigtails) — <strong>ON the carrier, pushed
+into 2 saddles and zip-tied through each saddle post's slot</strong>
+(carrier 9e6d727f)</td>
 <td>holder body ⏳ caliper</td>
-<td>— (cradle, no holes)</td>
+<td>— (saddles + 2 slot ties, no holes)</td>
 <td>—</td>
 <td>—</td>
 <td><strong>Near the battery-barrel end (the side-rocker side, where the
@@ -5662,9 +5652,9 @@ the §11.3.9 harness table. <strong>Routed</strong> = CAD's wired bay
 (e74bddb2; Ø3.3 re-gate 2c45839e; lid-window ends e974f78a; IP6518 +
 buck-clear risers 3debe125; tie anchors + mains tie caps, carrier
 release 9ef299b1; wiring map 38d204ba; buck +5.0 seat, front ears,
-PHONE-USB reroute, carrier release b6a53ce7; INA226-MAIN on its adapter
-at X 165.5–186.5 / Y 40–65, carrier + routes + wired bay dae51147:
-carrier PASS 99/99, route gates and wired HV bay PASS desk + ceiling),
+PHONE-USB reroute, carrier release b6a53ce7; INA226-MAIN at X
+165.5–186.5 / Y 40–65, carrier + routes + wired bay dae51147: carrier
+PASS 99/99, route gates and wired HV bay PASS desk + ceiling),
 centreline face to face, no strip or slack. <strong>Cut</strong> =
 routed + both strips + ~20 mm, rounded up. Every 18 AWG run is gated at
 Ø3.3, above the stock's measured Ø1.85–2.00 (CAD 2c45839e, all PASS:
