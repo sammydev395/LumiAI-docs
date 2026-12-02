@@ -596,19 +596,23 @@ on the + side, silicone).</li>
 unplugged until first power step 2. Cinch the loose <strong>F28</strong>
 tie (laid in step 12) round it as one bundle with BUCK-OUT (#10) and the
 TMP102 → INA-SERVO hop (#24): BUCK-OUT against the post, the USB-C in
-the middle, #24 outside (it is also #24's plug hold).</li>
+the middle, #24 outside (it is also #24's plug hold). Push the cable's
+slack up through the lid window; lay it as one flat loop over the STM32
+board, under the lid; never over the Pi's cooler.</li>
 <li>Then HV6 (#10) and the USB-C cable together at the stretch post
 F3.</li>
-<li>Measure HV6's climb to the STM32; cut it there.</li>
+<li>Measure HV6's climb to the STM32 and cut it there (the 490 / 450
+cuts assume a ~280 climb, so expect to trim a lot).</li>
 <li>Solder HV6's two wires into the <strong>female</strong> Deans (HV6
 is the live side): red on +, black on −, 3 mm heat-shrink over each
 cup.</li>
 <li>The STM32 lead (cut in step 0): solder one end into the
 <strong>male</strong> Deans (red on +, black on −, 3 mm heat-shrink);
 E1508 ferrules on the other ends, red into the STM32 blue terminal's +,
-black into −, by its silk. Leave the Deans unmated. Push the slack up
-through the lid window; lay it as one flat loop over the STM32 board,
-under the lid; never over the Pi's cooler.</li>
+black into −, by its silk. Leave the Deans unmated. <strong>The STM32
+lead's path up to the STM32 is being confirmed at the bench</strong>
+(Electronics-Assembly); until then keep it short and clear of D18's
+space.</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
 end.</li>
