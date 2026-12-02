@@ -22,16 +22,18 @@ crimp + cut list, wiring, checks):</strong></p>
 <strong>no wand tether, no PIRs</strong> (operator 2026-11-25). <a
 href="Electronics_Assembly_Guide.html#16f-creator-desk-build-pack-ultra-current-carrier--desk-fence-bench-order">Assembly
 Guide §16f</a>.</li>
-<li><strong>Halo = ceiling build:</strong> 4 PIRs + the wand tether, no
-phone, no SPS30 / ZE15. Its new bay is <strong>pre-built off the
+<li><strong>Halo = ceiling build:</strong> 4 PIRs + the wand tether +
+SPS30 / ZE15, no phone (operator 2026-11-30: hazard sensors on Halo and
+Nova, none on Creator). Its new bay is <strong>pre-built off the
 robot</strong> and swapped in, in about half a day, on the day its
 ZK-SJ20 has passed its gate (~Dec 6); until then Halo runs on its old
 bay. <a
 href="Electronics_Assembly_Guide.html#16g-halo-ceiling-build-pack-pre-build-off-the-robot-then-a-half-day-swap-current-carrier--ceiling-fence">Assembly
 Guide §16g</a>.</li>
 </ul>
-<p>Phases 4 (wand TMP102), 5 (wand) and 6 (PIRs) apply to <strong>Halo
-(ceiling) only</strong>; Ultra skips them.</p>
+<p>Phases 4 (wand TMP102), 5 (wand), 6 (PIRs) and 7 (SPS30 + ZE15) apply
+to <strong>the ceiling builds (Halo, Nova) only</strong>; Ultra skips
+them.</p>
 </blockquote>
 <p><strong>Read this doc top-to-bottom in order.</strong> Each phase
 gates the next — do not skip. Every phase points to the authoritative
@@ -188,8 +190,8 @@ href="Electronics_Assembly_Guide.html#16f-creator-desk-build-pack-ultra-current-
 </tr>
 <tr>
 <td><strong>7</strong> SPS30 + ZE15</td>
-<td>⬜</td>
 <td>—</td>
+<td>Not on this build (operator 2026-11-30: none on Creator)</td>
 </tr>
 <tr>
 <td><strong>7.7</strong> INA226-BATT + pull-the-AC</td>
@@ -256,8 +258,8 @@ href="Electronics_Assembly_Guide.html#16g-halo-ceiling-build-pack-pre-build-off-
 </tr>
 <tr>
 <td><strong>7</strong> SPS30 + ZE15</td>
-<td>—</td>
-<td>Not wired on Halo (operator 2026-11-25)</td>
+<td>⬜</td>
+<td>On Halo (operator 2026-11-30), lead #17 on the ceiling map</td>
 </tr>
 <tr>
 <td><strong>7.7</strong> INA226-BATT + pull-the-AC</td>
@@ -1180,6 +1182,8 @@ is the SI watch item cashing in.</p>
 <hr />
 <h2 id="phase-7--hazard-sensor-bring-up-sps30--ze15-co">Phase 7 — Hazard
 sensor bring-up (SPS30 + ZE15-CO)</h2>
+<p><strong>Applies to Halo and Nova (ceiling builds) only;</strong>
+Creator (Ultra) has no hazard sensors (operator 2026-11-30).</p>
 <p><strong>Goal:</strong> both hazard sensors publish
 <code>/hazard/pm</code> (SPS30) + <code>/hazard/co</code> (ZE15-CO) at
 their advertised rates with indoor-ambient baselines.</p>
