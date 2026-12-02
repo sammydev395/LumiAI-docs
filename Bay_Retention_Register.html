@@ -1,0 +1,456 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bay_Retention_Register</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="bay-retention-register-how-every-part-and-every-wire-end-is-held">Bay
+Retention Register: how every part and every wire end is held</h1>
+<p>Every bought part, terminal and conductor end on the desk and ceiling
+carrier maps has one row here saying <strong>how it is held</strong>. On
+the ceiling build (Halo, Nova) the bay hangs <strong>upside
+down</strong>, so anything held only by friction or gravity is a defect.
+Those rows say <strong>NOTHING</strong> and carry an
+<strong>OPEN</strong> item for the CTO; CAD fixes geometry, Electronics
+fixes the docs and maps.</p>
+<p><a
+href="images/power_bay/check_bench_sheet_steps.py"><code>check_bench_sheet_steps.py</code></a>
+reads this table (row 9). It <strong>fails</strong> when anything the
+map names (its parts list, every run's landings, the off-map parts) has
+no row for that build, or when a NOTHING row has no OPEN item.</p>
+<p><strong>How to read a row.</strong> The first cell is a pattern
+matched against the map's own names: part names, terminal names, and
+conductor ends written <code>#n a|b terminal</code> (run, end,
+terminal). The first matching row wins, so specific rows come first.
+<strong>Builds:</strong> desk, ceiling or both. <strong>Held by</strong>
+starts with one of: SCREW, TIE, SNAP, CLAMP, LATCH, PLUG + TIE, SOLDER,
+CRIMP, FASTENER (the item is itself a screw or tie), FEATURE (a printed
+opening, not a loose part), SPARE (nothing lands), NOTHING. Route and
+hold numbers are each map's own (desk / ceiling).</p>
+<h2 id="open-items-held-by-nothing-today">Open items (held by NOTHING
+today)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Build</th>
+<th>Why it's open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIR Dupont 3-way at each HC-SR501</td>
+<td>ceiling</td>
+<td>Plug only at the PIR; its leads are tied on the carrier, the plug is
+not</td>
+</tr>
+<tr>
+<td>SPS30 JST ZH1.5 at the sensor</td>
+<td>ceiling</td>
+<td>Plug only; the bundle is tied at ceiling F29 on the carrier drop,
+the sensor end is free</td>
+</tr>
+<tr>
+<td>Wand tether XHP-6 at the wand</td>
+<td>ceiling</td>
+<td>JST XH is a friction lock; no wand-end tie stated</td>
+</tr>
+<tr>
+<td>Pack XT30 mate</td>
+<td>both</td>
+<td>#6 + pack − are soldered into the male half; the mated pair has no
+hold (Halo's pack connector: XT30 or barrel, open)</td>
+</tr>
+<tr>
+<td>Deans mate at the riser (HV6 → STM32)</td>
+<td>both</td>
+<td>Soldered into the Deans; the mated pair has no hold</td>
+</tr>
+<tr>
+<td>USB-C plug at the NVMe HAT</td>
+<td>both</td>
+<td>The cable lies in a flat loop under the lid; the plug has no
+hold</td>
+</tr>
+<tr>
+<td>PSU CH2 inline fuse holder</td>
+<td>both</td>
+<td>The PSU's own part on its lead; not held</td>
+</tr>
+<tr>
+<td>Mains jumpers JMP1 / JMP2 (C14 → AC rocker, both ends)</td>
+<td>both</td>
+<td>4.8 mm insulated Fastons, push home + tug-test; no tie on the
+jumpers</td>
+</tr>
+<tr>
+<td>Pi cooler JST-PH at the Pi</td>
+<td>desk</td>
+<td>Plug only, free on the map</td>
+</tr>
+<tr>
+<td>IP6518 phone USB-C cable</td>
+<td>desk</td>
+<td>Free on purpose (factory cable, CTO ruling 12-01); listed for
+completeness</td>
+</tr>
+<tr>
+<td>C13 cord plug in the C14</td>
+<td>ceiling</td>
+<td>Known open item (CTO 12-01): CAD found no tie-able fence feature
+beside the C14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="register">Register</h2>
+<table>
+<thead>
+<tr>
+<th>Covers</th>
+<th>Builds</th>
+<th>Held by</th>
+<th>Note / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FFC|elec-bay breakout|electronics-bay breakout</code></td>
+<td>both</td>
+<td>CLAMP: flip-lock latch at both breakouts</td>
+<td>Close each flip-lock only after the FFC is fully seated (Power_Bay
+§5a)</td>
+</tr>
+<tr>
+<td><code>^breakout</code></td>
+<td>both</td>
+<td>SCREW: M3 × 8 ×2</td>
+<td>Assembly §16f.1</td>
+</tr>
+<tr>
+<td><code>G469 pin \d+|G469 \d+$|^G469 \(over the breakout\): terminal row</code></td>
+<td>both</td>
+<td>SCREW: the pin's screw clamp on its ferrule</td>
+<td>E0208 / AIRIC violet per the G469 map</td>
+</tr>
+<tr>
+<td><code>^G469 \(over the breakout\)$</code></td>
+<td>both</td>
+<td>SCREW: on the breakout's 2×20 header + M2 × 8 ×2 into its 2 support
+posts</td>
+<td>Power_Bay §11.3.9</td>
+</tr>
+<tr>
+<td><code>Mus-14 IN[+−]</code></td>
+<td>both</td>
+<td>SOLDER: to the IN pads, 3 mm heat-shrink</td>
+<td>Bench sheet; run #12</td>
+</tr>
+<tr>
+<td><code>Mus-14 USB-C$</code></td>
+<td>both</td>
+<td>PLUG + TIE: the cable tied at F28 (and F3 desk / F4 ceiling)</td>
+<td>Power_Bay plug ends (CTO audit 12-01)</td>
+</tr>
+<tr>
+<td><code>USB-C to the NVMe HAT|^HAT </code></td>
+<td>both</td>
+<td>NOTHING</td>
+<td>OPEN: the plug at the HAT has no hold</td>
+</tr>
+<tr>
+<td><code>^Mus-14</code></td>
+<td>both</td>
+<td>SCREW: M1.7 × 6 ×4</td>
+<td>Assembly §16f.1</td>
+</tr>
+<tr>
+<td><code>INA-(MAIN|BATT|SERVO) VBUS jumper</code></td>
+<td>both</td>
+<td>SCREW: bare twisted 22 AWG end clamped in each screw</td>
+<td>Bench sheet (no ferrule)</td>
+</tr>
+<tr>
+<td><code>INA-(MAIN|BATT) hdr</code></td>
+<td>both</td>
+<td>PLUG + TIE: 4-way Dupont on the header, tied at F30 / F31 (desk),
+F31 / F32 (ceiling)</td>
+<td>Power_Bay plug ends</td>
+</tr>
+<tr>
+<td><code>INA-SERVO hdr</code></td>
+<td>both</td>
+<td>PLUG + TIE: 4-way Dupont, held by F28 ~34 along its hop</td>
+<td>Power_Bay plug ends</td>
+</tr>
+<tr>
+<td><code>INA-(MAIN|BATT|SERVO) (VBUS|ISENSE[+−]|GND)</code></td>
+<td>both</td>
+<td>SCREW: screw terminal on its ferrule</td>
+<td>§16f.3</td>
+</tr>
+<tr>
+<td><code>^INA-(MAIN|BATT|SERVO)(:|$)</code></td>
+<td>both</td>
+<td>SCREW: M1.7 × 6 ×2 (MAIN on its native raised posts)</td>
+<td>Assembly §16f.1</td>
+</tr>
+<tr>
+<td><code>TMP102 (GND|3V3|SDA|SCL)</code></td>
+<td>both</td>
+<td>PLUG + TIE: XHP-4 housing on its soldered XH header, tied at F29
+(desk) / F30 (ceiling)</td>
+<td>Power_Bay plug ends</td>
+</tr>
+<tr>
+<td><code>^TMP102</code></td>
+<td>both</td>
+<td>SCREW: M2.5 × 8 ×4</td>
+<td>Assembly §16f.1</td>
+</tr>
+<tr>
+<td><code>\(SPARE\)</code></td>
+<td>both</td>
+<td>SPARE: nothing lands</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>HL-PBB (far )?(A\d|B\d|IN-[AB])</code></td>
+<td>both</td>
+<td>SCREW: the block's screw terminal on its ferrule</td>
+<td>§16f.3</td>
+</tr>
+<tr>
+<td><code>^HL-PBB \(raised\)</code></td>
+<td>both</td>
+<td>SCREW: M3 × 8 ×2</td>
+<td>Assembly §16f.1</td>
+</tr>
+<tr>
+<td><code>buck (IN|OUT)[+−]</code></td>
+<td>both</td>
+<td>SCREW: the buck's screw terminal</td>
+<td>§5c</td>
+</tr>
+<tr>
+<td><code>^buck</code></td>
+<td>both</td>
+<td>SCREW: M3 × 12 ×4 pan, on its +5.0 seat</td>
+<td>Power_Bay §11.3.9</td>
+</tr>
+<tr>
+<td><code>^(ear|bar -&gt; pad|tray|Carrier -&gt; battery bar tab): </code></td>
+<td>both</td>
+<td>FASTENER: the screw itself</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>^Zip tie:</code></td>
+<td>both</td>
+<td>FASTENER: the tie itself (pack − to the fuse holder ×2)</td>
+<td>Bench sheet</td>
+</tr>
+<tr>
+<td><code>^Back-wall fan [12]</code></td>
+<td>both</td>
+<td>SCREW: M4 × 12 pan self-tap ×4 (Sunon) / the fan's own screws ×4
+(NF-A4x20)</td>
+<td>Assembly §16f.1, §16g</td>
+</tr>
+<tr>
+<td><code>fan[12] at-fan</code></td>
+<td>both</td>
+<td>SOLDER: the fan's factory lead</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>fan[12] (V\+|GND|PWM|TACH)$</code></td>
+<td>both</td>
+<td>SOLDER: splice + 3 mm heat-shrink, staggered between forks; leads
+tied either side</td>
+<td>Bench sheet</td>
+</tr>
+<tr>
+<td><code>HV6 join [+−]</code></td>
+<td>both</td>
+<td>TIE: no joint (the same two wires); F2 + F28 + F3 (desk) / F4
+(ceiling)</td>
+<td>Bench sheet</td>
+</tr>
+<tr>
+<td><code>STM32 power [+−]|^Deans</code></td>
+<td>both</td>
+<td>NOTHING</td>
+<td>OPEN: the mated Deans at the riser has no hold (the STM32 leg itself
+is a ferrule in its blue screw terminal)</td>
+</tr>
+<tr>
+<td><code>^STM32 \(upper deck\)</code></td>
+<td>both</td>
+<td>SCREW: the robot's own controller mount, upper deck</td>
+<td>Not a bay part</td>
+</tr>
+<tr>
+<td><code>^lid window</code></td>
+<td>both</td>
+<td>FEATURE: an opening in the lid</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pack [+−]$|^Battery pack lead end</code></td>
+<td>both</td>
+<td>NOTHING</td>
+<td>OPEN: the XT30 mate has no hold (#6 + pack − soldered into the male
+half)</td>
+</tr>
+<tr>
+<td><code>fuse (in|out)$|^battery fuse holder, </code></td>
+<td>both</td>
+<td>SOLDER: to the holder's own leads, 5 mm heat-shrink</td>
+<td>Bench sheet</td>
+</tr>
+<tr>
+<td><code>^battery fuse holder$</code></td>
+<td>both</td>
+<td>TIE: pushed into its 2 saddles + one zip tie through each saddle
+post's slot (9e6d727f)</td>
+<td>Power_Bay plug ends</td>
+</tr>
+<tr>
+<td><code>^PSU CH2 inline fuse holder</code></td>
+<td>both</td>
+<td>NOTHING</td>
+<td>OPEN: the PSU's own inline holder is not held</td>
+</tr>
+<tr>
+<td><code>CH2 BAT[+−]</code></td>
+<td>both</td>
+<td>SOLDER: end to end, 5 mm heat-shrink (or the lead's own mating half
+if it ends in a connector)</td>
+<td>Bench sheet; the join is set at fit</td>
+</tr>
+<tr>
+<td><code>^PSU \(under the carrier\)</code></td>
+<td>both</td>
+<td>SCREW: its own screws ×2 into the base plate</td>
+<td>Assembly §16f.1</td>
+</tr>
+<tr>
+<td><code>^PSU|#\d+ [ab] PSU </code></td>
+<td>both</td>
+<td>SCREW: the strip's screw terminal (red fork / ring lug)</td>
+<td>Power_Bay §11.3.9</td>
+</tr>
+<tr>
+<td><code>#(28|29) [ab] </code></td>
+<td>desk</td>
+<td>NOTHING</td>
+<td>OPEN: mains jumper Fastons, no tie</td>
+</tr>
+<tr>
+<td><code>#(32|33) [ab] </code></td>
+<td>ceiling</td>
+<td>NOTHING</td>
+<td>OPEN: mains jumper Fastons, no tie</td>
+</tr>
+<tr>
+<td><code>^mains jumpers</code></td>
+<td>both</td>
+<td>NOTHING</td>
+<td>OPEN: mains jumper Fastons, no tie</td>
+</tr>
+<tr>
+<td><code>#1 a AC rocker LOAD</code></td>
+<td>both</td>
+<td>PLUG + TIE: 4.8 mm Faston; L leg tied at the fence tie lug Z 30, ~41
+along</td>
+<td>Power_Bay §11.3.9 mains route</td>
+</tr>
+<tr>
+<td><code>#2 a C14 [NE]</code></td>
+<td>both</td>
+<td>PLUG + TIE: 4.8 mm Faston; bundle tied at mains tie cap C1 (the
+C14-end strain relief)</td>
+<td>Power_Bay §11.3.9 mains route</td>
+</tr>
+<tr>
+<td><code>#\d+ [ab] DC rocker</code></td>
+<td>both</td>
+<td>PLUG + TIE: 4.8 mm flag Faston; leads tied at the DC rocker's retain
+tower (F22)</td>
+<td>Bench sheet</td>
+</tr>
+<tr>
+<td><code>^(AC|DC) rocker</code></td>
+<td>both</td>
+<td>SNAP: snap-in panel rocker (its blades are its own)</td>
+<td>Assembly §16f.1</td>
+</tr>
+<tr>
+<td><code>^C14</code></td>
+<td>both</td>
+<td>SCREW: M3 pan self-tap ×2 into the fence posts</td>
+<td>Assembly §16f.1</td>
+</tr>
+<tr>
+<td><code>IP6518 jack [+−]</code></td>
+<td>desk</td>
+<td>SOLDER: to the DC jack's back legs</td>
+<td>Bench sheet</td>
+</tr>
+<tr>
+<td><code>IP6518 USB-C|phone USB-C</code></td>
+<td>desk</td>
+<td>NOTHING</td>
+<td>OPEN: free on purpose (factory cable, CTO ruling 12-01)</td>
+</tr>
+<tr>
+<td><code>^IP6518</code></td>
+<td>desk</td>
+<td>SCREW: M2.5 × 8 ×2, diagonal pair</td>
+<td>Bench sheet</td>
+</tr>
+<tr>
+<td><code>cooler|Pi cooler lead</code></td>
+<td>desk</td>
+<td>NOTHING</td>
+<td>OPEN: the JST-PH at the Pi is free</td>
+</tr>
+<tr>
+<td><code>PIR-(FL|FR|BL|BR) (VCC|OUT|GND)</code></td>
+<td>ceiling</td>
+<td>NOTHING</td>
+<td>OPEN: the Dupont at the PIR has no hold</td>
+</tr>
+<tr>
+<td><code>^PIR </code></td>
+<td>ceiling</td>
+<td>SCREW: M2 × 10 Torx + nut ×2 per PIR</td>
+<td>Assembly §16g</td>
+</tr>
+<tr>
+<td><code>SPS30 (VDD|RX|TX|GND|SEL)</code></td>
+<td>ceiling</td>
+<td>NOTHING</td>
+<td>OPEN: the ZH1.5 plug at the sensor is free</td>
+</tr>
+<tr>
+<td><code>ZE15 (VCC|RXD|TXD|GND)</code></td>
+<td>ceiling</td>
+<td>SOLDER: to its header pins, 3 mm heat-shrink</td>
+<td>Assembly §16g.3</td>
+</tr>
+<tr>
+<td><code>^SPS30</code></td>
+<td>ceiling</td>
+<td>SCREW: carrier plate M4 + nut; strap M2 × 14–16 ×2</td>
+<td>External sensor plan</td>
+</tr>
+<tr>
+<td><code>^ZE15</code></td>
+<td>ceiling</td>
+<td>SCREW: carrier M4 + nut; PCB under 2 × M2 × 8 heads</td>
+<td>External sensor plan</td>
+</tr>
+<tr>
+<td><code>tether</code></td>
+<td>ceiling</td>
+<td>NOTHING</td>
+<td>OPEN: the XHP-6 at the wand is a friction lock, no tie</td>
+</tr>
+</tbody>
+</table></body></html>
