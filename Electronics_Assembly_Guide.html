@@ -3254,8 +3254,8 @@ Splices to the stock leads, Ø3 each, staggered.</li>
 on the holder's battery-end half: one round its narrow battery-end
 section, one round its 10 mm section between that half's saddle and the
 narrow end. Never round the 13 mm middle: the holder's two halves meet
-there and must unscrew for a fuse change. (CAD a38dc218; the second
-tie's place awaits CAD's sag check.);</li>
+there and must unscrew for a fuse change. (CAD a38dc218; sag check
+passed, 56d7156f.);</li>
 <li>#7 / #8 are already tied (F19 / F14 / F15) to the slot;</li>
 <li><strong>meter the whole lead end-to-end for polarity before the XT30
 ever mates.</strong></li>
@@ -3405,14 +3405,16 @@ id="16g-halo-ceiling-build-pack-pre-build-off-the-robot-then-a-half-day-swap-cur
 Halo ceiling build pack: pre-build off the robot, then a half-day swap
 (current carrier + ceiling fence)</h2>
 <blockquote>
-<p><strong>Halo can't run on the new bay until its ZK-SJ20 has passed
-its bench gate (est. 2026-12-06).</strong> The new carrier has no place
-for the DROK. So the plan is this, in the operator's words (2026-11-25):
-<strong>"the Halo carrier will be mostly ready without the buck and the
-fence. We'll leave the old Halo alone. We'll just take the PIRs out of
-it. And when the buck comes in and everything is ready on the carrier,
-then that day we'll do the Halo swap."</strong> Halo runs on its old bay
-until the swap day and is down for about half a day.</p>
+<p><strong>Halo can't run on the new bay until its ZK-SJ20 buck (the
+board that makes the servo voltage) has passed its bench test (<a
+href="Power_Bay_Design.html">Power_Bay §5c</a>, est. 2026-12-06).</strong>
+The new carrier has no place for the DROK (Halo's old servo buck). So
+the plan is this, in the operator's words (2026-11-25): <strong>"the
+Halo carrier will be mostly ready without the buck and the fence. We'll
+leave the old Halo alone. We'll just take the PIRs out of it. And when
+the buck comes in and everything is ready on the carrier, then that day
+we'll do the Halo swap."</strong> Halo runs on its old bay until the
+swap day and is down for about half a day.</p>
 <ul>
 <li><strong>Part 0 (now):</strong> take Halo's 4 PIRs out. That's the
 only time the running Halo is touched.</li>
@@ -3433,13 +3435,15 @@ phone.</strong> <strong>SPS30 + ZE15 IN</strong> (#17; operator
 <li><strong>Carrier: the current one (CAD 9e6d727f, H2S 27), as on every
 build.</strong> INA-MAIN sits on <strong>native raised posts</strong> at
 the adapter's spot (X 165.5–186.5 / Y 40–65, seat 58.0), so <strong>no
-adapter</strong>: M1.7 × 6 ×2 straight into the posts. G469 posts
-relieved on the inside; INA-SERVO + Mus-14 as on Ultra. <strong>Not
-printed yet (operator prints it ~Sat 11-28); until then Halo's carrier
-is NOT READY.</strong> The carrier → bar screw at (174.6, 62.5) still
-sits under MAIN's footprint: drive it before MAIN.</li>
+adapter</strong>: M1.7 × 6 ×2 straight into the posts. <strong>Booked on
+H2S 27 (2026-12-01), Halo's copy first; UNPROVEN until it
+prints.</strong> The carrier → bar screw at (174.6, 62.5) still sits
+under MAIN's footprint: drive it before MAIN.</li>
 <li>The same buck seat and the other screws as Ultra.</li>
 <li>Halo keeps <strong>its own base plate and its PSC-100</strong>.</li>
+<li><strong>Prerequisite:</strong> Ultra's bay (§16f) built first, or at
+least its PSC-100's terminal screw size and CH2 lead end recorded
+(§16g.7): Halo's PSU ends are made to those.</li>
 </ul>
 <p><strong>How every part and wire end is held</strong> (the bay hangs
 inverted): <a href="Bay_Retention_Register.html">Bay Retention
@@ -3448,10 +3452,11 @@ yet.</p>
 <p>Route numbers (<strong>#n</strong>) and holds (<strong>Fn</strong>)
 are the <strong>ceiling</strong> map's, <a
 href="images/power_bay/carrier_routing_ceiling.html"><code>carrier_routing_ceiling.html</code></a>
-(31 runs, 27 holds). <strong>They differ from the desk map's</strong>,
+(34 runs, 32 holds). <strong>They differ from the desk map's</strong>,
 so use this section for Halo only. Anything not listed here works as in
 <a
-href="#16f-creator-desk-build-pack-ultra-current-carrier--desk-fence-bench-order">§16f</a>.
+href="#16f-creator-desk-build-pack-ultra-current-carrier--desk-fence-bench-order">§16f</a>,
+after translating §16f's run numbers with the crosswalk below.
 <strong>Flags read <code>H</code> + route ID + end</strong> (e.g.
 <code>H HV5 A1</code>), and Halo's parts live in their own tray.</p>
 <table>
@@ -3502,8 +3507,9 @@ included</strong></td>
 <tr>
 <td>PSU / base plate</td>
 <td>PSC-100 moved 13.0 back</td>
-<td><strong>Halo's own plate + PSC-100, kept</strong> (⏳ position: CAD,
-2026-11-26)</td>
+<td><strong>Halo's own plate + PSC-100, kept</strong> (⏳ CAD Q2,
+§16g.7: does the PSU stay where it is? It decides the PSU-end crimps,
+the tray holes and swap steps 5–6)</td>
 </tr>
 <tr>
 <td>Buck</td>
@@ -3513,27 +3519,43 @@ has passed its gate (~Dec 6)</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Desk → ceiling run numbers</strong> (for §16f's cut table and
+steps): desk #1–#13 keep their numbers here. Desk #14 USB-C =
+<strong>#16</strong> · #18 FAN1 = <strong>#22</strong> · #19 FAN2 =
+<strong>#23</strong> · #20 FAN-SIG = <strong>#24</strong> · #21–#24 I²C
+hops = <strong>#25–#28</strong> · #25 HV6 − = <strong>#29</strong> · #26
+HV6 + = <strong>#30</strong> · #27 FAN2-P = <strong>#31</strong> · #28 /
+#29 mains jumpers = <strong>#32 / #33</strong> · #30 FFC =
+<strong>#34</strong>. Not on Halo: desk #15 PHONE-IN, #16 PHONE-C, #31
+Pi5 cooler. Halo only: #14 TETHER-P, #15 TETHER-S, #17 SPS30 / ZE15,
+#18–#21 PIRs.</p>
 <h3
 id="16g1-part-0-halos-4-pirs-out-now-the-only-touch-to-the-running-halo">16g.1
 Part 0: Halo's 4 PIRs out (now, the only touch to the running Halo)</h3>
 <ol type="1">
 <li><strong>Shut Halo down</strong> (<code>sudo poweroff</code>), DC
-rocker OFF, AC rocker OFF, unplug the C14.</li>
-<li>At each PIR, <strong>unplug its Dupont</strong> from the HC-SR501
-header and unscrew the board (M2 × 10 + nut). Leave the harness landed
-at the G469.</li>
+rocker OFF, AC rocker OFF, unplug the mains lead from the C14
+inlet.</li>
+<li>Meter one PIR's 5 V leg to GND at its Dupont first: it must read 0 V
+(if not, unmate the battery and meter again). Then at each PIR,
+<strong>unplug its Dupont</strong> from the HC-SR501 header and unscrew
+the board (M2 × 10 Torx + nut: the GB2672 kit's T6 key and a 4 mm
+spanner or pliers). Leave the harness landed at the G469.</li>
 <li><strong>Make each loose PIR lead safe:</strong>
 <ul>
 <li>one is the 5 V leg, and it's live whenever the Pi is up;</li>
 <li>cover each open Dupont housing with a heat-shrink cap (Ø5, closed
 end crimped flat) or tape;</li>
-<li>tie the leads back to the old fence, clear of the fans and the old
-cover boards.</li>
+<li>zip-tie the leads to the old fence's nearest post or slot, at least
+10 mm from the fan blades and clear of the old cover boards.</li>
 </ul></li>
-<li>Power Halo back up. The PIR GPIOs now float. Halo doesn't use them,
-so there are no consequences; don't start the PIR node.</li>
+<li>Power Halo back up (mains lead in, AC rocker ON, DC rocker ON) and
+check it boots and <code>/fleet</code> reports it. The PIR GPIOs now
+float. Halo doesn't use them, so there are no consequences; don't start
+the PIR node.</li>
 <li>Bag the 4 HC-SR501s for the new ceiling fence. Keep their pots and
-jumpers as set (BringUp 6.0).</li>
+jumpers as set (<a href="Electronics_BringUp_Plan.html">BringUp Plan,
+Phase 6</a>).</li>
 </ol>
 <h3
 id="16g2-part-1-parts-for-the-pre-build-from-stock-electronics-inventory">16g.2
@@ -3556,9 +3578,34 @@ inventory)</h3>
 (<strong>H2S 20</strong>); the <strong>short battery tray + notched back
 bar + L-tab front bar (X1C 12</strong>, the same set as Ultra)</td>
 <td>1 set</td>
-<td>Print books</td>
-<td>Snap the 4 pad gussets off before the bars; tray holes and fit as
-§16f.2 A2 / B3</td>
+<td><a href="print_books_expect.html">Print books</a> (ask 3dPrint by
+these plate IDs)</td>
+<td>Snap the 4 pad gussets off before the bars (step 1); bars as step
+3</td>
+</tr>
+<tr>
+<td><strong>C13 retainer</strong> (print, CAD 76d452e2; ceiling builds
+only) + <strong>M3 × 12 countersunk self-tap ×2</strong> (the rear-cap
+type; they replace the C14's own 2 pan screws)</td>
+<td>1 + 2</td>
+<td>Print book + stock</td>
+<td>Dry-fit with the real C13 cord first (step 1)</td>
+</tr>
+<tr>
+<td><strong>SPS30 + ZE15</strong> hazard sensors</td>
+<td>1 + 1</td>
+<td>Stock (2 sets: Halo and Nova)</td>
+<td>On their printed carriers (SPS30 carrier plate + strap, ZE15
+carrier: print book X1C 9); fitted on the Hiwonder plate at the
+swap</td>
+</tr>
+<tr>
+<td>Sensor carrier screws</td>
+<td>SPS30: M4 × 8–10 + nut, M2 × 14–16 ×2; ZE15: M4 × 8–10 + nut, M2 × 8
+×2</td>
+<td>Stock</td>
+<td><a href="EXTERNAL_SENSOR_INTEGRATION_PLAN.html">Sensor plan
+§3</a></td>
 </tr>
 <tr>
 <td>FFC 40-way 0.5 mm A-type, 500 mm</td>
@@ -3577,14 +3624,17 @@ stripe up)</td>
 <td>INA226 (R002)</td>
 <td>3 (MAIN 0x44, BATT 0x45, INA-SERVO 0x47)</td>
 <td>Stock (6 − Ultra's 3 = 3)</td>
-<td>Set the address bridges + pull-ups per Power_Bay §5 / §16b.2</td>
+<td>Address bridges (<a href="Power_Bay_Design.html">Power_Bay §5</a>):
+MAIN 0x44 = A0 → GND, A1 → VS; BATT 0x45 = A0 → VS, A1 → VS; INA-SERVO
+0x47 = A0 → SCL, A1 → VS. Pull-ups as Power_Bay §5</td>
 </tr>
 <tr>
 <td>TMP102</td>
 <td>1 (0x48)</td>
 <td>Stock: generic (4 on record)</td>
-<td><strong>Run the §16b.3 arrival checks first:</strong> hole pattern
-vs the carrier's 20.3 grid, ADD0 → GND, pull-ups</td>
+<td><strong>Run the <a href="Power_Bay_Design.html">Power_Bay §16b.3</a>
+arrival checks first:</strong> hole pattern vs the carrier's 20.3 grid,
+ADD0 → GND, pull-ups</td>
 </tr>
 <tr>
 <td>HL-PBB-2-6-MINI</td>
@@ -3632,14 +3682,39 @@ vs the carrier's 20.3 grid, ADD0 → GND, pull-ups</td>
 <td>ZK-SJ20</td>
 <td>1</td>
 <td><strong>Unit 2–4 (~Dec 6)</strong></td>
-<td>Bench gate (§5c), dry-fit, then fitted in Part 1's last step</td>
+<td>Bench test (<a href="Power_Bay_Design.html">Power_Bay §5c</a>),
+dry-fit, then fitted in Part 1 step 11</td>
 </tr>
 <tr>
 <td>Screws, ferrules, housings, heat-shrink, ties</td>
-<td>per §16f.1, minus the IP6518's M2.5 × 8 ×2, plus PIR <strong>M2 × 10
-Torx + nut ×8</strong></td>
+<td>per §16f.1, <strong>minus</strong> the IP6518's M2.5 × 8 ×2, the
+Sunon fans' HanTof M4 × 12 ×8 (Halo's Noctuas use their own screws) and
+the bar-tab washers (bare M3 × 8 ×4); <strong>plus</strong> PIR
+<strong>M2 × 10 Torx + nut ×8</strong>, ~40 zip ties (2.5 mm)</td>
 <td>Stock</td>
 <td>—</td>
+</tr>
+<tr>
+<td>Connectors</td>
+<td>XT30 male ×1 (pack end), Deans half ×1 (BUCK-OUT), 10 k resistor ×2
+(fan TACH pull-ups), JST XHP-4 ×1 + XHP-6 ×1 with SXH contacts (TMP102,
+tether wand end), Dupont 4-way ×3 + 3-way ×4 with PEBA contacts</td>
+<td>Stock</td>
+<td>—</td>
+</tr>
+<tr>
+<td>USB-C to USB-C cable (#16, Mus-14 → HAT)</td>
+<td>1</td>
+<td>Stock (a spare; Halo's old one stays in the old bay until the
+swap)</td>
+<td>Tied in Part 1 step 12</td>
+</tr>
+<tr>
+<td>M4 M-F brass standoff, 30 mm</td>
+<td>6</td>
+<td>Stock</td>
+<td><strong>Only if Halo's fence posts are still the 60 mm ones</strong>
+(bay v3 is 90): check on the running Halo (§16g.7)</td>
 </tr>
 </tbody>
 </table>
@@ -3651,8 +3726,7 @@ and the fence posts;</li>
 <li>the <strong>battery pack</strong>;</li>
 <li>the <strong>upper deck</strong> (Hiwonder plate with the STM32, Pi
 5, HAT and arm);</li>
-<li>the <strong>Mus-14 → HAT USB-C cable</strong> (or a spare from
-stock) and the <strong>wand</strong>;</li>
+<li>the <strong>wand</strong>;</li>
 <li><strong>Halo's STM32 leg with its Deans half</strong> (16 AWG, from
 the old DROK): reused, so BUCK-OUT's mating Deans half is soldered in
 Part 1.</li>
@@ -3661,10 +3735,14 @@ Part 1.</li>
 <h3 id="16g3-crimp--cut-list-rows-that-differ-from-16f3">16g.3 Crimp +
 cut list (rows that differ from §16f.3)</h3>
 <p>Wire colours: §16f.3's table (PIR, SPS30 / ZE15 and tether rows apply
-here). All of it is cut, crimped and tied in Part 1 except the ends in
-<em>Left long</em>. Lengths are CAD's ceiling wired bay. <strong>Three
-PIR cuts grow</strong> past §16c's (routed + strips + ~20).</p>
-<p><strong>Nova's PSU-strip cuts differ from Halo's (CAD
+here). All of it is cut, crimped and tied in Part 1 except the ends
+under <em>Finished in Part 1 from measurements</em> below, which wait
+for their measurement. Lengths are CAD's ceiling wired bay. <strong>All
+four PIR cuts grow</strong> past §16c's (routed + strips + ~20).
+<strong>"Both G469 pin-1 cases"</strong>: the G469 can sit with its pin
+1 at either end of the breakout, so these cuts cover both; trim at
+fit.</p>
+<p><strong>Nova only, ignore for Halo: Nova's PSU-strip cuts differ (CAD
 11-30).</strong> Nova's PSC-100 sits on its new bay-v3 plate flush to
 the PSC-150's back face, so its screw strip is at Y 34.98, right where
 CAD's routes end. Ultra and Halo, on their old plates, have the strip at
@@ -3739,8 +3817,8 @@ with no extra leg down to Y 22.0.</p>
 <td><strong>1.21 m</strong> each · wand end LONG</td>
 <td>HL-PBB <strong>A2 / B2: E0508</strong></td>
 <td>Wand <strong>XHP-6 pins 1 / 2</strong> (PEBA, XH dies)</td>
-<td>232 in the bay. String-run on Halo before the wand end is
-crimped</td>
+<td>232 in the bay. Measure with a string laid along the old tether on
+the running Halo (touch nothing) before the wand end is crimped</td>
 </tr>
 <tr>
 <td><strong>#15 TETHER-S</strong></td>
@@ -3815,32 +3893,52 @@ tether conductors</td>
 <tr>
 <td><strong>#17 SPS30</strong></td>
 <td>4 × 26 + vendor ZH1.5 pigtail</td>
-<td><strong>210</strong> · sensor end long · cut long (both G469 pin-1
-cases); trim at fit</td>
-<td>The sensor's own lead: staggered splices (solder; 3 mm
-heat-shrink)</td>
-<td>G469 <strong>4</strong> (violet, with ZE15's 5 V) / <strong>8 / 10 /
-20: E0208</strong></td>
-<td><strong>Free</strong> (no hold on the map): dressed along the G469's
-odd row to the opening. Drop below the opening measured at fit</td>
+<td><strong>210</strong> + the drop measured on the running Halo
+(opening → the sensor's spot on the Hiwonder plate)</td>
+<td>The sensor's own pigtail: VDD / RX / TX / GND spliced (solder, 3 mm
+heat-shrink, staggered) in Part 1; SEL cut short and capped in Ø3
+heat-shrink</td>
+<td>G469 VDD → <strong>4</strong> (violet, with ZE15's 5 V), RX →
+<strong>8</strong>, TX → <strong>10</strong>, GND → <strong>20</strong>
+(E0208)</td>
+<td>Tied with the ZE15 lead at <strong>F29</strong> (step 9), then along
+the G469's odd row to the opening</td>
 </tr>
 <tr>
 <td><strong>#17 ZE15</strong></td>
 <td>4 × 26</td>
-<td><strong>210</strong> · sensor end long · cut long (both G469 pin-1
-cases); trim at fit</td>
-<td>Header pins (solder; 3 mm heat-shrink)</td>
-<td>G469 <strong>4</strong> (violet) / <strong>25 / 24 / 21:
-E0208</strong></td>
+<td><strong>210</strong> + the measured drop</td>
+<td>Its 10-pin header (solder, 3 mm heat-shrink, in Part 1): PIN15 VCC,
+PIN14 GND, PIN7 RXD, PIN8 TXD</td>
+<td>G469 VCC → <strong>4</strong> (violet), GND → <strong>25</strong>,
+RXD → <strong>24</strong>, TXD → <strong>21</strong> (E0208)</td>
 <td>Same</td>
 </tr>
 <tr>
 <td><strong>#9 / #10 / #11 (buck runs)</strong></td>
 <td>16 AWG</td>
 <td>as §16f</td>
-<td><strong>Crimp only in §16g.7</strong></td>
+<td>HV5's block end: E1508 at A1 / B1 in step 6; every buck end in step
+11</td>
 <td>—</td>
-<td>HV5 is laid in E2 with both ends taped</td>
+<td>Halo reuses its STM32 leg, so no new STM32 leg is cut</td>
+</tr>
+<tr>
+<td><strong>#12 MUS-IN</strong></td>
+<td>2 × 22</td>
+<td><strong>370</strong> (the ceiling route is longer than the
+desk's)</td>
+<td>as §16f</td>
+<td>as §16f</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>#31 FAN2-P</strong></td>
+<td>2 × 22</td>
+<td><strong>190</strong> (longer route)</td>
+<td>as §16f</td>
+<td>as §16f</td>
+<td>—</td>
 </tr>
 <tr>
 <td>PHONE-IN, PHONE-C, Pi5 cooler</td>
@@ -3861,10 +3959,11 @@ and 6 (4 PIRs each), 4 (SPS30 + ZE15 5 V), 17, 29, 31, 32, + 1
 spare.</li>
 </ul>
 <p><strong>Other ferrules:</strong> E0508 ×9 (A2 / B2, A3 / B3, A4 / B4,
-A5 / B5, B6), E1008 ×6, E2508 ×1, no E7508, E1508 ×10 (all crimped in
-§16g.7).</p>
-<p><strong>Housings:</strong> I²C 4 × 2.54 mm 4-way (16 contacts); PIRs
-4 × Dupont 3-way (12 contacts); wand end 1 × XHP-6.</p>
+A5 / B5, B6), E1008 ×6, E2508 ×1, no E7508, E1508 ×8 (steps 6 and 11;
+none at the STM32, Halo's leg is reused).</p>
+<p><strong>Housings:</strong> I²C: 3 × Dupont 2.54 mm 4-way (the INAs,
+12 PEBA contacts) + 1 × JST XHP-4 (TMP102, 4 SXH contacts); PIRs 4 ×
+Dupont 3-way (12 contacts); wand end 1 × XHP-6 (6 SXH contacts).</p>
 <p><strong>Totals, this build (cut × conductors):</strong></p>
 <table>
 <thead>
@@ -3877,8 +3976,8 @@ A5 / B5, B6), E1008 ×6, E2508 ×1, no E7508, E1508 ×10 (all crimped in
 <tbody>
 <tr>
 <td>16 AWG</td>
-<td>~1.50 m (crimped in §16g.7)</td>
-<td>same</td>
+<td>~1.30 m (steps 6 and 11)</td>
+<td>− STM32 leg 0.20 (reused)</td>
 </tr>
 <tr>
 <td>18 AWG mains</td>
@@ -3892,13 +3991,15 @@ A5 / B5, B6), E1008 ×6, E2508 ×1, no E7508, E1508 ×10 (all crimped in
 </tr>
 <tr>
 <td>22 AWG</td>
-<td><strong>~4.97 m</strong></td>
-<td>+ TETHER-P 2.42 + GND-logic 1.13; − PHONE-IN 0.82</td>
+<td><strong>~5.15 m</strong></td>
+<td>+ TETHER-P 2.42 + GND-logic 1.13 + longer MUS-IN / FAN2-P 0.05; −
+PHONE-IN 0.82</td>
 </tr>
 <tr>
 <td>26 AWG</td>
-<td><strong>~10.38 m</strong></td>
-<td>+ PIRs 2.85, + TETHER-S 3.09, + SPS30 / ZE15 1.68</td>
+<td><strong>~11.9 m</strong></td>
+<td>+ PIRs 3.53, + TETHER-S 3.33, + SPS30 / ZE15 1.68 (+ the measured
+drops)</td>
 </tr>
 </tbody>
 </table>
@@ -3911,22 +4012,29 @@ iron at the swap:</strong></p>
 lead's end</strong> (connector or bare, fuse rating) from
 <strong>Ultra's PSC-100-12</strong> at its build (same model);</li>
 <li>crimp Halo's forks / ring and fit the CH2 mating end to those.</li>
-<li>The lengths are CAD's, at the bay v3 terminal line. ⏳ If CAD's Q2
-says Halo's PSU is <strong>not</strong> on that line, these ends stay
-<strong>long and bare</strong> until the swap.</li>
+<li>The lengths are CAD's, at the bay v3 terminal line. ⏳ If CAD's open
+question Q2 (§16g.7: does Halo's PSU stay where it is?) says Halo's PSU
+is <strong>not</strong> on that line, these ends stay <strong>long and
+bare</strong> until the swap.</li>
 </ul></li>
 <li><strong>BATT #6, pack end:</strong> Halo's pack lead and pigtail are
-measured on the running robot without unplugging it; the mating
-connector is fitted in Part 1.</li>
+measured on the running robot without unplugging it; #6's XT30 male is
+fitted in Part 1.</li>
 <li><strong>BUCK-OUT's Deans:</strong> Halo already has an STM32 leg
 with a Deans half (from the old DROK), and it's reused. Measure the
 climb from the lid window to that Deans on the running Halo without
-unplugging anything, then cut BUCK-OUT and solder the <strong>mating
-Deans half</strong> in Part 1.</li>
+unplugging anything, then cut BUCK-OUT (+ = 210 + climb, − = 170 +
+climb, mm; §16f.3's 490 / 450 assume a 280 climb) and solder the
+<strong>mating Deans half</strong> in Part 1.</li>
 <li>the <strong>tether's wand end:</strong> measure the run on the
-running Halo (riser top → wand 6-pin across the arm's poses) without
-touching its wiring, then crimp the XHP-6 in Part 1. Only the plug-in
-waits for the swap.</li>
+running Halo (riser top, the opening up to the upper deck → wand 6-pin
+across the arm's poses) without touching its wiring, then crimp the
+XHP-6 in Part 1. Only the plug-in waits for the swap.</li>
+<li><strong>SPS30 + ZE15 drop:</strong> measure on the running Halo from
+the servo-base opening to each sensor's spot on the Hiwonder plate
+(touch nothing), add it to #17's 210, then splice the SPS30 pigtail and
+solder the ZE15 header in Part 1. The sensors go onto the plate at the
+swap (Part 3 step 10).</li>
 </ul>
 <h3 id="16g4-part-1-pre-build-order-off-the-robot">16g.4 Part 1:
 pre-build order, off the robot</h3>
@@ -3951,22 +4059,64 @@ E0508, E2508, E1508, E0208, AIRIC violet</strong> = ferrule sizes (the
 metal sleeve crimped onto a wire end before it goes under a screw).
 <strong>#n</strong> = a wire's number on the ceiling map.
 <strong>Fn</strong> = a zip-tie point on the map (F1 is a tie point, not
-the fuse). <strong>Battery fuse holder</strong> = the fuse holder in the
-battery + wire. <strong>G469 numbers</strong> here are Pi header pins 1
-to 40; the board prints signal names or GPIO numbers, so each terminal
-is written "terminal 12 (printed 18)": go by the printed text. INA
-screws are written as printed: VBUS · ISENSE+ · ISENSE− · GND.</p>
+the fuse). <strong>Ferrule → wire:</strong> E0208 = one 26 AWG; E0508 =
+one 22 AWG (never at the G469); E1008 = one 18 AWG; E1508 = one 16 AWG;
+E2508 = two 18 AWG; AIRIC violet = up to four 26 AWG, or one 22 + one 26
+(proven at the G469). <strong>C14</strong> = the mains inlet (IEC 60320;
+the cord end is a C13). <strong>Faston</strong> = a 4.8 mm insulated
+push-on blade terminal. <strong>Dupont</strong> = a 2.54 mm crimp
+housing (PEBA kit contacts); <strong>XHP-4 / XHP-6</strong> = JST XH 2.5
+mm housings (SXH contacts). <strong>XT30</strong> = the battery
+connector; <strong>Deans</strong> = the buck-output connector to the
+STM32. <strong>HV5</strong> = the buck's input pair, <strong>HV6 /
+BUCK-OUT</strong> = its output pair to the STM32, <strong>HV6a</strong>
+= the short buck OUT+ → INA-SERVO piece. <strong>CH1</strong> = the
+PSU's 12 V output; <strong>CH2</strong> = its battery / charger lead.
+<strong>STM32</strong> = the arm controller board on the upper deck;
+<strong>HAT</strong> = the Pi's NVMe / USB board. <strong>FFC</strong> =
+the 40-way flat ribbon to the electronics bay. <strong>Riser</strong> =
+the opening up to the upper deck; <strong>lid window</strong> = the
+opening in the bay lid. <strong>APIELE</strong> = Halo's old 12 V
+barrier strip. <strong>Battery fuse holder</strong> = the fuse holder in
+the battery + wire. <strong>G469 numbers</strong> here are Pi header
+pins 1 to 40; the board prints signal names or GPIO numbers, so each
+terminal is written "terminal 12 (printed 18)": go by the printed text.
+INA screws are written as printed: VBUS · ISENSE+ · ISENSE− · GND.</p>
 <ol type="1">
 <li><strong>Fence on the bench:</strong>
 <ul>
-<li>Snap off the 4 pad gussets.</li>
-<li>Fit the C14 power inlet (M3 self-tap ×2), the AC and DC rocker
-switches, and both fans (their own fan screws ×4 each, straight into the
-bores).</li>
-<li>Fit mains jumper 1 (#32, brown, C14 inlet's L to the AC rocker's
-LINE) and mains jumper 2 (#33, blue, C14 inlet's N to the AC rocker's
-LAMP), cut and crimped as Ultra's (§16f.3).</li>
-<li>Fit 3 of the 4 PIRs (M2 × 10 + nut). The front-left PIR waits for
+<li>Snap off the fence back half's 4 pad gussets (|X| 73.6, Z 36.6–44.1)
+at their root notch, with pliers.</li>
+<li><strong>C13 retainer dry fit</strong> (first install only, with the
+real C13 cord): measure the C14 flange thickness (model 3.0; the screws
+need ≥ 4 mm past the flange into the frame face, so a flange over 5.0
+needs longer screws); plug the cord in and check the plug shell fits
+inside the bracket's window (29.6 tall at the flange face) and between
+its arms (45 apart; the plug + boot's outer end ≤ 52 from the flange);
+the cord drops into the yoke slot (9.6 wide; cords 6.5–9.0 OD) and one
+zip tie passes through both tunnels round it; the C14's spring cover
+still moves and rests on the plug. Any miss: stop and tell CAD.</li>
+<li>Fit the C14 inlet with the C13 retainer over its flange: <strong>M3
+× 12 countersunk self-tap ×2</strong> through the retainer and the
+flange, flush. (In service: plug in, cord into the slot, tie snug. To
+unplug: snip the tie, 2 screws out.)</li>
+<li>Fit the rocker switches (snap-in): the <strong>AC rocker under fan
+2, beside the C14 (the mains side)</strong>, the <strong>DC rocker under
+fan 1</strong>.</li>
+<li>Fit both fans from outside with their own fan screws ×4 each,
+straight into the bores, airflow arrow pointing OUT of the bay (they
+exhaust).</li>
+<li>Cut the mains wires (§16f.3): <strong>L 330 brown (#1 + #2), N 275
+blue, earth 295 green / yellow</strong> (#2), and the jumpers
+<strong>#32 135 brown, #33 150 blue</strong>. Crimp the Fastons (ratchet
+crimper); <strong>#33's C14 end and MAINS N go into ONE Faston</strong>
+(the double crimp).</li>
+<li>Push on: #32 from the C14 L blade to the AC rocker LINE; the #33 + N
+double crimp onto the C14 N blade and #33's other end onto the AC rocker
+LAMP; earth onto the C14 E blade; L onto the AC rocker LOAD. Tug-test
+each.</li>
+<li>Fit PIR-FR, PIR-BL and PIR-BR in their fence corners, lens facing
+out (M2 × 10 Torx + nut ×2 each, nut on the PCB side). PIR-FL waits for
 F3.</li>
 </ul></li>
 <li><strong>Carrier on the bench, the boards that go on first</strong>
@@ -3980,25 +4130,28 @@ IN− pads; slide 3 mm heat-shrink on first.</li>
 (to INA-SERVO) into ONE XHP-4 female housing, two wires per contact (XH
 crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
 on.</li>
-<li>Screw on INA-SERVO and the Mus-14.</li>
+<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the Mus-14 (M1.7 × 6 ×4).</li>
 <li>Push the battery fuse holder into its saddles. Zip-tie it to both
 saddle posts: one tie through each post's slot, round the holder at that
-saddle For a fuse change, snip the cap-side tie and re-tie.</li>
+saddle. For a fuse change, snip the cap-side tie and re-tie.</li>
 </ul></li>
 <li><strong>Join the unit:</strong>
 <ul>
 <li>Fit the battery bars into the fence: the back bar first, slid 25.5
-mm back, then the front bar 10.5 mm forward. Screw them through the pads
-with <strong>M3 × 16 ×4</strong>.</li>
+mm back (toward the fans). Then the front bar: <strong>its 2 L tabs
+point down</strong>, so lower it 10.5 mm behind its place and slide it
+forward under its pads. Screw both through the pads with <strong>M3 × 16
+×4</strong>.</li>
 <li>Put the carrier on: 2 front-ear screws (M3 × 10, <strong>left
 first</strong>).</li>
 <li>Screw the <strong>4 carrier-to-bar screws: bare M3 × 8 ×4</strong>.
-Check with a light that no tip comes through the bar (M3 × 6 is too
-short to hold). Use a slim screwdriver. Do the right pair before the
-mains.</li>
+Check with a light that no tip comes through the bar; if one does, use
+M3 × 8 + 2 × M3 washers under the head there (M3 × 6 is too short to
+hold). Use a slim screwdriver. Drive all 4 now: the one at (174.6, 62.5)
+ends up under INA-MAIN and can't be reached later.</li>
 </ul></li>
-<li><strong>Mains on the carrier and fence</strong> (#1, #2), PSU end
-left long:
+<li><strong>Mains routed and tied</strong> (#1, #2; their Fastons went
+on in step 1), PSU end left long:
 <ul>
 <li>Zip-tie the live leg at <strong>F26</strong> (the low lug on the
 fence), then at <strong>F27</strong> (the high lug) together with both
@@ -4008,8 +4161,9 @@ can be levered off.</li>
 F21, F17, F13</strong>, one tie each.</li>
 </ul></li>
 <li><strong>Lay and zip-tie the wires that go under their
-boards.</strong> Label each board end with its # and leave it free. One
-zip tie per tie point, snug:
+boards.</strong> Flag each board end by the rule above (e.g.
+<code>H MUS-IN A5</code>) and leave it free. One zip tie per tie point,
+snug:
 <ul>
 <li>At <strong>F3:</strong> the front-left PIR's lead (PIR-FL, #18).
 <strong>Then screw on the front-left PIR</strong> (M2 × 10 + nut
@@ -4026,8 +4180,9 @@ lead (#23), and the back-row wires Mus-14 input (#12) and fan 2 power
 (#31) on their way over the battery fuse holder (lay them now, ends
 free).
 <ul>
-<li>Halo / Nova carrier (CAD 636c33a0): F19 is sized for this 8.0 mm
-bundle, so one tie holds them all; no second tie is needed.</li>
+<li>The current carrier (its F19 post from CAD 636c33a0): F19 is sized
+for this 8.0 mm bundle, so one tie holds them all; no second tie is
+needed.</li>
 </ul></li>
 <li>At <strong>F14:</strong> #8, #20, #21, #22, #23.</li>
 <li>At <strong>F15:</strong> CH1 (#3) and #8.</li>
@@ -4035,23 +4190,26 @@ bundle, so one tie holds them all; no second tie is needed.</li>
 <li><strong>Now the five boards: screw them on, then connect their POWER
 wires</strong> (the I²C signal wires are step 7):
 <ul>
-<li>Screw on the breakout + G469, INA-MAIN on its posts, INA-BATT, the
-<strong>TMP102</strong> (M2.5 × 8 ×4) and the HL-PBB.</li>
+<li>Meter each board's mounting holes open to every pin first. Then
+screw on: the breakout (M3 × 8 ×2); the G469 on its header, its 3V3 / 5V
+corner over the breakout's silk-1 end, + M2 × 8 ×2 into its support
+posts; INA-MAIN on its raised posts and INA-BATT (M1.7 × 6 ×2 each); the
+<strong>TMP102</strong> (M2.5 × 8 ×4); the HL-PBB (M3 × 8 ×2).</li>
 <li>Push <strong>the new FFC ribbon's (#34) carrier end into the
 breakout, blue stripe up, with 30 mm or more of slack</strong> (its top
 end goes in at the swap, Part 3 step 10).</li>
-<li>INA-MAIN, VBUS screw: clamp one end of a short 22 AWG jumper, cut to
-reach, bare twisted end, no ferrule (it gives the voltage reading); its
-other end goes into ISENSE+.</li>
+<li>INA-MAIN, VBUS screw: clamp one end of a short red 22 AWG jumper,
+cut to reach, bare twisted end, no ferrule (it gives the voltage
+reading); its other end goes into ISENSE+.</li>
 <li>INA-MAIN, ISENSE+ screw: CH1 + (#3) in an E1008 ferrule, with the
 jumper's other end in the clamp beside the ferrule.</li>
 <li>INA-MAIN, ISENSE− screw: the DC rocker's LINE wire (#4), in an E1008
 ferrule.</li>
 <li>INA-MAIN, GND screw: CH1 − (#3) and the block-input − (#5) together
 in ONE E2508 ferrule.</li>
-<li>INA-BATT, VBUS screw: clamp one end of a short insulated 22 AWG
-jumper, cut to reach, bare twisted end, no ferrule; its other end goes
-into ISENSE− (the pack side).</li>
+<li>INA-BATT, VBUS screw: clamp one end of a short red 22 AWG jumper,
+cut to reach, bare twisted end, no ferrule; its other end goes into
+ISENSE− (the pack side).</li>
 <li>INA-BATT, ISENSE− screw: battery + from the fuse (#7) in an E1008
 ferrule, with the jumper's other end beside it.</li>
 <li>INA-BATT, ISENSE+ screw: battery + on to the PSU's CH2 (#8), in an
@@ -4059,15 +4217,14 @@ E1008 ferrule.</li>
 <li>INA-BATT, GND screw: leave it EMPTY (its ground comes on the I²C
 wire).</li>
 <li><strong>Back-row wiring (A4 to B6):</strong> push each wire straight
-into its clamp. Make the first bend about 18 mm out from the clamp face
-for 22 AWG (about 21 mm for 16 AWG).</li>
+into its clamp. Make the first bend about 18 mm out from the clamp
+face.</li>
 <li>Run each back-row wire straight out over the battery fuse holder
 (about 4 mm above its collar), then down to the deck behind the
 holder.</li>
-<li>Give them <strong>one zip tie there, at the carrier anchor behind
-the battery fuse holder</strong> (CAD names the anchor). <strong>No tie
-over the holder:</strong> the back-row wires lift by hand for a fuse
-change.</li>
+<li>They are held by <strong>step 5's big tie behind the battery fuse
+holder</strong>; add no other tie here. <strong>No tie over the
+holder:</strong> the back-row wires lift by hand for a fuse change.</li>
 <li>Bring the rocker's LAMP wire into B6 from behind, like the
 others.</li>
 <li>Keep every mains wire 8 mm or more from every low-voltage wire (the
@@ -4112,18 +4269,20 @@ and #27 together at <strong>F32</strong>.</li>
 <li>#28: from the TMP102 over the stretch posts <strong>F6</strong> and
 tie point <strong>F1</strong>. Crimp one contact per wire (INA-SERVO is
 the end of the chain) into INA-SERVO's housing and onto its header. Its
-plug's hold is the buck-lane tie in step 12 (~34 along the hop), closed
-once BUCK-OUT and the USB-C cable are in.</li>
+plug's hold is step 12's buck-lane tie (~34 along the hop), closed once
+BUCK-OUT and the USB-C cable are in.</li>
 </ul></li>
 <li><strong>The other ends of the step-6 wires:</strong>
 <ul>
-<li>DC rocker wires (#4): zip-tie them at <strong>F22</strong>. Push the
-LINE flag onto the DC rocker's LINE blade and the LAMP flag onto its
-LAMP blade.</li>
+<li>DC rocker wires (#4): push the LINE flag onto the DC rocker's LINE
+blade and the LAMP flag onto its LAMP blade.</li>
 <li>Block input (#5): push its + flag onto the DC rocker's LOAD
 blade.</li>
+<li>Zip-tie #4 and #5 together at <strong>F22</strong>, so no flag hangs
+on its blade alone.</li>
 <li>CH1 (#3): zip-tie it at <strong>F11</strong>. Crimp its PSU forks
-and leave them long (they go on at the swap).</li>
+once the PSU screw size is known (§16g.7); the forks go on at the
+swap.</li>
 </ul></li>
 <li><strong>The rest of the deck:</strong>
 <ul>
@@ -4152,12 +4311,13 @@ resistor, in ONE AIRIC violet ferrule. Into terminal 31 (printed 6):
 TACH 2 and one leg of the other 10 k resistor, likewise.</li>
 <li>Into G469 terminal 17 (printed 3V3): both resistors' other legs, in
 ONE AIRIC violet ferrule. Slide 3 mm heat-shrink over each resistor body
-(ferrule fill and the pin-17 test-crimp: Ultra bench sheet step
-11).</li>
+(ferrule fill and the pin-17 test-crimp: Ultra bench sheet step 3).</li>
 <li>PIR leads to the G469: zip-tie PIR-FR (#19) at <strong>F6</strong>
 and <strong>F4</strong>; run PIR-BL (#20) and PIR-BR (#21) through
 <strong>F10</strong> and <strong>F11</strong> (#21 also at
 <strong>F24</strong>).</li>
+<li>Plug each PIR lead's Dupont onto its HC-SR501 header, by the board's
+silk (VCC / OUT / GND).</li>
 <li>Into the G469, the PIR signal (OUT) wires, an E0208 ferrule each:
 G469 terminal 38 (printed 20) ← PIR-FL (#18, front-left, PSU end);
 terminal 40 (printed 21) ← PIR-FR (#19, front-right, PSU end); terminal
@@ -4168,14 +4328,14 @@ AIRIC violet ferrule. Into G469 terminal 6 (printed GND): all four PIR
 GND wires, in ONE AIRIC violet ferrule.</li>
 <li>SPS30 and ZE15 leads (#17): zip-tie them together at
 <strong>F29</strong>.</li>
-<li>SPS30 lead (#17), drop measured: VDD into G469 terminal 4 (printed
-5V); RX into terminal 8 (printed TXD); TX into terminal 10 (printed
-RXD); GND into terminal 20 (printed GND). Its SEL wire stays
-unused.</li>
-<li>ZE15 lead (#17), drop measured: VCC into G469 terminal 4 (printed
-5V); RXD (its pin 7) into terminal 24 (printed CE0); TXD (its pin 8)
-into terminal 21 (printed MISO); GND into terminal 25 (printed
-GND).</li>
+<li>SPS30 lead (#17), cut to 210 + the measured drop, pigtail spliced
+(§16g.3): VDD into G469 terminal 4 (printed 5V); RX into terminal 8
+(printed TXD); TX into terminal 10 (printed RXD); GND into terminal 20
+(printed GND). Its SEL wire stays unused.</li>
+<li>ZE15 lead (#17), cut to 210 + the measured drop, header soldered
+(§16g.3): VCC into G469 terminal 4 (printed 5V); RXD (its pin 7) into
+terminal 24 (printed CE0); TXD (its pin 8) into terminal 21 (printed
+MISO); GND into terminal 25 (printed GND).</li>
 <li>G469 terminal 4 takes both 5 V wires (SPS30 VDD, ZE15 VCC) in ONE
 AIRIC violet; terminals 8, 10, 20, 21, 24 and 25 an E0208 each.</li>
 <li>Tether power TETHER-P (#14), on from its step-5 ties: zip-tie at
@@ -4195,9 +4355,10 @@ swap (Part 3 step 10).</li>
 end; zip-tie at <strong>F16</strong> and <strong>F18</strong>. Its
 pack-end connector is an <strong>XT30 male</strong>, as on Ultra: #6
 (red) and the pack − wire (black) soldered into its cups, 3 mm
-heat-shrink. If Halo's pack lead ends in a barrel, replace that barrel
-with an XT30 female first: a 5.5 mm barrel isn't rated for the ~13 A
-battery peak.</li>
+heat-shrink. Look at Halo's pack lead on the running robot without
+unplugging it: if it ends in an XT30, nothing else is needed. If it ends
+in a barrel (a 5.5 mm barrel isn't rated for the ~13 A battery peak),
+its XT30 female goes on at the swap (Part 3 step 8).</li>
 <li>Measure first: the pack's own lead + #6 + the battery fuse holder's
 battery-end lead must stay 150 mm or less together; if longer, shorten
 #6.</li>
@@ -4210,25 +4371,29 @@ never through INA-BATT.</li>
 on the holder's battery-end half: one round its narrow battery-end
 section, one round its 10 mm section between that half's saddle and the
 narrow end. Never round the 13 mm middle: the holder's two halves meet
-there and must unscrew for a fuse change. (CAD a38dc218; the second
-tie's place awaits CAD's sag check.)</li>
+there and must unscrew for a fuse change. (CAD a38dc218; sag check
+passed, 56d7156f.)</li>
 <li>#7 and #8 are already tied (step 5); leave their CH2 end long.</li>
 </ul></li>
-<li><strong>Buck</strong> (when a unit has passed its §5c bench test):
+<li><strong>Buck</strong> (when a unit has passed its <a
+href="Power_Bay_Design.html">Power_Bay §5c</a> bench test):
 <ul>
-<li>Dry-fit it: try the 4 screws and the screwdriver's path to the
-terminals. Then screw it down with <strong>M3 × 12 ×4</strong>.</li>
-<li>Buck input HV5 (#9): screw it into the buck's IN+ and IN−.</li>
+<li>Dry-fit it: check each of its 4 terminal screws can be reached
+straight down with a 3 mm flat screwdriver beside the LCD; if one is
+blocked, stop and tell CAD. Then screw it down with <strong>M3 × 12
+×4</strong>.</li>
+<li>Buck input HV5 (#9): into the buck's IN+ and IN−, E1508
+ferrules.</li>
 <li>INA-SERVO's screws run from the buck end to the front-wall end:
 VBUS, ISENSE+, ISENSE−, GND.</li>
-<li>INA-SERVO, VBUS screw: clamp one end of a short 22 AWG jumper, cut
-to reach, bare twisted end, no ferrule; its other end goes into
+<li>INA-SERVO, VBUS screw: clamp one end of a short red 22 AWG jumper,
+cut to reach, bare twisted end, no ferrule; its other end goes into
 ISENSE+.</li>
-<li>INA-SERVO, ISENSE+ screw: HV6a (#11) from the buck's OUT+ (not tied:
-it drops past post F2).</li>
+<li>INA-SERVO, ISENSE+ screw: HV6a (#11) from the buck's OUT+, E1508 at
+both ends (not tied: it drops past post F2).</li>
 <li>INA-SERVO, ISENSE− screw: HV6's red + wire (drawn on the map as
-#30). From ISENSE−, run it round INA-SERVO's +X end to the buck's front
-edge.</li>
+#30), E1508. From ISENSE−, run it round INA-SERVO's +X end to the buck's
+front edge.</li>
 <li>Zip-tie <strong>F2</strong> (close it from the side): it holds that
 + wire (#30).</li>
 <li>INA-SERVO, GND screw: leave it EMPTY.</li>
@@ -4236,25 +4401,28 @@ edge.</li>
 then along INA-SERVO's buck-side edge into ISENSE+ from +X. Keep it off
 INA-SERVO's terminal screws and off its header end. It lies beside HV6's
 + wire (both on the + side of the shunt, millivolts apart).</li>
-<li>HV6's black − wire (drawn on the map as #29): from the buck's OUT−,
-about 4 mm to the buck's front edge. There the two pair up (no splice)
-and run on as HV6 (#10); its ties come in step 12, with the USB-C cable.
-Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
-<li>Leave the Deans plug and the STM32 lead long for the swap.</li>
+<li>HV6's black − wire (drawn on the map as #29): from the buck's OUT−
+(E1508), about 4 mm to the buck's front edge. There the two pair up (no
+splice) and run on as HV6 (#10); its ties come in step 12, with the
+USB-C cable. Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
+<li>Solder the mating Deans half onto BUCK-OUT's end at the measured
+length (§16g.3), 3 mm heat-shrink over each cup; leave it unmated.</li>
 </ul></li>
-<li><strong>USB-C cable</strong> (#16): zip-tie it at
-<strong>F28</strong> in one tie with BUCK-OUT (#10) and the TMP102 →
-INA-SERVO hop (#28): BUCK-OUT against the post, this cable in the
-middle, #28 outside (it is also #28's plug hold). Then this cable and
-#10 together at <strong>F4</strong>; the HAT end leaves through the lid
-window. Nothing else is left but the <em>Left long</em> ends.</li>
+<li><strong>USB-C cable</strong> (#16, the spare from §16g.2): plug it
+into the Mus-14 and zip-tie it at <strong>F28</strong> in one tie with
+BUCK-OUT (#10) and the TMP102 → INA-SERVO hop (#28): BUCK-OUT against
+the post, this cable in the middle, #28 outside (it is also #28's plug
+hold). Then this cable and #10 together at <strong>F4</strong>; the HAT
+end leaves through the lid window. Nothing else is left but the ends
+under <em>Finished in Part 1 from measurements</em> (§16g.3) that wait
+for the swap.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>
 <p><strong>Supply:</strong> the current-limited bench supply at
-<strong>13.8 V, CC ~2 A</strong>, clipped onto the CH1 forks' positions
-on the loom (+V and −V ends, before those forks are crimped),
-<strong>standing in for PSU CH1</strong>.</p>
+<strong>13.8 V, CC ~2 A</strong>, clipped onto CH1's PSU-end wires (+V
+and −V, forks crimped or not), <strong>standing in for PSU
+CH1</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -4279,7 +4447,8 @@ isolated</td>
 </tr>
 <tr>
 <td>INA226 shunts ~2 mΩ</td>
-<td>Meter</td>
+<td>4-wire milliohm meter only (a normal multimeter can't read it;
+without one, skip: the live reading at the swap proves it)</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -4304,18 +4473,19 @@ V</td>
 <td>✅</td>
 </tr>
 <tr>
-<td>Buck: 7.50 V at the unmated Deans, no load</td>
+<td>Buck: 7.50 V at the unmated Deans, no load (Halo is this LV build;
+Halo HV is a separate robot at 12.0 V)</td>
 <td>Supply on (buck fitted)</td>
 <td>✅, no load only (the bench supply's CC is the limit)</td>
 </tr>
 <tr>
 <td>Mains side, AC rocker lamp, <strong>earth check</strong></td>
 <td>Needs the PSU + mains</td>
-<td>❌ At the swap. <strong>Optional</strong> (CTO): the PSC-150 on hand
-can stand in on the bench for the mains + CH1 terminations and the AC
-rocker lamp. It's Halo HV's unit: bench use only, back in its box
-unmodified. The earth check is redone on Halo's real PSU at the
-swap</td>
+<td>❌ At the swap. <strong>Optional</strong>, at the CTO's call: the
+PSC-150 on hand can stand in on the bench for the mains + CH1
+terminations and the AC rocker lamp. It's Halo HV's unit: bench use
+only, back in its box unmodified. The earth check is redone on Halo's
+real PSU at the swap</td>
 </tr>
 <tr>
 <td>Battery path, INA-BATT reading</td>
@@ -4347,22 +4517,28 @@ bay);</li>
 cut it free of the arm's ties; it comes out with the old fence.</li>
 </ul></li>
 <li><strong>Lift the upper deck</strong> (Hiwonder plate with the elec
-bay and the arm) off the fence posts and support it beside the base.
-Supported, never hanging on its cables.</li>
-<li><strong>Take out the old fence</strong>, with its fans, rockers, C14
-and the parked PIR leads.</li>
+bay and the arm) off the fence posts (keep its screws for step 10) and
+support it beside the base. Supported, never hanging on its cables.</li>
+<li><strong>Take out the old fence</strong>: first undo its mains and DC
+wires at the PSU strip and the old boards, then lift it out with its
+fans, rockers, C14 and the parked PIR leads.</li>
 <li><strong>Clear the PSU top:</strong>
 <ul>
 <li>the old cover boards (INA226, TMP102, G469 + breakout, Mus-14) and
 their nylon hardware;</li>
-<li>the DROK and the APIELE block;</li>
+<li>the DROK and the APIELE barrier strip (Halo's old 12 V distribution
+block);</li>
 <li>the old straps and the old harness. The PSU itself stays screwed
 down. (Not yet confirmed:) if CAD says Halo's PSU moves, unscrew it,
-mark and drill the 2 new holes, and refit it.</li>
+cover the PSU's vents against swarf, drill the 2 new holes through the
+1:1 printed template (§16g.7; the hole size is on the template), and
+refit it.</li>
 </ul></li>
-<li><strong>Short tray, then the pack</strong>, as §16f.2 A2 (2 tapped
-M3 holes from the rear studs, tray screwed down first, pack centred
-between the studs). Check the PSU-to-pack gap.</li>
+<li><strong>Short tray, then the pack</strong>, by §16f.2 A2's method
+(drill Ø2.5, tap M3, tray screwed down first with M3 × 8 countersunk DIN
+7991 ×2, pack centred between the studs). <strong>Halo's 2 hole
+positions and its PSU-to-pack gap come from CAD Q2 (§16g.7)</strong>:
+Ultra's assume its PSU moved 13.0 back, Halo's doesn't.</li>
 <li><strong>Lower in the new unit</strong> (fence + bars + carrier)
 straight down onto the 6 posts, over the PSU and the pack. Feed the
 pack's lead up beside the battery fuse holder as it goes down.</li>
@@ -4377,9 +4553,9 @@ BAT−</strong> lead (never through INA-BATT): if the CH2 lead ends in a
 connector, fit its matching half (named from Ultra's PSC-100 at its
 build); if it ends bare, solder end to end with 5 mm heat-shrink over
 each joint;</li>
-<li>mate <strong>BATT #6</strong> to the pack's lead (after the polarity
-check, step 9);</li>
-<li>fit the fuse into the battery fuse holder.</li>
+<li>if Halo's pack lead ends in a barrel: cut it off and solder an XT30
+female on (pack + red, − black, 3 mm heat-shrink); the battery stays
+unmated.</li>
 </ul></li>
 <li><strong>Meter before power:</strong>
 <ul>
@@ -4387,13 +4563,14 @@ check, step 9);</li>
 than 0.1 Ω</strong>;</li>
 <li>tug-test the mains; every mains wire <strong>≥ 8 mm</strong> from
 low-voltage wiring;</li>
-<li>meter the battery wires' polarity end to end, then mate the
-pack.</li>
+<li>L ↔︎ N ↔︎ E open with the AC rocker OFF;</li>
+<li>meter the battery wires' polarity end to end (the pack stays unmated
+and the fuse out until step 11).</li>
 </ul></li>
 <li><strong>Through the opening and the deck back on:</strong>
 <ul>
-<li>run the buck output HV6 up the opening to Halo's STM32 lead's Deans
-plug (leave it unmated);</li>
+<li>run the buck output HV6 up the servo-base opening (the riser) to
+Halo's STM32 lead's Deans plug (leave it unmated);</li>
 <li><strong>the new tether</strong> up the opening and along the arm's
 route, tied where the old one was; <strong>before the XHP-6 ever mates
 the wand, meter it by net</strong>: pin 1 ↔︎ HL-PBB A2 and pin 2 ↔︎ B2
@@ -4403,31 +4580,46 @@ beep; XHP-6 pin 3 ↔︎ G469 terminal 3 (printed SDA), pin 4 ↔︎ terminal 5
 wand;</li>
 <li>the new FFC's top end into the elec-bay breakout in place of the old
 one (blue stripe up);</li>
-<li>the Mus-14 → HAT cable. Then lower the upper deck back onto the
-posts. Deans left unmated.</li>
+<li>the new USB-C's HAT end into HAT POWER (its Mus-14 end went in in
+Part 1);</li>
+<li>#17 up the opening; fit the SPS30 and the ZE15 on their carriers on
+the Hiwonder plate (screws as §16g.2) and plug the SPS30's ZH1.5 pigtail
+into the sensor. Then lower the upper deck back onto the posts and refit
+its screws from step 3. Deans left unmated.</li>
 </ul></li>
-<li><strong>Power up</strong> per §16f.5 (no IP6518 step):
+<li><strong>Power up</strong> per §16f.5 (no IP6518 step); stop at any
+miss:
 <ul>
-<li>CH1 13.8 → DC ON → bus 13.8, Mus-14 5 V, fans;</li>
-<li>buck 7.50 V at the Deans → mate the Deans → STM32 → Pi;</li>
-<li>battery: INA-BATT positive.</li>
+<li><strong>AC only:</strong> mains lead into the C14 (and into the
+retainer's slot, tied), AC rocker ON; DC rocker OFF, battery unmated,
+fuse out, Deans unmated. PSU CH1 <strong>13.6–14.0 V</strong>;</li>
+<li>DC rocker ON: HL-PBB bus 13.6–14.0 V, Mus-14 5.0–5.2 V, fans
+spin;</li>
+<li>buck <strong>7.45–7.55 V</strong> at the Deans → mate the Deans →
+the STM32 powers, then the Pi;</li>
+<li>battery: fuse into the battery fuse holder, mate the pack (XT30);
+INA-BATT reads positive (BringUp Phase 7.7).</li>
 </ul></li>
 <li><strong>Pi-side checks:</strong>
 <ul>
 <li>G469 3V3 / 5V;</li>
-<li><code>i2cdetect</code>: 0x40 (HAT INA219), 0x44 MAIN, 0x45 BATT,
-0x47 INA-SERVO, 0x48 TMP102, + 0x41 / 0x49 with the wand;</li>
-<li>fans' PWM / tach;</li>
-<li>each PIR toggles;</li>
+<li><code>i2cdetect -y 1</code>: 0x40 (HAT INA219), 0x44 MAIN, 0x45
+BATT, 0x47 INA-SERVO, 0x48 TMP102, + 0x41 / 0x49 with the wand;</li>
+<li>fans' PWM / tach (<a href="Electronics_BringUp_Plan.html">BringUp
+Phase 3</a>);</li>
+<li>each PIR toggles: wave at it and its GPIO goes high (BringUp Phase
+6);</li>
 <li>INA-SERVO positive with the arm powered;</li>
-<li>re-check HOME. Then BringUp Phases 3–6.</li>
+<li>re-check the arm's HOME pose. Then <a
+href="Electronics_BringUp_Plan.html">BringUp Phases 3–7</a>.</li>
 </ul></li>
 </ol>
 <p><strong>12 steps.</strong> Steps 1–5 strip the old bay; 6–10 fit the
 new one; 11–12 bring it up. On the robot: screwing down the PSU
 terminals, the pack and CH2 connections, routing the new tether along
-the arm, and plugging in the FFC, the Deans and USB-C. No crimping, no
-soldering.</p>
+the arm, fitting the two sensors, and plugging in the FFC, the Deans and
+USB-C. No crimping. Soldering only if the PSU's CH2 lead ends bare or
+Halo's pack lead ends in a barrel.</p>
 <h3 id="16g7-open-items-for-the-halo-pre-build">16g.7 Open items for the
 Halo pre-build</h3>
 <table>
@@ -4440,8 +4632,19 @@ Halo pre-build</h3>
 <tbody>
 <tr>
 <td>CAD Q2: Halo's PSC-100 stays or moves; if it moves, a <strong>1:1
-printed drill template</strong> for the 2 holes</td>
-<td>Before the swap (template printed in Part 1)</td>
+printed drill template</strong> for the 2 holes; either way Halo's 2
+tray hole positions and its PSU-to-pack gap</td>
+<td>Before the swap (the template prints with the §16g.2 prints)</td>
+</tr>
+<tr>
+<td>Halo's fence post height on the running robot (60 mm old / 90 mm bay
+v3): 60 needs the 6 × 30 mm M4 standoffs (§16g.2)</td>
+<td>Before the swap</td>
+</tr>
+<tr>
+<td>SPS30 + ZE15 drop on the running Halo (opening → each sensor's
+spot)</td>
+<td>Part 1 step 9</td>
 </tr>
 <tr>
 <td>Halo's pack lead factory pigtail length, measured on the running
