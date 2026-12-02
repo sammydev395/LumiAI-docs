@@ -455,7 +455,7 @@ pushing up through an opening in the end plate: no PCB, no bosses, no
 screws (<a
 href="#93b-end-cap--end-plate--retaining-ring-v911-active-3d-printed">§9.3b</a>).
 Pinout: <a
-href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>.
+href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">§10.5.2</a>.
 JST-XH pitch is 2.50 mm against a 0.1″ (2.54 mm) board, which compounds
 to 0.24 mm over a 6-pin row.</li>
 <li><strong>Wand-local TMP102</strong> bonded to the heatsink underside,
@@ -635,7 +635,7 @@ off its DROK removes that contention, and a dedicated 13.8 V feed gives
 the drivers more Vf headroom with no buck feeding a buck. The wand draws
 <strong>~2.4 A at 13.8 V</strong> (<a
 href="#53-power-draw-summary">§5.3</a>). Tether wiring: <a
-href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>.</p>
+href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">§10.5.2</a>.</p>
 <p>🎯 <strong>Distribution block:</strong> <strong>YRYAR
 HL-PBB-2-6-MINI</strong> dual-bus module, ferrule-based, no
 modification, on <strong>every build</strong> (operator, 2026-11-24):
@@ -5231,7 +5231,7 @@ End-to-end diagram (power bay → arm → gripper → wand)</h3>
 from different sources. But they <strong>terminate in ONE 6-pin
 JST-XH</strong> at the wand's <strong>END PLATE</strong>, pins 1/2 and
 3/4/5/6 respectively (<a
-href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>).</p>
+href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">§10.5.2</a>).</p>
 </blockquote>
 <blockquote>
 <p><strong>Power leg:</strong> 13.8 V and <code>GND-power</code> come
@@ -5636,9 +5636,9 @@ GND-logic) on rail 30° — one connector, because the four logic nets are
 contiguous.</li>
 </ul>
 <h4
-id="1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">10.5.2
-Tether wire schedule — ONE 6-pin at the wand end, ~60-80 cm, Ultra →
-wand</h4>
+id="1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">10.5.2
+Tether wire schedule — ONE 6-pin at the wand end, ~1.1–1.2 m cut (Halo),
+bay → wand</h4>
 <p>At the <strong>wand end</strong> all six nets land on <strong>ONE
 connector</strong>:</p>
 <table>
@@ -5667,10 +5667,10 @@ uses</strong>, carrying the same six nets, so the wand has
 href="#93b-end-cap--end-plate--retaining-ring-v911-active-3d-printed">§9.3b</a>).</p>
 <p>⚠️ <strong>At the BAY end they are two separate runs.</strong> Power
 and I²C+3V3 come from different sources — 13.8 V /
-<code>GND-power</code> / <code>GND-logic</code> off the
-<strong>HL-PBB</strong>, SDA / SCL / 3V3 off the <strong>G469</strong> —
-and run independently up the arm with no shared jacket. They meet only
-at the wand's 6-pin shell.</p>
+<code>GND-power</code> off the <strong>HL-PBB</strong> (A2 / B2), SDA /
+SCL / 3V3 / <code>GND-logic</code> off the <strong>G469</strong>
+(terminals 3 / 5 / 1 / 9) — and run independently up the arm with no
+shared jacket. They meet only at the wand's 6-pin shell.</p>
 <table>
 <thead>
 <tr>
@@ -6556,7 +6556,7 @@ reworked.</p>
 <td>Assembly §16g.3</td>
 <td>2× <strong>22 AWG</strong> (13.8 V / <code>GND-power</code>;
 continuous — <a
-href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>)</td>
+href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">§10.5.2</a>)</td>
 <td>bay end = 13.8 V + GND-power ferruled into the HL-PBB block A2 / B2
 / wand end = <strong>3 of the 6 contacts</strong> in the shared 6-pin
 female</td>
@@ -7285,7 +7285,7 @@ GND conductor with each PWM wire would join
 (the driver's or fan's <code>VIN−</code>) at every driver and at the
 fan</strong>: 13 parallel returns, the exact failure the split ground
 exists to prevent (<a
-href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>).
+href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">§10.5.2</a>).
 The PWM inputs already work across the split: −102 mV worst case, inside
 the measured 0.828 V off / 1.67 V full thresholds.</li>
 <li><strong>The logic pigtail goes to ONE rail (30°), not
@@ -8177,7 +8177,7 @@ the halves close. No adhesive.</li>
 PLATE:</strong> the 6-pin JST-XH male push-fits up through the plate's
 opening at <strong>+Y, r ≈ 30</strong>, into the cradle board's B6B-XH-A
 (<a
-href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>).</li>
+href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">§10.5.2</a>).</li>
 <li><strong>Fan:</strong> lay the 40 × 40 × 10 mm 4-pin PWM fan into the
 ±X side forks (Z = 1.6 .. 11.6, no screws). Power from rail 30's
 <code>FAN</code> pin header (col 14), PWM from <strong>PCA9685
@@ -8393,7 +8393,7 @@ AWG signal leg</td>
 in-hand 20 AWG (power/GND) + 26 AWG (signals) silicone</td>
 <td>~$3</td>
 <td>Arm tether, both legs into <strong>one 6-pin JST-XH</strong> (<a
-href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">§10.5.2</a>)</td>
+href="#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">§10.5.2</a>)</td>
 </tr>
 <tr>
 <td>6</td>
@@ -8692,8 +8692,9 @@ syringe ≈ $1)</td>
 <td>$1.00</td>
 </tr>
 <tr>
-<td>Tether — <strong>2 cables</strong>: 3-cond power leg (3× 22 AWG) +
-3-cond signal leg (24–26 AWG), from in-hand stock</td>
+<td>Tether — <strong>2 cables</strong>: 2-cond power leg (2 × 22 AWG) +
+4-cond signal leg (1 × 22 GND-logic + 3 × 26 AWG), from in-hand
+stock</td>
 <td>$0.00</td>
 </tr>
 <tr>

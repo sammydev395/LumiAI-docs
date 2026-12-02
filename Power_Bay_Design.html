@@ -736,7 +736,7 @@ grounds meeting at two bay nodes that are already tied makes a
 the Pi. It is safe only because the wand's rail GND bus is cut, so the
 drivers return on <code>GND-power</code> and only the PCA9685 + TMP102
 return here. Pin 9 is the one place the two grounds meet. <a
-href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">Integration
+href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">Integration
 §10.5.2</a></p>
 <p>✅ <strong>Bench-settled 2026-09-23.</strong> Four 26 AWG crimp into
 one ferrule cleanly, and <strong>nothing on this board needs
@@ -1404,10 +1404,11 @@ PSC-150-12 CH1 +V) → <strong>ISENSE+</strong> (orange, terminal pin 2).
 <li><strong>LOAD end of the cut wire</strong> (goes to Master Power
 Switch input) → <strong>ISENSE−</strong> (green, terminal pin 3). 18
 AWG.</li>
-<li><strong>V+(VBUS)</strong> (orange, terminal pin 1) → short jumper
-wire (18–20 AWG is fine, no current flows here) over to the
-<strong>ISENSE+</strong> terminal so both share the same source-side
-node. This is what gives the INA226 its bus-voltage reading.</li>
+<li><strong>V+(VBUS)</strong> (orange, terminal pin 1) → a short red 22
+AWG jumper (bare twisted ends, no ferrule; no current flows here) over
+to the <strong>ISENSE+</strong> terminal so both share the same
+source-side node. This is what gives the INA226 its bus-voltage
+reading.</li>
 <li><strong>GND</strong> (green, terminal pin 4) → PSC-100-12 /
 PSC-150-12 CH1 GND / bay star ground. 18 AWG.</li>
 </ul></li>
@@ -1682,9 +1683,9 @@ silk is ambiguous, "GVLA/GULA"). Bench-verify <code>i2cdetect</code> →
 resistors</strong> per §5.3, so the bus pull-up math (~1.9 kΩ effective)
 is unchanged by the second INA226.</p>
 <h3
-id="5a4-power-wiring--in-the-battery--lead-fuse-stays-at-the-pack">5a.4
-Power wiring — in the battery + lead, fuse stays at the pack</h3>
-<pre class="text"><code>Pack + (5.5×2.1 barrel) ──► F1 10 A glass 6×30 (AT THE PACK, unchanged) ──► INA226-BATT ISENSE− ═[R002]═ ISENSE+ ──► PSU CH2 BAT+
+id="5a4-power-wiring--in-the-battery--lead-f1-first-from-the-pack">5a.4
+Power wiring — in the battery + lead, F1 first from the pack</h3>
+<pre class="text"><code>Pack + (XT30) ──► F1 10 A glass 6×30 (on the carrier, ≤ 150 mm from the pack) ──► INA226-BATT ISENSE− ═[R002]═ ISENSE+ ──► PSU CH2 BAT+
                                                                               │
                                                      VBUS jumper ─────────────┘ (pack side)
 Pack − ────────────────────────────────────────────────────────────────────────────────────────────► PSU CH2 BAT−   (unchanged)
@@ -4120,7 +4121,7 @@ approved; just dress it along the even-row edge.</li>
 <p><strong>PIRs and the TMP102 on the carrier:</strong></p>
 <ul>
 <li><strong>PIRs:</strong> the front pair sits low at centre Z 25 (board
-Z 9–41, under the deck); the fan-side pair (FL / FR) at centre 68,
+Z 9–41, under the deck); the fan-side pair (BL / BR) at centre 68,
 beside the fan grilles (operator, 2026-11-24: front PIRs stay low).</li>
 <li><strong>TMP102 (0x48):</strong> mid-chain (TMP102 → INA-SERVO, 171
 mm). It joins with <strong>ONE XHP-4 housing on its 4-pin JST-XH
@@ -4444,14 +4445,16 @@ fails), up the opening</td>
 <td>Fan 1 power</td>
 <td>2</td>
 <td>22</td>
-<td>Block <strong>A3/B3</strong> (+Y row) → fan 1 V+ / GND splices</td>
+<td>Block <strong>A3/B3</strong> (−Y, front row) → fan 1 V+ / GND
+splices</td>
 </tr>
 <tr>
 <td>FAN2-P</td>
 <td>Fan 2 power</td>
 <td>2</td>
 <td>22</td>
-<td>Block <strong>A4/B4</strong> (−Y row) → fan 2 V+ / GND splices</td>
+<td>Block <strong>A4/B4</strong> (+Y, back row, over the battery fuse
+holder) → fan 2 V+ / GND splices</td>
 </tr>
 <tr>
 <td>FAN-SIG</td>
@@ -4780,22 +4783,11 @@ freely)</label></li>
 PCB back and pocket back wall</label></li>
 </ul>
 <h3 id="133-wire-to-g469">13.3 Wire to G469</h3>
-<p><strong>The harness is 2 modified servo Y-cables — zero solder, and
-the modification is the whole game.</strong> A stock Y busses all three
-conductor positions across its two arms; two PIRs on it would parallel
-their push-pull <code>OUT</code> drivers. <strong>The <code>OUT</code>
-cannot be shared — cut the CENTRE (RED) conductor on each Y's shared
-side</strong> and break the two reds out individually. <em>Do NOT "cut
-the signal wire" by servo colour: the SR501's <code>OUT</code> is its
-CENTRE pin, so the red (servo-V+) conductor carries the signal here and
-white carries 5 V. The colour convention inverts.</em> Full corrected
-recipe + verification: <a
-href="EXTERNAL_SENSOR_INTEGRATION_PLAN.html#pir-array-4-hc-sr501-gpio"><code>EXTERNAL_SENSOR_INTEGRATION_PLAN.md</code>
-§9 PIR array</a>.</p>
-<p><strong>Orientation rule everywhere:</strong> plug every servo
-housing so <strong>black/brown aligns with the SR501 <code>GND</code>
-silk</strong> → white = VCC on every lead. Tape-label; every colour lies
-about its role in this harness.</p>
+<p><strong>The harness: 4 individual 3-wire leads, built from
+scratch</strong> (26 AWG silicone, lightly twisted; red 5 V, black GND,
+OUT front-left yellow / front-right white / back-left blue / back-right
+green). PIR end: a <strong>Dupont 3-way female</strong>, by net (read
+the HC-SR501 silk). No Ys: the OUTs are never shared.</p>
 <table>
 <thead>
 <tr>
@@ -4806,46 +4798,42 @@ about its role in this harness.</p>
 </thead>
 <tbody>
 <tr>
-<td>Both Ys' <strong>white</strong> pair (VCC, bussed per Y)</td>
-<td><strong>5 V — pin 2</strong></td>
-<td>2 conductors, one ferrule (≤4 proven). ~260 mA worst case (4 × 65
+<td>All 4 PIRs' 5 V</td>
+<td><strong>5V, terminal 2</strong></td>
+<td>4 conductors in ONE AIRIC violet. ~260 mA worst case (4 × 65
 mA)</td>
 </tr>
 <tr>
-<td>Both Ys' <strong>black</strong> pair (GND, bussed per Y)</td>
-<td><strong>GND — pin 6</strong></td>
-<td>2 conductors, one ferrule</td>
+<td>All 4 PIRs' GND</td>
+<td><strong>GND, terminal 6</strong></td>
+<td>4 conductors in ONE AIRIC violet</td>
 </tr>
 <tr>
-<td>Y1 <strong>red</strong> — FL</td>
-<td>GPIO 16 (pin 36)</td>
-<td>per committed GPIO map</td>
+<td>PIR-FL OUT (front-left, PSU end)</td>
+<td>GPIO 20 (terminal 38)</td>
+<td>E0208, its own terminal (<a
+href="EXTERNAL_SENSOR_INTEGRATION_PLAN.html">sensor plan master
+map</a>)</td>
 </tr>
 <tr>
-<td>Y1 <strong>red</strong> — FR</td>
-<td>GPIO 17 (pin 11)</td>
-<td></td>
+<td>PIR-FR OUT (front-right, PSU end)</td>
+<td>GPIO 21 (terminal 40)</td>
+<td>E0208</td>
 </tr>
 <tr>
-<td>Y2 <strong>red</strong> — BL</td>
-<td>GPIO 20 (pin 38)</td>
-<td></td>
+<td>PIR-BL OUT (back-left, fan side)</td>
+<td>GPIO 16 (terminal 36)</td>
+<td>E0208</td>
 </tr>
 <tr>
-<td>Y2 <strong>red</strong> — BR</td>
-<td>GPIO 21 (pin 40)</td>
-<td></td>
+<td>PIR-BR OUT (back-right, fan side)</td>
+<td>GPIO 17 (terminal 11)</td>
+<td>E0208</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Cable stock:</strong> none to cut — the whole harness is
-repurposed RC bench stock: 4× F-F servo extension leads (short front /
-long back) into the 2 modified Ys, JST-XH 2-pin breakouts for OUT and
-power per Y, ferrules at the G469. <strong>Pre-landing check per Y:
-<code>red-A ↔︎ red-B</code> must read OPEN</strong> — a short means the
-wrong conductor was cut and the OUTs are still fighting. See <a
-href="EXTERNAL_SENSOR_INTEGRATION_PLAN.html"><code>EXTERNAL_SENSOR_INTEGRATION_PLAN.md</code></a>
-§9 + Appendix E.5 (full wiring spec).</p>
+<p>Cuts and routes: §16c row 16 and the bench lists (Assembly Guide
+§16g.3).</p>
 <p><strong>Cable routing inside the fence:</strong></p>
 <ol type="1">
 <li><strong>Inside the fence:</strong> the PIR wires leave the header on
@@ -5656,13 +5644,15 @@ PHONE-USB reroute, carrier release b6a53ce7; INA226-MAIN at X
 165.5–186.5 / Y 40–65, carrier + routes + wired bay dae51147: carrier
 PASS 99/99, route gates and wired HV bay PASS desk + ceiling),
 centreline face to face, no strip or slack. <strong>Cut</strong> =
-routed + both strips + ~20 mm, rounded up. Every 18 AWG run is gated at
-Ø3.3, above the stock's measured Ø1.85–2.00 (CAD 2c45839e, all PASS:
-mains ≥ 8 at 8.65 nearest, BATT pair 1.66 to the pack and wall). The 16
-AWG buck runs pass at Ø3.6 (CAD f0105c7a), above the stock's measured
-Ø2.60–2.75. Retention (forks, hooks, clips) is checked at the low end of
-each range (§11.3.9 cable ODs). String-run the mains on the carrier
-before crimping.</p>
+routed + both strips + ~20 mm, rounded up. The bench cut lists (Assembly
+Guide §16f.3 desk, §16g.3 ceiling) cut some runs longer, to cover both
+G469 pin-1 cases and the longer ceiling routes; where they differ, cut
+to the bench list. Every 18 AWG run is gated at Ø3.3, above the stock's
+measured Ø1.85–2.00 (CAD 2c45839e, all PASS: mains ≥ 8 at 8.65 nearest,
+BATT pair 1.66 to the pack and wall). The 16 AWG buck runs pass at Ø3.6
+(CAD f0105c7a), above the stock's measured Ø2.60–2.75. Retention (forks,
+hooks, clips) is checked at the low end of each range (§11.3.9 cable
+ODs). String-run the mains on the carrier before crimping.</p>
 <p><strong>Dressing (every run, mains included):</strong> the cut's
 slack goes at the <strong>ends</strong>, as a short loop within
 <strong>30–50 mm of each terminal</strong> (the ~20 mm of the cut, or

@@ -1741,7 +1741,7 @@ watch item.</strong></td>
 <td>SPS30</td>
 <td><code>GND</code> (ZH pigtail pin 5)</td>
 <td><strong>Assigned 2026-10-11 (closes the † note):</strong> own
-terminal per sensor; nearest free GND to the uart0 pair. AIRIC
+terminal per sensor; nearest free GND to the uart0 pair. E0208
 ferrule.</td>
 </tr>
 <tr>
@@ -1751,7 +1751,7 @@ ferrule.</td>
 <td>ZE15-CO</td>
 <td><code>GND</code> return</td>
 <td><strong>Assigned 2026-10-11 (closes the † note):</strong> adjacent
-to its UART pair (TXD 21 / RXD 24). AIRIC ferrule.</td>
+to its UART pair (TXD 21 / RXD 24). E0208 ferrule.</td>
 </tr>
 <tr>
 <td>ZE15-CO UART</td>
@@ -2207,11 +2207,12 @@ wires").</td>
 <td><strong>SPS30 sensor tail</strong></td>
 <td>SPS30 (base-servo bay) → base-servo hole → G469</td>
 <td>Vendor JST ZH 1.5 5-pin pigtail (~200 mm) + <strong>user-built
-extension: 4 conductors, cut from the fleet-stock 24 AWG 6-cond bonded
-parallel cable</strong> (peel off 2 unused conductors)</td>
-<td>JST ZH 1.5 5-pin at sensor (vendor-supplied) + E0308 ferrules at
-G469 side. <strong>Middle join:</strong> solder + heat-shrink between
-vendor pigtail cut end and 4-conductor extension.</td>
+extension: 4 × 26 AWG silicone</strong> (VDD / RX / TX / GND; SEL cut
+short and capped)</td>
+<td>JST ZH 1.5 5-pin at sensor (vendor-supplied) + E0208 ferrules at the
+G469 (VDD shares terminal 4's AIRIC violet with the ZE15 VCC).
+<strong>Middle join:</strong> solder + heat-shrink between vendor
+pigtail cut end and 4-conductor extension.</td>
 <td>Vendor pigtail ~200 mm + user extension to reach G469 (~200-300 mm
 typical)</td>
 <td><strong>VENDOR + BUILD</strong> — SPS30 ships with the JST ZH 1.5
@@ -2231,14 +2232,12 @@ the shared-FFC segment.</td>
 <tr>
 <td><strong>ZE15-CO sensor tail</strong></td>
 <td>ZE15-CO (base-servo bay) → base-servo hole → G469</td>
-<td><strong>4 conductors, cut from the fleet-stock 24 AWG 6-cond bonded
-parallel cable</strong> (peel off the 2 extra conductors flush at each
-end)</td>
+<td><strong>4 × 26 AWG silicone</strong></td>
 <td>Solder-and-heat-shrink to <strong>PIN15 (Vin), PIN14 (GND), PIN7
 (RXD), PIN8 (TXD) on the ZE15-CO's 10-pin header</strong> (see §3
 "ZE15-CO — which header + pinout?" callout — corrected 2026-08-09;
-earlier drafts wrongly said "4-pin UART header") + E0308 ferrules at
-G469 side</td>
+earlier drafts wrongly said "4-pin UART header") + E0208 ferrules at the
+G469 (VCC shares terminal 4's AIRIC violet)</td>
 <td>~200–400 mm depending on mount location</td>
 <td><strong>BUILD from fleet-stock</strong> — cut from the MECCANIXITY
 24 AWG 6-cond bonded roll (same roll as INA226 pigtail + wand tether
@@ -2275,48 +2274,30 @@ gauge the JST-XH crimp accepts (range 28-22 AWG), so the run is one
 continuous conductor with no splice. ~203 mV drop at 2.4 A over 80 cm,
 1.5 % of the 13.8 V rail, against drivers rated 5-35 V in. 18 AWG will
 not crimp into an XH contact (<a
-href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">Integration
+href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">Integration
 §10.5.2</a>).* Cut to length, crimp JST-XH contacts into the wand-side
 <strong>3-pin</strong> housing. Silicone-jacketed variant preferred for
 the moving-cable fatigue rating; PVC-jacketed works if silicone
 unavailable.</td>
 <td>See <a
-href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand"><code>Lumi_Wand_Integration.md</code>
+href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand"><code>Lumi_Wand_Integration.md</code>
 §10.5.2</a> for the full 7-pin tether wire schedule.</td>
 </tr>
 <tr>
-<td><strong>Wand tether — signal leg</strong></td>
-<td>Same wand → same routing → power bay (SDA/SCL to G469, 3V3 to G469,
-2 spares reserved)</td>
-<td><strong>3× 26 AWG silicone (signal palette)</strong> — <em>v1
-as-built: 3 conductors cut from the 24 AWG 6-cond bonded parallel roll
-(3 extra conductors peeled flush at each end)</em>, <strong>routed as
-its own run, separate from the power leg</strong></td>
-<td>JST-XH <strong>3-pin <code>SIG OUT</code></strong> on the wand side
-(rail #1 col 23 on the <a
-href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">permanent
-ST1 rail</a>; <code>SDA</code> / <code>SCL</code> / <code>3V3</code>);
-power-bay end lands at G469 <code>SDA</code> (3) / <code>SCL</code> (5)
-/ <code>3V3</code> (<strong>pin 1</strong>, settled 2026-09-23) screws —
-three consecutive odd terminals. <strong>3 conductors</strong> — ⚠️
-<em>and NO signal return; see the open item in §10.5.2 of the
-Integration doc</em></td>
-<td>~600–800 mm (bundled parallel with the power leg)</td>
-<td><strong>BUILD: 22 AWG silicone per the palette</strong> — *v1
-as-built cut from the MECCANIXITY 24 AWG 6-cond bonded roll (was the
-one-SKU-for-all-signal approach, retired to bench stock 2026-09-30 for
-the 18/22/26 palette; same roll as INA226 / ZE15-CO / PIR as-built
-cables). Peel apart, snip the 3 extra conductors, crimp JST-XH contacts
-into a <strong>3-pin</strong> housing (separate from the power leg's
-2-pin).</td>
-<td><strong>Two independent cables, deliberately NOT bundled
-(2026-09-05)</strong> — a 22 AWG power leg and a signal leg (22 AWG per
-the palette; v1 as-built 24 AWG from the MECCANIXITY roll), run
-separately down the arm so the 2.4 A power pair is not laid alongside
-the I²C pair for 80 cm. They landing in <strong>two separate
-housings</strong> (2-pin power + 3-pin signal), through two sidewall
-penetrations ~30 mm apart. Zip-tie the two cables together every ~50 mm
-along the arm run so they act as one physical bundle.</td>
+<td><strong>Wand tether — signal leg</strong> (TETHER-S)</td>
+<td>Wand → arm → power bay (SDA / SCL / 3V3 / GND-logic to the G469; no
+spare)</td>
+<td><strong>1 × 22 AWG GND-logic + 3 × 26 AWG silicone</strong>, its own
+run beside the power leg</td>
+<td>Wand end: the tether's <strong>XHP-6</strong> (pins 3 SDA, 4 SCL, 5
+3V3, 6 GND-logic; <a href="Lumi_Wand_Integration.html">Integration
+§10.5.2</a>). Power-bay end: G469 SDA (3) / SCL (5) / 3V3 (1) / GND (9),
+each in an AIRIC violet with its I²C chain wire</td>
+<td><strong>1.13 m</strong> (22) / <strong>1.11 m</strong> (26) on Halo,
+cut long</td>
+<td>Cut list: Assembly Guide §16g.3 (#15)</td>
+<td>Power leg and signal leg share the one XHP-6 at the wand; at the bay
+they land on different boards (HL-PBB A2 / B2, G469).</td>
 </tr>
 <tr>
 <td><strong>Wand tether — assembly notes (both legs)</strong></td>
@@ -2325,7 +2306,7 @@ along the arm run so they act as one physical bundle.</td>
 <td>Wand end = <strong>one 6-pin XHP female up through the end plate
 into the +Y cradle</strong> (power on inlet pins 1/2/6, signal on 3/4/5
 — <a
-href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">Integration
+href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">Integration
 §10.5.2</a>); bay side stays two separate landings — power at the
 distribution block A1/B1 + G469 pin 9, signal into the G469</td>
 <td>—</td>
@@ -2395,7 +2376,7 @@ crosses to the elec bay) and <strong>SDA / SCL / +3.3 V /
 GND-logic</strong> land on the <strong>power-bay G469 screw
 terminals</strong> (<code>GND-logic</code> arrives in the <em>power</em>
 leg but lands here, at pin 9 — that split is the wand's star ground, <a
-href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-60-80-cm-ultra--wand">Integration
+href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">Integration
 §10.5.2</a>) — SDA/SCL on the shared I²C bus (same as INA226 at 0x44,
 bay TMP102 at 0x48, and the wand-side TMP102 at 0x49; PCA9685 = 0x40,
 INA226 deliberately strapped to 0x44; §2/§4) and <strong>+3.3 V</strong>
