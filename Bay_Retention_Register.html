@@ -5,14 +5,15 @@ Retention Register: how every part and every wire end is held</h1>
 carrier maps has one row here saying <strong>how it is held</strong>. On
 the ceiling build (Halo, Nova) the bay hangs <strong>upside
 down</strong>, so anything held only by friction or gravity is a defect.
-Those rows say <strong>NOTHING</strong> and carry an
-<strong>OPEN</strong> item for the CTO; CAD fixes geometry, Electronics
-fixes the docs and maps.</p>
+Those rows say <strong>NOTHING</strong> and carry either an
+<strong>OPEN</strong> item for the CTO or an <strong>ACCEPTED</strong>
+ruling; CAD fixes geometry, Electronics fixes the docs and maps.</p>
 <p><a
 href="images/power_bay/check_bench_sheet_steps.py"><code>check_bench_sheet_steps.py</code></a>
 reads this table (row 9). It <strong>fails</strong> when anything the
 map names (its parts list, every run's landings, the off-map parts) has
-no row for that build, or when a NOTHING row has no OPEN item.</p>
+no row for that build, or when a NOTHING row has neither an OPEN item
+nor an ACCEPTED ruling.</p>
 <p><strong>How to read a row.</strong> The first cell is a pattern
 matched against the map's own names: part names, terminal names, and
 conductor ends written <code>#n a|b terminal</code> (run, end,
@@ -29,71 +30,64 @@ today)</h2>
 <tr>
 <th>Item</th>
 <th>Build</th>
-<th>Why it's open</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>PIR Dupont 3-way at each HC-SR501</td>
+<td>PIR Dupont 3-way at PIR-FR, PIR-BL, PIR-BR</td>
 <td>ceiling</td>
-<td>Plug only at the PIR; its leads are tied on the carrier, the plug is
-not</td>
+<td>OPEN, to CAD: no tie point within reach (PIR-FL is tied at F3)</td>
 </tr>
 <tr>
 <td>SPS30 JST ZH1.5 at the sensor</td>
 <td>ceiling</td>
-<td>Plug only; the bundle is tied at ceiling F29 on the carrier drop,
-the sensor end is free</td>
+<td>OPEN, to CAD: a tie point on the SPS30 carrier beside the
+connector</td>
 </tr>
 <tr>
 <td>Wand tether XHP-6 at the wand</td>
 <td>ceiling</td>
-<td>JST XH is a friction lock; no wand-end tie stated</td>
+<td>OPEN, to 3dPrint / CAD: a tie point or strain relief at the wand
+end</td>
 </tr>
 <tr>
 <td>Pack XT30 mate</td>
 <td>both</td>
-<td>#6 + pack − are soldered into the male half; the mated pair has no
-hold (Halo's pack connector: XT30 or barrel, open)</td>
+<td>OPEN, to CAD: our side tied at F18; the pack side needs a post (one
+tie each side of the mate)</td>
 </tr>
 <tr>
 <td>Deans mate at the riser (HV6 → STM32)</td>
 <td>both</td>
-<td>Soldered into the Deans; the mated pair has no hold</td>
+<td>OPEN, to CAD: the carrier side tied at F28; the STM32 side needs a
+post</td>
 </tr>
 <tr>
 <td>USB-C plug at the NVMe HAT</td>
 <td>both</td>
-<td>The cable lies in a flat loop under the lid; the plug has no
-hold</td>
+<td>OPEN, to CAD: no post on the upper deck</td>
 </tr>
 <tr>
 <td>PSU CH2 inline fuse holder</td>
 <td>both</td>
-<td>The PSU's own part on its lead; not held</td>
-</tr>
-<tr>
-<td>Mains jumpers JMP1 / JMP2 (C14 → AC rocker, both ends)</td>
-<td>both</td>
-<td>4.8 mm insulated Fastons, push home + tug-test; no tie on the
-jumpers</td>
-</tr>
-<tr>
-<td>Pi cooler JST-PH at the Pi</td>
-<td>desk</td>
-<td>Plug only, free on the map</td>
-</tr>
-<tr>
-<td>IP6518 phone USB-C cable</td>
-<td>desk</td>
-<td>Free on purpose (factory cable, CTO ruling 12-01); listed for
-completeness</td>
+<td>OPEN, to CAD: nearest is the free tie anchor F11 desk / F12
+ceiling</td>
 </tr>
 <tr>
 <td>C13 cord plug in the C14</td>
 <td>ceiling</td>
-<td>Known open item (CTO 12-01): CAD found no tie-able fence feature
-beside the C14</td>
+<td>OPEN: CAD's C13 retainer is in review</td>
+</tr>
+<tr>
+<td>Pi cooler JST-PH at the Pi</td>
+<td>desk</td>
+<td>ACCEPTED (CTO 12-02): desk only, upright, vendor lead</td>
+</tr>
+<tr>
+<td>IP6518 phone USB-C cable</td>
+<td>desk</td>
+<td>ACCEPTED (CTO ruling 12-01): factory cable, free on purpose</td>
 </tr>
 </tbody>
 </table>
@@ -150,7 +144,8 @@ posts</td>
 <td><code>USB-C to the NVMe HAT|^HAT </code></td>
 <td>both</td>
 <td>NOTHING</td>
-<td>OPEN: the plug at the HAT has no hold</td>
+<td>OPEN: the plug at the HAT has no post on the upper deck (to
+CAD)</td>
 </tr>
 <tr>
 <td><code>^Mus-14</code></td>
@@ -275,8 +270,9 @@ tied either side</td>
 <td><code>STM32 power [+−]|^Deans</code></td>
 <td>both</td>
 <td>NOTHING</td>
-<td>OPEN: the mated Deans at the riser has no hold (the STM32 leg itself
-is a ferrule in its blue screw terminal)</td>
+<td>OPEN: the carrier side of the Deans is tied at F28; the STM32 side
+has no post (to CAD). The STM32 leg itself is a ferrule in its blue
+screw terminal</td>
 </tr>
 <tr>
 <td><code>^STM32 \(upper deck\)</code></td>
@@ -294,8 +290,8 @@ is a ferrule in its blue screw terminal)</td>
 <td><code>pack [+−]$|^Battery pack lead end</code></td>
 <td>both</td>
 <td>NOTHING</td>
-<td>OPEN: the XT30 mate has no hold (#6 + pack − soldered into the male
-half)</td>
+<td>OPEN: our side of the XT30 is tied at F18 (#6); the pack side has no
+post (to CAD)</td>
 </tr>
 <tr>
 <td><code>fuse (in|out)$|^battery fuse holder, </code></td>
@@ -314,7 +310,8 @@ post's slot (9e6d727f)</td>
 <td><code>^PSU CH2 inline fuse holder</code></td>
 <td>both</td>
 <td>NOTHING</td>
-<td>OPEN: the PSU's own inline holder is not held</td>
+<td>OPEN: nearest is the free tie anchor at (240.2, 54.0), F11 desk /
+F12 ceiling, ~25 from the CH2 joint (to CAD)</td>
 </tr>
 <tr>
 <td><code>CH2 BAT[+−]</code></td>
@@ -338,20 +335,23 @@ if it ends in a connector)</td>
 <tr>
 <td><code>#(28|29) [ab] </code></td>
 <td>desk</td>
-<td>NOTHING</td>
-<td>OPEN: mains jumper Fastons, no tie</td>
+<td>PLUG + TIE: 4.8 mm insulated Faston, push home + tug-test; both
+jumpers tied with the L leg in the F27 lug tie</td>
+<td>CTO ruling 12-02 (by design)</td>
 </tr>
 <tr>
 <td><code>#(32|33) [ab] </code></td>
 <td>ceiling</td>
-<td>NOTHING</td>
-<td>OPEN: mains jumper Fastons, no tie</td>
+<td>PLUG + TIE: 4.8 mm insulated Faston, push home + tug-test; both
+jumpers tied with the L leg in the F27 lug tie</td>
+<td>CTO ruling 12-02 (by design)</td>
 </tr>
 <tr>
 <td><code>^mains jumpers</code></td>
 <td>both</td>
-<td>NOTHING</td>
-<td>OPEN: mains jumper Fastons, no tie</td>
+<td>PLUG + TIE: 4.8 mm insulated Faston, push home + tug-test; both
+jumpers tied with the L leg in the F27 lug tie</td>
+<td>CTO ruling 12-02 (by design)</td>
 </tr>
 <tr>
 <td><code>#1 a AC rocker LOAD</code></td>
@@ -396,7 +396,7 @@ tower (F22)</td>
 <td><code>IP6518 USB-C|phone USB-C</code></td>
 <td>desk</td>
 <td>NOTHING</td>
-<td>OPEN: free on purpose (factory cable, CTO ruling 12-01)</td>
+<td>ACCEPTED (CTO ruling 12-01): a factory cable, free on purpose</td>
 </tr>
 <tr>
 <td><code>^IP6518</code></td>
@@ -408,13 +408,20 @@ tower (F22)</td>
 <td><code>cooler|Pi cooler lead</code></td>
 <td>desk</td>
 <td>NOTHING</td>
-<td>OPEN: the JST-PH at the Pi is free</td>
+<td>ACCEPTED (CTO 12-02): desk only, upright, the vendor lead</td>
 </tr>
 <tr>
-<td><code>PIR-(FL|FR|BL|BR) (VCC|OUT|GND)</code></td>
+<td><code>PIR-FL (VCC|OUT|GND)</code></td>
+<td>ceiling</td>
+<td>PLUG + TIE: Dupont 3-way; its lead is tied at F3, ~16 from the
+plug</td>
+<td>Ceiling map</td>
+</tr>
+<tr>
+<td><code>PIR-(FR|BL|BR) (VCC|OUT|GND)</code></td>
 <td>ceiling</td>
 <td>NOTHING</td>
-<td>OPEN: the Dupont at the PIR has no hold</td>
+<td>OPEN: the Dupont at the PIR has no tie within reach (to CAD)</td>
 </tr>
 <tr>
 <td><code>^PIR </code></td>
@@ -426,7 +433,8 @@ tower (F22)</td>
 <td><code>SPS30 (VDD|RX|TX|GND|SEL)</code></td>
 <td>ceiling</td>
 <td>NOTHING</td>
-<td>OPEN: the ZH1.5 plug at the sensor is free</td>
+<td>OPEN: the ZH1.5 plug at the sensor is free; a tie point on the SPS30
+carrier beside the connector (to CAD)</td>
 </tr>
 <tr>
 <td><code>ZE15 (VCC|RXD|TXD|GND)</code></td>
@@ -450,7 +458,8 @@ tower (F22)</td>
 <td><code>tether</code></td>
 <td>ceiling</td>
 <td>NOTHING</td>
-<td>OPEN: the XHP-6 at the wand is a friction lock, no tie</td>
+<td>OPEN: the XHP-6 at the wand is a friction lock; a tie point or
+strain relief at the wand end (to 3dPrint / CAD)</td>
 </tr>
 </tbody>
 </table></body></html>
