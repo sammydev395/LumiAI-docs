@@ -170,16 +170,52 @@ take an E1508 on 16 AWG)</td>
 </tr>
 <tr>
 <td>B17</td>
-<td><strong>Touchscreen (Halo HV only, operator 2026-12-02):</strong>
-Waveshare 3.5inch DSI LCD (E) in the slanted, wider HV fence front:
-glass 77.27 × 63.51, 4 × M2.5 on 49.0 × 58.0, 11.4 deep at the FPC
-socket; DSI cable length from the MIPI socket (<a
+<td><strong>Touchscreen (the HV desk build only, operator
+2026-12-02):</strong> Waveshare 3.5inch DSI LCD (E) in the slanted,
+wider HV desk-fence front, facing up toward the user: glass 77.27 ×
+63.51, 4 × M2.5 on 49.0 × 58.0, 11.4 deep at the FPC socket; DSI cable
+length from the MIPI socket (<a
 href="Electronics_Assembly_Guide.html">Assembly Guide §17.3</a>)</td>
 <td>CAD (front panel) + Electronics</td>
 <td>⏳ proposed, not bought; CAD has the STEP</td>
 </tr>
+<tr>
+<td>B18</td>
+<td><strong>Mobile HV build: drive motors and drivers</strong> (planned
+variant, design only): 4 Mecanum wheel motors, their driver boards and
+how they are commanded (STM32 or a separate driver), current per motor
+and stall</td>
+<td>Electronics</td>
+<td>⏳ not started; nothing bought</td>
+</tr>
+<tr>
+<td>B19</td>
+<td><strong>Mobile HV build: pack size</strong>: the arm at 12.0 V plus
+4 drive motors plus the Pi, with no mains while driving; runtime target,
+pack voltage and capacity, charging when docked</td>
+<td>Electronics + operator</td>
+<td>⏳ not started</td>
+</tr>
+<tr>
+<td>B20</td>
+<td><strong>Mobile HV build: e-stop</strong>: a latched e-stop that cuts
+drive and arm motion (the fleet latched E-stop standard), plus a
+hardware cut for the drive motors</td>
+<td>Electronics + Ultra</td>
+<td>⏳ not started</td>
+</tr>
 </tbody>
 </table>
+<p><strong>Planned variants (operator 2026-12-02, design only, nothing
+bought):</strong></p>
+<ul>
+<li><strong>HV desk build:</strong> a Creator-type desktop unit on HV,
+with a slanted, wider fence front facing up toward the user that carries
+the touchscreen (B17).</li>
+<li><strong>Mobile HV build:</strong> the HV arm on a full Mecanum
+chassis. Its open electrical questions are B18 (drive motors and
+drivers), B19 (pack size) and B20 (e-stop).</li>
+</ul>
 <h2 id="1-servo-rail-supply--zk-sj20-at-120-v">1. Servo-rail supply —
 ZK-SJ20 at 12.0 V</h2>
 <p>The ZK-SJ20 (spec, setup and bench gate: <a

@@ -4822,23 +4822,25 @@ per robot: Nova = this reSpeaker; Halo = the owned iFLYTEK kit; Ultra
 the reSpeaker (operator 2026-11-30)</td>
 </tr>
 <tr>
-<td><strong>Capacitive DSI touchscreen in the slanted HV fence front:
-pick = Waveshare 3.5inch DSI LCD (E)</strong> (operator 2026-12-02 via
-the CTO: <strong>Halo HV only</strong>; Nova, Halo and Creator get no
-display). 640 × 480 IPS, landscape, 5-point capacitive touch, toughened
-glass. Pi 5 MIPI DSI; <strong>power and touch both come over the DSI
-cable</strong> (15-pin: 3V3 pins 14 / 15, touch I²C SCL0 / SDA0 pins 11
-/ 12), no GPIO, no SPI. <strong>Why (E):</strong> the new front is a
-wider slanted panel (CAD designs it), and (E) is the landscape 3.5″; the
-portrait 3.5″ (H) is 52.6 × 88.9 glass, 480 × 800. No 3.0″ rectangular
-DSI panel was found in Waveshare's line. <strong>Dimensions</strong>
-(Waveshare drawing + STEP): glass 77.27 × 63.51 (STEP outline 77.27 ×
-65.8 incl. the board edge), viewing area 70.67 × 53.27; <strong>4 × M2.5
-on 49.0 × 58.0</strong>; depth from the glass face: board to 9.9, module
-to 10.3, <strong>FPC socket to 11.4</strong> (22.0 × 6.75, on one 65 mm
-edge, ~4.8 off centre); the supplied standoffs reach 12.9 (leave them
-off). <strong>Current:</strong> not published for (E); the 3.5″ family
-states 150–180 mA at 3.3 V: meter it. <strong>Overlay (Pi 5):</strong>
+<td><strong>Capacitive DSI touchscreen in the slanted HV desk-build
+fence front (facing up toward the user): pick = Waveshare 3.5inch DSI
+LCD (E)</strong> (operator 2026-12-02 via the CTO: <strong>the HV desk
+build only</strong>, a Creator-type desktop unit; Nova, Halo and the LV
+Creator get no display). 640 × 480 IPS, landscape, 5-point capacitive
+touch, toughened glass. Pi 5 MIPI DSI; <strong>power and touch both come
+over the DSI cable</strong> (15-pin: 3V3 pins 14 / 15, touch I²C SCL0 /
+SDA0 pins 11 / 12), no GPIO, no SPI. <strong>Why (E):</strong> the new
+front is a wider slanted panel (CAD designs it), and (E) is the
+landscape 3.5″; the portrait 3.5″ (H) is 52.6 × 88.9 glass, 480 × 800.
+No 3.0″ rectangular DSI panel was found in Waveshare's line.
+<strong>Dimensions</strong> (Waveshare drawing + STEP): glass 77.27 ×
+63.51 (STEP outline 77.27 × 65.8 incl. the board edge), viewing area
+70.67 × 53.27; <strong>4 × M2.5 on 49.0 × 58.0</strong>; depth from the
+glass face: board to 9.9, module to 10.3, <strong>FPC socket to
+11.4</strong> (22.0 × 6.75, on one 65 mm edge, ~4.8 off centre); the
+supplied standoffs reach 12.9 (leave them off).
+<strong>Current:</strong> not published for (E); the 3.5″ family states
+150–180 mA at 3.3 V: meter it. <strong>Overlay (Pi 5):</strong>
 <code>dtoverlay=vc4-kms-v3d</code> +
 <code>dtoverlay=waveshare_35DSI,35E,dsi1</code> (<code>,dsi0</code> for
 the other connector). The DSI Cable-12cm comes in the box; the run to
@@ -4848,8 +4850,8 @@ bench-test the image at that length. STEP:
 <code>/data/lumi/scratch/dsi_panels/waveshare_3.5inch_DSI_LCD_E.stp</code>
 (sent to CAD)</td>
 <td>1</td>
-<td>Halo HV "shows" (no phone needed). <strong>Touch I²C is the DSI
-connector's own bus</strong> (Pi 5 <code>i2c-10</code> /
+<td>The HV desk build "shows" (no phone needed). <strong>Touch I²C is
+the DSI connector's own bus</strong> (Pi 5 <code>i2c-10</code> /
 <code>i2c-11</code>), <strong>not bus 1</strong>: no clash with the I²C
 chain and no G469 pin used. ⏳ CAD: the slanted front panel and the
 reach to the MIPI socket. ⏳ HV_Bay blocker B17</td>
