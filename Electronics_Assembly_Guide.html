@@ -2030,7 +2030,8 @@ desk halves of rev <strong>11-25b (30eda168)</strong>. Route numbers
 (<strong>#n</strong>) and holds (<strong>Fn</strong>) are the
 <strong>desk</strong> routing map's, <a
 href="images/power_bay/carrier_routing_desk.html"><code>carrier_routing_desk.html</code></a>
-(24 runs, 27 holds). The design data behind every line is <a
+(30 runs, #1–#31 with #17 unused; 31 holds, F1–F31). The design data
+behind every line is <a
 href="Power_Bay_Design.html#16c-carrier-harness-build-list--every-harness-by-cad-route-id-carrier-builds-2026-10-23">Power_Bay
 §16c</a> (cuts), <a
 href="Power_Bay_Design.html#1139-power-bay-carrier--layout-requirements-in-design-2026-10-22">§11.3.9</a>
@@ -2389,12 +2390,12 @@ screw)</td>
 </tr>
 <tr>
 <td><strong>E0208</strong> (26 AWG, single at the G469)</td>
-<td>14</td>
+<td>9 (8 + 1 spare, §16f.3)</td>
 </tr>
 <tr>
 <td><strong>AIRIC violet</strong> (G469, any shared ferrule or resistor
 lead)</td>
-<td>6</td>
+<td>5 (4 + 1 spare, §16f.3)</td>
 </tr>
 <tr>
 <td>2.54 mm 4-way female housings + contacts (I²C chain,
@@ -2434,9 +2435,10 @@ the F1 pigtail joints and any 2–3-conductor joint</td>
 </tr>
 <tr>
 <td>Zip ties (stock, small)</td>
-<td>~30: the deck tie anchors on the desk map, 6 mains tie caps (one
-each, mains only), the 2 fence L-leg lugs, the TMP102 standoff ties, the
-DC rocker retain tower</td>
+<td>~40: one per desk-map hold (31: 19 deck tie anchors, 3 stretch
+posts, 6 mains tie caps (mains only), the DC rocker retain tower, the 2
+fence L-leg lugs), the battery fuse holder's 2 saddle ties, and
+spares</td>
 </tr>
 </tbody>
 </table>
@@ -2631,7 +2633,7 @@ cut below is final: CAD's desk wired bay with MAIN in this spot passes
 (0 FAIL; route gates pass desk + ceiling).</p>
 </blockquote>
 <p>Cuts are §16c's, checked against CAD's desk wired bay (MAIN in that
-spot); the desk map draws 26 runs (#1–#27, #17 unused). Every cut covers
+spot); the desk map draws 30 runs (#1–#31, #17 unused). Every cut covers
 its desk length + strips + ~20. The PSU-strip ends (MAINS, #3 CH1, #8 to
 CH2) include the leg to the PSC-100 strip at Y 22.0 (13–22 mm past CAD's
 route end), and BATT − its path round the F1 holder (+17).
@@ -3029,13 +3031,14 @@ leg 0.20, 6a 0.06. Stock ~4 m each</td>
 </tr>
 <tr>
 <td><strong>18 AWG mains (600 V spool)</strong></td>
-<td><strong>~1.13 m</strong></td>
-<td>L 0.315, N 0.255, E 0.27, A2 0.135, A4a 0.15</td>
+<td><strong>~1.19 m</strong></td>
+<td>L 0.33, N 0.275, E 0.295, jumper #28 0.135, jumper #29 0.15</td>
 </tr>
 <tr>
 <td><strong>18 AWG</strong></td>
-<td><strong>~1.40 m</strong></td>
-<td>CH1 0.28, ROCKER 0.215, BLK-IN 0.22, BATT 0.68</td>
+<td><strong>~1.48 m</strong></td>
+<td>CH1 0.31, ROCKER 0.215, BLK-IN 0.22, BATT 0.73 (+ 0.355, −
+0.375)</td>
 </tr>
 <tr>
 <td><strong>22 AWG</strong></td>
@@ -3044,8 +3047,9 @@ leg 0.20, 6a 0.06. Stock ~4 m each</td>
 </tr>
 <tr>
 <td><strong>26 AWG</strong></td>
-<td><strong>~3.34 m</strong></td>
-<td>FAN-SIG 0.90, I²C 2.44</td>
+<td><strong>~3.20 m</strong></td>
+<td>FAN-SIG 0.90, I²C 2.30 (4 × 575); the cooler pigtails are measured
+at fit</td>
 </tr>
 </tbody>
 </table>
@@ -3126,7 +3130,7 @@ stay ≤ 150</td>
 cinched</strong> on silicone. Trim flush, tail away from any wire.</li>
 <li>Slack goes at the ends, in a short loop within 30–50 mm of each
 terminal. <strong>Taut spans between holds</strong> (≤ 3 mm sag).</li>
-<li><strong>Fn = the desk map's holds</strong> (26 runs, 27 holds); the
+<li><strong>Fn = the desk map's holds</strong> (30 runs, 31 holds); the
 ceiling map's numbers don't apply.</li>
 <li><strong>Close these from the side, not from above</strong> (a board
 edge sits over the tie head): <strong>F2</strong> (INA-SERVO),
@@ -3981,12 +3985,12 @@ Dupont 3-way (12 contacts); wand end 1 × XHP-6 (6 SXH contacts).</p>
 </tr>
 <tr>
 <td>18 AWG mains</td>
-<td>~1.13 m</td>
+<td>~1.19 m</td>
 <td>same</td>
 </tr>
 <tr>
 <td>18 AWG</td>
-<td>~1.40 m</td>
+<td>~1.48 m</td>
 <td>same</td>
 </tr>
 <tr>
@@ -3997,7 +4001,7 @@ PHONE-IN 0.82</td>
 </tr>
 <tr>
 <td>26 AWG</td>
-<td><strong>~11.9 m</strong></td>
+<td><strong>~11.7 m</strong></td>
 <td>+ PIRs 3.53, + TETHER-S 3.33, + SPS30 / ZE15 1.68 (+ the measured
 drops)</td>
 </tr>
