@@ -63,35 +63,10 @@ riser to the STM32's blue terminal: which opening it passes, where the
 Deans sits, and whether the 150 mm leg reaches the terminal with a
 little slack (CAD's shortest path is 134 mm; note the length it really
 needs).</li>
-<li>Caliper the right-angle plug on the Mus-14 USB-C cable (#14,
-HOTNOW): the overmold's width across the plug (along the board edge,
-across the bend), its thickness, and its depth from the port face to the
-far side of the boot, where the cable leaves (for CAD's Mus-14 bracket;
-11.0 wide or less fits it).</li>
-<li>The Mus-14 board itself (for CAD's bracket; today the repo has only
-its outline, 30 × 24.8): with the board flat, component side up, measure
-from its <strong>−X short edge</strong> (the edge that faces the G469
-once fitted): the centre of <strong>each</strong> USB-C port, and each
-port's opening width × height; the centres of the <strong>IN+ and IN−
-pads</strong>, and which corner IN+ is at; the height of the tallest
-component; where the heatsink sits. Plus one photo straight down with a
-ruler beside the board.</li>
 <li>While wiring, note for CAD whether a tie threads at
 <strong>F5</strong> (under the breakout's edge), <strong>F19</strong>
 (under INA-BATT's edge) and <strong>F9</strong> (beside INA-MAIN), and
 what you used where it didn't.</li>
-<li>Look at INA-SERVO's I²C Dupont housing (the straight 1 × 4 on its
-header): does it lie flat where the Mus-14 board would sit, or stand
-clear of it? A photo from the side is enough.</li>
-<li>At the HAT (for CAD's HAT POWER stop tab; try the plug in even
-though the port stays empty during the TEMPORARY bring-up):
-<strong>#14's HAT-end plug: side-exit, cable toward −X (the HAT's USB-A
-end): yes / no.</strong> Only that fits (CAD 1ff3ad3b: a cable leaving
-UP hits the lid, one leaving DOWN lands on the plug below). If yes,
-which way does the cable then run to its loop over the STM32 (round the
-HAT's M.2 end, or across the top)? If no, tell Electronics which way it
-leaves. (The plug's size is the #14 caliper above: both ends are the
-same plug.)</li>
 <li>The fastener on top of the HAT at standoff 1, the corner hole beside
 HAT POWER (next to the M.2 connector's end): a screw into the standoff
 (head Ø, head height, length) or a nut on a stud? CAD's stop tab clamps
