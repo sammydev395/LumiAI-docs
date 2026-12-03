@@ -196,12 +196,12 @@ pad is 19.5 mm further along the board edge), cut long. <strong>Not laid
 until the cradle is printed (TEMPORARY bring-up, top of this
 sheet).</strong></li>
 <li>Fan 1 power (#13): red + black 22 AWG, 130 mm each. Fan 2 power
-(#27): red + black 22 AWG, 175 mm each.</li>
+(#27): red + black 22 AWG, 200 mm each.</li>
 <li>Mus-14 USB-C cable (#14): the HOTNOW, 90° ends, 0.46 m, not cut.
 <strong>Not fitted until the cradle is printed (TEMPORARY
 bring-up).</strong> Phone USB-C cable (#16): bought, 1.5 m, not
 cut.</li>
-<li>Phone-charger feed (#15): red + black 22 AWG, 410 mm each.</li>
+<li>Phone-charger feed (#15): red + black 22 AWG, 430 mm each.</li>
 <li>No air-sensor leads: Creator has no SPS30 / ZE15 and no PIRs
 (operator 2026-11-30). Run number 17 is skipped on this map, so the
 numbers after it stay the same. Don't print or fit the SPS30 and ZE15
@@ -211,7 +211,7 @@ carriers; the base plate's M4 sensor holes stay empty.</li>
 (PWM, both fans), green (TACH fan 1), white (TACH fan 2).</li>
 <li>I²C hops: #21 (G469 to INA-MAIN) 160 mm; #22 (INA-MAIN to INA-BATT)
 105 mm; #23 (INA-BATT to the TMP102) 105 mm; #24 (TMP102 to INA-SERVO)
-205 mm. Four 26 AWG each: GND black, 3V3 red, SDA blue, SCL yellow.</li>
+255 mm. Four 26 AWG each: GND black, 3V3 red, SDA blue, SCL yellow.</li>
 </ul></li>
 <li><p><strong>Base:</strong></p>
 <ul>
@@ -382,15 +382,16 @@ bring-up):</strong> cinch F19 without it and re-tie F19 when it goes in.
 <ul>
 <li>The F19 tie's far side has to slip under INA-BATT's PCB edge (4 mm
 posts). If it won't go, skip this tie and tell Electronics: every run
-here except #7 and #27 is already tied further along (#12, #15, #18, #19
-in step 11; #8 at its next two holds in this step); #7 (battery after
-the fuse) and #27 (fan 2 power) then rest in their forks only.</li>
+here except #7 is already tied further along (#12, #15, #18, #19 in step
+11; #8 at its next two holds in this step, #27 at F14); #7 (battery
+after the fuse) then rests in its forks only.</li>
 <li>If the F19 tie won't close snug (the bundle is about 7.7 mm against
 the anchor's 7.35 mm), take Mus-14 (#12) and the phone-charger feed
 (#15) out of it and zip them to the bundle just behind F19 with a second
 tie (bundle to bundle, no anchor).</li>
 </ul></li>
-<li>At F14: #8, #18, #19.</li>
+<li>At F14: #8, #18, #19, and fan 2 power (#27) where it turns up the
+lane.</li>
 <li>At F15: CH1 (#3) and #8.</li>
 <li>F14 and F15 sit under the power block's edge: pull each tie
 <strong>snug</strong>, so it flattens the bundle under the edge, or it

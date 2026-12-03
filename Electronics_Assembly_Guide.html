@@ -2906,8 +2906,9 @@ joints 10 mm or more apart)</td>
 <tr>
 <td><strong>#27 FAN2-P</strong> (fan 2)</td>
 <td>2 × 22</td>
-<td><strong>175</strong> · cut long (routed 136: splice → lane X 206.5 →
-deck behind the F1 holder → up and over it into the back-row clamp)</td>
+<td><strong>200</strong> · cut long (routed 156: splice → lane X 206.5,
+jogging round the power block's post → deck behind the F1 holder → up
+and over it into the back-row clamp)</td>
 <td>HL-PBB <strong>A4 / B4</strong> (back row):
 <strong>E0508</strong></td>
 <td>Splice to fan 2's stock lead (solder; 3 mm heat-shrink on each,
@@ -2950,9 +2951,10 @@ out), by net</td>
 <tr>
 <td><strong>#22–24 I²C hops 2 / 3 / 4</strong></td>
 <td>4 × 26 each</td>
-<td><strong>105 / 105 / 205</strong> (hop 3 runs from INA-BATT's header:
-65.2 routed, CAD a38dc218, cut as hop 2; trim at fit; Halo's #27 the
-same)</td>
+<td><strong>105 / 105 / 255</strong> (hop 3 runs from INA-BATT's header:
+65.2 routed, CAD a38dc218, cut as hop 2; hop 4 routed 210, up and over
+into INA-SERVO's bent header from above; trim at fit; Halo's #27 / #28
+the same)</td>
 <td>INA-MAIN → INA-BATT → TMP102 → <strong>INA-SERVO</strong> (chain
 end, single-crimped)</td>
 <td>—</td>
@@ -2977,7 +2979,7 @@ G469 (operator 2026-11-18). Free: no hold on the map</td>
 <tr>
 <td><strong>#15 PHONE-IN</strong></td>
 <td>2 × 22, red / black, twisted</td>
-<td><strong>410</strong> (routed 363: the +X strip to Y 17 → round the
+<td><strong>430</strong> (routed 384: the +X strip to Y 17 → round the
 block's −X end → lane X 205 → behind the F1 holder → over it)</td>
 <td>HL-PBB <strong>A6: E0508</strong> (+); <strong>B6: E7508 with
 LAMP</strong> (−)</td>
@@ -3194,7 +3196,8 @@ anchor's 7.35: a named exception), take Mus-14 (#12) and PHONE-IN (#15)
 out of it and zip them to the lane bundle just behind F19 with a second
 tie (bundle-to-bundle, no anchor).</li>
 </ul></li>
-<li><strong>F14</strong> (211.5, 56.0): #8 BATT, #18, #19.</li>
+<li><strong>F14</strong> (211.5, 56.0): #8 BATT, #18, #19, #27
+FAN2-P.</li>
 <li><strong>F15</strong> (224.0, 56.1): #3 CH1, #8.</li>
 </ul></li>
 <li><p><strong>Now the four boards:</strong></p>
@@ -4000,7 +4003,8 @@ until the cradle is printed</strong> (ON HOLD banner above)</td>
 <tr>
 <td><strong>#31 FAN2-P</strong></td>
 <td>2 × 22</td>
-<td><strong>190</strong> (longer route)</td>
+<td><strong>200</strong> · cut long (routed 156, the same route as
+§16f's #27)</td>
 <td>as §16f</td>
 <td>as §16f</td>
 <td>—</td>
@@ -4240,9 +4244,7 @@ snug:
 ×2).</li>
 <li>At <strong>F5:</strong> the PIR leads PIR-FR (#19, front-right),
 PIR-BL (#20, back-left), PIR-BR (#21, back-right), and the fan speed
-wires FAN-SIG (#24). The tie's far side has to slip under the breakout's
-PCB edge (5 mm gap). If it won't go, skip this tie: the fork holds the
-runs.</li>
+wires FAN-SIG (#24).</li>
 <li>At the TMP102 standoff ties: F7 holds PIR-BL (#20, back-left, fan
 side); F9 holds PIR-BR (#21, back-right, fan side); F8 holds the tether
 power wires TETHER-P (#14).</li>
@@ -4253,20 +4255,12 @@ cradle is printed (front fence cradle, ports UP)</strong>) and fan 2
 power (#31) on their way over the battery fuse holder (lay them now,
 ends free).
 <ul>
-<li>The current carrier (its F19 post from CAD 636c33a0): F19 is sized
-for this 8.0 mm bundle, so one tie holds them all; no second tie is
-needed.</li>
-<li>The F19 tie's far side has to slip under INA-BATT's PCB edge (4 mm
-posts). If it won't go, skip this tie and tell Electronics: every run
-here except #7 and #31 is tied further along (#12 and #20–#23 in later
-steps, #8 at its next two holds in this step); #7 (battery after the
-fuse) and #31 (fan 2 power) then rest in their forks only.</li>
+<li>F19 is sized for this 8.0 mm bundle and sits clear of INA-BATT's
+edge, so one tie holds them all; no second tie is needed.</li>
 </ul></li>
-<li>At <strong>F14:</strong> #8, #20, #21, #22, #23.</li>
-<li>At <strong>F15:</strong> CH1 (#3) and #8.</li>
-<li>F14 and F15 sit under the power block's edge: pull each tie
-<strong>snug</strong>, so it flattens the bundle under the edge, or it
-won't thread.</li>
+<li>At <strong>F14:</strong> #8, #20, #21, #22, #23, and fan 2 power
+(#31) where it turns up the lane.</li>
+<li>At <strong>F15:</strong> CH1 (#3).</li>
 </ul></li>
 <li><strong>Now the five boards: screw them on, then connect their POWER
 wires</strong> (the I²C signal wires are step 7):
@@ -4352,8 +4346,11 @@ and #27 together at <strong>F32</strong>.</li>
 tie point <strong>F1</strong>. Crimp one contact per wire (INA-SERVO is
 the end of the chain) into INA-SERVO's housing and onto its header.
 INA-SERVO's header pins are bent vertical: the straight 1 × 4 plugs in
-from above. Never re-bend those pins (they fatigue). Its plug's hold is
-a tie at a free post at the front wall in step 12.</li>
+from above. Never re-bend those pins (they fatigue). Its leads run on
+the deck past the buck's front edge, then toward the front wall past
+<strong>F33</strong>, then up and over into the plug. Zip-tie them at
+<strong>F33</strong> (beside INA-SERVO, about 10 mm before the plug:
+their strain relief); their tie with BUCK-OUT comes in step 12.</li>
 </ul></li>
 <li><strong>The other ends of the step-6 wires:</strong>
 <ul>
@@ -4380,10 +4377,7 @@ pad marked ⊕ on the board, the end nearer the G469, B5 to the other pad.
 The board hangs on #12 until the carrier is in the fence; then it drops
 straight into its cradle from above, ports UP, until both side clips
 snap (to remove: press both clips out and lift).</li>
-<li>Fan 1's lead (#22): zip-tie also at F11 and F10. <strong>F10
-probably won't thread:</strong> INA-MAIN's post closes the back of its
-tunnel (the same fault as F28). Try it; if it won't go, skip it: #12,
-#20, #21 and #22 then rest in their forks there.</li>
+<li>Fan 1's lead (#22): zip-tie also at F11 and F10.</li>
 <li>Fan 2's lead (#23): zip-tie also at <strong>F24</strong> and
 F11.</li>
 <li>Fan 1 power (#13): zip-tie at F11.</li>
@@ -4470,11 +4464,6 @@ narrow end. Never round the 13 mm middle: the holder's two halves meet
 there and must unscrew for a fuse change. (CAD a38dc218; sag check
 passed, 56d7156f.)</li>
 <li>#7 and #8 are already tied (step 5); leave their CH2 end long.</li>
-<li><strong>Post F28 (at the buck's front edge) takes no tie on the
-current carrier:</strong> its tie tunnel is closed at the back by the
-buck's seat bar (operator 12-03). Lay no tie there; its two holds move
-to two <strong>free</strong> posts at the front wall (the +X pair of the
-four; nothing mounts on them) in step 12.</li>
 </ul></li>
 <li><strong>Buck</strong> (when a unit has passed its <a
 href="Power_Bay_Design.html">Power_Bay §5c</a> bench test):
@@ -4515,21 +4504,12 @@ UP)</strong>: its plug goes into the Mus-14's port nearer INA-SERVO from
 above once the board is in its cradle (at the swap); no F-hold;
 <strong>ONE tie in the groove on the window liner's front bar</strong>
 (the bar nearer the front fence), round the cable where it rises; snug,
-not crushing it. <strong>F28 takes no tie</strong> (step 10). Instead,
-two ties on two <strong>free</strong> posts at the front wall (the +X
-pair of the four; nothing mounts on them): <strong>BUCK-OUT
-(#10):</strong> one tie round the free post <strong>nearer the
-buck</strong> (6.5 mm from the run): the band round the post's far side
-at its foot, both legs to the bundle, one under it on the deck, one over
-the top; snug, not crushing the silicone; <strong>The TMP102 → INA-SERVO
-hop (#28), its plug hold:</strong> one tie round the free post
-<strong>nearer the front wall</strong>, round the plug's leads.
-<strong>Check at the bench:</strong> the plug now stands up on the bent
-pins, so CAD re-checks this tie; tell Electronics what holds the plug.
-Never this cable. #10 alone at <strong>F4</strong>; the HAT end leaves
-through the lid window. Nothing else is left but the ends under
-<em>Finished in Part 1 from measurements</em> (§16g.3) that wait for the
-swap.</li>
+not crushing it. <strong>F28</strong> (at the buck's front edge): one
+tie round BUCK-OUT (#10) and the TMP102 → INA-SERVO hop (#28); snug, not
+crushing the silicone. Never this cable at an F-hold. #10 alone at
+<strong>F4</strong>; the HAT end leaves through the lid window. Nothing
+else is left but the ends under <em>Finished in Part 1 from
+measurements</em> (§16g.3) that wait for the swap.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>
@@ -4667,9 +4647,9 @@ BAT+</strong> lead, and the pack − wire straight to the <strong>CH2
 BAT−</strong> lead (never through INA-BATT): if the CH2 lead ends in a
 connector, fit its matching half (named from Ultra's PSC-100 at its
 build); if it ends bare, solder end to end with 5 mm heat-shrink over
-each joint; then zip-tie the PSU's CH2 inline fuse holder with its own
-tie to Part 1's CH1 tie point (the CH2 pair's deck run passes it; CAD
-c4edb2af);</li>
+each joint; the PSU's CH2 inline fuse holder has no tie point on this
+carrier yet (open with CAD: F15 moved off the CH2 pair's run); leave it
+hanging on its lead and tell Electronics;</li>
 <li>if Halo's pack lead ends in a barrel: cut it off and solder an XT30
 female on (pack + red, − black, 3 mm heat-shrink); the battery stays
 unmated.</li>
