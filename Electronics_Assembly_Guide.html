@@ -2073,19 +2073,15 @@ reading <strong>robot + route ID + end</strong>: e.g.
 §16.1 checks pass.</li>
 </ul>
 <p><strong>⚠️ TEMPORARY bring-up, Ultra desk only (CTO 2026-12-02): no
-Mus-14 tonight.</strong> CAD's permanent Mus-14 mount lands later. Until
-then <strong>the HAT runs from the Pi's own 5 V through the 40-pin
-header</strong>, the way Halo's HAT runs today (Electronics Bay §3.6:
-the header feed is the HAT's default; the Mus-14 only offloads the Pi).
-Its POWER USB-C stays empty. <strong>Don't mount the Mus-14, and don't
-cut, solder or lay #12 (Mus-14 input) or #14 (its USB-C cable); HL-PBB
-A5 / B5 stay empty; wire everything else.</strong> When the permanent
-mount lands: cut #12 long, final trim at fit. Never on a ceiling build.
-The map still draws the Mus-14 where the printed carrier puts it, with
-its pads and USB-C on one edge: that position is PROVISIONAL. The
-board's real facts: on the printed posts its two USB ports face the
-fence (3.8 mm of room: no plug fits), and its IN pads are on the far
-long edge.</p>
+Mus-14 until its bracket is printed.</strong> The Mus-14 stands
+<strong>upright on its own bracket</strong> on the carrier's −X post
+pair (CAD 041dba78, routes e95f790d, every robot); the bracket's print
+is <strong>held for the #14 plug caliper</strong> (bench sheet "Not
+settled"). Until it is fitted, <strong>the HAT runs from the Pi's own 5
+V through the 40-pin header</strong>, the way Halo's HAT runs today
+(Electronics Bay §3.6), its POWER USB-C empty: <strong>don't mount the
+Mus-14, don't lay #12 or fit #14, HL-PBB A5 / B5 empty; wire everything
+else.</strong> Never on a ceiling build.</p>
 <h3 id="16f1-parts-and-tools-laid-out">16f.1 Parts and tools laid
 out</h3>
 <p><strong>On the base plate and fence:</strong></p>
@@ -2210,10 +2206,15 @@ pads</td>
 <td>Same</td>
 </tr>
 <tr>
-<td>Mus-14</td>
-<td>1</td>
-<td><strong>M1.7 × 6 ×4</strong></td>
-<td>—</td>
+<td>Mus-14 + its bracket (CAD 041dba78)</td>
+<td>1 + 1</td>
+<td><strong>Bracket M1.7 × 6 ×2</strong> onto the −X post pair, heads on
+top (the upright rests on the front ear); <strong>#14's right-angle plug
+into the board's −X bottom USB-C port in hand</strong> (plug DOWN, cable
++Y), then the board lowered down the upright's face onto its 4 bosses,
+<strong>M1.7 × 6 ×4</strong> from the front</td>
+<td>IN pads on the component face (+Y), 5 mm in from each top corner:
+IN+ at the −X corner (nearer the G469), IN− 20 mm +X</td>
 </tr>
 <tr>
 <td>TMP102 (0x48)</td>
@@ -2362,7 +2363,7 @@ pre-built without it, and the swap waits for it (§16g)</strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Screw total, carrier + bay:</strong> M1.7 × 6 ×10 · M2 × 8 ×2
+<p><strong>Screw total, carrier + bay:</strong> M1.7 × 6 ×12 · M2 × 8 ×2
 · M2.5 × 8 ×6 · <strong>M3 × 8 ×4</strong> (block 2, breakout 2) ·
 <strong>M3 × 8 ×4 + M3 washers ×8</strong> (bar tabs; Ultra: bare M3 × 8
 ×4, tips checked) · <strong>M3 × 8 90° flat head (DIN 7991) ×2</strong>
@@ -2538,7 +2539,6 @@ too short).</p></li>
 <li><p><strong>Solder first, on the bench, with the boards
 loose:</strong></p>
 <ul>
-<li><strong>MUS-IN</strong> (#12) to the Mus-14's IN pads (Ø3);</li>
 <li>the <strong>I²C hops #23 / #24</strong>: their TMP102 ends
 double-crimped into ONE XHP-4, by net (GND · 3V3 · SDA · SCL), plugged
 onto the TMP102's 4-pin XH header;</li>
@@ -2882,12 +2882,13 @@ pigtail): <strong>measure that lead first</strong></td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22, twisted</td>
-<td><strong>360</strong> (routed 314: over the F1 holder → behind it →
-lane X 208 → the nose lane). <strong>Not cut for the TEMPORARY bring-up;
-when the permanent mount lands: cut long, final trim at
-fit</strong></td>
+<td><strong>390</strong> (routed 339 to IN+: over the F1 holder → behind
+it → lane X 208 → the stretch posts → over the upright board's top edge;
+IN− 20 further). <strong>Not laid during the TEMPORARY
+bring-up</strong></td>
 <td>HL-PBB <strong>A5 / B5: E0508</strong></td>
-<td>Mus-14 IN+ / IN− pads (solder; 3 mm heat-shrink)</td>
+<td>Mus-14 IN+ / IN− pads on the upright board's top edge (solder; 3 mm
+heat-shrink)</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2991,11 +2992,13 @@ into it (live, about 13.8 V)</td>
 <td>factory</td>
 <td>Mus-14 USB-C</td>
 <td>HAT POWER</td>
-<td><strong>Not fitted for the TEMPORARY bring-up</strong> (the HAT on
-the Pi's header 5 V). 102 in the bay, held at <strong>F28</strong> and
-F3; ~150–195 climbs to the HAT (lid window → arm-base cavity → back
-panel → HAT POWER), leaving **~165–210 of slack**: one flat loop (~100 ×
-40 × 9) over the STM32 core board, under the lid</td>
+<td><strong>Not fitted during the TEMPORARY bring-up</strong> (the HAT
+on the Pi's header 5 V). The right-angle plug in the board's −X bottom
+port, pointing DOWN, cable leaving +Y and bending up before the HV6
+pair: 110 in the bay, tied at the post on the bracket's pad (not F28),
+then held at F3; ~150–195 climbs to the HAT (lid window → arm-base
+cavity → back panel → HAT POWER), leaving **~155–200 of slack**: one
+flat loop (~100 × 40 × 9) over the STM32 core board, under the lid</td>
 </tr>
 <tr>
 <td><strong>#16 PHONE-C</strong></td>
@@ -3059,8 +3062,8 @@ leg 0.30 (2 × 150), 6a 0.06. Stock ~4 m each</td>
 </tr>
 <tr>
 <td><strong>22 AWG</strong></td>
-<td><strong>~2.37 m</strong></td>
-<td>LAMP 0.22, MUS-IN 0.72, FAN1-P 0.26, FAN2-P 0.35, PHONE-IN 0.82</td>
+<td><strong>~2.43 m</strong></td>
+<td>LAMP 0.22, MUS-IN 0.78, FAN1-P 0.26, FAN2-P 0.35, PHONE-IN 0.82</td>
 </tr>
 <tr>
 <td><strong>26 AWG</strong></td>
@@ -3256,8 +3259,9 @@ buck's front at Z 80 to the lid window.</li>
 <li><p><strong>The rest of the deck:</strong></p>
 <ul>
 <li><strong>MUS-IN</strong> (#12): on from its E2 tie: F10 → F9 → up to
-the stretch posts <strong>F6</strong> and <strong>F1</strong> → the
-Mus-14 pads.</li>
+the stretch posts <strong>F6</strong> and <strong>F1</strong> → over the
+upright Mus-14's top edge → soldered on its IN pads (3 mm
+heat-shrink).</li>
 <li><strong>Fan leads:</strong> FAN1 (#18) also at F10 / F9; FAN2 (#19)
 also at <strong>F24</strong> / F10. <strong>FAN1-P</strong> (#13) at
 F10; <strong>FAN2-P</strong> (#27) on from its E2 tie to fan 2's splice.
@@ -3295,14 +3299,17 @@ tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
 leg 150 from the Deans at the riser through the back panel's oval to the
 blue terminal's −X entry (wire by wire through the oval, ferrules into
 the terminal last); Deans left unmated;</li>
-<li><strong>USB-C</strong> (#14): zip-tied at <strong>F28</strong> in
-one tie with BUCK-OUT (#10) and #24 (BUCK-OUT against the post, the
-USB-C in the middle, #24 outside), then held at <strong>F3</strong>.
-<strong>Push the slack up through the lid window; in the electronics bay
-lay it as one flat loop over the STM32 core board, under the lid. Not
-coiled, never over the Pi's cooler</strong> (~165–210 mm; the rest of
-the 0.46 m is the climb from the lid window). If the loop won't lie flat
-under the lid, leave the extra below, tied at F3;</li>
+<li><strong>F28</strong>: one tie round BUCK-OUT (#10) and #24 (BUCK-OUT
+against the post, #24 outside).</li>
+<li><strong>USB-C</strong> (#14, plugged into the Mus-14 before the
+board went on its bracket): tied at the post on the bracket's pad, snug,
+the plug-to-post run taut (slack ≤ 0.3), then held at
+<strong>F3</strong>. <strong>Push the slack up through the lid window;
+in the electronics bay lay it as one flat loop over the STM32 core
+board, under the lid. Not coiled, never over the Pi's cooler</strong>
+(~155–200 mm; the rest of the 0.46 m is the climb from the lid window).
+If the loop won't lie flat under the lid, leave the extra below, tied at
+F3;</li>
 <li><strong>FFC</strong>: blue stripe up, ≥ 30 mm slack each end;</li>
 <li>the <strong>Pi5 cooler</strong> lead.</li>
 <li>Land them all on the G469.</li>
@@ -3555,16 +3562,13 @@ HV6 + = <strong>#30</strong> · #27 FAN2-P = <strong>#31</strong> · #28 /
 <strong>#34</strong>. Not on Halo: desk #15 PHONE-IN, #16 PHONE-C, #31
 Pi5 cooler. Halo only: #14 TETHER-P, #15 TETHER-S, #17 SPS30 / ZE15,
 #18–#21 PIRs.</p>
-<p><strong>🛑 ON HOLD: the Mus-14 (CTO 2026-12-02).</strong> A revised
-Mus-14 mount is coming from CAD. Ultra's TEMPORARY no-Mus-14 bring-up
-(§16f) never applies to a ceiling build. <strong>Don't mount the Mus-14,
-and don't cut, solder or lay #12 (Mus-14 input) or #16 (its USB-C cable)
-yet; wire everything else (Halo: the same hold applies to the
-pre-build).</strong> The map still draws the Mus-14 where the printed
-carrier puts it, with its pads and USB-C on one edge: that position is
-PROVISIONAL. The board's real facts: on the printed posts its two USB
-ports face the fence (3.8 mm of room: no plug fits), and its IN pads are
-on the far long edge.</p>
+<p><strong>🛑 ON HOLD: the Mus-14 bracket (CTO 2026-12-03).</strong> The
+Mus-14 stands upright on its own bracket on the carrier's −X post pair
+(CAD 041dba78, routes e95f790d, the same on every robot); the bracket's
+print is held for the #14 plug caliper. Until the bracket is printed,
+<strong>don't mount the Mus-14 and don't lay #12 or fit #16</strong>;
+wire everything else. Ultra's TEMPORARY no-Mus-14 bring-up (§16f) never
+applies to a ceiling build.</p>
 <h3
 id="16g1-part-0-halos-4-pirs-out-now-the-only-touch-to-the-running-halo">16g.1
 Part 0: Halo's 4 PIRs out (now, the only touch to the running Halo)</h3>
@@ -3965,8 +3969,9 @@ RXD → <strong>24</strong>, TXD → <strong>21</strong> (E0208)</td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22</td>
-<td><strong>370</strong> (the ceiling route is longer than the desk's).
-<strong>ON HOLD: don't cut</strong> (revised Mus-14 mount from CAD)</td>
+<td><strong>400</strong> (the ceiling route is longer than the desk's;
+IN− 20 further than IN+). <strong>Not laid until the bracket is
+printed</strong> (ON HOLD banner above)</td>
 <td>as §16f</td>
 <td>as §16f</td>
 <td>—</td>
@@ -4031,7 +4036,7 @@ one is cut)</td>
 </tr>
 <tr>
 <td>22 AWG</td>
-<td><strong>~5.15 m</strong></td>
+<td><strong>~5.21 m</strong></td>
 <td>+ TETHER-P 2.42 + GND-logic 1.13 + longer MUS-IN / FAN2-P 0.05; −
 PHONE-IN 0.82</td>
 </tr>
@@ -4162,18 +4167,21 @@ F3.</li>
 <li><strong>Carrier on the bench, the boards that go on first</strong>
 (§16f C1):
 <ul>
-<li>Solder the Mus-14 input wires (MUS-IN, #12) to the Mus-14's IN+ and
-IN− pads; slide 3 mm heat-shrink on first. The pads are on the long edge
-AWAY from the fence (the USB ports face the fence), each about 5 mm in
-from its corner: <strong>IN+ (red) at the corner nearer the G469, IN−
-(black) at the other</strong> (operator, 2026-12-02).</li>
+<li>The Mus-14 on its bracket: the bracket onto the −X post pair (M1.7 ×
+6 ×2, heads on top; the upright rests on the front ear); the USB-C
+cable's (#16) right-angle plug into the board's <strong>−X bottom port
+in hand</strong> (plug DOWN, cable leaving +Y); lower the board down the
+upright's face onto its 4 bosses; M1.7 × 6 ×4 from the front. The IN
+pads are on the component face (+Y), 5 mm in from each top corner:
+<strong>IN+ (red) at the −X corner, nearer the G469; IN− (black) 20 mm
++X</strong>; #12 is soldered on them in step 9.</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes; the ALERT hole stays bare.</li>
 <li>Crimp the TMP102 ends of the I²C hops #27 (from INA-BATT) and #28
 (to INA-SERVO) into ONE XHP-4 female housing, two wires per contact (XH
 crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
 on.</li>
-<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the Mus-14 (M1.7 × 6 ×4).</li>
+<li>Screw on INA-SERVO (M1.7 × 6 ×2).</li>
 <li>Push the battery fuse holder into its saddles. Zip-tie it to both
 saddle posts: one tie through each post's slot, round the holder at that
 saddle. For a fuse change, snip the cap-side tie and re-tie.</li>
@@ -4330,8 +4338,9 @@ swap.</li>
 <li><strong>The rest of the deck:</strong>
 <ul>
 <li>Mus-14 input (#12), on from its step-5 tie: zip-tie at F11, then
-F10, then over the stretch posts F6 and tie point F1 to the Mus-14 (pads
-soldered in step 2).</li>
+F10, then over the stretch posts F6 and tie point F1, over the upright
+Mus-14's top edge onto its IN pads: solder IN+ (red) and IN− (black), 3
+mm heat-shrink.</li>
 <li>Fan 1's lead (#22): zip-tie also at F11 and F10.</li>
 <li>Fan 2's lead (#23): zip-tie also at <strong>F24</strong> and
 F11.</li>
@@ -4457,12 +4466,13 @@ USB-C cable. Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
 <li>Solder the mating Deans half onto BUCK-OUT's end at the measured
 length (§16g.3), 3 mm heat-shrink over each cup; leave it unmated.</li>
 </ul></li>
-<li><strong>USB-C cable</strong> (#16, the spare from §16g.2): plug it
-into the Mus-14 and cinch the loose <strong>F28</strong> tie (laid in
-step 10) round it as one bundle with BUCK-OUT (#10) and the TMP102 →
-INA-SERVO hop (#28): BUCK-OUT against the post, this cable in the
-middle, #28 outside (it is also #28's plug hold). Then this cable and
-#10 together at <strong>F4</strong>; the HAT end leaves through the lid
+<li><strong>USB-C cable</strong> (#16, the spare from §16g.2, plugged
+into the Mus-14 in step 2): tie it at the post on the Mus-14 bracket's
+pad, snug, the plug-to-post run taut (slack ≤ 0.3). Cinch the loose
+<strong>F28</strong> tie (laid in step 10) round BUCK-OUT (#10) and the
+TMP102 → INA-SERVO hop (#28): BUCK-OUT against the post, #28 outside (it
+is also #28's plug hold); never this cable. Then this cable and #10
+together at <strong>F4</strong>; the HAT end leaves through the lid
 window. Nothing else is left but the ends under <em>Finished in Part 1
 from measurements</em> (§16g.3) that wait for the swap.</li>
 </ol>
@@ -5770,9 +5780,10 @@ headroom): one added per fence post, between the plate stud and standoff
 <tr>
 <td><strong>Power-bay carrier screws, self-tap only</strong> (operator
 2026-10-22; CAD self-tap-only gate): <strong>counts per robot:</strong>
-<strong>M1.7 × 6 button-head-with-washer self-tap ×10</strong>
+<strong>M1.7 × 6 button-head-with-washer self-tap ×12</strong>
 (INA226-MAIN × 2 on its raised posts; INA226-BATT × 2 on the carrier,
-INA226-DROK (INA-SERVO) × 2 on the carrier, Mus-14 × 4; Ø1.3 pilots;
+INA226-DROK (INA-SERVO) × 2 on the carrier, Mus-14 × 4 on its bracket's
+bosses, the Mus-14 bracket × 2 on the −X post pair; Ø1.3 pilots;
 <strong>dry-fit one screw per board</strong>: if the washer flange sits
 on the INA226 header plastic, use a plain M1.7 pan head or a nylon
 washer instead); <strong>M2.5 × 8 pan self-tap ×4</strong> for the one
@@ -5975,10 +5986,11 @@ PSU</strong></li>
 <li>🟢 HL-PBB-2-6-MINI: 3 on hand (Ultra, Halo, Nova)</li>
 <li>🟢 Power-bay carrier self-taps <strong>M1.7 × 6</strong>: XunLiu
 stainless button head with washer, <strong>1 × 100 pcs, arrived
-2026-10-29</strong> (10 per robot: the Mus-14 ×4 + 3 INA226 ×2; plenty
-for Ultra, Halo and Nova). <strong>M2.5 × 8</strong> (CLAHJQX pan
-self-tap, 304, 100 pcs): <strong>arrived 2026-10-29</strong> with it.
-The HL-PBB's 2 × M3 × 8 come from stock.</li>
+2026-10-29</strong> (12 per robot: the Mus-14 ×4 + its bracket ×2 + 3
+INA226 ×2; 36 for Ultra, Halo and Nova). <strong>M2.5 × 8</strong>
+(CLAHJQX pan self-tap, 304, 100 pcs): <strong>arrived
+2026-10-29</strong> with it. The HL-PBB's 2 × M3 × 8 come from
+stock.</li>
 <li>🟢 PIR leads built from scratch (Electronics 40e356f): ~4.5 m of 26
 AWG Fermerry silicone per robot (carrier v18d cuts 460/510/240/280) + 4
 Dupont 3-way housings + 12 female pins (PEBA kit), all in stock</li>
