@@ -2196,12 +2196,9 @@ pads</td>
 <td>Same</td>
 </tr>
 <tr>
-<td>Mus-14 + its adapter plate (Ultra only, H2S 34)</td>
-<td>1 + 1</td>
-<td><strong>Plate onto the 4 printed posts, M1.7 × 6 ×4; the Mus-14 onto
-the plate's 4 bosses, M1.7 × 6 ×4</strong>, turned 90°: USB-C edge −X,
-IN pads +X (CAD 3d08c727; later carriers have native turned posts, no
-plate)</td>
+<td>Mus-14</td>
+<td>1</td>
+<td><strong>M1.7 × 6 ×4</strong></td>
 <td>—</td>
 </tr>
 <tr>
@@ -2351,17 +2348,16 @@ pre-built without it, and the swap waits for it (§16g)</strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Screw total, carrier + bay:</strong> M1.7 × 6 ×14 (10 + the
-adapter plate's 4) · M2 × 8 ×2 · M2.5 × 8 ×6 · <strong>M3 × 8
-×4</strong> (block 2, breakout 2) · <strong>M3 × 8 ×4 + M3 washers
-×8</strong> (bar tabs; Ultra: bare M3 × 8 ×4, tips checked) · <strong>M3
-× 8 90° flat head (DIN 7991) ×2</strong> (tray; Ultra: M3 × 6 ×2, its
-counterbore tray) · M3 × 10 ×2 · M3 × 12 ×4 (buck) · <strong>M3 × 16
-×4</strong> (bars → fence pads) · M3 pan self-tap ×2 (C14) · HanTof M4 ×
-12 pan self-tap ×8 (the 2 Sunon fans). <strong>Torque (all self-taps
-into print):</strong> drive until the head seats, then stop. M1.7 / M2
-at fingertip torque. If a screw spins, stop: never re-drive a stripped
-pilot.</p>
+<p><strong>Screw total, carrier + bay:</strong> M1.7 × 6 ×10 · M2 × 8 ×2
+· M2.5 × 8 ×6 · <strong>M3 × 8 ×4</strong> (block 2, breakout 2) ·
+<strong>M3 × 8 ×4 + M3 washers ×8</strong> (bar tabs; Ultra: bare M3 × 8
+×4, tips checked) · <strong>M3 × 8 90° flat head (DIN 7991) ×2</strong>
+(tray; Ultra: M3 × 6 ×2, its counterbore tray) · M3 × 10 ×2 · M3 × 12 ×4
+(buck) · <strong>M3 × 16 ×4</strong> (bars → fence pads) · M3 pan
+self-tap ×2 (C14) · HanTof M4 × 12 pan self-tap ×8 (the 2 Sunon fans).
+<strong>Torque (all self-taps into print):</strong> drive until the head
+seats, then stop. M1.7 / M2 at fingertip torque. If a screw spins, stop:
+never re-drive a stripped pilot.</p>
 <p><strong>Consumables:</strong></p>
 <table>
 <thead>
@@ -2872,9 +2868,8 @@ pigtail): <strong>measure that lead first</strong></td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22, twisted</td>
-<td><strong>400</strong> · cut long (routed 350 to the Mus-14's IN edge
-on the adapter plate, CAD c4edb2af; then ~10 along the edge to each pad,
-IN− the longer by ~20); trim at fit</td>
+<td><strong>360</strong> (routed 314: over the F1 holder → behind it →
+lane X 208 → the nose lane)</td>
 <td>HL-PBB <strong>A5 / B5: E0508</strong></td>
 <td>Mus-14 IN+ / IN− pads (solder; 3 mm heat-shrink)</td>
 <td>—</td>
@@ -2978,12 +2973,11 @@ into it (live, about 13.8 V)</td>
 <td><strong>#14 USB-C</strong></td>
 <td>factory C-to-C 0.46 m</td>
 <td>factory</td>
-<td>Mus-14 USB-C: the <strong>+Y port</strong> on its −X edge,
-right-angle plug <strong>flipped so the cable leaves UP</strong></td>
+<td>Mus-14 USB-C</td>
 <td>HAT POWER</td>
-<td>95 in the bay, held at <strong>F28</strong> and F3; ~150–195 climbs
+<td>102 in the bay, held at <strong>F28</strong> and F3; ~150–195 climbs
 to the HAT (lid window → arm-base cavity → back panel → HAT POWER),
-leaving **~170–215 of slack**: one flat loop (~100 × 40 × 9) over the
+leaving **~165–210 of slack**: one flat loop (~100 × 40 × 9) over the
 STM32 core board, under the lid</td>
 </tr>
 <tr>
@@ -3048,8 +3042,8 @@ leg 0.20, 6a 0.06. Stock ~4 m each</td>
 </tr>
 <tr>
 <td><strong>22 AWG</strong></td>
-<td><strong>~2.45 m</strong></td>
-<td>LAMP 0.22, MUS-IN 0.80, FAN1-P 0.26, FAN2-P 0.35, PHONE-IN 0.82</td>
+<td><strong>~2.37 m</strong></td>
+<td>LAMP 0.22, MUS-IN 0.72, FAN1-P 0.26, FAN2-P 0.35, PHONE-IN 0.82</td>
 </tr>
 <tr>
 <td><strong>26 AWG</strong></td>
@@ -3936,9 +3930,8 @@ RXD → <strong>24</strong>, TXD → <strong>21</strong> (E0208)</td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22</td>
-<td><strong>410</strong> · cut long (routed 358 to the IN edge on the
-carrier's native turned posts, CAD c4edb2af; then ~10 along the edge to
-each pad, IN− the longer by ~20); trim at fit</td>
+<td><strong>370</strong> (the ceiling route is longer than the
+desk's)</td>
 <td>as §16f</td>
 <td>as §16f</td>
 <td>—</td>
@@ -4002,7 +3995,7 @@ Dupont 3-way (12 contacts); wand end 1 × XHP-6 (6 SXH contacts).</p>
 </tr>
 <tr>
 <td>22 AWG</td>
-<td><strong>~5.23 m</strong></td>
+<td><strong>~5.15 m</strong></td>
 <td>+ TETHER-P 2.42 + GND-logic 1.13 + longer MUS-IN / FAN2-P 0.05; −
 PHONE-IN 0.82</td>
 </tr>
@@ -4135,19 +4128,16 @@ F3.</li>
 <ul>
 <li>Solder the Mus-14 input wires (MUS-IN, #12) to the Mus-14's IN+ and
 IN− pads; slide 3 mm heat-shrink on first. The pads are on the long edge
-opposite the two USB ports, each about 5 mm in from its corner:
-<strong>IN+ (red) at the corner nearer the G469, IN− (black) at the
-other</strong> (operator, 2026-12-02). Mounted, that edge faces +X with
-IN+ at its +Y corner, as the ceiling map draws it.</li>
+AWAY from the fence (the USB ports face the fence), each about 5 mm in
+from its corner: <strong>IN+ (red) at the corner nearer the G469, IN−
+(black) at the other</strong> (operator, 2026-12-02).</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes; the ALERT hole stays bare.</li>
 <li>Crimp the TMP102 ends of the I²C hops #27 (from INA-BATT) and #28
 (to INA-SERVO) into ONE XHP-4 female housing, two wires per contact (XH
 crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
 on.</li>
-<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the Mus-14 (M1.7 × 6 ×4)
-straight onto the carrier's native turned posts (no plate; CAD's 12-02
-carrier rev): USB-C edge −X, IN pads +X.</li>
+<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the Mus-14 (M1.7 × 6 ×4).</li>
 <li>Push the battery fuse holder into its saddles. Zip-tie it to both
 saddle posts: one tie through each post's slot, round the holder at that
 saddle. For a fuse change, snip the cap-side tie and re-tie.</li>
@@ -4430,15 +4420,13 @@ USB-C cable. Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
 length (§16g.3), 3 mm heat-shrink over each cup; leave it unmated.</li>
 </ul></li>
 <li><strong>USB-C cable</strong> (#16, the spare from §16g.2): plug it
-into the Mus-14's <strong>+Y port</strong> (on its −X edge), the
-right-angle plug <strong>flipped so the cable leaves UP</strong>, and
-cinch the loose <strong>F28</strong> tie (laid in step 10) round it as
-one bundle with BUCK-OUT (#10) and the TMP102 → INA-SERVO hop (#28):
-BUCK-OUT against the post, this cable in the middle, #28 outside (it is
-also #28's plug hold). Then this cable and #10 together at
-<strong>F4</strong>; the HAT end leaves through the lid window. Nothing
-else is left but the ends under <em>Finished in Part 1 from
-measurements</em> (§16g.3) that wait for the swap.</li>
+into the Mus-14 and cinch the loose <strong>F28</strong> tie (laid in
+step 10) round it as one bundle with BUCK-OUT (#10) and the TMP102 →
+INA-SERVO hop (#28): BUCK-OUT against the post, this cable in the
+middle, #28 outside (it is also #28's plug hold). Then this cable and
+#10 together at <strong>F4</strong>; the HAT end leaves through the lid
+window. Nothing else is left but the ends under <em>Finished in Part 1
+from measurements</em> (§16g.3) that wait for the swap.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>
@@ -5741,8 +5729,7 @@ headroom): one added per fence post, between the plate stud and standoff
 2026-10-22; CAD self-tap-only gate): <strong>counts per robot:</strong>
 <strong>M1.7 × 6 button-head-with-washer self-tap ×10</strong>
 (INA226-MAIN × 2 on its raised posts; INA226-BATT × 2 on the carrier,
-INA226-DROK (INA-SERVO) × 2 on the carrier, Mus-14 × 4; <strong>Ultra
-×14</strong>: + 4 for its MUS-14 adapter plate; Ø1.3 pilots;
+INA226-DROK (INA-SERVO) × 2 on the carrier, Mus-14 × 4; Ø1.3 pilots;
 <strong>dry-fit one screw per board</strong>: if the washer flange sits
 on the INA226 header plastic, use a plain M1.7 pan head or a nylon
 washer instead); <strong>M2.5 × 8 pan self-tap ×4</strong> for the one
@@ -5945,11 +5932,10 @@ PSU</strong></li>
 <li>🟢 HL-PBB-2-6-MINI: 3 on hand (Ultra, Halo, Nova)</li>
 <li>🟢 Power-bay carrier self-taps <strong>M1.7 × 6</strong>: XunLiu
 stainless button head with washer, <strong>1 × 100 pcs, arrived
-2026-10-29</strong> (10 per robot: the Mus-14 ×4 + 3 INA226 ×2; Ultra 14
-with its adapter plate; 34 for the three robots; plenty for Ultra, Halo
-and Nova). <strong>M2.5 × 8</strong> (CLAHJQX pan self-tap, 304, 100
-pcs): <strong>arrived 2026-10-29</strong> with it. The HL-PBB's 2 × M3 ×
-8 come from stock.</li>
+2026-10-29</strong> (10 per robot: the Mus-14 ×4 + 3 INA226 ×2; plenty
+for Ultra, Halo and Nova). <strong>M2.5 × 8</strong> (CLAHJQX pan
+self-tap, 304, 100 pcs): <strong>arrived 2026-10-29</strong> with it.
+The HL-PBB's 2 × M3 × 8 come from stock.</li>
 <li>🟢 PIR leads built from scratch (Electronics 40e356f): ~4.5 m of 26
 AWG Fermerry silicone per robot (carrier v18d cuts 460/510/240/280) + 4
 Dupont 3-way housings + 12 female pins (PEBA kit), all in stock</li>
