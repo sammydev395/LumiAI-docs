@@ -1750,5 +1750,20 @@ gate_slots not run (the X1C did not answer on 8883); 9 and 12 slice with
 no warning and pass every per-plate gate; hash verified on disk. The
 coupon books are unchanged.</td>
 </tr>
+<tr>
+<td>2026-12-03</td>
+<td>08:05:00</td>
+<td>H2S 0.6 <code>lumiAi_H2S_0.6.3mf</code></td>
+<td>Installed the DELL rebuild
+<code>python cad/print/build_h2s_06_3mf.py --release</code> at 4d1bf658
+(9666A7C70B19C433) on the CTO's go, from a clean git-archive staging:
+plate 4 (PAHT-CF cradle L) is now built on the current top lock L and
+stays HELD (its brim-support, flat-ledge and nylon brim-weld FAILs are
+held); 0.6 NOZZLE GATE and 0.6 HOLD GATE PASS (build and --check),
+verify and name_slot PASS, plates 1-3 slice with no warning (G-code
+nozzle 0.6) and pass every per-plate gate. Copied in place (no
+install_books option for the 0.6 book); hash verified on disk; to be
+committed by the CTO.</td>
+</tr>
 </tbody>
 </table></body></html>
