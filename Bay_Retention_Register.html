@@ -35,27 +35,10 @@ today)</h2>
 </thead>
 <tbody>
 <tr>
-<td>PIR Dupont 3-way at PIR-FR, PIR-BL, PIR-BR</td>
-<td>ceiling</td>
-<td>OPEN, to CAD: no tie point within reach (PIR-FL is tied at F3)</td>
-</tr>
-<tr>
-<td>SPS30 JST ZH1.5 at the sensor</td>
-<td>ceiling</td>
-<td>OPEN, to CAD: a tie point on the SPS30 carrier beside the
-connector</td>
-</tr>
-<tr>
 <td>Wand tether XHP-6 at the wand</td>
 <td>ceiling</td>
 <td>OPEN, to 3dPrint / CAD: a tie point or strain relief at the wand
 end</td>
-</tr>
-<tr>
-<td>Pack XT30 mate</td>
-<td>both</td>
-<td>OPEN, to CAD: our side tied at F18; the pack side needs a post (one
-tie each side of the mate)</td>
 </tr>
 <tr>
 <td>Deans mate at the riser (HV6 → STM32)</td>
@@ -84,7 +67,12 @@ post</td>
 held by CAD's C13 retainer (76d452e2): the cord in its yoke slot + one
 zip tie, the bracket on the C14 flange (Assembly §16g step 1). The PSU
 CH2 inline fuse holder is tied at F15 (both maps), where CAD's c4edb2af
-brings the CH2 pair's deck run.</p>
+brings the CH2 pair's deck run. CAD 177ed9db (CTO accepted): the PIR-FR
+/ PIR-BL / PIR-BR plugs are each tied at their own fence tie lug on the
+slant beside the PIR (ceiling fence); the SPS30 ZH1.5 lead is tied
+through the 2 tie slots between the M4 screws on the SPS30 carrier (mark
+BY-SP); the pack side of the XT30 is tied in the HV front bar's tie slot
+(mark BY-BS).</p>
 <h2 id="register">Register</h2>
 <table>
 <thead>
@@ -283,9 +271,10 @@ screw terminal</td>
 <tr>
 <td><code>pack [+−]$|^Battery pack lead end</code></td>
 <td>both</td>
-<td>NOTHING</td>
-<td>OPEN: our side of the XT30 is tied at F18 (#6); the pack side has no
-post (to CAD)</td>
+<td>TIE: our side of the XT30 at F18 (#6); the pack side one tie in the
+HV front bar's tie slot (mark BY-BS): down the slot, under the stacked
+pair, up between the pair and the wall, over the notched end</td>
+<td>CAD 177ed9db (retention item 5)</td>
 </tr>
 <tr>
 <td><code>fuse (in|out)$|^battery fuse holder, </code></td>
@@ -420,8 +409,9 @@ plug</td>
 <tr>
 <td><code>PIR-(FR|BL|BR) (VCC|OUT|GND)</code></td>
 <td>ceiling</td>
-<td>NOTHING</td>
-<td>OPEN: the Dupont at the PIR has no tie within reach (to CAD)</td>
+<td>PLUG + TIE: Dupont 3-way; its lead tied at its own fence tie lug on
+the slant beside the PIR</td>
+<td>CAD 177ed9db (retention items 1-3)</td>
 </tr>
 <tr>
 <td><code>^PIR </code></td>
@@ -432,9 +422,10 @@ plug</td>
 <tr>
 <td><code>SPS30 (VDD|RX|TX|GND|SEL)</code></td>
 <td>ceiling</td>
-<td>NOTHING</td>
-<td>OPEN: the ZH1.5 plug at the sensor is free; a tie point on the SPS30
-carrier beside the connector (to CAD)</td>
+<td>PLUG + TIE: ZH1.5 plug; the lead turns −Y at the plug, one tie
+through the 2 tie slots between the carrier's M4 screws (mark
+BY-SP)</td>
+<td>CAD 177ed9db (retention item 4)</td>
 </tr>
 <tr>
 <td><code>ZE15 (VCC|RXD|TXD|GND)</code></td>

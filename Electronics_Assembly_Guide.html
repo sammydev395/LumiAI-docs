@@ -3359,7 +3359,10 @@ mate the Deans: the STM32 powers, then the Pi.</li>
 <li><strong>Battery:</strong>
 <ul>
 <li>fuse into F1;</li>
-<li>XT30 mated (polarity already metered);</li>
+<li>XT30 mated (polarity already metered); tie its pack side in the HV
+front bar's tie slot if the bar carries it (mark BY-BS): down the slot,
+under the stacked pair, up between the pair and the wall, over the
+notched end;</li>
 <li><strong>INA-BATT reads positive (charging)</strong>.</li>
 </ul></li>
 <li><strong>Pi up:</strong>
@@ -4351,7 +4354,9 @@ and <strong>F4</strong>; run PIR-BL (#20) and PIR-BR (#21) through
 <strong>F10</strong> and <strong>F11</strong> (#21 also at
 <strong>F24</strong>).</li>
 <li>Plug each PIR lead's Dupont onto its HC-SR501 header, by the board's
-silk (VCC / OUT / GND).</li>
+silk (VCC / OUT / GND). Then tie the PIR-FR, PIR-BL and PIR-BR leads,
+one tie each, at the fence tie lug on the slant beside that PIR (CAD
+177ed9db); PIR-FL's lead is already held by its step-5 tie.</li>
 <li>Into the G469, the PIR signal (OUT) wires, an E0208 ferrule each:
 G469 terminal 38 (printed 20) ← PIR-FL (#18, front-left, PSU end);
 terminal 40 (printed 21) ← PIR-FR (#19, front-right, PSU end); terminal
@@ -4624,8 +4629,10 @@ one (blue stripe up);</li>
 Part 1);</li>
 <li>#17 up the opening; fit the SPS30 and the ZE15 on their carriers on
 the Hiwonder plate (screws as §16g.2) and plug the SPS30's ZH1.5 pigtail
-into the sensor. Then lower the upper deck back onto the posts and refit
-its screws from step 3. Deans left unmated.</li>
+into the sensor; turn its lead −Y at the plug and tie it with one tie
+through the 2 tie slots between the carrier's M4 screws (carrier mark
+BY-SP). Then lower the upper deck back onto the posts and refit its
+screws from step 3. Deans left unmated.</li>
 </ul></li>
 <li><strong>Power up</strong> per §16f.5 (no IP6518 step); stop at any
 miss:
@@ -4638,7 +4645,10 @@ spin;</li>
 <li>buck <strong>7.45–7.55 V</strong> at the Deans → mate the Deans →
 the STM32 powers, then the Pi;</li>
 <li>battery: fuse into the battery fuse holder, mate the pack (XT30);
-INA-BATT reads positive (BringUp Phase 7.7).</li>
+INA-BATT reads positive (BringUp Phase 7.7). Tie the pack side of the
+XT30 in the HV front bar's tie slot (bar mark BY-BS): down the slot,
+under the stacked pair, up between the pair and the wall, over the
+notched end.</li>
 </ul></li>
 <li><strong>Pi-side checks:</strong>
 <ul>
