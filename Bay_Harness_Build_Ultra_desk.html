@@ -74,6 +74,23 @@ the joint.</li>
 <li>The black pack − wire (cut with #6) runs alongside to the PSU's BAT−
 lead.</li>
 </ul>
+<p><strong>#12 MUS-IN</strong> (2 x 22 AWG; cut row #12 MUS-IN: + 395 ·
+− 415 · cut long (routed 349 to IN+; the IN− pad is 19.5 further along
+the board edge: over the F1 holder → behind it → lane X 208 → the
+stretch posts → down in front of the cradle board to its bottom edge).
+Not laid during the TEMPORARY bring-up)</p>
+<ul>
+<li><strong>On hold:</strong> Not laid until the cradle is printed
+(TEMPORARY bring-up, top of this sheet).</li>
+<li>Cut TWO 22 AWG wires, red (+) 395 mm, black (−) 415 mm (the IN− pad
+is 19.5 mm further along the board edge); cut long. Twist them
+together.</li>
+<li>Power-block end: crimp an E0508 ferrule on each. + into A5, − into
+B5.</li>
+<li>Mus-14 end: solder to the IN+ and IN− pads on the board's bottom
+edge with the board in hand, before it drops into its cradle; 3 mm
+heat-shrink on each.</li>
+</ul>
 <p><strong>#15 PHONE-IN</strong> (2 x 22 AWG; cut row #15 PHONE-IN: 430
 (routed 384: the +X strip to Y 17 → round the block's −X end → lane X
 205 → behind the F1 holder → over it))</p>
@@ -185,15 +202,53 @@ step.</li>
 <ul>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
 the middle): leave it open (#27 comes later, section 0 (under the late
-boards)). (see F19 above)</li>
+boards)). <strong>try: its far side slips under INA-BATT's edge. Won't
+go: skip it; #7 and #27 then rest in their forks only. Won't close snug:
+take #12 + #15 out, a 2nd tie round them and the bundle just
+behind.</strong></li>
 <li>Through tie point <strong>F14</strong> (under HL-PBB, fan end, the
 middle): leave it open (#27 comes later, section 0 (under the late
-boards)). (the same note as F15 above)</li>
+boards)). <strong>pull snug: it flattens the bundle under the power
+block's edge, or it won't thread.</strong></li>
 <li>Through tie point <strong>F15</strong> (under HL-PBB, fan end, the
-middle): <strong>tie it now</strong> (it holds #3, #8). (see F15
-above)</li>
+middle): <strong>tie it now</strong> (it holds #3, #8). <strong>pull
+snug: it flattens the bundle under the power block's edge, or it won't
+thread.</strong></li>
 <li>Land: red at CH2 BAT+. <strong>Not yet on:</strong> INA-BATT; leave
 those ends free, labelled #8, until its Board on step.</li>
+</ul></li>
+<li><strong>#12 MUS-IN.</strong> Start: red at HL-PBB A5; black at
+HL-PBB B5.
+<ul>
+<li><strong>On hold:</strong> Not laid until the cradle is printed
+(TEMPORARY bring-up, top of this sheet). Lay nothing for #12 until then;
+each tie below closes without it and is re-tied when it goes in.</li>
+<li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
+the middle): leave it open (#27 comes later, section 0 (under the late
+boards)). <strong>try: its far side slips under INA-BATT's edge. Won't
+go: skip it; #7 and #27 then rest in their forks only. Won't close snug:
+take #12 + #15 out, a 2nd tie round them and the bundle just
+behind.</strong></li>
+<li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
+middle): leave it open (#13 comes later, section 6, Fans and the Pi
+cooler).</li>
+<li>Through tie point <strong>F9</strong> (beside INA-MAIN, fan end, the
+non-mains edge): leave it open (#18 comes later, section 0 (under the
+late boards)). <strong>probably won't thread (INA-MAIN's post blocks its
+tunnel). Try; won't go: skip it, its runs rest in their forks
+only.</strong></li>
+<li>Over the stretch post <strong>F6</strong> (beside buck, the
+non-mains edge): leave it open (#24 comes later, section 7, I²C chain
+and the FFC).</li>
+<li>Over the stretch post <strong>F1</strong> (beside buck, PSU end, the
+non-mains edge): leave it open (#24 comes later, section 7, I²C chain
+and the FFC).</li>
+<li>Mus-14 IN pads: meter #12 before first power: red/+ on the pad
+marked ⊕ on the board, the end nearer the G469; A5 beeps to it, B5 to
+the other pad</li>
+<li>Land: red at Mus-14 IN+; black at Mus-14 IN−. <strong>Not yet
+on:</strong> HL-PBB (the power block); leave those ends free, labelled
+#12, until its Board on step.</li>
 </ul></li>
 <li><strong>#15 PHONE-IN.</strong> Start: red at IP6518 jack +; black at
 IP6518 jack −.
@@ -209,7 +264,10 @@ side.</strong></li>
 side.</strong></li>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
 the middle): leave it open (#27 comes later, section 0 (under the late
-boards)). (see F19 above)</li>
+boards)). <strong>try: its far side slips under INA-BATT's edge. Won't
+go: skip it; #7 and #27 then rest in their forks only. Won't close snug:
+take #12 + #15 out, a 2nd tie round them and the bundle just
+behind.</strong></li>
 <li>Land: red at HL-PBB A6; black at HL-PBB B6. <strong>Not yet
 on:</strong> HL-PBB (the power block); leave those ends free, labelled
 #15, until its Board on step.</li>
@@ -219,15 +277,19 @@ fan1 at-fan GND; blue at fan1 at-fan PWM; green at fan1 at-fan TACH.
 <ul>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
 the middle): leave it open (#27 comes later, section 0 (under the late
-boards)). (see F19 above)</li>
+boards)). <strong>try: its far side slips under INA-BATT's edge. Won't
+go: skip it; #7 and #27 then rest in their forks only. Won't close snug:
+take #12 + #15 out, a 2nd tie round them and the bundle just
+behind.</strong></li>
 <li>Through tie point <strong>F14</strong> (under HL-PBB, fan end, the
 middle): leave it open (#27 comes later, section 0 (under the late
-boards)). (the same note as F15 above)</li>
+boards)). <strong>pull snug: it flattens the bundle under the power
+block's edge, or it won't thread.</strong></li>
 <li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
 middle): leave it open (#13 comes later, section 6, Fans and the Pi
 cooler).</li>
 <li>Through tie point <strong>F9</strong> (beside INA-MAIN, fan end, the
-non-mains edge): <strong>tie it now</strong> (it holds #18).
+non-mains edge): <strong>tie it now</strong> (it holds #12, #18).
 <strong>probably won't thread (INA-MAIN's post blocks its tunnel). Try;
 won't go: skip it, its runs rest in their forks only.</strong></li>
 <li>Land: yellow at fan1 V+; black at fan1 GND; blue at fan1 PWM; green
@@ -240,10 +302,14 @@ fan2 at-fan GND; blue at fan2 at-fan PWM; green at fan2 at-fan TACH.
 <strong>tie it now</strong> (it holds #19).</li>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
 the middle): leave it open (#27 comes later, section 0 (under the late
-boards)). (see F19 above)</li>
+boards)). <strong>try: its far side slips under INA-BATT's edge. Won't
+go: skip it; #7 and #27 then rest in their forks only. Won't close snug:
+take #12 + #15 out, a 2nd tie round them and the bundle just
+behind.</strong></li>
 <li>Through tie point <strong>F14</strong> (under HL-PBB, fan end, the
 middle): leave it open (#27 comes later, section 0 (under the late
-boards)). (the same note as F15 above)</li>
+boards)). <strong>pull snug: it flattens the bundle under the power
+block's edge, or it won't thread.</strong></li>
 <li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
 middle): leave it open (#13 comes later, section 6, Fans and the Pi
 cooler).</li>
@@ -260,53 +326,69 @@ and the FFC).</li>
 edge): <strong>tie it now</strong> (it holds #20). <strong>try: its far
 side slips under the breakout's edge. Won't go: skip it (the fork holds
 the run).</strong></li>
-<li>Land: the two resistor legs at G469 17 (one AIRIC violet); green at
+<li>Land: resistor leg at G469 17; resistor leg at G469 17; green at
 G469 29; resistor leg at G469 29; white at G469 31; resistor leg at G469
-31; the two blue wires at G469 32 (one AIRIC violet). <strong>Not yet
-on:</strong> the breakout + G469; leave those ends free, labelled #20,
-until its Board on step.</li>
+31; blue at G469 32; blue at G469 32. <strong>Not yet on:</strong> the
+breakout + G469; leave those ends free, labelled #20, until its Board on
+step.</li>
 </ul></li>
 <li><strong>#27 FAN-P.</strong> Start: red at fan2 V+; black at fan2
 GND.
 <ul>
 <li>Through tie point <strong>F14</strong> (under HL-PBB, fan end, the
-middle): <strong>tie it now</strong> (it holds #8, #18, #19, #27). (the
-same note as F15 above)</li>
+middle): <strong>tie it now</strong> (it holds #8, #18, #19, #27).
+<strong>pull snug: it flattens the bundle under the power block's edge,
+or it won't thread.</strong></li>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): <strong>tie it now</strong> (it holds #7, #8, #15, #18,
-#19, #27). (see F19 above)</li>
+the middle): <strong>tie it now</strong> (it holds #7, #8, #12, #15,
+#18, #19, #27). <strong>try: its far side slips under INA-BATT's edge.
+Won't go: skip it; #7 and #27 then rest in their forks only. Won't close
+snug: take #12 + #15 out, a 2nd tie round them and the bundle just
+behind.</strong></li>
 <li>Land: red at HL-PBB A4; black at HL-PBB B4. <strong>Not yet
 on:</strong> HL-PBB (the power block); leave those ends free, labelled
 #27, until its Board on step.</li>
 </ul></li>
 <li><strong>Board on: the breakout + G469</strong> (its ties F5 are
-closed). Screw it down, then land the ends that waited:
+closed). Screw it down, then land the ends that waited:</li>
+</ol>
 <ul>
-<li>#20: the two resistor legs at G469 17 (one AIRIC violet); green at
-G469 29; resistor leg at G469 29; white at G469 31; resistor leg at G469
-31; the two blue wires at G469 32 (one AIRIC violet)</li>
-</ul></li>
+<li>#20 resistor leg at G469 17</li>
+<li>#20 resistor leg at G469 17</li>
+<li>#20 green at G469 29</li>
+<li>#20 resistor leg at G469 29</li>
+<li>#20 white at G469 31</li>
+<li>#20 resistor leg at G469 31</li>
+<li>#20 blue at G469 32</li>
+<li>#20 blue at G469 32</li>
+</ul>
+<ol start="11" type="1">
 <li><strong>Board on: INA-MAIN</strong> (its ties F14 are closed). Screw
 it down, then land the ends that waited:</li>
 </ol>
 <ul>
-<li>#3: red at INA-MAIN ISENSE+; black at INA-MAIN GND</li>
+<li>#3 red at INA-MAIN ISENSE+</li>
+<li>#3 black at INA-MAIN GND</li>
 </ul>
-<ol start="11" type="1">
+<ol start="12" type="1">
 <li><strong>Board on: INA-BATT</strong> (its ties F19 are closed). Screw
 it down, then land the ends that waited:</li>
 </ol>
 <ul>
-<li>#7: red at INA-BATT ISENSE−</li>
-<li>#8: red at INA-BATT ISENSE+</li>
+<li>#7 red at INA-BATT ISENSE−</li>
+<li>#8 red at INA-BATT ISENSE+</li>
 </ul>
-<ol start="12" type="1">
+<ol start="13" type="1">
 <li><strong>Board on: HL-PBB (the power block)</strong> (its ties F14 +
 F15 are closed). Screw it down, then land the ends that waited:</li>
 </ol>
 <ul>
-<li>#15: red at HL-PBB A6; black at HL-PBB B6</li>
-<li>#27: red at HL-PBB A4; black at HL-PBB B4</li>
+<li>#12 red at HL-PBB A5</li>
+<li>#12 black at HL-PBB B5</li>
+<li>#15 red at HL-PBB A6</li>
+<li>#15 black at HL-PBB B6</li>
+<li>#27 red at HL-PBB A4</li>
+<li>#27 black at HL-PBB B4</li>
 </ul>
 <h2 id="1-mains">1. Mains</h2>
 <h3 id="11-prep">1.1 PREP</h3>
@@ -625,12 +707,11 @@ from the side.</strong></li>
 </ol>
 <h2 id="5-5-v-the-mus-14-feed">5. 5 V (the Mus-14 feed)</h2>
 <h3 id="51-prep">5.1 PREP</h3>
-<p><strong>#12 MUS-IN:</strong> on hold: Not laid until the cradle is
-printed (TEMPORARY bring-up, top of this sheet). It is made and run in
-the last section.</p>
+<p><strong>#12 MUS-IN:</strong> made in section 0.</p>
 <h3 id="52-run">5.2 RUN</h3>
 <ol type="1">
-<li><strong>#12 MUS-IN:</strong> on hold (the last section).</li>
+<li><strong>#12 MUS-IN:</strong> laid, tied and landed in section
+0.</li>
 </ol>
 <h2 id="6-fans-and-the-pi-cooler">6. Fans and the Pi cooler</h2>
 <h3 id="61-prep">6.1 PREP</h3>
@@ -673,7 +754,8 @@ each.</li>
 GND.
 <ul>
 <li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
-middle): <strong>tie it now</strong> (it holds #3, #13, #18, #19).</li>
+middle): <strong>tie it now</strong> (it holds #3, #12, #13, #18,
+#19).</li>
 <li>Land: red at HL-PBB A3; black at HL-PBB B3.</li>
 </ul></li>
 <li><strong>#31 COOLER.</strong> Start: red at cooler red (off-map);
@@ -689,10 +771,6 @@ G469 18.</li>
 <p><strong>#21 I2C</strong> (4 x 26 AWG; cut row #21 I²C hop 1: 160 ·
 cut long (both G469 pin-1 cases); trim at fit)</p>
 <ul>
-<li><strong>Connector split pending:</strong> the operator is deciding
-whether each INA226 header's power (GND, VCC) and signal (SCL, SDA) go
-into separate Dupont shells. The housings below are the current plan
-until then.</li>
 <li>Cut FOUR 26 AWG wires, 160 mm each (cut long, trim at fit).</li>
 <li>G469 end: an E0208 ferrule on each: SDA into terminal 3 (printed
 SDA), SCL into terminal 5 (printed SCL), 3.3 V into terminal 1 (printed
@@ -708,10 +786,6 @@ header: 65.2 routed, CAD a38dc218, cut as hop 2; hop 4 routed 210, up
 and over into INA-SERVO's bent header from above; trim at fit; Halo's
 #27 / #28 the same)))</p>
 <ul>
-<li><strong>Connector split pending:</strong> the operator is deciding
-whether each INA226 header's power (GND, VCC) and signal (SCL, SDA) go
-into separate Dupont shells. The housings below are the current plan
-until then.</li>
 <li>Cut FOUR 26 AWG wires, 105 mm each.</li>
 <li>INA-MAIN end: crimp each wire into ONE Dupont contact together with
 the matching wire of #21 (two wires per contact), in INA-MAIN's 4-way
@@ -726,10 +800,6 @@ header: 65.2 routed, CAD a38dc218, cut as hop 2; hop 4 routed 210, up
 and over into INA-SERVO's bent header from above; trim at fit; Halo's
 #27 / #28 the same)))</p>
 <ul>
-<li><strong>Connector split pending:</strong> the operator is deciding
-whether each INA226 header's power (GND, VCC) and signal (SCL, SDA) go
-into separate Dupont shells. The housings below are the current plan
-until then.</li>
 <li>Cut FOUR 26 AWG wires, 105 mm each (it runs straight from INA-BATT's
 header to the TMP102; no deck tie).</li>
 <li>INA-BATT end: crimp each wire into ONE Dupont contact together with
@@ -747,10 +817,6 @@ header: 65.2 routed, CAD a38dc218, cut as hop 2; hop 4 routed 210, up
 and over into INA-SERVO's bent header from above; trim at fit; Halo's
 #27 / #28 the same)))</p>
 <ul>
-<li><strong>Connector split pending:</strong> the operator is deciding
-whether each INA226 header's power (GND, VCC) and signal (SCL, SDA) go
-into separate Dupont shells. The housings below are the current plan
-until then.</li>
 <li>Cut FOUR 26 AWG wires, 255 mm each.</li>
 <li>TMP102 end: in the same XHP-4 as #23, two wires per contact, by net
 (GND, 3V3, SDA, SCL).</li>
@@ -834,11 +900,14 @@ yellow at TMP102 SCL.</li>
 <li>Through tie point <strong>F29</strong> (beside TMP102, the non-mains
 edge): <strong>tie it now</strong> (it holds #23, #24).</li>
 <li>Over the stretch post <strong>F6</strong> (beside buck, the
-non-mains edge): <strong>tie it now</strong> (it holds #20, #24).</li>
+non-mains edge): <strong>tie it now</strong> (it holds #12, #20,
+#24).</li>
 <li>Over the stretch post <strong>F1</strong> (beside buck, PSU end, the
-non-mains edge): <strong>tie it now</strong> (it holds #24).</li>
+non-mains edge): <strong>tie it now</strong> (it holds #12, #24).</li>
 <li>Through tie point <strong>F28</strong> (under buck, PSU end, the
-middle): lay it in its fork. (see F28 above)</li>
+middle): lay it in its fork. <strong>NO TIE: its tunnel is blocked by
+the buck's seat bar. BUCK-OUT (#10) and the I²C plug tie at the two
+marked free posts instead.</strong></li>
 <li>I²C plug (#24 at INA-SERVO): tie round this free post (instead of
 F28). CHECK AT THE BENCH: the plug now stands up</li>
 <li>Land: black at INA-SERVO hdr GND; yellow at INA-SERVO hdr SCL; blue
@@ -852,58 +921,11 @@ at INA-SERVO hdr SDA; red at INA-SERVO hdr VCC.</li>
 <h2 id="8-phone-charger-and-usb-c-runs">8. Phone charger and USB-C
 runs</h2>
 <h3 id="81-prep">8.1 PREP</h3>
-<p><strong>#16 PHONE-C</strong> (USB-C cable; cut row #16 PHONE-C:
-factory)</p>
-<ul>
-<li>Bought 1.5 m right-angle USB-C to USB-C cable. Do not cut it.</li>
-<li>From the IP6518's USB-C socket, on top (as mounted the port faces
-UP), round the buck's front, up to the phone cradle. Not tied (it comes
-off a plug).</li>
-</ul>
-<p><strong>#15 PHONE-IN:</strong> made in section 0.</p>
-<p><strong>#14 USB-C:</strong> on hold: Not fitted until the cradle is
-printed (TEMPORARY bring-up). It is made and run in the last
-section.</p>
-<h3 id="82-run">8.2 RUN</h3>
-<ol type="1">
-<li><strong>#15 PHONE-IN:</strong> laid, tied and landed in section
-0.</li>
-<li><strong>#14 USB-C:</strong> on hold (the last section).</li>
-<li><strong>#16 PHONE-C.</strong> Start: black at IP6518 USB-C.
-<ul>
-<li>Land: black at phone USB-C (lid window).</li>
-</ul></li>
-</ol>
-<h2 id="11-once-the-cradle-is-printed-on-hold-now-12-14">11. Once the
-cradle is printed (on hold now: #12, #14)</h2>
-<h3 id="111-prep">11.1 PREP</h3>
-<p><strong>#12 MUS-IN</strong> (2 x 22 AWG; cut row #12 MUS-IN: + 395 ·
-− 415 · cut long (routed 349 to IN+; the IN− pad is 19.5 further along
-the board edge: over the F1 holder → behind it → lane X 208 → the
-stretch posts → down in front of the cradle board to its bottom edge).
-Not laid during the TEMPORARY bring-up)</p>
-<ul>
-<li><strong>On hold:</strong> Not laid until the cradle is printed
-(TEMPORARY bring-up, top of this sheet).</li>
-<li>Cut TWO 22 AWG wires, red (+) 395 mm, black (−) 415 mm (the IN− pad
-is 19.5 mm further along the board edge); cut long. Twist them
-together.</li>
-<li>Power-block end: crimp an E0508 ferrule on each. + into A5, − into
-B5.</li>
-<li>Mus-14 end: solder to the IN+ and IN− pads on the board's bottom
-edge with the board in hand, before it drops into its cradle; 3 mm
-heat-shrink on each.</li>
-</ul>
 <p><strong>#14 USB-C</strong> (USB-C cable (the HOTNOW, Ø3.7); cut row
 #14 USB-C: factory)</p>
 <ul>
 <li><strong>On hold:</strong> Not fitted until the cradle is printed
 (TEMPORARY bring-up).</li>
-<li><strong>HAT end:</strong> the HOTNOW fits the Mus-14 end, but its up
-/ down right-angle end does not fit HAT POWER (it meets the lid or the
-E3 plug; <a href="Electronics_Bay_Design.html">Electronics Bay E10</a>).
-The HAT end needs a side-exit C end, cable toward −X: a different cable,
-for the operator to decide once the cradle is proven.</li>
 <li>The Mus-14 USB-C cable: the HOTNOW, USB-C to USB-C, 90° ends, 0.46
 m. Do not cut it.</li>
 <li>One end into the Mus-14's USB-C port nearer INA-SERVO, from above,
@@ -916,28 +938,24 @@ crushing it.</li>
 <li>Leave the slack as one flat loop over the STM32 core board, under
 the lid.</li>
 </ul>
-<h3 id="112-run">11.2 RUN</h3>
-<ol type="1">
-<li><strong>#12 MUS-IN.</strong> Start: red at HL-PBB A5; black at
-HL-PBB B5.
+<p><strong>#16 PHONE-C</strong> (USB-C cable; cut row #16 PHONE-C:
+factory)</p>
 <ul>
-<li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): cut its tie, add #12, tie it again. (see F19 above)</li>
-<li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
-middle): cut its tie, add #12, tie it again.</li>
-<li>Through tie point <strong>F9</strong> (beside INA-MAIN, fan end, the
-non-mains edge): cut its tie, add #12, tie it again. (see F9 above)</li>
-<li>Over the stretch post <strong>F6</strong> (beside buck, the
-non-mains edge): cut its tie, add #12, tie it again.</li>
-<li>Over the stretch post <strong>F1</strong> (beside buck, PSU end, the
-non-mains edge): cut its tie, add #12, tie it again.</li>
-<li>Mus-14 IN pads: meter #12 before first power: red/+ on the pad
-marked ⊕ on the board, the end nearer the G469; A5 beeps to it, B5 to
-the other pad</li>
-<li>Land: red at Mus-14 IN+; black at Mus-14 IN−.</li>
-</ul></li>
+<li>Bought 1.5 m right-angle USB-C to USB-C cable. Do not cut it.</li>
+<li>From the IP6518's USB-C socket, on top (as mounted the port faces
+UP), round the buck's front, up to the phone cradle. Not tied (it comes
+off a plug).</li>
+</ul>
+<p><strong>#15 PHONE-IN:</strong> made in section 0.</p>
+<h3 id="82-run">8.2 RUN</h3>
+<ol type="1">
+<li><strong>#15 PHONE-IN:</strong> laid, tied and landed in section
+0.</li>
 <li><strong>#14 USB-C.</strong> Start: black at Mus-14 USB-C.
 <ul>
+<li><strong>On hold:</strong> Not fitted until the cradle is printed
+(TEMPORARY bring-up). Lay nothing for #14 until then; each tie below
+closes without it and is re-tied when it goes in.</li>
 <li>Mus-14 in the fence cradle: ports UP, #14 in the port nearer
 INA-SERVO; drop straight in from above until both side clips snap; to
 remove, press both clips out and lift</li>
@@ -945,5 +963,9 @@ remove, press both clips out and lift</li>
 (the bar nearer the front fence), round the cable where it rises; snug,
 not crushing it</li>
 <li>Land: black at USB-C to the NVMe HAT.</li>
+</ul></li>
+<li><strong>#16 PHONE-C.</strong> Start: black at IP6518 USB-C.
+<ul>
+<li>Land: black at phone USB-C (lid window).</li>
 </ul></li>
 </ol></body></html>
