@@ -2995,10 +2995,10 @@ into it (live, about 13.8 V)</td>
 <td><strong>Not fitted during the TEMPORARY bring-up</strong> (the HAT
 on the Pi's header 5 V). The right-angle plug in the board's −X bottom
 port, pointing DOWN, cable leaving +Y and bending up before the HV6
-pair: 110 in the bay, tied at the post on the bracket's pad (not F28),
-then held at F3; ~150–195 climbs to the HAT (lid window → arm-base
-cavity → back panel → HAT POWER), leaving **~155–200 of slack**: one
-flat loop (~100 × 40 × 9) over the STM32 core board, under the lid</td>
+pair: 110 in the bay, tied only at the post on the bracket's pad (no
+F-hold); ~150–195 climbs to the HAT (lid window → arm-base cavity → back
+panel → HAT POWER), leaving **~155–200 of slack**: one flat loop (~100 ×
+40 × 9) over the STM32 core board, under the lid</td>
 </tr>
 <tr>
 <td><strong>#16 PHONE-C</strong></td>
@@ -3295,21 +3295,19 @@ tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
 <li><p><strong>Up through the opening:</strong></p>
 <ul>
 <li><strong>BUCK-OUT</strong> (#10): tied at the stretch post
-<strong>F3</strong> with USB-C, climb measured, Deans soldered, STM32
-leg 150 from the Deans at the riser through the back panel's oval to the
-blue terminal's −X entry (wire by wire through the oval, ferrules into
-the terminal last); Deans left unmated;</li>
+<strong>F3</strong>, climb measured, Deans soldered, STM32 leg 150 from
+the Deans at the riser through the back panel's oval to the blue
+terminal's −X entry (wire by wire through the oval, ferrules into the
+terminal last); Deans left unmated;</li>
 <li><strong>F28</strong>: one tie round BUCK-OUT (#10) and #24 (BUCK-OUT
 against the post, #24 outside).</li>
 <li><strong>USB-C</strong> (#14, plugged into the Mus-14 before the
 board went on its bracket): tied at the post on the bracket's pad, snug,
-the plug-to-post run taut (slack ≤ 0.3), then held at
-<strong>F3</strong>. <strong>Push the slack up through the lid window;
-in the electronics bay lay it as one flat loop over the STM32 core
-board, under the lid. Not coiled, never over the Pi's cooler</strong>
-(~155–200 mm; the rest of the 0.46 m is the climb from the lid window).
-If the loop won't lie flat under the lid, leave the extra below, tied at
-F3;</li>
+the plug-to-post run taut (slack ≤ 0.3); no other tie. <strong>Push the
+slack up through the lid window; in the electronics bay lay it as one
+flat loop over the STM32 core board, under the lid. Not coiled, never
+over the Pi's cooler</strong> (~155–200 mm; the rest of the 0.46 m is
+the climb from the lid window).;</li>
 <li><strong>FFC</strong>: blue stripe up, ≥ 30 mm slack each end;</li>
 <li>the <strong>Pi5 cooler</strong> lead.</li>
 <li>Land them all on the G469.</li>
@@ -4471,10 +4469,10 @@ into the Mus-14 in step 2): tie it at the post on the Mus-14 bracket's
 pad, snug, the plug-to-post run taut (slack ≤ 0.3). Cinch the loose
 <strong>F28</strong> tie (laid in step 10) round BUCK-OUT (#10) and the
 TMP102 → INA-SERVO hop (#28): BUCK-OUT against the post, #28 outside (it
-is also #28's plug hold); never this cable. Then this cable and #10
-together at <strong>F4</strong>; the HAT end leaves through the lid
-window. Nothing else is left but the ends under <em>Finished in Part 1
-from measurements</em> (§16g.3) that wait for the swap.</li>
+is also #28's plug hold); never this cable. #10 alone at
+<strong>F4</strong>; the HAT end leaves through the lid window. Nothing
+else is left but the ends under <em>Finished in Part 1 from
+measurements</em> (§16g.3) that wait for the swap.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>
