@@ -3042,9 +3042,9 @@ and a bad crimp):</strong></p>
 <tbody>
 <tr>
 <td><strong>16 AWG</strong></td>
-<td><strong>~1.50 m</strong> (red ~0.80, black ~0.70)</td>
+<td><strong>~1.60 m</strong> (red ~0.85, black ~0.75)</td>
 <td>BUCK-IN 0.30, BUCK-OUT 0.94 incl. the climb (+ 0.49, − 0.45), STM32
-leg 0.20, 6a 0.06. Stock ~4 m each</td>
+leg 0.30 (2 × 150), 6a 0.06. Stock ~4 m each</td>
 </tr>
 <tr>
 <td><strong>18 AWG mains (600 V spool)</strong></td>
@@ -3292,7 +3292,9 @@ tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
 <ul>
 <li><strong>BUCK-OUT</strong> (#10): tied at the stretch post
 <strong>F3</strong> with USB-C, climb measured, Deans soldered, STM32
-leg 100; Deans left unmated;</li>
+leg 150 from the Deans at the riser through the back panel's oval to the
+blue terminal's −X entry (wire by wire through the oval, ferrules into
+the terminal last); Deans left unmated;</li>
 <li><strong>USB-C</strong> (#14): zip-tied at <strong>F28</strong> in
 one tie with BUCK-OUT (#10) and #24 (BUCK-OUT against the post, the
 USB-C in the middle, #24 outside), then held at <strong>F3</strong>.
@@ -3763,7 +3765,10 @@ and the fence posts;</li>
 <li>the <strong>wand</strong>;</li>
 <li><strong>Halo's STM32 leg with its Deans half</strong> (16 AWG, from
 the old DROK): reused, so BUCK-OUT's mating Deans half is soldered in
-Part 1.</li>
+Part 1. It must run from the Deans at the riser through the back panel's
+oval to the blue terminal's −X entry (CAD's shortest path 134 mm): if
+Halo's leg is shorter than ~150 mm, cut a new 150 mm leg and solder a
+male Deans on it.</li>
 </ul>
 <p>Everything else is new.</p>
 <h3 id="16g3-crimp--cut-list-rows-that-differ-from-16f3">16g.3 Crimp +
@@ -4011,7 +4016,8 @@ Dupont 3-way (12 contacts); wand end 1 × XHP-6 (6 SXH contacts).</p>
 <tr>
 <td>16 AWG</td>
 <td>~1.30 m (steps 6 and 11)</td>
-<td>− STM32 leg 0.20 (reused)</td>
+<td>− STM32 leg 0.30 (reused; + 0.30 if it is under ~150 mm and a new
+one is cut)</td>
 </tr>
 <tr>
 <td>18 AWG mains</td>

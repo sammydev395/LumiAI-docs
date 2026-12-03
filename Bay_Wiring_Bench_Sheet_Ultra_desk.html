@@ -60,8 +60,9 @@ CAD's back-panel check).</li>
 narrowest width across.</li>
 <li>On Ultra, trace the STM32 lead's real path from the Deans at the
 riser to the STM32's blue terminal: which opening it passes, where the
-Deans sits, and whether the 100 mm leg reaches the terminal or needs to
-be longer (if longer, note the length it needs).</li>
+Deans sits, and whether the 150 mm leg reaches the terminal with a
+little slack (CAD's shortest path is 134 mm; note the length it really
+needs).</li>
 <li><em>Only if convenient; nothing waits on it:</em> rear fence studs
 (rear posts 5 and 6, beside the battery's back corners), for CAD's
 battery clearance. On one rear stud: the plate standoff at battery
@@ -173,7 +174,8 @@ each.</li>
 −: black 18 AWG, 375 mm.</li>
 <li>Buck input HV5 (#9): red + black 16 AWG silicone, 150 mm each.</li>
 <li>Buck output HV6 (#10): red 16 AWG silicone 490 mm, black 450 mm. The
-STM32 lead: red + black 16 AWG, 100 mm each.</li>
+STM32 lead: red + black 16 AWG, 150 mm each (a lead already cut at 100
+mm is too short: cut a new pair).</li>
 <li>VBUS jumpers: 3 short red 22 AWG pieces, cut to reach at fit
 (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
@@ -650,10 +652,11 @@ cup.</li>
 <li>The STM32 lead (cut in step 0): solder one end into the
 <strong>male</strong> Deans (red on +, black on −, 3 mm heat-shrink);
 E1508 ferrules on the other ends, red into the STM32 blue terminal's +,
-black into −, by its silk. Leave the Deans unmated. <strong>The STM32
-lead's path up to the STM32 is being confirmed at the bench</strong>
-(Electronics-Assembly); until then keep it short and clear of D18's
-space.</li>
+black into −, by its silk. Leave the Deans unmated. The lead runs from
+the Deans at the riser through the back panel's oval to the blue
+terminal's −X entry (CAD's shortest path 134 mm, 2 bends): feed the two
+wires through the oval one at a time, not as a twisted pair, and put the
+ferrules into the terminal last.</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
 end.</li>
