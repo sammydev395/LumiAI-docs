@@ -2018,7 +2018,7 @@ meter checks, first power.</p>
 2026-12-01):</strong> the carrier printed 11-25 is used to refine these
 maps and find carrier faults; nothing is wired on it for keeps. There is
 one carrier: every robot gets the current one (CAD 9e6d727f, <strong>H2S
-27</strong>), and builds differ only as the desk or the ceiling build
+26</strong>), and builds differ only as the desk or the ceiling build
 (Ultra = desk, Halo = ceiling). Copies print in the order Halo, Nova,
 Ultra. <strong>The build:</strong> Ultra as the Creator desk unit:
 <strong>phone only, no wand tether</strong> (operator, 2026-11-25),
@@ -2161,7 +2161,7 @@ through the fence face's Ø4.0 bore into the fan's near flange
 PHONE-IN is soldered)</td>
 </tr>
 <tr>
-<td>Carrier (9e6d727f, H2S 27)</td>
+<td>Carrier (9e6d727f, H2S 26)</td>
 <td>1</td>
 <td><strong>M3 × 10 pan self-tap ×2</strong> through the front ears into
 the fence's front pads + <strong>M3 × 8 + 2 × M3 washers (DIN 125, 0.5
@@ -3483,12 +3483,13 @@ fence with <strong>4 PIRs</strong> and the ceiling logo.</li>
 <li>The <strong>wand tether IN</strong> (rows 14–15). <strong>No
 phone.</strong> <strong>SPS30 + ZE15 IN</strong> (#17; operator
 2026-11-30: hazard sensors on Halo and Nova, none on Creator).</li>
-<li><strong>Carrier: the current one (CAD 9e6d727f, H2S 27), as on every
+<li><strong>Carrier: the current one (CAD 9e6d727f, H2S 26), as on every
 build.</strong> INA-MAIN sits on <strong>native raised posts</strong> at
 the adapter's spot (X 165.5–186.5 / Y 40–65, seat 58.0), so <strong>no
 adapter</strong>: M1.7 × 6 ×2 straight into the posts. <strong>Booked on
-H2S 27 (2026-12-01), Halo's copy first; UNPROVEN until it
-prints.</strong> The carrier → bar screw at (174.6, 62.5) still sits
+H2S 26 (2026-12-01); Ultra's copy printed 2026-12-02 (first-print check
+pending), Halo's still to print; UNPROVEN until the first-print check
+passes.</strong> The carrier → bar screw at (174.6, 62.5) still sits
 under MAIN's footprint: drive it before MAIN.</li>
 <li>The same buck seat and the other screws as Ultra.</li>
 <li>Halo keeps <strong>its own base plate and its PSC-100</strong>.</li>
@@ -3583,11 +3584,11 @@ Pi5 cooler. Halo only: #14 TETHER-P, #15 TETHER-S, #17 SPS30 / ZE15,
 <p><strong>🛑 ON HOLD: the Mus-14 fence cradle (CTO
 2026-12-03).</strong> The Mus-14 stands upright in a drop-in cradle on
 the front fence's inner wall, ports UP (the same on every robot; nothing
-on the carrier); the ceiling fence halves (H2S 27 + 28) are on HOLD
-while CAD gates it. Until the cradle is printed, <strong>don't fit the
-Mus-14 and don't lay #12 or fit #16</strong>; wire everything else.
-Ultra's TEMPORARY no-Mus-14 bring-up (§16f) never applies to a ceiling
-build.</p>
+on the carrier); the ceiling fence halves (H2S 27 front + H2S 28 back)
+are on HOLD while CAD gates it. Until the cradle is printed,
+<strong>don't fit the Mus-14 and don't lay #12 or fit #16</strong>; wire
+everything else. Ultra's TEMPORARY no-Mus-14 bring-up (§16f) never
+applies to a ceiling build.</p>
 <h3
 id="16g1-part-0-halos-4-pirs-out-now-the-only-touch-to-the-running-halo">16g.1
 Part 0: Halo's 4 PIRs out (now, the only touch to the running Halo)</h3>
@@ -3632,10 +3633,11 @@ inventory)</h3>
 <tbody>
 <tr>
 <td><strong>Prints:</strong> the carrier (the current one, CAD 9e6d727f,
-<strong>H2S 27</strong>); the ceiling fence front half (<strong>H2S
-28</strong>), back half (<strong>H2S 29</strong>) and rear cap
-(<strong>H2S 20</strong>); the <strong>short battery tray + notched back
-bar + L-tab front bar (X1C 12</strong>, the same set as Ultra)</td>
+<strong>H2S 26</strong>); the ceiling fence front half (<strong>H2S
+27</strong>, HOLD) and back half (<strong>H2S 28</strong>, HOLD), and
+the rear cap (<strong>H2S 19</strong>, the same part as the desk's); the
+<strong>short battery tray + notched back bar + L-tab front bar (X1C
+12</strong>, the same set as Ultra)</td>
 <td>1 set</td>
 <td><a href="print_books_expect.html">Print books</a> (ask 3dPrint by
 these plate IDs)</td>
@@ -4246,9 +4248,10 @@ side); F9 holds PIR-BR (#21, back-right, fan side); F8 holds the tether
 power wires TETHER-P (#14).</li>
 <li>At <strong>F19:</strong> battery + after the fuse and battery to the
 PSU (#7, #8), the PIR leads #20 and #21, fan 1's lead (#22), fan 2's
-lead (#23), and the back-row wires Mus-14 input (#12) and fan 2 power
-(#31) on their way over the battery fuse holder (lay them now, ends
-free).
+lead (#23), and the back-row wires Mus-14 input (#12, <strong>once the
+cradle is printed (front fence cradle, ports UP)</strong>) and fan 2
+power (#31) on their way over the battery fuse holder (lay them now,
+ends free).
 <ul>
 <li>The current carrier (its F19 post from CAD 636c33a0): F19 is sized
 for this 8.0 mm bundle, so one tie holds them all; no second tie is
@@ -4317,8 +4320,9 @@ E1508 ferrules.</li>
 (#13). E0508 ferrules.</li>
 <li>HL-PBB, A4 screw: fan 2 power + (#31). B4 screw: fan 2 power −
 (#31). E0508 ferrules.</li>
-<li>HL-PBB, A5 screw: Mus-14 input + (#12). B5 screw: Mus-14 input −
-(#12). E0508 ferrules.</li>
+<li>HL-PBB, A5 / B5 (Mus-14 input #12): empty until then; <strong>once
+the cradle is printed (front fence cradle, ports UP)</strong>: A5 screw
+= #12 +, B5 screw = #12 −, E0508 ferrules.</li>
 <li>HL-PBB, A6 screw: leave it EMPTY (no phone charger on Halo).</li>
 <li>HL-PBB, B6 screw: the rocker's LAMP wire alone, in its own E0508
 ferrule.</li>
@@ -4365,7 +4369,8 @@ swap.</li>
 </ul></li>
 <li><strong>The rest of the deck:</strong>
 <ul>
-<li>Mus-14 input (#12), on from its step-5 tie: zip-tie at F11, then
+<li>Mus-14 input (#12), <strong>once the cradle is printed (front fence
+cradle, ports UP)</strong>, on from its step-5 tie: zip-tie at F11, then
 F10, then over the stretch posts F6 and tie point F1, then down in front
 of the Mus-14's place to its IN pads on the board's bottom edge: with
 the board in hand, solder IN+ (red) on the pad marked ⊕ (the end nearer
@@ -4504,25 +4509,27 @@ USB-C cable. Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
 <li>Solder the mating Deans half onto BUCK-OUT's end at the measured
 length (§16g.3), 3 mm heat-shrink over each cup; leave it unmated.</li>
 </ul></li>
-<li><strong>USB-C cable</strong> (#16, the spare from §16g.2): its plug
-goes into the Mus-14's port nearer INA-SERVO from above once the board
-is in its cradle (at the swap); no F-hold; <strong>ONE tie in the groove
-on the window liner's front bar</strong> (the bar nearer the front
-fence), round the cable where it rises; snug, not crushing it.
-<strong>F28 takes no tie</strong> (step 10). Instead, two ties on two
-<strong>free</strong> posts at the front wall (the +X pair of the four;
-nothing mounts on them): <strong>BUCK-OUT (#10):</strong> one tie round
-the free post <strong>nearer the buck</strong> (6.5 mm from the run):
-the band round the post's far side at its foot, both legs to the bundle,
-one under it on the deck, one over the top; snug, not crushing the
-silicone; <strong>The TMP102 → INA-SERVO hop (#28), its plug
-hold:</strong> one tie round the free post <strong>nearer the front
-wall</strong>, round the plug's leads. <strong>Check at the
-bench:</strong> the plug now stands up on the bent pins, so CAD
-re-checks this tie; tell Electronics what holds the plug. Never this
-cable. #10 alone at <strong>F4</strong>; the HAT end leaves through the
-lid window. Nothing else is left but the ends under <em>Finished in Part
-1 from measurements</em> (§16g.3) that wait for the swap.</li>
+<li><strong>USB-C cable</strong> (#16, the spare from §16g.2),
+<strong>once the cradle is printed (front fence cradle, ports
+UP)</strong>: its plug goes into the Mus-14's port nearer INA-SERVO from
+above once the board is in its cradle (at the swap); no F-hold;
+<strong>ONE tie in the groove on the window liner's front bar</strong>
+(the bar nearer the front fence), round the cable where it rises; snug,
+not crushing it. <strong>F28 takes no tie</strong> (step 10). Instead,
+two ties on two <strong>free</strong> posts at the front wall (the +X
+pair of the four; nothing mounts on them): <strong>BUCK-OUT
+(#10):</strong> one tie round the free post <strong>nearer the
+buck</strong> (6.5 mm from the run): the band round the post's far side
+at its foot, both legs to the bundle, one under it on the deck, one over
+the top; snug, not crushing the silicone; <strong>The TMP102 → INA-SERVO
+hop (#28), its plug hold:</strong> one tie round the free post
+<strong>nearer the front wall</strong>, round the plug's leads.
+<strong>Check at the bench:</strong> the plug now stands up on the bent
+pins, so CAD re-checks this tie; tell Electronics what holds the plug.
+Never this cable. #10 alone at <strong>F4</strong>; the HAT end leaves
+through the lid window. Nothing else is left but the ends under
+<em>Finished in Part 1 from measurements</em> (§16g.3) that wait for the
+swap.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>
@@ -4564,7 +4571,8 @@ without one, skip: the live reading at the swap proves it)</td>
 <td>✅</td>
 </tr>
 <tr>
-<td>Mus-14 USB-C 5.0–5.2 V no-load</td>
+<td>Mus-14 USB-C 5.0–5.2 V no-load, <strong>once the Mus-14 is
+fitted</strong></td>
 <td>Supply on</td>
 <td>✅</td>
 </tr>
@@ -4689,8 +4697,8 @@ beep; XHP-6 pin 3 ↔︎ G469 terminal 3 (printed SDA), pin 4 ↔︎ terminal 5
 wand;</li>
 <li>the new FFC's top end into the elec-bay breakout in place of the old
 one (blue stripe up);</li>
-<li>the new USB-C's HAT end into HAT POWER (its Mus-14 end went in in
-Part 1);</li>
+<li>the new USB-C's HAT end into HAT POWER, <strong>once the Mus-14 is
+fitted</strong> (its Mus-14 end goes in with the board);</li>
 <li>#17 up the opening; fit the SPS30 and the ZE15 on their carriers on
 the Hiwonder plate (screws as §16g.2) and plug the SPS30's ZH1.5 pigtail
 into the sensor; turn its lead −Y at the plug and tie it with one tie
@@ -4704,8 +4712,8 @@ miss:
 <li><strong>AC only:</strong> mains lead into the C14 (and into the
 retainer's slot, tied), AC rocker ON; DC rocker OFF, battery unmated,
 fuse out, Deans unmated. PSU CH1 <strong>13.6–14.0 V</strong>;</li>
-<li>DC rocker ON: HL-PBB bus 13.6–14.0 V, Mus-14 5.0–5.2 V, fans
-spin;</li>
+<li>DC rocker ON: HL-PBB bus 13.6–14.0 V, Mus-14 5.0–5.2 V (<strong>once
+the Mus-14 is fitted</strong>), fans spin;</li>
 <li>buck <strong>7.45–7.55 V</strong> at the Deans → mate the Deans →
 the STM32 powers, then the Pi;</li>
 <li>battery: fuse into the battery fuse holder, mate the pack (XT30);
