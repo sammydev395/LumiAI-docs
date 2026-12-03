@@ -82,10 +82,13 @@ also: head ring 1.61 mm at z 5.96)</td>
 <td>LEDGE_WAIVERS</td>
 </tr>
 <tr>
-<td>H2S 31</td>
-<td>Flat-ledge: PIR mouth outer loops, z 80.84, 76.5 mm of line ≥ 1.5
-(worst cantilever 6.13 mm), UNPROVEN; bound to rev 80d6fee6</td>
-<td>CTO decision (LEDGE_WAIVERS + verify REACH_OK)</td>
+<td>H2S 28</td>
+<td>Flat-ledge + verify REACH_OK: the PIR-mouth flap, z 80.45 (132.6
+mm2, reach 8.2; G-code worst cantilever 6.15 mm at z 80.84), UNPROVEN.
+Bound to CAD revs 8dfa5f24 / 3a4db268 / c0c708f5 / 177ed9db; the mouth
+region is checked vertex for vertex every run (waiver_region)</td>
+<td>CTO decision (LEDGE_WAIVERS + verify REACH_OK; re-bound to 177ed9db
+2026-12-03)</td>
 </tr>
 <tr>
 <td>H2S 8</td>
@@ -595,6 +598,14 @@ alt="X1C 20 layer 1" /></td>
 <h3
 id="x1c-12-12-unproven---battery-bars--short-tray---x1c-s3-grey-petg">X1C
 12: 12 UNPROVEN - Battery bars + short tray - X1C S3 grey PETG</h3>
+<p><strong>REBOOKED 2026-12-03 on the HV front bar, CAD 177ed9db
+(retention batch: a tie slot + a notch + the BY-BS part mark; the back
+bar and the tray re-exported with unchanged geometry, their meshes
+byte-identical in the book) (3dPrint, CTO order):</strong> 2h 38m 19s;
+49.66 g; no supports in the G-code; every part 0.16, outer brim 10 / gap
+0 (as before); prepush PASS.</p>
+<p><img src="images/print_expect/x1c_12_1203.png"
+alt="X1C 12 from the G-code, 2026-12-03" /></p>
 <p><strong>Rebooked 2026-11-29 evening on bar rev (b) (CAD 23d6ef15, CTO
 order; installed 2026-11-29 16:04:45 at 46970cc9, X1C book
 <code>F1B801A47BF6B831</code>):</strong> both HV bars' pad-screw end
@@ -1404,6 +1415,20 @@ stays as a placeholder so the X1C plate numbers do not move.</p>
 id="x1c-9-09-all-carriers--shroud---halo--nova-only-not-creator-mic-carrier--shroud--halo-only---x1c-s4-petg">X1C
 9: 09 All carriers + shroud - Halo + Nova only (not Creator) (mic
 carrier + shroud = Halo only) - X1C S4 PETG</h3>
+<p><strong>REBOOKED 2026-12-03 on the SPS30 plate + strap, CAD 177ed9db
+(retention batch: the strap's 2 tie slots + the BY-SP mark) (3dPrint,
+CTO order; fixes CTO-approved 12-03):</strong> 3h 34m 17s; 60.38 g; no
+supports in the G-code. <strong>The strap now prints from its canonical
+export</strong> (the books carried the donor's frozen 'keep 32' mesh
+since 08-15, which never got the tie slots; the new gate_canonical_mesh
+catches that). <strong>The strap gets an outer brim 10 / gap 0</strong>
+(the new strap is a new STL, so the 11-23 bare print no longer proves
+it; narrow 8 x 55). For the brim it <strong>lies along X in the front
+row</strong>, centre (140, 42), and <strong>the ZE15-CO moves right to
+(222, 52)</strong>; the SPS30 plate, the mic carrier and the shroud
+stay. The other carriers stay bare, as pinned.</p>
+<p><img src="images/print_expect/x1c_09_1203.png"
+alt="X1C 9 from the G-code, 2026-12-03" /></p>
 <p><strong>Halo + Nova only (not Creator)</strong> (operator via LumiAI
 CTO 2026-11-30): no hazard sensors on the Creator (Ultra); print this
 plate for Halo and Nova only.</p>
@@ -2190,6 +2215,15 @@ tower 50</td>
 <h3
 id="h2s-20-20-unproven---cradle-bases-black-c2-logo---h2s-s3-black-petg">H2S
 20: 20 UNPROVEN - Cradle bases (black, C2 logo) - H2S S3 black PETG</h3>
+<p><strong>REBOOKED 2026-12-03 on the PETG-leftover fixes (CTO order,
+before the black cradle prints; from 3DPrinter's breakaway
+audit):</strong> both bases' fixed-jaw face is now SOLID behind the
+phone, with no 0.7 x 1.0 groove under it (cradle row NO GROOVE: 0
+holes). 3h 21m 34s; 74.56 g; no supports; settings unchanged (0.2, 25 %,
+3 walls, no brim, break-away blocks). Full cradle runs (portrait,
+landscape, default) 259 / 261 / 268 ok, 0 FAIL; prepush PASS.</p>
+<p><img src="images/print_expect/h2s_20_1203.png"
+alt="H2S 20 from the G-code, 2026-12-03" /></p>
 <p><strong>Booked 2026-12-02 (CTO order, the cradle on the
 H2S):</strong> the portrait base and the landscape base (print copies,
 with the break-away blocks), the C2 Creator mark down on the bed face.
@@ -2202,6 +2236,15 @@ supports, no brim.</p>
 the boss. Tear the break-away blocks out before assembly.</strong></p>
 <h3 id="h2s-21-21-unproven---cradle-parts-black---h2s-s3-black-petg">H2S
 21: 21 UNPROVEN - Cradle parts (black) - H2S S3 black PETG</h3>
+<p><strong>REBOOKED 2026-12-03 on the PETG-leftover fixes (CTO order,
+before the black cradle prints):</strong> the top lock L's stop now runs
+up into its lip, with no 0.35 slit under the lip (cradle row NO SLIT: 0
+holes at L 146.0 and 167.2). The jaw frame lost a 0.01 sliver (the
+retired TPU bead cut). 5h 01m 30s; 95.99 g; tree supports 4233 mm3 (was
+4341), still only under the L's lip and leg and the jaw frame's ledge;
+settings unchanged; prepush PASS.</p>
+<p><img src="images/print_expect/h2s_21_1203.png"
+alt="H2S 21 from the G-code, 2026-12-03" /></p>
 <p><strong>Booked 2026-12-02 (CTO order, the cradle on the
 H2S):</strong> grip post, top lock L, boss block, jaw frame, knob frame
 and the three T ledges, each in the orientation and supports it had on
@@ -2387,6 +2430,14 @@ Outer wall 50; Prime tower 50</td>
 id="h2s-27-27-unproven---bay-v3-fence-front-ceiling-halo-clamp-block---h2s-s2-asa-black">H2S
 27: 27 UNPROVEN - Bay v3 fence front CEILING (Halo), clamp block - H2S
 S2 ASA black</h3>
+<p><strong>REBOOKED 2026-12-03 on the fence front CEILING, CAD 177ed9db
+(retention batch: the PIR tie lugs) (3dPrint, CTO order):</strong> 3h
+22m 26s; 75.10 g; the trees are the SAME two regions under the painted
+PSU-block ledges (6816 mm3 of support), no new support region; manual
+trees, brim outer + inner 10 / gap 0, 0.32, 15 %, 3 walls (unchanged);
+prepush PASS.</p>
+<p><img src="images/print_expect/h2s_27_1203.png"
+alt="H2S 27 from the G-code, 2026-12-03" /></p>
 <p><strong>Brim-break fix gated and installed (da9574bf):</strong> the
 fence's tree feet held brim + 0.5 off it on layer 1
 (support_object_first_layer_gap 10.5). My gate slice 3h 02m model, 75.38
@@ -2454,6 +2505,16 @@ alt="H2S 30 layer 1 + supports" /></td>
 id="h2s-28-28-unproven---bay-v3-fence-back-ceiling-halo-clamp-blocks---h2s-s2-asa-black">H2S
 28: 28 UNPROVEN - Bay v3 fence back CEILING (Halo), clamp blocks - H2S
 S2 ASA black</h3>
+<p><strong>REBOOKED 2026-12-03 on the fence back CEILING, CAD 177ed9db
+(retention batch: the PIR tie lugs) (3dPrint, CTO order):</strong> 8h
+15m 36s; 183.92 g; no supports in the G-code (as before). <strong>The
+PIR-mouth waiver is re-bound to 177ed9db (LumiAI CTO
+2026-12-03):</strong> the mouth region is vertex-identical to c0c708f5
+(1520 / 1520, worst 0.0000), and the face is unchanged at 132.6 mm2. It
+is still PROVISIONAL and region-locked, with its own reference. Prepush
+PASS.</p>
+<p><img src="images/print_expect/h2s_28_1203.png"
+alt="H2S 28 from the G-code, 2026-12-03" /></p>
 <p><strong>REBOOKED 2026-12-01 on the fence back CEILING, CAD c0c708f5
 (fence side B, operator OK: the Halo sub-brand mark engraved 1.0 on the
 +X wall + its yellow beam's 1.4 pocket; the 8dfa5f24 pin dropped)
@@ -2577,6 +2638,12 @@ gate_breakaway_audit (calibrated: ≤ 20 snapped clean on H2S 32 / H2S 26;
 <h3
 id="h2s-31-31-unproven---fence-inlays-yellow---h2s-s4-yellow-petg">H2S
 31: 31 UNPROVEN - Fence inlays (yellow) - H2S S4 yellow PETG</h3>
+<p><strong>2026-12-03: the logo beam inlay re-exported by CAD
+177ed9db</strong> (its mesh changed in the book; same plate, same
+settings: no supports, outer brim 10 / gap 0.1); 22m 30s; 4.50 g;
+prepush PASS.</p>
+<p><img src="images/print_expect/h2s_31_1203.png"
+alt="H2S 31 from the G-code, 2026-12-03" /></p>
 <p><strong>The fence's yellow inlays (CAD 3a4db268, the operator OK'd
 the logos 12-01; LumiAI CTO OK on the picture 1a634c82):</strong> the
 logo beam (front halves) and the name's 'o' ring (side A), 1.3 thick,
