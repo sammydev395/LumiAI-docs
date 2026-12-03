@@ -1656,5 +1656,44 @@ gate PASS (the baseline flags only the -Y half, as intended); plate 31
 slices with no warning, 4h 35m model time, 75.18 g; hash verified on
 disk. The X1C and coupon books are unchanged.</td>
 </tr>
+<tr>
+<td>2026-12-02</td>
+<td>17:20:34</td>
+<td>X1C <code>lumiAi_Complete.3mf</code></td>
+<td>Installed c53fdaff (7A0E681A35F7040C; plates 6, 7, 8, 11 and 14
+RETIRED in place (tag only, do not print); the 11 other plates
+identical, ids stripped) with
+<code>install_books.ps1 -Book X1C -NoWait</code> on the CTO's OK;
+name_slot, parts_coverage and verify PASS; gate_slots not run (the X1C
+did not answer on 8883; rerun when it is back); hash verified on
+disk.</td>
+</tr>
+<tr>
+<td>2026-12-02</td>
+<td>17:06:26</td>
+<td>H2S coupons <code>lumiAi_Coupons_H2S.3mf</code></td>
+<td>c53fdaff (5C41186899E8ED12; plates 2 and 3 are the old H2S 17 and
+30, identical; plate 1 identical) arrived on disk with the CTO's
+fast-forward of E:\LumiAI, before my gate; gated afterwards: gate_slots
+and name_slot PASS.</td>
+</tr>
+<tr>
+<td>2026-12-02</td>
+<td>17:35:10</td>
+<td>H2S 0.6 <code>lumiAi_H2S_0.6.3mf</code></td>
+<td>Installed the DELL rebuild
+<code>python cad/print/build_h2s_06_3mf.py --release</code> at f8c3f25f
+(6A12EC6EE6322F6D) on the CTO's go: plate 1 now the 85A drag pad +
+groove spring only, plates 2 and 3 the 95A springs, plate 4 (PAHT-CF
+cradle L) kept HELD (its brim-support, flat-ledge and nylon brim-weld
+FAILs are held, and the 11-19 copy fails the same); 0.6 NOZZLE GATE and
+0.6 HOLD GATE PASS, verify and name_slot PASS, plates 1-3 slice with no
+warning (G-code nozzle 0.6) and pass every per-plate gate. Replaces the
+operator's 11-19 Studio save (2EAD93F42E10A859, kept in the 3DPrinter
+scratch), whose only meaningful setting, extruder_nozzle_diameter 0.6,
+the fixed builder now writes. Copied in place (no install_books option
+for the 0.6 book); hash verified on disk; to be committed by
+3dPrint/CAD.</td>
+</tr>
 </tbody>
 </table></body></html>
