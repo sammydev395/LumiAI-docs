@@ -154,7 +154,8 @@ STM32 lead: red + black 16 AWG, 100 mm each.</li>
 <li>VBUS jumpers: 3 short red 22 AWG pieces, cut to reach at fit
 (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
-<li>Mus-14 input (#12): red + black 22 AWG, 360 mm each.</li>
+<li>Mus-14 input (#12): red + black 22 AWG, 400 mm each (IN− lands about
+20 mm further than IN+; trim each at fit).</li>
 <li>Fan 1 power (#13): red + black 22 AWG, 130 mm each. Fan 2 power
 (#27): red + black 22 AWG, 175 mm each.</li>
 <li>Mus-14 USB-C cable (#14): factory, 0.46 m, not cut. Phone USB-C
@@ -237,10 +238,10 @@ alt="Ultra&#39;s rear fence, seen from behind the robot, not a top view: both fa
 bridges and lift its two pull-ups (§2 below; Soldering Guide §5).</li>
 <li>Solder the Mus-14 input wires (#12) to the Mus-14's IN+ and IN−
 pads; slide 3 mm heat-shrink on first. The pads are on the long edge
-AWAY from the fence (the two USB ports face the fence), each about 5 mm
-in from its corner: <strong>IN+ (red) at the corner nearer the G469, IN−
-(black) at the other</strong> (operator, 2026-12-02; the map still draws
-them on the USB edge until CAD moves the route).</li>
+opposite the two USB ports, each about 5 mm in from its corner:
+<strong>IN+ (red) at the corner nearer the G469, IN− (black) at the
+other</strong> (operator, 2026-12-02). Mounted, that edge faces +X with
+IN+ at its +Y corner, as the map draws it.</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes (Ultra already has one); the ALERT hole stays
 bare.</li>
@@ -258,8 +259,12 @@ ends go into the G469 in step 14.</li>
 fit only if each is 0.55 mm thick or less (the AIRIC violet is
 bench-proven with four 26 AWG wires, 0.52 mm²); if they're thicker, stop
 and tell Electronics before crimping.</li>
-<li>Screw on INA-SERVO (M1.7 × 6 ×2), the Mus-14 (M1.7 × 6 ×4) and the
-TMP102 (M2.5 × 8 ×4).</li>
+<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4).</li>
+<li><strong>Mus-14 on its adapter plate (Ultra only, H2S 34; CAD
+3d08c727):</strong> screw the plate onto the Mus-14's 4 printed posts
+(M1.7 × 6 ×4, heads down in the plate's counterbores), then the Mus-14
+onto the plate's 4 bosses (M1.7 × 6 ×4), turned 90°: the USB-C edge
+facing −X, the IN pads facing +X (IN+ at the +Y corner).</li>
 <li>Push the battery fuse holder (6 × 30 mm glass fuse, 10 A) into its
 saddles (no screws), <strong>with the fuse OUT</strong>: it stays out
 until first power step 4. Zip-tie it to both saddle posts: one tie
@@ -548,6 +553,9 @@ ends in a connector: fit the matching half of that connector to #8 and
 pack − (which part it is gets named once the lead is seen; a "Not
 settled" item). If the lead ends bare: solder each pair end to end, 5 mm
 heat-shrink over each joint.</li>
+<li>Zip-tie the PSU's CH2 inline fuse holder with its own tie to step
+6's CH1 tie point (the CH2 pair's deck run passes it; CAD
+c4edb2af).</li>
 <li><strong>Before the buck goes in (step 13): lay one zip tie loose
 round post F28</strong> (the tie post at the buck's front edge), head on
 the −Y side, outside the buck's outline. Its tunnel ends under the buck,
@@ -592,13 +600,16 @@ on the + side, silicone).</li>
 <li><strong>Up through the opening:</strong></li>
 </ol>
 <ul>
-<li>Mus-14 USB-C cable (#14): plug it into the Mus-14; its HAT end stays
-unplugged until first power step 2. Cinch the loose <strong>F28</strong>
-tie (laid in step 12) round it as one bundle with BUCK-OUT (#10) and the
-TMP102 → INA-SERVO hop (#24): BUCK-OUT against the post, the USB-C in
-the middle, #24 outside (it is also #24's plug hold). Push the cable's
-slack up through the lid window; lay it as one flat loop over the STM32
-board, under the lid; never over the Pi's cooler.</li>
+<li>Mus-14 USB-C cable (#14): plug it into the Mus-14's <strong>+Y
+port</strong> (the one of the two on its −X edge nearer the G469 side),
+the right-angle plug <strong>flipped so the cable leaves UP</strong>;
+its HAT end stays unplugged until first power step 2. Cinch the loose
+<strong>F28</strong> tie (laid in step 12) round it as one bundle with
+BUCK-OUT (#10) and the TMP102 → INA-SERVO hop (#24): BUCK-OUT against
+the post, the USB-C in the middle, #24 outside (it is also #24's plug
+hold). Push the cable's slack up through the lid window; lay it as one
+flat loop over the STM32 board, under the lid; never over the Pi's
+cooler.</li>
 <li>Then HV6 (#10) and the USB-C cable together at the stretch post
 F3.</li>
 <li>Measure HV6's climb to the STM32 and cut it there (the 490 / 450

@@ -69,12 +69,6 @@ post</td>
 <td>OPEN, to CAD: no post on the upper deck</td>
 </tr>
 <tr>
-<td>PSU CH2 inline fuse holder</td>
-<td>both</td>
-<td>OPEN, to CAD: nearest is the free tie anchor F11 desk / F12
-ceiling</td>
-</tr>
-<tr>
 <td>Pi cooler JST-PH at the Pi</td>
 <td>desk</td>
 <td>ACCEPTED (CTO 12-02): desk only, upright, vendor lead</td>
@@ -88,7 +82,9 @@ ceiling</td>
 </table>
 <p><strong>Closed:</strong> the C13 cord plug in the C14 (ceiling) is
 held by CAD's C13 retainer (76d452e2): the cord in its yoke slot + one
-zip tie, the bracket on the C14 flange (Assembly §16g step 1).</p>
+zip tie, the bracket on the C14 flange (Assembly §16g step 1). The PSU
+CH2 inline fuse holder is tied at F15 (both maps), where CAD's c4edb2af
+brings the CH2 pair's deck run.</p>
 <h2 id="register">Register</h2>
 <table>
 <thead>
@@ -147,9 +143,16 @@ CAD)</td>
 </tr>
 <tr>
 <td><code>^Mus-14</code></td>
-<td>both</td>
-<td>SCREW: M1.7 × 6 ×4</td>
-<td>Assembly §16f.1</td>
+<td>desk</td>
+<td>SCREW: M1.7 × 6 ×4 onto the adapter plate's bosses; the plate (H2S
+34) M1.7 × 6 ×4 onto the printed posts (Ultra only)</td>
+<td>Assembly §16f.1 (CAD 3d08c727)</td>
+</tr>
+<tr>
+<td><code>^Mus-14</code></td>
+<td>ceiling</td>
+<td>SCREW: M1.7 × 6 ×4 on the carrier's native turned posts</td>
+<td>Assembly §16g (CAD c4edb2af)</td>
 </tr>
 <tr>
 <td><code>INA-(MAIN|BATT|SERVO) VBUS jumper</code></td>
@@ -307,9 +310,8 @@ post's slot (9e6d727f)</td>
 <tr>
 <td><code>^PSU CH2 inline fuse holder</code></td>
 <td>both</td>
-<td>NOTHING</td>
-<td>OPEN: nearest is the free tie anchor at (240.2, 54.0), F11 desk /
-F12 ceiling, ~25 from the CH2 joint (to CAD)</td>
+<td>TIE: its own zip tie to F15, on the CH2 pair's deck run</td>
+<td>CAD c4edb2af (retention item 8)</td>
 </tr>
 <tr>
 <td><code>CH2 BAT[+−]</code></td>
