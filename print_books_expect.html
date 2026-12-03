@@ -2353,44 +2353,39 @@ tower 50</td>
 </tbody>
 </table>
 <h3
-id="h2s-26-26-unproven---bay-v3-carrier-all-robots-desk-or-ceiling-build-9e6d727f---h2s-s1-blue-hs-petg">H2S
-26: 26 UNPROVEN - Bay v3 carrier, all robots (desk or ceiling build)
-(9e6d727f) - H2S S1 blue HS PETG</h3>
-<p><strong>This plate is H2S 26 from 2026-12-01 (was H2S 27; renumber
-above): the print queue (Halo, Nova, Ultra) follows it to 26. Mesh,
-settings and slot unchanged.</strong></p>
-<p><strong>REBOOKED 2026-12-01 on the HV carrier, CAD 9e6d727f (F1 fuse
-holder tie slots through both saddle posts + 5 new tie posts, sites
-21-25; LumiAI CTO order, CTO OK on the picture 5b71721e):</strong>
-ULTRA'S COPY PRINTED 2026-12-02 (H2S 27 @ f58eeec0, Print_Log;
-first-print check pending: a zip tie through both F1 slots, a tie on
-each of the 5 posts). HALO and NOVA WAIT (LumiAI CTO 2026-12-02): do not
-print this plate for them; CAD's carrier rev with the MUS-14 mount fix
-comes as a rebook. Book diff: plate 27 only (name, mesh, source).
-3dPrint prepush H2S 27 / 27 PASS, zero Studio warnings; 4h 32m 21s;
-73.68 g; no supports in the G-code; no break-aways. Same orientation,
-settings, slot and brim as Ultra's 11-25 print (H2S 29 @ 37838726, CAD
-b6a53ce7, Print_Log ok).</p>
-<p><img src="images/print_expect/h2s_27.png"
-alt="H2S 27 supports from the G-code" /></p>
-<p>Review picture (added / removed bridge and overhang cells vs the
-636c33a0 book): <img
-src="images/review/h2s_27_carrier_rebook_9e6d727f_2026-12-01.png"
-alt="H2S 27 on 9e6d727f" /></p>
+id="h2s-26-26-hold-do-not-print---unproven---bay-v3-carrier-halo--nova-9a64c3dd---h2s-s1-blue-hs-petg">H2S
+26: 26 HOLD do not print - UNPROVEN - Bay v3 carrier, Halo + Nova
+(9a64c3dd) - H2S S1 blue HS PETG</h3>
+<p><strong>HOLD until Halo's bay is next (LumiAI CTO
+2026-12-03).</strong> Release: <code>CARRIER_RELEASED = True</code> in
+the builder, a names-only rebuild.</p>
+<p><strong>REBOOKED 2026-12-03 on the HV carrier, CAD 9a64c3dd (the
+tie-fix rev for Halo and Nova's NEW carriers) (3dPrint, LumiAI CTO; CTO
+OK on the picture 10391997):</strong> tie anchors moved or added at
+sites 1, 3, 4, 5, 11, 16, 23 and NEW 26 (the same 4 x 10 x 4 tie-anchor
+solid); the Mus-14 posts are gone (the board lives in the fence cradle);
+the BY-CR part mark on the bed face (186, 105), 0.4 deboss, prints face
+down; the Deans seat 3.6. Book diff: plate 26 only (name, mesh, source).
+Prepush 28 / 28 PASS, zero Studio warnings; 4h 29m 55s; 74.05 g; no
+supports in the G-code; no break-aways. Same orientation, settings, slot
+and brim as Ultra's carrier.</p>
+<p><strong>ULTRA KEEPS ITS PRINTED CARRIER (CAD 9e6d727f, printed
+2026-12-02 as H2S 27 @ f58eeec0, Print_Log).</strong> This plate is not
+for Ultra.</p>
+<p><img src="images/review/review_1203_h2s26_carrier_9a64c3dd.png"
+alt="H2S 26 on 9a64c3dd" /></p>
 <p><strong>F1 saddle slots bridge ALONG the slot (CTO 12-01:
-accepted).</strong> Studio lays the slot roof as 12.0 mm strands along Y
-over a 3.8 mm roof (z 5.96), not across the 4.2 span. The sag stays well
-under the 0.5 margin (a 1.3 tie in a 1.8 slot), and the slot is a
-through-hole, so a sagged strand clears with the tie tip. The 5 tie
-posts bridge normally: 7.3-7.4 mm strands across each 3.8 tie tunnel,
-anchored on solid post both sides (z 6.60).</p>
-<p><strong>FIRST-PRINT CHECK (CTO 12-01): a zip tie must pass BOTH F1
-slots.</strong> Also: each of the 5 tie posts takes a tie.</p>
-<p><strong>UNPROVEN until printed:</strong> the mesh differs from the
-11-25 print (INA226-MAIN posts at the adapter spot, the G469 post
-notches, the hole-wall rev, F19, the F1 tie slots, tie posts 21-25; site
-22's pad prints solid over the PSU grating, CAD's named waiver, 0.27 %
-of the vent).</p>
+accepted).</strong> Studio lays the slot roof as strands along Y over a
+3.8 mm roof, not across the 4.2 span. The sag stays well under the 0.5
+margin (a 1.3 tie in a 1.8 slot), and the slot is a through-hole, so a
+sagged strand clears with the tie tip. The tie anchors bridge across
+their tie tunnels, anchored on solid post both sides.</p>
+<p><strong>FIRST-PRINT CHECK: a zip tie must pass BOTH F1 slots, and
+every tie anchor (sites 1, 3, 4, 5, 11, 16, 21-26) takes a
+tie.</strong></p>
+<p><strong>UNPROVEN until printed:</strong> the mesh differs from
+Ultra's 9e6d727f print in the moved / new tie anchors, the Mus-14 posts
+removed, the BY-CR mark and the Deans seat.</p>
 <table>
 <tbody>
 <tr>
@@ -2399,7 +2394,7 @@ of the vent).</p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>4h 32m 21s total; 73.68 g</td>
+<td>4h 29m 55s total; 74.05 g</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2412,8 +2407,7 @@ of the vent).</p>
 <tr>
 <td><code>lumi_powerbay_carrier_HV.stl</code></td>
 <td>supports off; brim outer_only 10; hole compensation 0; source @
-9e6d727f 2026-12-01 1135; differs from the 2026-11-25 print (Print_Log
-6f1ad90f9e5c0c7f)</td>
+9a64c3dd 2026-12-03</td>
 </tr>
 <tr>
 <td>Supports</td>
@@ -2422,15 +2416,11 @@ of the vent).</p>
 <tr>
 <td>EXPECTED</td>
 <td>No supports (support off; hole compensation 0 on the object, so the
-pilots print to size). HALO, NOVA and ULTRA from this one plate (one
-mesh: Nova's PSC-100 sits flush to the PSC-150's back face under the
-same slot). Differs from the 11-25 Ultra print (b6a53ce7) in the
-INA226-MAIN posts (built into the deck at the adapter spot), the G469
-posts notched on their inside faces, the hole-wall rev (&gt;= 2.0 round
-every hole), the F19 tie post, the F1 saddle posts' tie slots (holder
-0.35 higher, -Y post walls lowered) and the 5 new tie posts. The F1 slot
-roofs bridge along the slot (accepted). First print: a tie passes both
-F1 slots. UNPROVEN until printed</td>
+pilots print to size). HALO and NOVA from this one plate (one mesh:
+Nova's PSC-100 sits flush to the PSC-150's back face under the same
+slot). The BY-CR mark reads mirrored on layer 1 (face down). First
+print: a tie passes both F1 slots and every anchor. UNPROVEN until
+printed</td>
 </tr>
 <tr>
 <td>Layer 1 speeds (moves)</td>
