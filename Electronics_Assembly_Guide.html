@@ -2212,8 +2212,9 @@ pads</td>
 front fence's inner wall until the snap tab clicks; ports UP, parts
 facing the buck; goes in last, #12 soldered to it first, board in
 hand</td>
-<td>IN pads on the bottom long edge, 19.5 apart: IN+ at the +X end (the
-⊕ mark), IN− at the −X end; #14 in the RIGHT (+X) port</td>
+<td>IN pads on the bottom long edge, 19.5 apart: IN+ on the pad marked ⊕
+on the board, the end nearer INA-SERVO; IN− the other pad; #14 in the
+port nearer INA-SERVO</td>
 </tr>
 <tr>
 <td>TMP102 (0x48)</td>
@@ -2989,7 +2990,7 @@ into it (live, about 13.8 V)</td>
 <td><strong>#14 USB-C</strong></td>
 <td>HOTNOW C-to-C, 90° ends, 0.46 m</td>
 <td>factory</td>
-<td>Mus-14 RIGHT (+X) USB-C port, plug from above</td>
+<td>Mus-14 USB-C port nearer INA-SERVO, plug from above</td>
 <td>HAT POWER</td>
 <td><strong>Not fitted during the TEMPORARY bring-up</strong> (the HAT
 on the Pi's header 5 V). From the port the cable leaves toward the buck
@@ -3259,11 +3260,12 @@ buck's front at Z 80 to the lid window.</li>
 <li><strong>MUS-IN</strong> (#12): on from its E2 tie: F10 → F9 → up to
 the stretch posts <strong>F6</strong> and <strong>F1</strong> → down in
 front of the Mus-14's place → soldered on its IN pads on the board's
-bottom edge, board in hand (3 mm heat-shrink; IN+ red on the +X pad).
-Before first power, meter #12 with the power off: A5 (red, +) beeps
-through to the ⊕ pad (right end), B5 to the left pad. With the carrier
-in the fence, the board drops into its cradle from above, ports UP,
-until the snap tab clicks.</li>
+bottom edge, board in hand (3 mm heat-shrink; IN+ red on the pad marked
+⊕, the end nearer INA-SERVO). Before first power, meter #12 with the
+power off: A5 (red, +) beeps through to the pad marked ⊕ on the board,
+the end nearer INA-SERVO, B5 to the other pad. With the carrier in the
+fence, the board drops into its cradle from above, ports UP, until the
+snap tab clicks.</li>
 <li><strong>Fan leads:</strong> FAN1 (#18) also at F10 / F9; FAN2 (#19)
 also at <strong>F24</strong> / F10. <strong>FAN1-P</strong> (#13) at
 F10; <strong>FAN2-P</strong> (#27) on from its E2 tie to fan 2's splice.
@@ -3316,9 +3318,9 @@ round the plug's leads. <strong>Check at the bench:</strong> the plug
 now stands up on the bent pins, so CAD re-checks this tie; tell
 Electronics what holds the plug.</li>
 </ul></li>
-<li><strong>USB-C</strong> (#14): its plug into the Mus-14's RIGHT (+X)
-port from above, once the board is in its cradle; no F-hold; its tie
-point comes with CAD's route (pending). <strong>Push the slack up
+<li><strong>USB-C</strong> (#14): its plug into the Mus-14's port nearer
+INA-SERVO from above, once the board is in its cradle; no F-hold; its
+tie point comes with CAD's route (pending). <strong>Push the slack up
 through the lid window; in the electronics bay lay it as one flat loop
 over the STM32 core board, under the lid. Not coiled, never over the
 Pi's cooler.</strong></li>
@@ -4183,8 +4185,8 @@ F3.</li>
 the front fence's inner wall, ports UP, parts facing the buck, and goes
 in at the swap (#12 soldered to it in step 9, board in hand). Its IN
 pads are on the board's <strong>bottom</strong> edge, 19.5 apart:
-<strong>IN+ (red) at the +X end (the ⊕ mark), IN− (black) at the −X
-end</strong>.</li>
+<strong>IN+ (red) on the pad marked ⊕ on the board, the end nearer
+INA-SERVO; IN− (black) on the other pad</strong>.</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes; the ALERT hole stays bare.</li>
 <li>Crimp the TMP102 ends of the I²C hops #27 (from INA-BATT) and #28
@@ -4361,11 +4363,13 @@ swap.</li>
 <li>Mus-14 input (#12), on from its step-5 tie: zip-tie at F11, then
 F10, then over the stretch posts F6 and tie point F1, then down in front
 of the Mus-14's place to its IN pads on the board's bottom edge: with
-the board in hand, solder IN+ (red, the +X pad) and IN− (black), 3 mm
-heat-shrink. Before first power, meter #12 with the power off: A5 (red,
-+) beeps through to the ⊕ pad (right end), B5 to the left pad. The board
-hangs on #12 until the carrier is in the fence; then it drops into its
-cradle from above, ports UP, until the snap tab clicks.</li>
+the board in hand, solder IN+ (red) on the pad marked ⊕ (the end nearer
+INA-SERVO) and IN− (black) on the other, 3 mm heat-shrink. Before first
+power, meter #12 with the power off: A5 (red, +) beeps through to the
+pad marked ⊕ on the board, the end nearer INA-SERVO, B5 to the other
+pad. The board hangs on #12 until the carrier is in the fence; then it
+drops into its cradle from above, ports UP, until the snap tab
+clicks.</li>
 <li>Fan 1's lead (#22): zip-tie also at F11 and F10. <strong>F10
 probably won't thread:</strong> INA-MAIN's post closes the back of its
 tunnel (the same fault as F28). Try it; if it won't go, skip it: #12,
@@ -4496,11 +4500,11 @@ USB-C cable. Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
 length (§16g.3), 3 mm heat-shrink over each cup; leave it unmated.</li>
 </ul></li>
 <li><strong>USB-C cable</strong> (#16, the spare from §16g.2): its plug
-goes into the Mus-14's RIGHT (+X) port from above once the board is in
-its cradle (at the swap); no F-hold; its tie point comes with CAD's
-route (pending). <strong>F28 takes no tie</strong> (step 10). Instead,
-two ties on two <strong>free</strong> posts at the front wall (the +X
-pair of the four; nothing mounts on them): <strong>BUCK-OUT
+goes into the Mus-14's port nearer INA-SERVO from above once the board
+is in its cradle (at the swap); no F-hold; its tie point comes with
+CAD's route (pending). <strong>F28 takes no tie</strong> (step 10).
+Instead, two ties on two <strong>free</strong> posts at the front wall
+(the +X pair of the four; nothing mounts on them): <strong>BUCK-OUT
 (#10):</strong> one tie round the free post <strong>nearer the
 buck</strong> (6.5 mm from the run): the band round the post's far side
 at its foot, both legs to the bundle, one under it on the deck, one over
