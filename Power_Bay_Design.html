@@ -1429,7 +1429,7 @@ the bridge technique itself.</p>
 <strong>bottom-row "U" pad</strong> (A1=VCC). Bench check after wiring:
 <code>i2cdetect -y 1</code> must show <strong>0x44</strong>.</p>
 <p><img src="images/external_sensors/ina226_solder_pads_closeup.png"
-alt="GODIYMODULES INA226 — top-down view of the actual board. Left edge: two rows of address-bridge pads, A0 on the TOP row, A1 on the BOTTOM row (silk-confirmed off the physical board 2026-05-23); each row carries 4 pads G / U / L / A (= GND / VCC / SDA / SCL). For 0x44: bridge top-row G (A0=GND) + bottom-row U (A1=VCC), one bridge per row only." /></p>
+alt="GODIYMODULES INA226 — top-down view of the actual board. Left edge: two rows of address-bridge pads, A0 on the TOP row, A1 on the BOTTOM row (silk-confirmed off the physical board 2026-05-23); each row carries 4 pads G / U / L / A (= GND / VCC / SCL / SDA). For 0x44: bridge top-row G (A0=GND) + bottom-row U (A1=VCC), one bridge per row only." /></p>
 <p><img src="images/external_sensors/ina226_address_table.png"
 alt="TI INA226 address-pins table (16 combinations). A1=GND/A0=GND → 0x40 (factory); A1=VS/A0=GND → 0x44 — the target for INA226-MAIN: A1=VS, A0=GND." /></p>
 <h3 id="53-pull-up-disable--lift-both-01c-smd-resistors">5.3 Pull-up
@@ -1508,10 +1508,11 @@ roll)</em></td>
 </tr>
 </tbody>
 </table>
-<p>Crimp the wires to JST-XH 4-pin female on the INA226 end (mates to
-the board's 0.1″ male header via a JST-XH 4-pin PCB-mount male soldered
-into the header row — see §6 for the same technique on TMP102). Strip +
-screw into the G469 at the other end.</p>
+<p>On the INA226 end, a <strong>2.54 mm Dupont 4-way female
+housing</strong> (PEBA contacts, crimped by net) plugs straight onto the
+board's 0.1″ male header; on the bay I²C chain every contact is
+double-crimped (§16c row 13). At the G469 end, an E0208 ferrule per
+conductor.</p>
 <p><strong>Bench check post-install:</strong>
 <code>docker exec ArmPiUltra i2cdetect -y 1</code> must show
 <strong>0x44</strong>. ✅ <strong>PASSED as-built 2026-09-23</strong> —
@@ -2217,8 +2218,10 @@ carrier</h3>
 <p>The board self-taps onto 4 moulded <strong>8 mm posts</strong> with
 <strong>M2.5 × 8 pan self-taps ×4</strong>, sensor face UP, over the
 PSU's downstream (+Y) half in its plume, ≥ 20 mm off the Mus-14 heatsink
-(§11.3.9 "TMP102 intent"). The I²C chain end is soldered into its 0.1"
-row (§11.3.9, §16c row 13).</p>
+(§11.3.9 "TMP102 intent"). It is the third board of the I²C chain
+(INA-SERVO is the chain end): an XHP-4 housing on its soldered XH
+header, each contact double-crimped with the hop in and the hop out
+(§11.3.9, §16c row 13).</p>
 <p><strong>Thermal caveat:</strong> the TMP102 die sits on the IC body
 (not at the edge). This mount reads AIR TEMPERATURE, not any specific
 heatsink surface. For direct buck-heatsink temperature monitoring, a
@@ -4587,17 +4590,15 @@ A-type, blue stripe UP both ends</td>
 TETHER-P</strong> (22 AWG) on the tether pair, and
 <strong>TETHER-S</strong> (GND-logic + the three signals) on G469 9 / 3
 / 5 / 1. <strong>Creator: PHONE-IN</strong> (22 AWG) on <strong>A6 +
-B6</strong> (B6 doubled with LAMP) + <strong>PHONE-USB</strong>, and the
-wand tether stays wired when the robot also carries the wand
-(<strong>Ultra Creator runs both</strong>, operator 2026-11-15).
-<strong>Wand + phone together:</strong> ~11.8 A at 13.8 V (wand 2.4 +
-buck input ~4.7 + phone 3.4 + Mus-14 1.2 + fans), inside the HL-PBB's 16
-A but past the PSC-100's ~7.7 A and the PSC-150's 7.5 A; the pack
-carries the excess and drains under sustained load (accepted, operator's
-order 2026-11-24). ⏳ Measure at bring-up: INA226-MAIN + INA226-BATT
-with the phone fast-charging, the wand full and the arm moving (BATT
-negative on AC = PSU out of headroom). Charger spec, bench checks and
-the no-fuse ruling: <a
+B6</strong> (B6 doubled with LAMP) + <strong>PHONE-USB</strong>; Creator
+is phone only, <strong>no wand tether</strong> (operator 2026-11-25).
+<strong>Creator load:</strong> ~9.4 A at 13.8 V (buck input ~4.7 + phone
+3.4 + Mus-14 1.2 + fans), inside the HL-PBB's 16 A but past the
+PSC-100's ~7.7 A; the pack carries the excess and drains under sustained
+load (accepted, operator's order 2026-11-24). ⏳ Measure at bring-up:
+INA226-MAIN + INA226-BATT with the phone fast-charging and the arm
+moving (BATT negative on AC = PSU out of headroom). Charger spec, bench
+checks and the no-fuse ruling: <a
 href="Electronics_Bay_Design.html#365-phone-charger--creator-edition-musrock-ip6518-candidate-operator-rulings-2026-10-27">Electronics_Bay_Design
 §3.6.5</a>.</p>
 <p><img src="images/power_bay/carrier_wiring.png"
@@ -4619,7 +4620,7 @@ well inside 400 pF at 100 kHz.</li>
 every contact DOUBLE-CRIMPED</strong> with the incoming and outgoing 26
 AWG wire. Two 26 AWG ≈ 0.26 mm², inside the PEBA 28–22 range and the 22
 AWG barrel. <strong>Tug-test every double crimp.</strong> The end board
-(TMP102) gets single-wire contacts.
+(INA-SERVO) gets single-wire contacts.
 <ul>
 <li><strong>Not</strong> two wires soldered into one header hole:
 unserviceable, and it stresses the pin.</li>
@@ -6077,12 +6078,13 @@ termination tug-test), then the §16.2 power-up. INA226-BATT must read
 with the arm powered.</li>
 </ol>
 <p><strong>Which rows per build:</strong> every ceiling build: rows 1–13
-and 16–19 (desk builds drop 16: the desk fence has no PIRs). <strong>Pro
-/ ceiling (wand):</strong> + 14–15. <strong>Creator, phone
-only:</strong> + 15a–15b. <strong>Ultra (Creator desk build, phone only,
-no tether, operator 2026-11-25):</strong> rows 1–13, 15a–15b and 17–19
-(no PIRs on the desk fence); bench pack: <a
-href="Electronics_Assembly_Guide.html">Assembly Guide §16f</a>.</p>
+and 16–19 (desk builds drop 16–18: no PIRs on the desk fence, no SPS30 /
+ZE15 on Creator, operator 2026-11-30). <strong>Pro / ceiling
+(wand):</strong> + 14–15. <strong>Creator, phone only:</strong> +
+15a–15b. <strong>Ultra (Creator desk build, phone only, no tether,
+operator 2026-11-25):</strong> rows 1–13, 15a–15b and 19 (no PIRs, SPS30
+or ZE15); bench pack: <a href="Electronics_Assembly_Guide.html">Assembly
+Guide §16f</a>.</p>
 <h2 id="17-related-docs">17. Related Docs</h2>
 <ul>
 <li><p><a href="HV_Bay_Design.html"><code>HV_Bay_Design.md</code></a> —
