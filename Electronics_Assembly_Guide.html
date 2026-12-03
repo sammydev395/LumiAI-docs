@@ -2208,10 +2208,10 @@ pads</td>
 <tr>
 <td>Mus-14</td>
 <td>1</td>
-<td><strong>No screws:</strong> drops from above into its cradle on the
-front fence's inner wall until the snap tab clicks; ports UP, parts
-facing the buck; goes in last, #12 soldered to it first, board in
-hand</td>
+<td><strong>No screws:</strong> drops straight in from above into its
+cradle on the front fence's inner wall until both side clips snap (to
+remove: press both clips out and lift); ports UP, parts facing the buck;
+goes in last, #12 soldered to it first, board in hand</td>
 <td>IN pads on the bottom long edge, 19.5 apart: IN+ on the pad marked ⊕
 on the board, the end nearer the G469; IN− the other pad; #14 in the
 port nearer INA-SERVO</td>
@@ -2882,7 +2882,8 @@ pigtail): <strong>measure that lead first</strong></td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22, twisted</td>
-<td><strong>length from CAD (pending)</strong> (over the F1 holder →
+<td><strong>+ 395 · − 415</strong> · cut long (routed 349 to IN+; the
+IN− pad is 19.5 further along the board edge: over the F1 holder →
 behind it → lane X 208 → the stretch posts → down in front of the cradle
 board to its bottom edge). <strong>Not laid during the TEMPORARY
 bring-up</strong></td>
@@ -2994,10 +2995,11 @@ into it (live, about 13.8 V)</td>
 <td>HAT POWER</td>
 <td><strong>Not fitted during the TEMPORARY bring-up</strong> (the HAT
 on the Pi's header 5 V). From the port the cable leaves toward the buck
-and goes over the buck's front corner into the lid window's −Y lobe; no
-F-hold. Length in the bay, its tie point and the slack: from CAD
-(pending). The slack is one flat loop over the STM32 core board, under
-the lid</td>
+and bends up into the lid window's −Y lobe just in front of it (27 in
+the bay); no F-hold; <strong>ONE tie in the groove on the window liner's
+front bar</strong> (the bar nearer the front fence), round the cable
+where it rises; snug, not crushing it. The slack is one flat loop over
+the STM32 core board, under the lid</td>
 </tr>
 <tr>
 <td><strong>#16 PHONE-C</strong></td>
@@ -3264,8 +3266,9 @@ bottom edge, board in hand (3 mm heat-shrink; IN+ red on the pad marked
 ⊕, the end nearer the G469). Before first power, meter #12 with the
 power off: A5 (red, +) beeps through to the pad marked ⊕ on the board,
 the end nearer the G469, B5 to the other pad. With the carrier in the
-fence, the board drops into its cradle from above, ports UP, until the
-snap tab clicks.</li>
+fence, the board drops straight into its cradle from above, ports UP,
+until both side clips snap (to remove: press both clips out and
+lift).</li>
 <li><strong>Fan leads:</strong> FAN1 (#18) also at F10 / F9; FAN2 (#19)
 also at <strong>F24</strong> / F10. <strong>FAN1-P</strong> (#13) at
 F10; <strong>FAN2-P</strong> (#27) on from its E2 tie to fan 2's splice.
@@ -3319,11 +3322,12 @@ now stands up on the bent pins, so CAD re-checks this tie; tell
 Electronics what holds the plug.</li>
 </ul></li>
 <li><strong>USB-C</strong> (#14): its plug into the Mus-14's port nearer
-INA-SERVO from above, once the board is in its cradle; no F-hold; its
-tie point comes with CAD's route (pending). <strong>Push the slack up
-through the lid window; in the electronics bay lay it as one flat loop
-over the STM32 core board, under the lid. Not coiled, never over the
-Pi's cooler.</strong></li>
+INA-SERVO from above, once the board is in its cradle; no F-hold;
+<strong>ONE tie in the groove on the window liner's front bar</strong>
+(the bar nearer the front fence), round the cable where it rises; snug,
+not crushing it. <strong>Push the slack up through the lid window; in
+the electronics bay lay it as one flat loop over the STM32 core board,
+under the lid. Not coiled, never over the Pi's cooler.</strong></li>
 <li><strong>FFC</strong>: blue stripe up, ≥ 30 mm slack each end;</li>
 <li>the <strong>Pi5 cooler</strong> lead.</li>
 <li>Land them all on the G469.</li>
@@ -3984,8 +3988,9 @@ RXD → <strong>24</strong>, TXD → <strong>21</strong> (E0208)</td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22</td>
-<td><strong>length from CAD (pending)</strong>. <strong>Not laid until
-the cradle is printed</strong> (ON HOLD banner above)</td>
+<td><strong>+ 395 · − 415</strong> · cut long (routed 349 to IN+; the
+IN− pad is 19.5 further along the board edge; as §16f). <strong>Not laid
+until the cradle is printed</strong> (ON HOLD banner above)</td>
 <td>as §16f</td>
 <td>as §16f</td>
 <td>—</td>
@@ -4368,7 +4373,8 @@ the G469) and IN− (black) on the other, 3 mm heat-shrink. Before first
 power, meter #12 with the power off: A5 (red, +) beeps through to the
 pad marked ⊕ on the board, the end nearer the G469, B5 to the other pad.
 The board hangs on #12 until the carrier is in the fence; then it drops
-into its cradle from above, ports UP, until the snap tab clicks.</li>
+straight into its cradle from above, ports UP, until both side clips
+snap (to remove: press both clips out and lift).</li>
 <li>Fan 1's lead (#22): zip-tie also at F11 and F10. <strong>F10
 probably won't thread:</strong> INA-MAIN's post closes the back of its
 tunnel (the same fault as F28). Try it; if it won't go, skip it: #12,
@@ -4500,22 +4506,23 @@ length (§16g.3), 3 mm heat-shrink over each cup; leave it unmated.</li>
 </ul></li>
 <li><strong>USB-C cable</strong> (#16, the spare from §16g.2): its plug
 goes into the Mus-14's port nearer INA-SERVO from above once the board
-is in its cradle (at the swap); no F-hold; its tie point comes with
-CAD's route (pending). <strong>F28 takes no tie</strong> (step 10).
-Instead, two ties on two <strong>free</strong> posts at the front wall
-(the +X pair of the four; nothing mounts on them): <strong>BUCK-OUT
-(#10):</strong> one tie round the free post <strong>nearer the
-buck</strong> (6.5 mm from the run): the band round the post's far side
-at its foot, both legs to the bundle, one under it on the deck, one over
-the top; snug, not crushing the silicone; <strong>The TMP102 → INA-SERVO
-hop (#28), its plug hold:</strong> one tie round the free post
-<strong>nearer the front wall</strong>, round the plug's leads.
-<strong>Check at the bench:</strong> the plug now stands up on the bent
-pins, so CAD re-checks this tie; tell Electronics what holds the plug.
-Never this cable. #10 alone at <strong>F4</strong>; the HAT end leaves
-through the lid window. Nothing else is left but the ends under
-<em>Finished in Part 1 from measurements</em> (§16g.3) that wait for the
-swap.</li>
+is in its cradle (at the swap); no F-hold; <strong>ONE tie in the groove
+on the window liner's front bar</strong> (the bar nearer the front
+fence), round the cable where it rises; snug, not crushing it.
+<strong>F28 takes no tie</strong> (step 10). Instead, two ties on two
+<strong>free</strong> posts at the front wall (the +X pair of the four;
+nothing mounts on them): <strong>BUCK-OUT (#10):</strong> one tie round
+the free post <strong>nearer the buck</strong> (6.5 mm from the run):
+the band round the post's far side at its foot, both legs to the bundle,
+one under it on the deck, one over the top; snug, not crushing the
+silicone; <strong>The TMP102 → INA-SERVO hop (#28), its plug
+hold:</strong> one tie round the free post <strong>nearer the front
+wall</strong>, round the plug's leads. <strong>Check at the
+bench:</strong> the plug now stands up on the bent pins, so CAD
+re-checks this tie; tell Electronics what holds the plug. Never this
+cable. #10 alone at <strong>F4</strong>; the HAT end leaves through the
+lid window. Nothing else is left but the ends under <em>Finished in Part
+1 from measurements</em> (§16g.3) that wait for the swap.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>

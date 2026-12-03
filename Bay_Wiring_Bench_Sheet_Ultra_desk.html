@@ -191,9 +191,10 @@ mm is too short: cut a new pair).</li>
 <li>VBUS jumpers: 3 short red 22 AWG pieces, cut to reach at fit
 (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
-<li>Mus-14 input (#12): red + black 22 AWG, length from CAD (pending).
-<strong>Not laid until the cradle is printed (TEMPORARY bring-up, top of
-this sheet).</strong></li>
+<li>Mus-14 input (#12): red 22 AWG 395 mm, black 22 AWG 415 mm (the IN−
+pad is 19.5 mm further along the board edge), cut long. <strong>Not laid
+until the cradle is printed (TEMPORARY bring-up, top of this
+sheet).</strong></li>
 <li>Fan 1 power (#13): red + black 22 AWG, 130 mm each. Fan 2 power
 (#27): red + black 22 AWG, 175 mm each.</li>
 <li>Mus-14 USB-C cable (#14): the HOTNOW, 90° ends, 0.46 m, not cut.
@@ -541,9 +542,10 @@ edge. With the board in hand, slide 3 mm heat-shrink on, solder IN+
 (red) on the pad marked ⊕ (the end nearer the G469) and IN− (black) on
 the other. Before first power, meter #12 with the power off: A5 (red, +)
 beeps through to the pad marked ⊕ on the board, the end nearer the G469,
-B5 to the other pad. With the carrier in the fence, drop the board into
-its cradle from above, ports UP, parts toward the buck, until the snap
-tab clicks.</li>
+B5 to the other pad. With the carrier in the fence, drop the board
+straight into its cradle from above, ports UP, parts toward the buck,
+until both side clips snap. To remove it: press both clips out and
+lift.</li>
 <li>Fan 1's lead (#18): zip-tie also at F10 and F9. <strong>F9 probably
 won't thread:</strong> INA-MAIN's post closes the back of its tunnel
 (the same fault as F28). Try it; if it won't go, skip it: #12 and #18
@@ -678,11 +680,13 @@ Electronics what holds the plug.</li>
 <li>Mus-14 USB-C cable (#14): <strong>not fitted during the TEMPORARY
 bring-up.</strong> Once the cradle is printed: its plug into the
 Mus-14's <strong>port nearer INA-SERVO, from above</strong>; the cable
-leaves toward the buck and goes up over the buck's front corner into the
-lid window. Where it is tied comes with CAD's route (pending). Push its
-slack up through the lid window and lay it as one flat loop over the
-STM32 board, under the lid, never over the Pi's cooler. Its HAT end
-stays unplugged until first power step 2.</li>
+leaves toward the buck and bends up into the lid window just in front of
+it. <strong>ONE tie in the groove on the window liner's front
+bar</strong> (the bar nearer the front fence), round the cable where it
+rises; snug, not crushing it. Push its slack up through the lid window
+and lay it as one flat loop over the STM32 board, under the lid, never
+over the Pi's cooler. Its HAT end stays unplugged until first power step
+2.</li>
 <li>Then HV6 (#10) at the stretch post F3 (the USB-C cable takes no
 F-hold).</li>
 <li>Measure HV6's climb to the STM32 and cut it there (the 490 / 450

@@ -52,13 +52,6 @@ carrier); the STM32 side needs a post</td>
 <td>OPEN, to CAD: no post on the upper deck</td>
 </tr>
 <tr>
-<td>Mus-14 USB-C (#14 desk / #16 ceiling) between its port and the lid
-window</td>
-<td>both</td>
-<td>OPEN, to CAD: its tie point comes with the cradle route push (the
-plug sits in the fence-cradle board's top port)</td>
-</tr>
-<tr>
 <td>Pi cooler JST-PH at the Pi</td>
 <td>desk</td>
 <td>ACCEPTED (CTO 12-02): desk only, upright, vendor lead</td>
@@ -70,21 +63,23 @@ plug sits in the fence-cradle board's top port)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Closed:</strong> the C13 cord plug in the C14 (ceiling) is
-held by CAD's C13 retainer (76d452e2): the cord in its yoke slot + one
-zip tie, the bracket on the C14 flange (Assembly §16g step 1). The PSU
-CH2 inline fuse holder is tied at F15 (both maps), where CAD's c4edb2af
-brings the CH2 pair's deck run. CAD 177ed9db (CTO accepted): the PIR-FR
-/ PIR-BL / PIR-BR plugs are each tied at their own fence tie lug on the
-slant beside the PIR (ceiling fence); the SPS30 ZH1.5 lead is tied
-through the 2 tie slots between the M4 screws on the SPS30 carrier (mark
-BY-SP); the pack side of the XT30 is tied in the HV front bar's tie slot
-(mark BY-BS). F28 (site 23), whose tie tunnel is closed at the back by
-the buck's seat bar on the current carrier (operator 12-03): its holds
-move to two free posts at the front wall (the +X pair of the four),
-BUCK-OUT at (228, −106) and the INA-SERVO plug at (228, −118), both
-through CAD's tie-thread gate (12-03, PASS desk + ceiling; F28 itself
-FAILs it).</p>
+<p><strong>Closed:</strong> the Mus-14 USB-C (#14 desk / #16 ceiling) is
+tied once in the groove on the window liner's front bar, where it rises
+into the lid window (CAD 0caa7989). the C13 cord plug in the C14
+(ceiling) is held by CAD's C13 retainer (76d452e2): the cord in its yoke
+slot + one zip tie, the bracket on the C14 flange (Assembly §16g step
+1). The PSU CH2 inline fuse holder is tied at F15 (both maps), where
+CAD's c4edb2af brings the CH2 pair's deck run. CAD 177ed9db (CTO
+accepted): the PIR-FR / PIR-BL / PIR-BR plugs are each tied at their own
+fence tie lug on the slant beside the PIR (ceiling fence); the SPS30
+ZH1.5 lead is tied through the 2 tie slots between the M4 screws on the
+SPS30 carrier (mark BY-SP); the pack side of the XT30 is tied in the HV
+front bar's tie slot (mark BY-BS). F28 (site 23), whose tie tunnel is
+closed at the back by the buck's seat bar on the current carrier
+(operator 12-03): its holds move to two free posts at the front wall
+(the +X pair of the four), BUCK-OUT at (228, −106) and the INA-SERVO
+plug at (228, −118), both through CAD's tie-thread gate (12-03, PASS
+desk + ceiling; F28 itself FAILs it).</p>
 <h2 id="register">Register</h2>
 <table>
 <thead>
@@ -132,8 +127,9 @@ posts</td>
 <td><code>Mus-14 USB-C$</code></td>
 <td>both</td>
 <td>PLUG + TIE: plugged from above into the Mus-14's port nearer
-INA-SERVO (ports UP in the fence cradle); no F-hold; its tie point from
-CAD (pending, open item above)</td>
+INA-SERVO (ports UP in the fence cradle); no F-hold; ONE tie in the
+groove on the window liner's front bar, where it rises (CAD
+0caa7989)</td>
 <td>CTO 12-03 (fence cradle)</td>
 </tr>
 <tr>
@@ -147,7 +143,8 @@ CAD)</td>
 <td><code>^Mus-14</code></td>
 <td>both</td>
 <td>SNAP: upright in the drop-in cradle on the front fence's inner wall,
-dropped in from above, held by its snap tab; ports UP; no screws</td>
+dropped straight in from above until both side clips snap (remove: press
+both clips out and lift); ports UP; no screws</td>
 <td>Assembly §16f.1 / §16g.4 step 2 (CTO 12-03, fence cradle)</td>
 </tr>
 <tr>
