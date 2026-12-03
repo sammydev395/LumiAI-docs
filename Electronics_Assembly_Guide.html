@@ -2072,6 +2072,20 @@ reading <strong>robot + route ID + end</strong>: e.g.
 <strong>One parts tray per robot.</strong> Remove the flags after the
 §16.1 checks pass.</li>
 </ul>
+<p><strong>⚠️ TEMPORARY bring-up, Ultra desk only (CTO 2026-12-02): no
+Mus-14 tonight.</strong> CAD's permanent Mus-14 mount lands later. Until
+then <strong>the HAT runs from the Pi's own 5 V through the 40-pin
+header</strong>, the way Halo's HAT runs today (Electronics Bay §3.6:
+the header feed is the HAT's default; the Mus-14 only offloads the Pi).
+Its POWER USB-C stays empty. <strong>Don't mount the Mus-14, and don't
+cut, solder or lay #12 (Mus-14 input) or #14 (its USB-C cable); HL-PBB
+A5 / B5 stay empty; wire everything else.</strong> When the permanent
+mount lands: cut #12 long, final trim at fit. Never on a ceiling build.
+The map still draws the Mus-14 where the printed carrier puts it, with
+its pads and USB-C on one edge: that position is PROVISIONAL. The
+board's real facts: on the printed posts its two USB ports face the
+fence (3.8 mm of room: no plug fits), and its IN pads are on the far
+long edge.</p>
 <h3 id="16f1-parts-and-tools-laid-out">16f.1 Parts and tools laid
 out</h3>
 <p><strong>On the base plate and fence:</strong></p>
@@ -2869,7 +2883,9 @@ pigtail): <strong>measure that lead first</strong></td>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22, twisted</td>
 <td><strong>360</strong> (routed 314: over the F1 holder → behind it →
-lane X 208 → the nose lane)</td>
+lane X 208 → the nose lane). <strong>Not cut for the TEMPORARY bring-up;
+when the permanent mount lands: cut long, final trim at
+fit</strong></td>
 <td>HL-PBB <strong>A5 / B5: E0508</strong></td>
 <td>Mus-14 IN+ / IN− pads (solder; 3 mm heat-shrink)</td>
 <td>—</td>
@@ -2975,10 +2991,11 @@ into it (live, about 13.8 V)</td>
 <td>factory</td>
 <td>Mus-14 USB-C</td>
 <td>HAT POWER</td>
-<td>102 in the bay, held at <strong>F28</strong> and F3; ~150–195 climbs
-to the HAT (lid window → arm-base cavity → back panel → HAT POWER),
-leaving **~165–210 of slack**: one flat loop (~100 × 40 × 9) over the
-STM32 core board, under the lid</td>
+<td><strong>Not fitted for the TEMPORARY bring-up</strong> (the HAT on
+the Pi's header 5 V). 102 in the bay, held at <strong>F28</strong> and
+F3; ~150–195 climbs to the HAT (lid window → arm-base cavity → back
+panel → HAT POWER), leaving **~165–210 of slack**: one flat loop (~100 ×
+40 × 9) over the STM32 core board, under the lid</td>
 </tr>
 <tr>
 <td><strong>#16 PHONE-C</strong></td>
@@ -3533,6 +3550,16 @@ HV6 + = <strong>#30</strong> · #27 FAN2-P = <strong>#31</strong> · #28 /
 <strong>#34</strong>. Not on Halo: desk #15 PHONE-IN, #16 PHONE-C, #31
 Pi5 cooler. Halo only: #14 TETHER-P, #15 TETHER-S, #17 SPS30 / ZE15,
 #18–#21 PIRs.</p>
+<p><strong>🛑 ON HOLD: the Mus-14 (CTO 2026-12-02).</strong> A revised
+Mus-14 mount is coming from CAD. Ultra's TEMPORARY no-Mus-14 bring-up
+(§16f) never applies to a ceiling build. <strong>Don't mount the Mus-14,
+and don't cut, solder or lay #12 (Mus-14 input) or #16 (its USB-C cable)
+yet; wire everything else (Halo: the same hold applies to the
+pre-build).</strong> The map still draws the Mus-14 where the printed
+carrier puts it, with its pads and USB-C on one edge: that position is
+PROVISIONAL. The board's real facts: on the printed posts its two USB
+ports face the fence (3.8 mm of room: no plug fits), and its IN pads are
+on the far long edge.</p>
 <h3
 id="16g1-part-0-halos-4-pirs-out-now-the-only-touch-to-the-running-halo">16g.1
 Part 0: Halo's 4 PIRs out (now, the only touch to the running Halo)</h3>
@@ -3930,8 +3957,8 @@ RXD → <strong>24</strong>, TXD → <strong>21</strong> (E0208)</td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22</td>
-<td><strong>370</strong> (the ceiling route is longer than the
-desk's)</td>
+<td><strong>370</strong> (the ceiling route is longer than the desk's).
+<strong>ON HOLD: don't cut</strong> (revised Mus-14 mount from CAD)</td>
 <td>as §16f</td>
 <td>as §16f</td>
 <td>—</td>

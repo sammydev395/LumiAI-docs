@@ -21,6 +21,20 @@ href="Bay_Retention_Register.html">Bay Retention Register</a> (desk rows;
 its open items are the ends held by nothing yet).</p>
 <p><strong>Left / right on this sheet:</strong> top view, component face
 up, PSU end toward you, fans away.</p>
+<p><strong>⚠️ TEMPORARY bring-up, Ultra desk only (CTO 2026-12-02): no
+Mus-14 tonight.</strong> CAD's permanent Mus-14 mount lands later. Until
+then <strong>the HAT runs from the Pi's own 5 V through the 40-pin
+header</strong>, the way Halo's HAT runs today (Electronics Bay §3.6:
+the header feed is the HAT's default; the Mus-14 only offloads the Pi).
+Its POWER USB-C stays empty. <strong>Don't mount the Mus-14, and don't
+cut, solder or lay #12 (Mus-14 input) or #14 (its USB-C cable); HL-PBB
+A5 / B5 stay empty; wire everything else.</strong> When the permanent
+mount lands: cut #12 long, final trim at fit. Never on a ceiling build.
+The map still draws the Mus-14 where the printed carrier puts it, with
+its pads and USB-C on one edge: that position is PROVISIONAL. The
+board's real facts: on the printed posts its two USB ports face the
+fence (3.8 mm of room: no plug fits), and its IN pads are on the far
+long edge.</p>
 <h2 id="not-settled-yet-close-at-the-bench-assembly-16f6">Not settled
 yet (close at the bench, Assembly §16f.6)</h2>
 <ul>
@@ -154,11 +168,15 @@ STM32 lead: red + black 16 AWG, 100 mm each.</li>
 <li>VBUS jumpers: 3 short red 22 AWG pieces, cut to reach at fit
 (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
-<li>Mus-14 input (#12): red + black 22 AWG, 360 mm each.</li>
+<li>Mus-14 input (#12): red + black 22 AWG, 360 mm each on today's map.
+<strong>Not cut tonight (TEMPORARY bring-up, top of this
+sheet).</strong> When the permanent mount lands: cut long, final trim at
+fit.</li>
 <li>Fan 1 power (#13): red + black 22 AWG, 130 mm each. Fan 2 power
 (#27): red + black 22 AWG, 175 mm each.</li>
-<li>Mus-14 USB-C cable (#14): factory, 0.46 m, not cut. Phone USB-C
-cable (#16): bought, 1.5 m, not cut.</li>
+<li>Mus-14 USB-C cable (#14): factory, 0.46 m, not cut. <strong>Not
+fitted tonight (TEMPORARY bring-up).</strong> Phone USB-C cable (#16):
+bought, 1.5 m, not cut.</li>
 <li>Phone-charger feed (#15): red + black 22 AWG, 410 mm each.</li>
 <li>No air-sensor leads: Creator has no SPS30 / ZE15 and no PIRs
 (operator 2026-11-30). Run number 17 is skipped on this map, so the
@@ -235,12 +253,13 @@ alt="Ultra&#39;s rear fence, seen from behind the robot, not a top view: both fa
 <ul>
 <li><strong>Before any INA226 is screwed down:</strong> set its address
 bridges and lift its two pull-ups (§2 below; Soldering Guide §5).</li>
-<li>Solder the Mus-14 input wires (#12) to the Mus-14's IN+ and IN−
-pads; slide 3 mm heat-shrink on first. The pads are on the long edge
-AWAY from the fence (the two USB ports face the fence), each about 5 mm
-in from its corner: <strong>IN+ (red) at the corner nearer the G469, IN−
-(black) at the other</strong> (operator, 2026-12-02; the map still draws
-them on the USB edge until CAD moves the route).</li>
+<li><strong>Skip tonight (TEMPORARY bring-up):</strong> solder the
+Mus-14 input wires (#12) to the Mus-14's IN+ and IN− pads; slide 3 mm
+heat-shrink on first. The pads are on the long edge AWAY from the fence
+(the two USB ports face the fence), each about 5 mm in from its corner:
+<strong>IN+ (red) at the corner nearer the G469, IN− (black) at the
+other</strong> (operator, 2026-12-02; the map's pad spot is
+provisional).</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes (Ultra already has one); the ALERT hole stays
 bare.</li>
@@ -258,8 +277,9 @@ ends go into the G469 in step 14.</li>
 fit only if each is 0.55 mm thick or less (the AIRIC violet is
 bench-proven with four 26 AWG wires, 0.52 mm²); if they're thicker, stop
 and tell Electronics before crimping.</li>
-<li>Screw on INA-SERVO (M1.7 × 6 ×2), the Mus-14 (M1.7 × 6 ×4) and the
-TMP102 (M2.5 × 8 ×4).</li>
+<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4). The
+Mus-14 (M1.7 × 6 ×4) <strong>stays off tonight (TEMPORARY
+bring-up).</strong></li>
 <li>Push the battery fuse holder (6 × 30 mm glass fuse, 10 A) into its
 saddles (no screws), <strong>with the fuse OUT</strong>: it stays out
 until first power step 4. Zip-tie it to both saddle posts: one tie
@@ -333,8 +353,9 @@ zip tie per tie point, snug:</p>
 <li>At F19: battery + after the fuse (#7), battery to the PSU's CH2
 (#8), fan 1's lead (#18), fan 2's lead (#19), and the three power-block
 back-row wires on their way over the battery fuse holder: Mus-14 input
-(#12, its Mus-14 end already soldered in step 3), phone-charger feed
-(#15), fan 2 power (#27). Lay those three now, block ends free.
+(#12), phone-charger feed (#15), fan 2 power (#27). Lay #15 and #27 now,
+block ends free. <strong>#12 is not laid tonight (TEMPORARY
+bring-up):</strong> cinch F19 without it and re-tie F19 when it goes in.
 <ul>
 <li>If the F19 tie won't close snug (the bundle is about 7.7 mm against
 the anchor's 7.35 mm), take Mus-14 (#12) and the phone-charger feed
@@ -412,8 +433,9 @@ tether on the desk build).</li>
 (#13). E0508 ferrules.</li>
 <li>HL-PBB, A4 screw: fan 2 power + (#27). B4 screw: fan 2 power −
 (#27). E0508 ferrules.</li>
-<li>HL-PBB, A5 screw: Mus-14 input + (#12). B5 screw: Mus-14 input −
-(#12). E0508 ferrules.</li>
+<li>HL-PBB, A5 / B5 (Mus-14 input #12): <strong>leave both screws empty
+tonight (TEMPORARY bring-up).</strong> Later: A5 = #12 +, B5 = #12 −,
+E0508 ferrules.</li>
 <li>HL-PBB, A6 screw: phone charger + (#15), E0508 ferrule.</li>
 <li>HL-PBB, B6 screw: phone charger − (#15) and the rocker's LAMP wire
 together in ONE E7508 ferrule.</li>
@@ -481,9 +503,10 @@ front, up to the lid window. No tie point.</li>
 </ol>
 <ul>
 <li>CH1 (#3): zip-tie also at F10.</li>
-<li>Mus-14 input (#12), on from its step-6 tie: zip-tie at F10 and F9,
-then up over the stretch posts F6 and tie point F1 to the Mus-14 (pads
-soldered in step 3).</li>
+<li>Mus-14 input (#12): <strong>not laid tonight (TEMPORARY
+bring-up).</strong> Today's map: on from its step-6 tie, F10, F9, then
+up over the stretch posts F6 and tie point F1 to the Mus-14; CAD's
+permanent mount may change it.</li>
 <li>Fan 1's lead (#18): zip-tie also at F10 and F9.</li>
 <li>Fan 2's lead (#19): zip-tie also at F24 and F10.</li>
 <li>Fan 1 power (#13, from A3 / B3): zip-tie also at F10.</li>
@@ -595,13 +618,14 @@ on the + side, silicone).</li>
 <li><strong>Up through the opening:</strong></li>
 </ol>
 <ul>
-<li>Mus-14 USB-C cable (#14): plug it into the Mus-14; its HAT end stays
-unplugged until first power step 2. Cinch the loose <strong>F28</strong>
-tie (laid in step 12) round it as one bundle with BUCK-OUT (#10) and the
-TMP102 → INA-SERVO hop (#24): BUCK-OUT against the post, the USB-C in
-the middle, #24 outside (it is also #24's plug hold). Push the cable's
-slack up through the lid window; lay it as one flat loop over the STM32
-board, under the lid; never over the Pi's cooler.</li>
+<li>Mus-14 USB-C cable (#14): <strong>not fitted tonight (TEMPORARY
+bring-up).</strong> Cinch the loose <strong>F28</strong> tie (laid in
+step 12) round BUCK-OUT (#10) and the TMP102 → INA-SERVO hop (#24) only:
+BUCK-OUT against the post, #24 outside (it is also #24's plug hold).
+Where #14 is held follows CAD's permanent mount (today's map puts it in
+this tie, between the two). Push the cable's slack up through the lid
+window; lay it as one flat loop over the STM32 board, under the lid;
+never over the Pi's cooler.</li>
 <li>Then HV6 (#10) and the USB-C cable together at the stretch post
 F3.</li>
 <li>Measure HV6's climb to the STM32 and cut it there (the 490 / 450
@@ -755,8 +779,10 @@ the PSU strip): <strong>13.8 V</strong> (13.5–14.1 V).</li>
 <li><strong>DC rocker ON:</strong>
 <ul>
 <li>Power block A to B: <strong>13.8 V</strong> (13.5–14.1 V).</li>
-<li>The Mus-14's USB-C output: <strong>5.0–5.2 V</strong>; then plug the
-USB-C's HAT end into HAT POWER.</li>
+<li>The Mus-14's USB-C output: <strong>TEMPORARY: no Mus-14
+tonight;</strong> the HAT runs from the Pi's header 5 V, its POWER USB-C
+stays empty. Later: <strong>5.0–5.2 V</strong>, then plug the USB-C's
+HAT end into HAT POWER.</li>
 <li>The IP6518 phone charger: touchable after 1 minute.</li>
 <li>Both fans spin.</li>
 </ul></li>
