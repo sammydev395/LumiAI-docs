@@ -3235,10 +3235,9 @@ IN-B (BLK-IN), A1 / B1 (HV5), A3 / B3 + A4 / B4 (FAN-P), A5 / B5
 each board: #24 on the Z 64 stretch posts <strong>F6</strong> and
 <strong>F1</strong>. Plug-end ties (Power_Bay §11.3.9 holds): #21 + #22
 at <strong>F30</strong>; #22 + #23 at <strong>F31</strong>; #23 + #24 at
-<strong>F29</strong>; #24 at <strong>F28</strong> in one tie with
-BUCK-OUT (#10) and the USB-C (#14), closed with them in step 10:
-BUCK-OUT against the post, the USB-C in the middle, #24
-outside.</p></li>
+<strong>F29</strong>; #24 passes <strong>F28</strong> with BUCK-OUT
+(#10), no tie: its tie tunnel is closed at the back by the buck's seat
+bar (operator 12-03); CAD is giving a replacement hold.</p></li>
 <li><p><strong>CH1</strong> (#3, also at <strong>F10</strong>): forks on
 PSU +V / −V. <strong>ROCKER</strong> (#4) on the DC rocker's retain
 tower tie <strong>F22</strong>. ROCKER + BLK-IN (#5) flags on the DC
@@ -3300,8 +3299,10 @@ tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
 the Deans at the riser through the back panel's oval to the blue
 terminal's −X entry (wire by wire through the oval, ferrules into the
 terminal last); Deans left unmated;</li>
-<li><strong>F28</strong>: one tie round BUCK-OUT (#10) and #24 (BUCK-OUT
-against the post, #24 outside).</li>
+<li><strong>F28</strong>: no tie on the current carrier (its tie tunnel
+is closed at the back by the buck's seat bar (operator 12-03); CAD is
+giving a replacement hold); BUCK-OUT (#10) and #24 run free past
+it.</li>
 <li><strong>USB-C</strong> (#14, plugged into the Mus-14 before the
 board went on its bracket): tied at the post on the bracket's pad, snug,
 the plug-to-post run taut (slack ≤ 0.3); no other tie. <strong>Push the
@@ -4427,10 +4428,10 @@ narrow end. Never round the 13 mm middle: the holder's two halves meet
 there and must unscrew for a fuse change. (CAD a38dc218; sag check
 passed, 56d7156f.)</li>
 <li>#7 and #8 are already tied (step 5); leave their CH2 end long.</li>
-<li><strong>Before the buck goes in (step 11): lay one zip tie loose
-round post F28</strong> (the tie post at the buck's front edge), head on
-the −Y side, outside the buck's outline. Its tunnel ends under the buck,
-so it can't be threaded later; it's cinched in step 12.</li>
+<li><strong>Post F28 (at the buck's front edge) takes no tie on the
+current carrier:</strong> its tie tunnel is closed at the back by the
+buck's seat bar (operator 12-03); CAD is giving a replacement hold. Lay
+no tie there.</li>
 </ul></li>
 <li><strong>Buck</strong> (when a unit has passed its <a
 href="Power_Bay_Design.html">Power_Bay §5c</a> bench test):
@@ -4467,13 +4468,12 @@ length (§16g.3), 3 mm heat-shrink over each cup; leave it unmated.</li>
 </ul></li>
 <li><strong>USB-C cable</strong> (#16, the spare from §16g.2, plugged
 into the Mus-14 in step 2): tie it at the post on the Mus-14 bracket's
-pad, snug, the plug-to-post run taut (slack ≤ 0.3). Cinch the loose
-<strong>F28</strong> tie (laid in step 10) round BUCK-OUT (#10) and the
-TMP102 → INA-SERVO hop (#28): BUCK-OUT against the post, #28 outside (it
-is also #28's plug hold); never this cable. #10 alone at
-<strong>F4</strong>; the HAT end leaves through the lid window. Nothing
-else is left but the ends under <em>Finished in Part 1 from
-measurements</em> (§16g.3) that wait for the swap.</li>
+pad, snug, the plug-to-post run taut (slack ≤ 0.3). <strong>F28 takes no
+tie</strong> (step 10): BUCK-OUT (#10) and the TMP102 → INA-SERVO hop
+(#28) run free past it until CAD's replacement hold; never this cable.
+#10 alone at <strong>F4</strong>; the HAT end leaves through the lid
+window. Nothing else is left but the ends under <em>Finished in Part 1
+from measurements</em> (§16g.3) that wait for the swap.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>

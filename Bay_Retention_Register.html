@@ -43,8 +43,15 @@ end</td>
 <tr>
 <td>Deans mate at the riser (HV6 → STM32)</td>
 <td>both</td>
-<td>OPEN, to CAD: the carrier side tied at F28; the STM32 side needs a
-post</td>
+<td>OPEN, to CAD: a hold on both sides (F28 takes no tie on the current
+carrier); the STM32 side needs a post</td>
+</tr>
+<tr>
+<td>F28 (BUCK-OUT + the I²C hop to INA-SERVO, its plug's hold)</td>
+<td>both</td>
+<td>OPEN, to CAD (operator 12-03): its tie tunnel is closed at the back
+by the buck's seat bar (operator 12-03); CAD is giving a replacement
+hold</td>
 </tr>
 <tr>
 <td>USB-C plug at the NVMe HAT</td>
@@ -153,8 +160,9 @@ F31 / F32 (ceiling)</td>
 <tr>
 <td><code>INA-SERVO hdr</code></td>
 <td>both</td>
-<td>PLUG + TIE: 4-way Dupont, held by F28 ~34 along its hop</td>
-<td>Power_Bay plug ends</td>
+<td>NOTHING</td>
+<td>OPEN: its hold was F28 ~34 along the hop; F28 takes no tie on the
+current carrier (to CAD, operator 12-03)</td>
 </tr>
 <tr>
 <td><code>INA-(MAIN|BATT|SERVO) (VBUS|ISENSE[+−]|GND)</code></td>
@@ -246,17 +254,17 @@ tied either side</td>
 <tr>
 <td><code>HV6 join [+−]</code></td>
 <td>both</td>
-<td>TIE: no joint (the same two wires); F2 + F28 + F3 (desk) / F4
-(ceiling)</td>
+<td>TIE: no joint (the same two wires); F2 + F3 (desk) / F4 (ceiling)
+(F28 takes no tie on the current carrier)</td>
 <td>Bench sheet</td>
 </tr>
 <tr>
 <td><code>STM32 power [+−]|^Deans</code></td>
 <td>both</td>
 <td>NOTHING</td>
-<td>OPEN: the carrier side of the Deans is tied at F28; the STM32 side
-has no post (to CAD). The STM32 leg itself is a ferrule in its blue
-screw terminal</td>
+<td>OPEN: neither side of the Deans has a hold (F28 takes no tie on the
+current carrier; the STM32 side has no post), to CAD. The STM32 leg
+itself is a ferrule in its blue screw terminal</td>
 </tr>
 <tr>
 <td><code>^STM32 \(upper deck\)</code></td>

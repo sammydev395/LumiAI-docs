@@ -614,10 +614,10 @@ heat-shrink over each joint.</li>
 <li>Zip-tie the PSU's CH2 inline fuse holder with its own tie to step
 6's CH1 tie point (the CH2 pair's deck run passes it; CAD
 c4edb2af).</li>
-<li><strong>Before the buck goes in (step 13): lay one zip tie loose
-round post F28</strong> (the tie post at the buck's front edge), head on
-the −Y side, outside the buck's outline. Its tunnel ends under the buck,
-so it can't be threaded later; it's cinched in step 14.</li>
+<li><strong>Post F28 (at the buck's front edge) takes no tie on the
+current carrier:</strong> its tie tunnel is closed at the back by the
+buck's seat bar (operator 12-03); CAD is giving a replacement hold. Lay
+no tie there.</li>
 <li><strong>Polarity, before the XT30 ever mates</strong> (pack
 unplugged): put the fuse in for this check only. Male XT30 + cup to the
 CH2 BAT+ joint: beeps. − cup to the CH2 BAT− joint: beeps. + cup to −
@@ -658,11 +658,10 @@ on the + side, silicone).</li>
 <li><strong>Up through the opening:</strong></li>
 </ol>
 <ul>
-<li>Cinch the loose <strong>F28</strong> tie (laid in step 12) round
-BUCK-OUT (#10) and the TMP102 → INA-SERVO hop (#24): BUCK-OUT against
-the post, #24 outside (it is also #24's plug hold). The 2.5 mm tie
-ratchets down onto the two, so no filler: snug on the post, not crushing
-#10's silicone. #14 never goes in this tie.</li>
+<li><strong>F28: no tie</strong> (step 12): BUCK-OUT (#10) and the
+TMP102 → INA-SERVO hop (#24) run free past it until CAD's replacement
+hold; #24's plug is held only by its housing until then. #14 never goes
+there.</li>
 <li>Mus-14 USB-C cable (#14): <strong>not fitted during the TEMPORARY
 bring-up.</strong> Once the bracket is fitted (its plug went into the
 board in step 3): tie the cable at the post on the bracket's pad, snug,
@@ -687,7 +686,11 @@ wires through the oval one at a time, not as a twisted pair, and put the
 ferrules into the terminal last.</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
-end.</li>
+end. From the breakout's connector it goes up the gap beside the buck's
+−X side, over the buck's display half (never over the coil), one 45°
+fold, then up through the lid window. <strong>The span over the buck is
+untied:</strong> it rests on the display and lifts by hand to read the
+display and press its buttons.</li>
 <li>Pi cooler extension (#31), its G469 ends (the JST-PH ends plug into
 the cooler): red into G469 terminal 4 (printed 5V); black into terminal
 14 (printed GND); blue (PWM) into terminal 12 (printed 18); yellow
@@ -848,5 +851,15 @@ reads 5.0–5.2 V.</li>
 <li>Run i2cdetect: the address map above.</li>
 <li>INA-SERVO (the arm-servo current sensor) reads positive with the arm
 powered.</li>
+</ul></li>
+<li><strong>FFC over the buck, at full servo load</strong> (the arm
+under load for a few minutes):
+<ul>
+<li>Reads of INA-MAIN, INA-BATT, INA-SERVO and the TMP102 the whole
+time: <strong>zero I²C errors</strong>.</li>
+<li>IR thermometer on the buck's top face under the ribbon:
+<strong>below 70 °C</strong>.</li>
+<li>If either fails: put a 3 mm spacer strip under the ribbon, or
+reroute it beside the buck. Either way, tell Electronics.</li>
 </ul></li>
 </ol></body></html>
