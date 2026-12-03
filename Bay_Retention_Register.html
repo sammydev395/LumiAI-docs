@@ -47,13 +47,6 @@ end</td>
 carrier); the STM32 side needs a post</td>
 </tr>
 <tr>
-<td>F28 (BUCK-OUT + the I²C hop to INA-SERVO, its plug's hold)</td>
-<td>both</td>
-<td>OPEN, to CAD (operator 12-03): its tie tunnel is closed at the back
-by the buck's seat bar (operator 12-03); CAD is giving a replacement
-hold</td>
-</tr>
-<tr>
 <td>USB-C plug at the NVMe HAT</td>
 <td>both</td>
 <td>OPEN, to CAD: no post on the upper deck</td>
@@ -79,7 +72,11 @@ brings the CH2 pair's deck run. CAD 177ed9db (CTO accepted): the PIR-FR
 slant beside the PIR (ceiling fence); the SPS30 ZH1.5 lead is tied
 through the 2 tie slots between the M4 screws on the SPS30 carrier (mark
 BY-SP); the pack side of the XT30 is tied in the HV front bar's tie slot
-(mark BY-BS).</p>
+(mark BY-BS). F28 (site 23), whose tie tunnel is closed at the back by
+the buck's seat bar on the current carrier (operator 12-03): its holds
+move to the Mus-14's free +X posts, BUCK-OUT at (228, −106) and the
+INA-SERVO plug at (228, −118), both through CAD's tie-thread gate
+(12-03, PASS desk + ceiling; F28 itself FAILs it).</p>
 <h2 id="register">Register</h2>
 <table>
 <thead>
@@ -160,9 +157,10 @@ F31 / F32 (ceiling)</td>
 <tr>
 <td><code>INA-SERVO hdr</code></td>
 <td>both</td>
-<td>NOTHING</td>
-<td>OPEN: its hold was F28 ~34 along the hop; F28 takes no tie on the
-current carrier (to CAD, operator 12-03)</td>
+<td>PLUG + TIE: 4-way Dupont; one tie round the free Mus-14 post (228,
+−118) over the housing, holding it on its header (F28 takes no tie on
+the current carrier)</td>
+<td>CAD tie-thread gate 12-03, PASS desk + ceiling</td>
 </tr>
 <tr>
 <td><code>INA-(MAIN|BATT|SERVO) (VBUS|ISENSE[+−]|GND)</code></td>
@@ -254,8 +252,9 @@ tied either side</td>
 <tr>
 <td><code>HV6 join [+−]</code></td>
 <td>both</td>
-<td>TIE: no joint (the same two wires); F2 + F3 (desk) / F4 (ceiling)
-(F28 takes no tie on the current carrier)</td>
+<td>TIE: no joint (the same two wires); F2 + F3 (desk) / F4 (ceiling) +
+one tie round the free Mus-14 post (228, −106) (F28 takes no tie on the
+current carrier; CAD tie-thread gate 12-03)</td>
 <td>Bench sheet</td>
 </tr>
 <tr>
