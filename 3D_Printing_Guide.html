@@ -6442,9 +6442,12 @@ in <strong>yellow Inland PETG+, slot 4</strong>.</p>
 the L jaw.</strong> It is a push clamp, not two fasteners. The nut only
 pushes: to open the cradle, back the nut off and slide the jaw open by
 hand.</p>
-<p>Coverage is <strong>40 phones / 80 variants</strong>. The
-<strong>narrowest supported phone is the Galaxy S25 at 70.5 mm</strong>;
-the iPhone 13 mini is <strong>not</strong> supported.</p>
+<p>Coverage is <strong>40 phones / 79 variants</strong> (bare + slim
+case; the cased Galaxy S24 Ultra is out). The <strong>narrowest
+supported phone is the Galaxy S25 at 70.5 mm</strong>; the iPhone 13
+mini is <strong>not</strong> supported. <strong>Cases: slim cases only —
+a case that makes the phone thicker than 12.05 mm (rugged cases) is NOT
+supported.</strong></p>
 <p><strong>Phone-scale design (operator 2026-11-07: "we are holding a
 phone ... not build a tank").</strong> The loads are the phone at 2 g,
 <strong>10 N by hand</strong> and a gentle <strong>60 N clamp</strong>.
@@ -6452,18 +6455,27 @@ Stress figures are information only and are <strong>never
 gated</strong>. What is gated is fit, clearances, printability, minimum
 wall and <strong>the grip on the phone</strong>:</p>
 <ul>
-<li>the side pads hold 3.4 × the heaviest phone at 2 g, after 50 %
-creep;</li>
+<li><strong>NO TPU pads (operator 2026-12-01): PETG holds the
+phone.</strong> The side jaws' PETG faces (every contact edge rounded R
+0.5) hold <strong>5.7 × the heaviest cased phone at 2 g</strong> (µ 0.5
+on the case, the 60 N knob relaxed 50 %); a bare phone is information
+only (µ 0.25: 3.2 ×);</li>
 <li>the leg pinch holds 1.2 × (phone + 10 N);</li>
-<li>the top pad preloads at 24 N.</li>
+<li>the top is a <strong>STOP</strong> at the phone's top edge (0–10 N
+by assembly, no preload step).</li>
 </ul>
 <h3 id="design-files-1">Design files</h3>
 <p>Generators
 <code>cad/freecad/lumi_bigclaw_phone_cradle_aback.py</code> and
 <code>lumi_bigclaw_catch_bracket_aback.py</code>; exports in
-<code>cad/exports/{stl,step}/</code>. <strong>Current set: CAD
-<code>2908d720</code></strong> (the 0.6 book and the H2S bases are on
-<code>94db77ba</code>), with the half-size catch. Every gate passes on
+<code>cad/exports/{stl,step}/</code>. <strong>Current set: 3dPrint
+<code>c2380e47</code></strong> (PETG-only, NO_TPU_PADS, and the
+<strong>C2 logo</strong>: CAD's Creator mark engraved 0.9 in the base's
+bed face + a yellow Creator dot from H2S 31 glued into its 1.4 pocket;
+the portrait-only and landscape-only bases re-exported on
+<code>16b6ed0d</code>), with the half-size catch. <strong>It prints on
+the H2S in black PETG (slot 3): H2S 20 bases, H2S 21 parts, H2S 32 knob
+caps</strong>; the X1C cradle plates are retired. Every gate passes on
 all three bases, the catch and the full assembly (CAD).</p>
 <p>The changes that matter to printing:</p>
 <ul>
@@ -6692,10 +6704,10 @@ production material.</li>
 <p>TPU 85A is supported only on a <strong>0.6, 0.8 or TPU
 high-flow</strong> nozzle (<a
 href="#12-second-printer--bambu-lab-h2s">§1.2</a>). A hardened 0.6 was
-bought for it (decided 2026-11-01); the pads stay 85A. The 0.6 hotend
-and the TPU Feed Assist Module both arrived 2026-11-05; the first TPU
-print through them was 2026-11-17 (95A back springs). 95A could print on
-the 0.4, but it is in the 0.6 book with the 85A.</p>
+bought for it (decided 2026-11-01). The 0.6 hotend and the TPU Feed
+Assist Module both arrived 2026-11-05; the first TPU print through them
+was 2026-11-17 (95A back springs). 95A could print on the 0.4, but it is
+in the 0.6 book with the 85A.</p>
 <p>The last 85A book used Bambu's <strong>H2S 0.6 + TPU 85A 0.6</strong>
 system presets: 225 °C, 3 mm³/s, 0.2 layers, 2 walls, 100 % concentric,
 with a brim on the drag pad only.</p>
@@ -6705,9 +6717,10 @@ the size on the printer's screen. Run the job, then <strong>put the 0.4
 back and set the screen to 0.4 again</strong>. Full procedure in <a
 href="#12-second-printer--bambu-lab-h2s">§1.2</a>. ⛔ <strong>If the 0.6
 is left in, the next plate prints through the wrong nozzle.</strong></p>
-<p>Every compliant part is 85A (the side pads, top pad, drag pad, groove
-spring, T nose pad and L lip strip). So the cradle cannot be finished,
-and the catch and the L cannot be judged, until that job runs.</p>
+<p>The cradle's TPU parts are the <strong>drag pad and the groove spring
+(85A)</strong> and the <strong>back springs A / B / C (95A)</strong>;
+the grip pads are retired (PETG-only, operator 2026-12-01). The drag pad
+and groove spring wait for the 0.6 job.</p>
 <h3 id="parts--rigid-body">Parts — rigid body</h3>
 <p><strong>Volumes are SOLID, measured off the current STL exports (CAD
 <code>2908d720</code>).</strong> The masses are at PETG's 1.27 g/cm³ and

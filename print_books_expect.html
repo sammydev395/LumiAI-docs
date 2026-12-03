@@ -11,6 +11,17 @@ where they sit and their interface heights; layer-1 speeds from the
 moves; and a three-view picture of every support cluster over the part
 (grey part, red support, orange interface).</p>
 <ul>
+<li><strong>H2S RENUMBER 2026-12-01</strong> (operator, via LumiAI CTO):
+H2S 17 (lens-tower coupons) and H2S 30 (flip proof) moved to the coupon
+book as Coupons_H2S 2 and 3. The production book is 32 plates (34 from
+2026-12-02: the cradle moved to the H2S in black PETG as H2S 20 / 21 /
+32, X1C 6 / 7 / 8 / 11 / 14 retired in place; the C13 cord retainer is
+new H2S 33, the MUS-14 adapter plate new H2S 34). Old -&gt; new: 1-16
+unchanged; 18-&gt;17, 19-&gt;18, 20-&gt;19, 21-&gt;20, 22-&gt;21,
+23-&gt;22, 24-&gt;23, 25-&gt;24, 26-&gt;25, 27-&gt;26, 28-&gt;27,
+29-&gt;28, 31-&gt;29, 32-&gt;30, 33-&gt;31, 34-&gt;32. The plate
+headings below use the new numbers; H2S numbers inside older notes, the
+waiver table and Print_Log rows are the numbers of their date.</li>
 <li>Installed books: X1C <code>8709FD7518FBF929</code> (c9dd886a), H2S
 <code>9853D9E34BC1D901</code> (24694133).</li>
 <li>"Proven" means a Print_Log row with result ok/printed and the same
@@ -88,78 +99,8 @@ also: head ring 1.61 mm at z 5.96)</td>
 plates only; a waiver on an unchanged plate stays standing until the CTO
 or the operator lifts it. This list is from the installed slices
 (2026-11-27).</p>
-<h2 id="h2s-30-4-and-10-fixed-book-1a4ae488">H2S 30, 4 and 10 (fixed
-book 1a4ae488)</h2>
-<h3 id="h2s-30-30-test-flip-proof-y-bottom-19-mm---h2s-s2-asa-black">H2S
-30: 30 TEST flip proof (+Y bottom 19 mm) - H2S S2 ASA black</h3>
-<p><strong>Brim-break fix gated and installed (da9574bf):</strong> tree
-feet held brim + 0.5 off the part on layer 1
-(support_object_first_layer_gap 10.5). My gate slice 58m model, 16.76 g,
-zero warnings, 118 layers; brim-support-break PASS (0.0 mm broken on
-every edge, was -X 16.0); break-away audit 16 interfaces, 0 failing;
-floating / ledge / mating faces PASS. Installed H2S 7F5F4E2D at
-08:42.</p>
-<p><strong>Layer 1: the support bases are held 10.5 off the part
-(support_object_first_layer_gap, brim 10 + 0.5), so the brim runs
-unbroken (gate_brim_support_break PASS; it was −X 16.0 mm broken). The
-trees' feet stand on the brim or the bed beyond it; none moved onto the
-part.</strong></p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 2 ASA (Generic ASA @BBL H2S 0.4 nozzle)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 17m 12s total, 58.2 min model; 16.76 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>regular Magigoo (H2S house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_wand_flip_proof-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ 2a2148f3
-2026-11-26 1109; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>300 mm³ (Support 236, Support transition 26, Support interface 39);
-top of support z 3.72; interface z bands 3.08–3.72; footprint X 140–183,
-Y 130–201</td>
-</tr>
-<tr>
-<td>Support cluster 1</td>
-<td>X 140–153, Y 147–178; top z 3.72; interface z 3.08–3.72</td>
-</tr>
-<tr>
-<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>(a) one tree block OUTSIDE the shell under the first thread turn
-across the end notch: interface z 3.08–3.72 in the G-code, about 280
-mm³; pull it out sideways through the notch. (b) a pin-sized blob under
-the band's end at the cut face (x ~172, y ~198), ~8 mm³, flick off.
-Nothing else, nothing on the thread (gate_mating_faces PASS). My G-code
-total for both: 300 mm³ (support 236 + transition 26 + interface
-39).</td>
-</tr>
-<tr>
-<td>Picture</td>
-<td><img src="images/print_expect/h2s_32.png"
-alt="H2S 32 supports" /></td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 30/50; Gap infill 50; Inner wall 50; Outer
-wall 50; Prime tower 50; Support 50</td>
-</tr>
-</tbody>
-</table>
+<h2 id="h2s-4-and-10-fixed-book-1a4ae488">H2S 4 and 10 (fixed book
+1a4ae488)</h2>
 <h3 id="h2s-4-04-unproven---shell-y--ear---h2s-s2-asa-black">H2S 4: 04
 UNPROVEN - Shell +Y + ear - H2S S2 ASA black</h3>
 <p><strong>Rebooked 2026-11-29: the JACK-SCREW EAR (wand CAD 95f9f851,
@@ -492,77 +433,12 @@ there. The G1 E1 gives that back (net 0), and Studio labels it 'Support'
 only because the strip was the last feature. It is an ordinary layer
 seam on the pawl's inner wall: nothing to flick off, no blocker or paint
 needed (3dPrint/CAD, from the G-code).</em></p>
-<h3 id="x1c-14-14-cradle-t-knob-caps---x1c-s2-red-petg">X1C 14: 14
-Cradle T knob caps - X1C S2 red PETG</h3>
-<p><strong>PROVEN IN USE 2026-11-28</strong> (operator via LumiAI CTO:
-"very usable"): the 4.70 socket (2 notches) took; the caps are heat-set
-onto the screw heads at ~220 °C (3D_Printing_Guide 3.5). UNPROVEN
-dropped from the title at this rebook; plate content unchanged.</p>
-<p>Slide-on Ø14 knobs for the cradle's three T-ledge thumb screws
-(MECCANIXITY M2 × 8, Ø5 × 5 knurled head). The operator approved the
-design 2026-11-27. Print the <strong>fit coupon first</strong>: press
-each of its three hex sockets onto a spare M2 × 8 head and keep the one
-that goes on by thumb and does not spin. The caps on this plate are the
-middle size; if the coupon picks another, the caps are reprinted at that
-size.</p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 2 PETG (PolyLite PETG @BBL X1C)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>51m 33s; 7.53 g (3dPrint/CAD's prepush slice, Studio 2.9.1 CLI, CAD
-8277cdb1)</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_t_knob_cap_fit_coupon.stl</code></td>
-<td>supports off; brim outer_only 10; hole compensation 0 (the book's
-0.15 would grow the hex 0.15 a side and lose the crush); 0.16 layers,
-100 % gyroid; source @ 8277cdb1 2026-11-27 1704; no Print_Log row
-(new)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_t_knob_cap.stl</code> × 3</td>
-<td>same settings; source @ 12371100 2026-11-27 1648; no Print_Log row
-(new)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>SIX loose round pieces, nothing joining them, each standing on its
-flat outer face with its socket open upward, nothing under or inside any
-of them: three Ø14 knob caps and the fit coupon's three Ø12 pieces in a
-row. Coupon pieces left to right (x 0 / 16 / 32 in the part): hex 4.55 /
-4.70 / 4.85 across the flats. To tell them apart once off the bed, turn
-each over: the underside rim carries 1 / 2 / 3 small notches (1 = the
-tightest, 4.55). In the G-code each hex flat's wall line runs where
-drawn (gate_gcode_coverage: 100 % on all 8 judged flats).</td>
-</tr>
-<tr>
-<td>Not printed (bench stock)</td>
-<td>none: the caps press onto the three M2 × 8 thumb screws already in
-the cradle</td>
-</tr>
-<tr>
-<td>Picture</td>
-<td><img src="images/print_expect/x1c_18.png"
-alt="X1C 18 layer 1" /></td>
-</tr>
-</tbody>
-</table>
+<h3 id="x1c-14-14-retired---do-not-print">X1C 14: 14 RETIRED - do not
+print</h3>
+<p><strong>RETIRED 2026-12-02 (operator 12-01 via LumiAI CTO: the whole
+cradle prints on the H2S in black PETG, H2S 20 / 21 / 32).</strong> This
+plate holds only the RETIRED tag (20 x 10 x 0.6); do not print it. It
+stays as a placeholder so the X1C plate numbers do not move.</p>
 <h3
 id="x1c-15-15-unproven---respeaker-carrier-c-a-plate--leg---x1c-s4-clear-petg">X1C
 15: 15 UNPROVEN - reSpeaker carrier C A (plate + leg) - X1C S4 clear
@@ -900,105 +776,14 @@ alt="X1C 14 supports" /></td>
 </tr>
 </tbody>
 </table>
-<h3
-id="x1c-11-11-knob-cradle---jaw-frame--knob-frame--3-t-ledges---x1c-s2-red-hs-petg">X1C
-11: 11 Knob cradle - jaw frame + knob frame + 3 T ledges - X1C S2 red HS
-PETG</h3>
-<p><strong>Rebooked 2026-11-29 on the cradle macro 21fc2f1c
-(3dPrint/CAD, CTO order; installed 2026-11-29 12:56 at 0b86de88, every
-gate PASS, slices clean):</strong> the knob frame's M3 head counterbores
-Ø6.0 (were Ø6.4) with a boss round each on the outer side (outer walls
-now over 2.0; channel side / +x end 2.04); the jaw frame's support feet
-held 10.5 off it on layer 1 (its brim now unbroken; the earlier
-brim-break waiver is gone). The knob frame's mesh differs from the
-printed copies: UNPROVEN on the frame. 1h 58m 43s; 34.39 g; the jaw
-frame's trees to z 16.2.</p>
-<p><strong>Ø2.5 pilots (was 2.7 for a tight print on 11-08): first screw
-in, check it drives without cracking the boss.</strong></p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 2 PETG (PolyLite PETG @BBL X1C)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 55m 43s total, 107.8 min model; 33.29 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_jaw_frame-supports.stl</code></td>
-<td>supports AUTO (tree(auto)); brim outer_only 10; source @ 94db77ba
-2026-11-10 1651; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_knob_frame.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 84372dfe 2026-11-10 1926;
-no Print_Log row (the log starts 2026-11-19; older prints
-unrecorded)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_T_ledge.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 893a542a 2026-11-10 1246;
-no Print_Log row (the log starts 2026-11-19; older prints
-unrecorded)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_side_T_ledge_L.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 94db77ba 2026-11-10 1651;
-no Print_Log row (the log starts 2026-11-19; older prints
-unrecorded)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_side_T_ledge_fixed.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 94db77ba 2026-11-10 1651;
-no Print_Log row (the log starts 2026-11-19; older prints
-unrecorded)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>1586 mm³ (Support 1315, Support transition 110, Support interface
-161); top of support z 16.20; interface z bands 15.10–16.20; footprint X
-53–219, Y 72–194</td>
-</tr>
-<tr>
-<td>Support cluster 1</td>
-<td>X 54–65, Y 115–152; top z 16.20; interface z 15.10–16.20</td>
-</tr>
-<tr>
-<td>Support cluster 2</td>
-<td>X 53–64, Y 170–194; top z 16.20; interface z 15.10–16.20</td>
-</tr>
-<tr>
-<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>Auto trees, 1,586 mm³, under the TUNNEL FLOOR strip the L's leg
-slides over (cradle z 2.0, 1.7 × 48.6; printed flipped, so interface z
-15.10–16.20 in the G-code). Released this way on 11-08. Pull out along
-the tunnel; if the leg drags, lightly sand that strip. Whether this
-stays as expected is the CTO's call.</td>
-</tr>
-<tr>
-<td>Picture</td>
-<td><img src="images/print_expect/x1c_11.png"
-alt="X1C 11 supports, bed from above" /></td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 30; Inner wall 30; Outer wall 30; Support
-30</td>
-</tr>
-</tbody>
-</table>
-<h2 id="h2s-next-to-print-first-30-and-4-follow-on-the-fixed-book">H2S,
-next to print first (30 and 4 follow on the fixed book)</h2>
+<h3 id="x1c-11-11-retired---do-not-print">X1C 11: 11 RETIRED - do not
+print</h3>
+<p><strong>RETIRED 2026-12-02 (operator 12-01 via LumiAI CTO: the whole
+cradle prints on the H2S in black PETG, H2S 20 / 21 / 32).</strong> This
+plate holds only the RETIRED tag (20 x 10 x 0.6); do not print it. It
+stays as a placeholder so the X1C plate numbers do not move.</p>
+<h2 id="h2s-next-to-print-first-4-follows-on-the-fixed-book">H2S, next
+to print first (4 follows on the fixed book)</h2>
 <h3
 id="h2s-14-14-unproven---lens-plate-pva-glue-stick---h2s-s5-nylonx">H2S
 14: 14 UNPROVEN - Lens plate (PVA glue stick) - H2S S5 NylonX</h3>
@@ -1050,8 +835,8 @@ tower 50; Support 50</td>
 </tbody>
 </table>
 <h3
-id="h2s-25-25-unproven---bay-v3-fence-back-desk-ultra-clamp-blocks---h2s-s2-asa-black">H2S
-25: 25 UNPROVEN - Bay v3 fence back DESK (Ultra), clamp blocks - H2S S2
+id="h2s-24-24-unproven---bay-v3-fence-back-desk-ultra-clamp-blocks---h2s-s2-asa-black">H2S
+24: 24 UNPROVEN - Bay v3 fence back DESK (Ultra), clamp blocks - H2S S2
 ASA black</h3>
 <p><strong>REBOOKED 2026-12-01 on the fence back DESK, CAD c0c708f5
 (fence side B, operator OK: the Creator sub-brand mark engraved 1.0 on
@@ -1175,8 +960,8 @@ alt="H2S 25 layer 1" /></td>
 Attachment = mm² as measured by gate_breakaway_audit (calibrated: ≤ 20
 snapped clean on H2S 32 / H2S 26; ~80 welded on the 11-27 H2S 25).</p>
 <h3
-id="h2s-26-26-unproven---bay-v3-fence-front-desk-ultra-clamp-block---h2s-s2-asa-black">H2S
-26: 26 UNPROVEN - Bay v3 fence front DESK (Ultra), clamp block - H2S S2
+id="h2s-25-25-unproven---bay-v3-fence-front-desk-ultra-clamp-block---h2s-s2-asa-black">H2S
+25: 25 UNPROVEN - Bay v3 fence front DESK (Ultra), clamp block - H2S S2
 ASA black</h3>
 <p><strong>REBOOKED 2026-12-01 on the fence front DESK, CAD 3a4db268
 (front logo pocket for the yellow beam inlay) (3dPrint/CAD, CTO order;
@@ -1229,8 +1014,8 @@ alt="H2S 26 layer 1" /></td>
 </tbody>
 </table>
 <h3
-id="h2s-20-20-bay-v3-fence-rear-cap-desk-ultra-screwed---h2s-s2-asa-black">H2S
-20: 20 Bay v3 fence rear cap DESK (Ultra), screwed - H2S S2 ASA
+id="h2s-19-19-bay-v3-fence-rear-cap-desk-ultra-screwed---h2s-s2-asa-black">H2S
+19: 19 Bay v3 fence rear cap DESK (Ultra), screwed - H2S S2 ASA
 black</h3>
 <p><strong>REBOOKED 2026-11-29 on the rear cap (desk = ceiling bytes,
 ca9897fe), CAD 8dfa5f24 (3dPrint/CAD, CTO order; CTO OK; installed H2S
@@ -1385,66 +1170,6 @@ footprint; never regular Magigoo</td>
 <td>Picture</td>
 <td><img src="images/print_expect/h2s_16.png"
 alt="H2S 16 supports" /></td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 87; Brim 50; Inner wall 50; Outer wall 50; Prime
-tower 50; Support 50</td>
-</tr>
-</tbody>
-</table>
-<h3
-id="h2s-17-17-hold-do-not-print---lens-tower-coupons---s5-nylonx">H2S
-17: 17 HOLD do not print - Lens-tower coupons - S5 NylonX</h3>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 5 PA-CF (Generic PA-CF @BBL H2S 0.4 nozzle-1)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 10m 34s total, 51.4 min model; 10.17 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>PVA glue stick (Bambu / Elmer's type), thick, under the whole
-footprint; never regular Magigoo</td>
-</tr>
-<tr>
-<td><code>lumi_wand_lens_tower_coupon_uxcell-supports.stl</code></td>
-<td>supports AUTO (tree(auto)); brim outer_only 10; source @ f180151d
-2026-10-26 0148; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
-</tr>
-<tr>
-<td><code>lumi_wand_lens_tower_coupon_WHITE21-supports.stl</code></td>
-<td>supports AUTO (tree(auto)); brim outer_only 10; source @ a38d43f3
-2026-10-26 0229; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>3028 mm³ (Support 2653, Support transition 149, Support interface
-226); top of support z 14.60; interface z bands 12.68–14.60; footprint X
-49–206, Y 101–139</td>
-</tr>
-<tr>
-<td>Support cluster 1</td>
-<td>X 49–78, Y 115–139; top z 14.60; interface z 13.96–14.60</td>
-</tr>
-<tr>
-<td>Support cluster 2</td>
-<td>X 186–206, Y 102–138; top z 13.32; interface z 12.68–13.32</td>
-</tr>
-<tr>
-<td>Picture</td>
-<td><img src="images/print_expect/h2s_17.png"
-alt="H2S 17 supports" /></td>
 </tr>
 <tr>
 <td>Layer 1 speeds (moves)</td>
@@ -1657,186 +1382,24 @@ unrecorded)</td>
 </tr>
 </tbody>
 </table>
-<h3
-id="x1c-6-06-unproven---cradle-l--boss-block---x1c-s2-red-hs-petg">X1C
-6: 06 UNPROVEN - Cradle L + boss block - X1C S2 red HS PETG</h3>
-<p><strong>Rebooked 2026-11-29 on the cradle macro 21fc2f1c
-(3dPrint/CAD, CTO order; installed 2026-11-29 12:56 at 0b86de88, every
-gate PASS, slices clean):</strong> the L's post-foot self-tap pilots
-Ø2.5 (were Ø2.7; the 11-14 stripping fix, all PILOT_D). 2h 6m 16s; 36.45
-g; the L's trees to z 11.4, their feet on the brim (unbroken).</p>
-<p><strong>Ø2.5 pilots (was 2.7 for a tight print on 11-08): first screw
-in, check it drives without cracking the boss.</strong></p>
-<p><strong>READY (LumiAI CTO 2026-11-29), UNPROVEN: the L's tree feet
-held 10.5 off it on layer 1 (support_object_first_layer_gap, 1c792c88),
-so its brim runs unbroken. Gated and installed (8a63d50e):</strong> my
-gate slice 1h 58m model, 36.45 g, zero warnings, 232 layers;
-brim-support-break PASS (+Y 92.7 / -Y 92.5 mm brim, 0.5 mm slivers);
-floating / ledge / break-away / name_slot / gate_slots / verify /
-brim-risk PASS. Installed X1C F4C5FCE3 at 08:27.</p>
-<p><strong>UNPROVEN: the L prints with an outer brim 10, and its trees'
-feet are held 10.5 off it on layer 1 (support_object_first_layer_gap),
-so the brim runs unbroken on every edge (gate_brim_support_break PASS:
-+Y 92.7 / −Y 92.5 mm of brim, 0.5 broken). The trees start from layer 2
-standing on the brim (210.9 mm² of feet on the brim, none on bare bed).
-Both differ from the copies printed so far. 2h 6m 12s; 36.45 g
-(3dPrint/CAD's prepush slice).</strong></p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 2 PETG (PolyLite PETG @BBL X1C)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>2h 6m 23s total; 36.43 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_top_lock_L-supports.stl</code></td>
-<td>supports AUTO (tree(auto)); brim outer_only 10; source @ ef343871
-2026-11-15 1452; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_boss_block.stl</code></td>
-<td>supports off; brim outer_only 10; source @ ef343871 2026-11-15 1452;
-no Print_Log row (the log starts 2026-11-19; older prints
-unrecorded)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>6165 mm³ (Support 4332, Support transition 763, Support interface
-1070); top of support z 11.40; interface z bands 6.04–7.40, 8.93–11.40;
-footprint X 42–212, Y 77–219</td>
-</tr>
-<tr>
-<td>Support cluster 1</td>
-<td>X 42–116, Y 187–219; top z 10.60; interface z 6.04–7.40,
-8.93–10.60</td>
-</tr>
-<tr>
-<td>Support cluster 2</td>
-<td>X 119–140, Y 118–170; top z 11.40; interface z 6.32–6.32,
-9.73–11.40</td>
-</tr>
-<tr>
-<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>Auto trees, 6,165 mm³: under the L's lip over the bezel (interface z
-6.04–7.40; the TPU lip pad covers that face) and under the leg's proud
-run over the side keys (z 8.93–11.40; touches nothing it mates with);
-one small cell on the boss block's side. Pull out sideways.</td>
-</tr>
-<tr>
-<td>Picture</td>
-<td><img src="images/print_expect/x1c_06.png"
-alt="X1C 6 supports, bed from above" /></td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 30; Inner wall 30; Outer wall 30; Support
-30</td>
-</tr>
-</tbody>
-</table>
-<h3
-id="x1c-7-07-unproven---cradle-portrait-base---x1c-s2-red-hs-petg">X1C
-7: 07 UNPROVEN - Cradle portrait base - X1C S2 red HS PETG</h3>
-<p><strong>Rebooked 2026-11-29 on the cradle macro 21fc2f1c
-(3dPrint/CAD, CTO order; installed 2026-11-29 12:56 at 0b86de88, every
-gate PASS, slices clean):</strong> the portrait base as the macro builds
-it today (CTO option 1): the tie-key groove blocks two empty layers
-under the roof (top 1.40, face 2.00), the knob-cage pilots Ø2.5, and the
-design changes since its 11-13 export (the fixed jaw's -x face 0.05 out,
-its ridges shifted, the z 7 / 10 pockets gone, the hole at z 9).
-UNPROVEN: differs from every printed copy. 1h 31m 8s; 35.24 g; no
-supports; no brim (brim_type no_brim, as in the book of its 11-13 print:
-a mesh-only change), brim-risk PASS.</p>
-<p><strong>Ø2.5 pilots (was 2.7 for a tight print on 11-08): first screw
-in, check it drives without cracking the boss.</strong></p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 2 PETG (PolyLite PETG @BBL X1C)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 35m 31s total, 87.6 min model; 35.44 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_base_portrait_C_print.stl</code></td>
-<td>supports off; brim no_brim 8; source @ c6bdc90a 2026-11-13 1902; no
-Print_Log row (the log starts 2026-11-19; older prints unrecorded)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 103/105; Inner wall 30; Outer wall 30</td>
-</tr>
-</tbody>
-</table>
-<h3 id="x1c-8-08-cradle-grip-post---x1c-s2-red-hs-petg">X1C 8: 08 Cradle
-grip post - X1C S2 red HS PETG</h3>
-<p><strong>Rebooked 2026-11-29 on the cradle macro 21fc2f1c
-(3dPrint/CAD, CTO order; installed 2026-11-29 12:56 at 0b86de88, every
-gate PASS, slices clean):</strong> the foot's self-tap pilots Ø2.5 (were
-Ø2.7, all PILOT_D); nothing else changed. 1h 21m 57s; 25.35 g; no
-supports; brim unbroken.</p>
-<p><strong>Ø2.5 pilots (was 2.7 for a tight print on 11-08): first screw
-in, check it drives without cracking the boss.</strong></p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 2 PETG (PolyLite PETG @BBL X1C)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 21m 52s total, 73.9 min model; 25.35 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_grip_post_print.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 2dafc29b 2026-11-14 1218;
-no Print_Log row (the log starts 2026-11-19; older prints
-unrecorded)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 30; Inner wall 30; Outer wall 30</td>
-</tr>
-</tbody>
-</table>
+<h3 id="x1c-6-06-retired---do-not-print">X1C 6: 06 RETIRED - do not
+print</h3>
+<p><strong>RETIRED 2026-12-02 (operator 12-01 via LumiAI CTO: the whole
+cradle prints on the H2S in black PETG, H2S 20 / 21 / 32).</strong> This
+plate holds only the RETIRED tag (20 x 10 x 0.6); do not print it. It
+stays as a placeholder so the X1C plate numbers do not move.</p>
+<h3 id="x1c-7-07-retired---do-not-print">X1C 7: 07 RETIRED - do not
+print</h3>
+<p><strong>RETIRED 2026-12-02 (operator 12-01 via LumiAI CTO: the whole
+cradle prints on the H2S in black PETG, H2S 20 / 21 / 32).</strong> This
+plate holds only the RETIRED tag (20 x 10 x 0.6); do not print it. It
+stays as a placeholder so the X1C plate numbers do not move.</p>
+<h3 id="x1c-8-08-retired---do-not-print">X1C 8: 08 RETIRED - do not
+print</h3>
+<p><strong>RETIRED 2026-12-02 (operator 12-01 via LumiAI CTO: the whole
+cradle prints on the H2S in black PETG, H2S 20 / 21 / 32).</strong> This
+plate holds only the RETIRED tag (20 x 10 x 0.6); do not print it. It
+stays as a placeholder so the X1C plate numbers do not move.</p>
 <h3
 id="x1c-9-09-all-carriers--shroud---halo--nova-only-not-creator-mic-carrier--shroud--halo-only---x1c-s4-petg">X1C
 9: 09 All carriers + shroud - Halo + Nova only (not Creator) (mic
@@ -2104,22 +1667,21 @@ alt="H2S 3 removal map" /></td>
 </tbody>
 </table>
 <h3
-id="h2s-31-31-hold-do-not-print---shell--y--head-ring---h2s-s2-asa-black">H2S
-31: 31 HOLD do not print - Shell -Y + head ring - H2S S2 ASA black</h3>
-<p><strong>HOLD LIFTED (LumiAI CTO 2026-12-01, the operator's request
-for the wand): printable now, UNPROVEN (the W1 mark is new); the book
-title still reads "HOLD do not print" until 3dPrint/CAD retitles
-it.</strong> The rest of the full shell set, with H2S 4 (+Y + ear). The
-−Y half and the head ring (flange down) as they stood on H2S 4 before it
-became +Y + ear only; the operator's own are good. <strong>The −Y half
-now carries the W1 Halo mark (CAD's sideb_mark(), 38 wide at 240°,
-engraved 1.0, one colour; operator OK 12-01, LumiAI CTO OK on 9b8ea31f /
-1f711730; rebooked on 53af05e4):</strong> so the NEXT −Y half printed
-from here has the mark; the operator's existing shells stay in use (the
-plate stays HELD, on request only). Supports identical to the previous
-book (55 658 mm of support line, 0 cells changed); 4h 53m 10s, 75.18 g
-in the prepush slice; prepush 27 / 27 PASS. Not part of the matched
-pair: the −Y half has no rail.</p>
+id="h2s-29-29-unproven---shell--y-w1-halo-mark--head-ring---h2s-s2-asa-black">H2S
+29: 29 UNPROVEN - Shell -Y (W1 Halo mark) + head ring - H2S S2 ASA
+black</h3>
+<p><strong>Printable, UNPROVEN (the W1 mark is new; the hold was lifted
+2026-12-01 for the operator's wand).</strong> The rest of the full shell
+set, with H2S 4 (+Y + ear). The −Y half and the head ring (flange down)
+as they stood on H2S 4 before it became +Y + ear only; the operator's
+own are good. <strong>The −Y half now carries the W1 Halo mark (CAD's
+sideb_mark(), 38 wide at 240°, engraved 1.0, one colour; operator OK
+12-01, LumiAI CTO OK on 9b8ea31f / 1f711730; rebooked on
+53af05e4):</strong> so the NEXT −Y half printed from here has the mark;
+the operator's existing shells stay in use. Supports identical to the
+previous book (55 658 mm of support line, 0 cells changed); 4h 53m 10s,
+75.18 g in the prepush slice; prepush 27 / 27 PASS. Not part of the
+matched pair: the −Y half has no rail.</p>
 <h3 id="h2s-5-05-ebc-covers-lr---h2s-s2-asa-black">H2S 5: 05 EBC covers
 L+R - H2S S2 ASA black</h3>
 <p><strong>NOT READY for a new copy (LumiAI CTO 2026-11-28, CAD
@@ -2527,8 +2089,8 @@ tower 50</td>
 </tbody>
 </table>
 <h3
-id="h2s-18-18-hold-do-not-print---aurora-camera-base---h2s-s2-asa-black">H2S
-18: 18 HOLD do not print - Aurora camera base - H2S S2 ASA black</h3>
+id="h2s-17-17-hold-do-not-print---aurora-camera-base---h2s-s2-asa-black">H2S
+17: 17 HOLD do not print - Aurora camera base - H2S S2 ASA black</h3>
 <table>
 <tbody>
 <tr>
@@ -2564,8 +2126,8 @@ tower 50</td>
 </tr>
 </tbody>
 </table>
-<h3 id="h2s-19-19-unproven---wand-catch-bracket--pin---h2s-s3-petg">H2S
-19: 19 UNPROVEN - Wand catch bracket + pin - H2S S3 PETG</h3>
+<h3 id="h2s-18-18-unproven---wand-catch-bracket--pin---h2s-s3-petg">H2S
+18: 18 UNPROVEN - Wand catch bracket + pin - H2S S3 PETG</h3>
 <p><strong>brimrisk, resolved (3dPrint/CAD 11-28):</strong> the bracket
 now has an outer brim 10. It lies flat as booked (20.9 tall, 91 × 57
 overall; "91 tall" was the raw STL before the book's rotation), but its
@@ -2614,95 +2176,33 @@ tower 50</td>
 </tr>
 </tbody>
 </table>
-<h3 id="h2s-21-21-cradle-landscape-base---h2s-s4-petg">H2S 21: 21 Cradle
-landscape base - H2S S4 PETG</h3>
-<p><strong>Rebooked 2026-11-29 on the cradle macro 21fc2f1c
-(3dPrint/CAD, CTO order; installed 2026-11-29 12:56 at 0b86de88, every
-gate PASS, slices clean):</strong> the tie-key groove blocks two empty
-layers under the roof (top 1.40, face 2.00) and the knob-cage pilots
-Ø2.5; nothing else changed since its 11-14 export. 1h 51m 32s; 38.80 g;
-no supports.</p>
-<p><strong>Ø2.5 pilots (was 2.7 for a tight print on 11-08): first screw
-in, check it drives without cracking the boss.</strong></p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 4 PETG (PolyLite PETG @BBL H2S-1)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 51m 44s total, 104.8 min model; 38.83 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>regular Magigoo (H2S house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_base_landscape_C_print.stl</code></td>
-<td>supports off; brim no_brim 8; source @ 8ee6c7da 2026-11-14 1450; no
-Print_Log row (the log starts 2026-11-19; older prints unrecorded)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Inner wall 50; Outer wall 50; Prime tower
-50</td>
-</tr>
-</tbody>
-</table>
-<h3 id="h2s-22-22-cradle-grip-post---h2s-s4-petg">H2S 22: 22 Cradle grip
-post - H2S S4 PETG</h3>
-<p><strong>Rebooked 2026-11-29 on the cradle macro 21fc2f1c
-(3dPrint/CAD, CTO order; installed 2026-11-29 12:56 at 0b86de88, every
-gate PASS, slices clean):</strong> the foot's self-tap pilots Ø2.5 (were
-Ø2.7, all PILOT_D); nothing else changed. 1h 20m 25s; 25.40 g; no
-supports; brim unbroken.</p>
-<p><strong>Ø2.5 pilots (was 2.7 for a tight print on 11-08): first screw
-in, check it drives without cracking the boss.</strong></p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 4 PETG (PolyLite PETG @BBL H2S-1)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 20m 26s total, 73.5 min model; 25.41 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>regular Magigoo (H2S house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_grip_post_print.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 2dafc29b 2026-11-14 1218;
-no Print_Log row (the log starts 2026-11-19; older prints
-unrecorded)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 50; Inner wall 50; Outer wall 50; Prime
-tower 50</td>
-</tr>
-</tbody>
-</table>
-<h3 id="h2s-23-23-ultra-drill-template-a4a---h2s-s4-petg">H2S 23: 23
+<h3
+id="h2s-20-20-unproven---cradle-bases-black-c2-logo---h2s-s3-black-petg">H2S
+20: 20 UNPROVEN - Cradle bases (black, C2 logo) - H2S S3 black PETG</h3>
+<p><strong>Booked 2026-12-02 (CTO order, the cradle on the
+H2S):</strong> the portrait base and the landscape base (print copies,
+with the break-away blocks), the C2 Creator mark down on the bed face.
+Cradle macro 16b6ed0d: PETG only (no TPU pads), the C2 Creator mark; the
+single-mount bases' gates pass, the C2 dot pocket waived one hole each
+(1.05 &gt;= 1.0, bite proven). UNPROVEN: no black copy printed yet.
+Black PETG slot 3; Magigoo. 3dPrint's prepush slice: 3h 22m, 74.6 g, no
+supports, no brim.</p>
+<p><strong>Ø2.5 pilots: first screw in, check it drives without cracking
+the boss. Tear the break-away blocks out before assembly.</strong></p>
+<h3 id="h2s-21-21-unproven---cradle-parts-black---h2s-s3-black-petg">H2S
+21: 21 UNPROVEN - Cradle parts (black) - H2S S3 black PETG</h3>
+<p><strong>Booked 2026-12-02 (CTO order, the cradle on the
+H2S):</strong> grip post, top lock L, boss block, jaw frame, knob frame
+and the three T ledges, each in the orientation and supports it had on
+the X1C. Cradle macro 16b6ed0d: PETG only (no TPU pads), the C2 Creator
+mark; the single-mount bases' gates pass, the C2 dot pocket waived one
+hole each (1.05 &gt;= 1.0, bite proven). UNPROVEN: no black copy printed
+yet. Black PETG slot 3; Magigoo. 3dPrint's prepush slice: 5h 02m, 96.1
+g; tree supports 4,341 mm³, only under the L's lip and leg and the jaw
+frame's ledge (as on the X1C).</p>
+<p><strong>Ø2.5 pilots: first screw in, check it drives without cracking
+the boss.</strong></p>
+<h3 id="h2s-22-22-ultra-drill-template-a4a---h2s-s4-petg">H2S 22: 22
 ULTRA DRILL TEMPLATE a4a - H2S S4 PETG</h3>
 <table>
 <tbody>
@@ -2738,7 +2238,7 @@ Print_Log row (the log starts 2026-11-19; older prints unrecorded)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="h2s-24-24-wand-rings---h2s-s2-asa-black">H2S 24: 24 Wand rings -
+<h3 id="h2s-23-23-wand-rings---h2s-s2-asa-black">H2S 23: 23 Wand rings -
 H2S S2 ASA black</h3>
 <table>
 <tbody>
@@ -2786,9 +2286,12 @@ tower 50</td>
 </tbody>
 </table>
 <h3
-id="h2s-27-27-unproven---bay-v3-carrier-all-robots-desk-or-ceiling-build-9e6d727f---h2s-s1-blue-hs-petg">H2S
-27: 27 UNPROVEN - Bay v3 carrier, all robots (desk or ceiling build)
+id="h2s-26-26-unproven---bay-v3-carrier-all-robots-desk-or-ceiling-build-9e6d727f---h2s-s1-blue-hs-petg">H2S
+26: 26 UNPROVEN - Bay v3 carrier, all robots (desk or ceiling build)
 (9e6d727f) - H2S S1 blue HS PETG</h3>
+<p><strong>This plate is H2S 26 from 2026-12-01 (was H2S 27; renumber
+above): the print queue (Halo, Nova, Ultra) follows it to 26. Mesh,
+settings and slot unchanged.</strong></p>
 <p><strong>REBOOKED 2026-12-01 on the HV carrier, CAD 9e6d727f (F1 fuse
 holder tie slots through both saddle posts + 5 new tie posts, sites
 21-25; LumiAI CTO order, CTO OK on the picture 5b71721e):</strong>
@@ -2868,8 +2371,8 @@ Outer wall 50; Prime tower 50</td>
 </tbody>
 </table>
 <h3
-id="h2s-28-28-unproven---bay-v3-fence-front-ceiling-halo-clamp-block---h2s-s2-asa-black">H2S
-28: 28 UNPROVEN - Bay v3 fence front CEILING (Halo), clamp block - H2S
+id="h2s-27-27-unproven---bay-v3-fence-front-ceiling-halo-clamp-block---h2s-s2-asa-black">H2S
+27: 27 UNPROVEN - Bay v3 fence front CEILING (Halo), clamp block - H2S
 S2 ASA black</h3>
 <p><strong>Brim-break fix gated and installed (da9574bf):</strong> the
 fence's tree feet held brim + 0.5 off it on layer 1
@@ -2935,8 +2438,8 @@ alt="H2S 30 layer 1 + supports" /></td>
 </tbody>
 </table>
 <h3
-id="h2s-29-29-unproven---bay-v3-fence-back-ceiling-halo-clamp-blocks---h2s-s2-asa-black">H2S
-29: 29 UNPROVEN - Bay v3 fence back CEILING (Halo), clamp blocks - H2S
+id="h2s-28-28-unproven---bay-v3-fence-back-ceiling-halo-clamp-blocks---h2s-s2-asa-black">H2S
+28: 28 UNPROVEN - Bay v3 fence back CEILING (Halo), clamp blocks - H2S
 S2 ASA black</h3>
 <p><strong>REBOOKED 2026-12-01 on the fence back CEILING, CAD c0c708f5
 (fence side B, operator OK: the Halo sub-brand mark engraved 1.0 on the
@@ -3059,8 +2562,8 @@ alt="H2S 29 layer 1" /></td>
 gate_breakaway_audit (calibrated: ≤ 20 snapped clean on H2S 32 / H2S 26;
 ~80 welded on the 11-27 H2S 25).</p>
 <h3
-id="h2s-33-33-unproven---fence-inlays-yellow---h2s-s4-yellow-petg">H2S
-33: 33 UNPROVEN - Fence inlays (yellow) - H2S S4 yellow PETG</h3>
+id="h2s-31-31-unproven---fence-inlays-yellow---h2s-s4-yellow-petg">H2S
+31: 31 UNPROVEN - Fence inlays (yellow) - H2S S4 yellow PETG</h3>
 <p><strong>The fence's yellow inlays (CAD 3a4db268, the operator OK'd
 the logos 12-01; LumiAI CTO OK on the picture 1a634c82):</strong> the
 logo beam (front halves) and the name's 'o' ring (side A), 1.3 thick,
@@ -3110,6 +2613,35 @@ alt="H2S 33 top view" /></td>
 </tr>
 </tbody>
 </table>
+<h3 id="h2s-32-32-cradle-t-knob-caps-black---h2s-s3-black-petg">H2S 32:
+32 Cradle T knob caps (black) - H2S S3 black PETG</h3>
+<p><strong>Booked 2026-12-02 (was X1C 14):</strong> 3 x Ø14 knob caps,
+socket up, no supports, 0.16 layers (their own plate: the H2S prime
+tower runs one layer height per plate). The 4.70 socket is proven (X1C
+print); black PETG on the H2S is new. 3dPrint's prepush slice: 37 min,
+5.2 g, no supports.</p>
+<h3
+id="h2s-33-33-unproven---c13-cord-retainer-x2-ceiling-robots---h2s-s1-blue-hs-petg">H2S
+33: 33 UNPROVEN - C13 cord retainer x2 (ceiling robots) - H2S S1 blue HS
+PETG</h3>
+<p><strong>Booked 2026-12-02 (CAD 76d452e2, CTO OK):</strong> two C13
+cord retainers, one each for Halo and Nova (the ceiling robots). Flat on
+its side as exported (the -X face on the bed, part mark down), no
+supports, outer brim 10: the CTO asked for auto brim on a part this
+small, but auto slices NO brim and the brim-risk gate fails it bare
+(10.4 wide, L/W 6.0, 16 tall), so it keeps the book rule. 3dPrint's
+prepush slice: 1h 42m, 30.0 g.</p>
+<h3
+id="h2s-34-34-unproven---mus-14-adapter-ultra-desk---h2s-s1-blue-hs-petg">H2S
+34: 34 UNPROVEN - MUS-14 adapter (Ultra desk) - H2S S1 blue HS PETG</h3>
+<p><strong>Booked 2026-12-02 (CAD 3d08c727 / canonical df4abc33, CTO
+RELEASED; Ultra only, x1: later carriers get native posts):</strong> the
+plate that carries the Mus-14 board turned 90 deg on the carrier's 4
+printed posts, so its USB-C ports clear the front wall. Flat, underside
+on the bed (the part mark LumiAI / BY-MA reads from below), 4 bosses up,
+no supports, no brim. 3dPrint's prepush slice: 24 min, 3.9 g. Screws
+M1.7 x 6 (4 into the posts, heads in the counterbores; 4 for the
+board).</p>
 <h2 id="coupon-books">Coupon books</h2>
 <p><code>cad/print/lumiAi_Coupons_H2S.3mf</code> and
 <code>cad/print/lumiAi_Coupons_X1C.3mf</code>: the test and coupon
@@ -3150,6 +2682,142 @@ prints unrecorded)</td>
 <td>Layer 1 speeds (moves)</td>
 <td>Bottom surface 105; Brim 50; Inner wall 50; Outer wall 50; Prime
 tower 50</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="coupons_h2s-2-02-hold-do-not-print---lens-tower-coupons---s5-nylonx">Coupons_H2S
+2: 02 HOLD do not print - Lens-tower coupons - S5 NylonX</h3>
+<p>Moved here from the production book's H2S 17 (operator 2026-12-01,
+via LumiAI CTO): same parts, orientation, slot 5 and settings; still
+held.</p>
+<table>
+<tbody>
+<tr>
+<td>Material / slot</td>
+<td>slot 5 PA-CF (Generic PA-CF @BBL H2S 0.4 nozzle-1)</td>
+</tr>
+<tr>
+<td>Time / mass</td>
+<td>1h 10m 34s total, 51.4 min model; 10.17 g</td>
+</tr>
+<tr>
+<td>Studio warnings</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Bed prep</td>
+<td>PVA glue stick (Bambu / Elmer's type), thick, under the whole
+footprint; never regular Magigoo</td>
+</tr>
+<tr>
+<td><code>lumi_wand_lens_tower_coupon_uxcell-supports.stl</code></td>
+<td>supports AUTO (tree(auto)); brim outer_only 10; source @ f180151d
+2026-10-26 0148; no Print_Log row (the log starts 2026-11-19; older
+prints unrecorded)</td>
+</tr>
+<tr>
+<td><code>lumi_wand_lens_tower_coupon_WHITE21-supports.stl</code></td>
+<td>supports AUTO (tree(auto)); brim outer_only 10; source @ a38d43f3
+2026-10-26 0229; no Print_Log row (the log starts 2026-11-19; older
+prints unrecorded)</td>
+</tr>
+<tr>
+<td>Supports</td>
+<td>3028 mm³ (Support 2653, Support transition 149, Support interface
+226); top of support z 14.60; interface z bands 12.68–14.60; footprint X
+49–206, Y 101–139</td>
+</tr>
+<tr>
+<td>Support cluster 1</td>
+<td>X 49–78, Y 115–139; top z 14.60; interface z 13.96–14.60</td>
+</tr>
+<tr>
+<td>Support cluster 2</td>
+<td>X 186–206, Y 102–138; top z 13.32; interface z 12.68–13.32</td>
+</tr>
+<tr>
+<td>Picture</td>
+<td><img src="images/print_expect/h2s_17.png"
+alt="H2S 17 supports" /></td>
+</tr>
+<tr>
+<td>Layer 1 speeds (moves)</td>
+<td>Bottom surface 87; Brim 50; Inner wall 50; Outer wall 50; Prime
+tower 50; Support 50</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="coupons_h2s-3-03-test-flip-proof-y-bottom-19-mm---h2s-s2-asa-black">Coupons_H2S
+3: 03 TEST flip proof (+Y bottom 19 mm) - H2S S2 ASA black</h3>
+<p>Moved here from the production book's H2S 30 (operator 2026-12-01,
+via LumiAI CTO): same part, orientation, slot 2 and settings.</p>
+<p><strong>Brim-break fix gated and installed (da9574bf):</strong> tree
+feet held brim + 0.5 off the part on layer 1
+(support_object_first_layer_gap 10.5). My gate slice 58m model, 16.76 g,
+zero warnings, 118 layers; brim-support-break PASS (0.0 mm broken on
+every edge, was -X 16.0); break-away audit 16 interfaces, 0 failing;
+floating / ledge / mating faces PASS. Installed H2S 7F5F4E2D at
+08:42.</p>
+<p><strong>Layer 1: the support bases are held 10.5 off the part
+(support_object_first_layer_gap, brim 10 + 0.5), so the brim runs
+unbroken (gate_brim_support_break PASS; it was −X 16.0 mm broken). The
+trees' feet stand on the brim or the bed beyond it; none moved onto the
+part.</strong></p>
+<table>
+<tbody>
+<tr>
+<td>Material / slot</td>
+<td>slot 2 ASA (Generic ASA @BBL H2S 0.4 nozzle)</td>
+</tr>
+<tr>
+<td>Time / mass</td>
+<td>1h 17m 12s total, 58.2 min model; 16.76 g</td>
+</tr>
+<tr>
+<td>Studio warnings</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Bed prep</td>
+<td>regular Magigoo (H2S house glue)</td>
+</tr>
+<tr>
+<td><code>lumi_wand_flip_proof-supports.stl</code></td>
+<td>supports painted only; brim outer_and_inner 10; source @ 2a2148f3
+2026-11-26 1109; no Print_Log row (the log starts 2026-11-19; older
+prints unrecorded)</td>
+</tr>
+<tr>
+<td>Supports</td>
+<td>300 mm³ (Support 236, Support transition 26, Support interface 39);
+top of support z 3.72; interface z bands 3.08–3.72; footprint X 140–183,
+Y 130–201</td>
+</tr>
+<tr>
+<td>Support cluster 1</td>
+<td>X 140–153, Y 147–178; top z 3.72; interface z 3.08–3.72</td>
+</tr>
+<tr>
+<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
+<td>(a) one tree block OUTSIDE the shell under the first thread turn
+across the end notch: interface z 3.08–3.72 in the G-code, about 280
+mm³; pull it out sideways through the notch. (b) a pin-sized blob under
+the band's end at the cut face (x ~172, y ~198), ~8 mm³, flick off.
+Nothing else, nothing on the thread (gate_mating_faces PASS). My G-code
+total for both: 300 mm³ (support 236 + transition 26 + interface
+39).</td>
+</tr>
+<tr>
+<td>Picture</td>
+<td><img src="images/print_expect/h2s_32.png"
+alt="H2S 32 supports" /></td>
+</tr>
+<tr>
+<td>Layer 1 speeds (moves)</td>
+<td>Bottom surface 105; Brim 30/50; Gap infill 50; Inner wall 50; Outer
+wall 50; Prime tower 50; Support 50</td>
 </tr>
 </tbody>
 </table>
@@ -3348,8 +3016,8 @@ alt="X1C 12 supports" /></td>
 </tbody>
 </table>
 <h3
-id="h2s-32-32-unproven---wand-ear-preloaded-11-29-shell---h2s-s2-asa-black">H2S
-32: 32 UNPROVEN - Wand ear PRELOADED (11-29 shell) - H2S S2 ASA
+id="h2s-30-30-unproven---wand-ear-preloaded-11-29-shell---h2s-s2-asa-black">H2S
+30: 30 UNPROVEN - Wand ear PRELOADED (11-29 shell) - H2S S2 ASA
 black</h3>
 <p><strong>For the 11-29 printed +Y shell ONLY (the H2S 4 print of
 9b351fc1).</strong> The ear with flanks 0.15 and 4 short roof pads (x
