@@ -52,6 +52,13 @@ carrier); the STM32 side needs a post</td>
 <td>OPEN, to CAD: no post on the upper deck</td>
 </tr>
 <tr>
+<td>Mus-14 USB-C (#14 desk / #16 ceiling) between its port and the lid
+window</td>
+<td>both</td>
+<td>OPEN, to CAD: its tie point comes with the cradle route push (the
+plug sits in the fence-cradle board's top port)</td>
+</tr>
+<tr>
 <td>Pi cooler JST-PH at the Pi</td>
 <td>desk</td>
 <td>ACCEPTED (CTO 12-02): desk only, upright, vendor lead</td>
@@ -74,9 +81,10 @@ through the 2 tie slots between the M4 screws on the SPS30 carrier (mark
 BY-SP); the pack side of the XT30 is tied in the HV front bar's tie slot
 (mark BY-BS). F28 (site 23), whose tie tunnel is closed at the back by
 the buck's seat bar on the current carrier (operator 12-03): its holds
-move to the Mus-14's free +X posts, BUCK-OUT at (228, −106) and the
-INA-SERVO plug at (228, −118), both through CAD's tie-thread gate
-(12-03, PASS desk + ceiling; F28 itself FAILs it).</p>
+move to two free posts at the front wall (the +X pair of the four),
+BUCK-OUT at (228, −106) and the INA-SERVO plug at (228, −118), both
+through CAD's tie-thread gate (12-03, PASS desk + ceiling; F28 itself
+FAILs it).</p>
 <h2 id="register">Register</h2>
 <table>
 <thead>
@@ -123,9 +131,10 @@ posts</td>
 <tr>
 <td><code>Mus-14 USB-C$</code></td>
 <td>both</td>
-<td>PLUG + TIE: the cable tied at the post on the Mus-14 bracket's pad
-(plug-to-post taut, slack ≤ 0.3); no F-hold</td>
-<td>CAD 041dba78 / e95f790d</td>
+<td>PLUG + TIE: plugged from above into the Mus-14's RIGHT (+X) port
+(ports UP in the fence cradle); no F-hold; its tie point from CAD
+(pending, open item above)</td>
+<td>CTO 12-03 (fence cradle)</td>
 </tr>
 <tr>
 <td><code>USB-C to the NVMe HAT|^HAT </code></td>
@@ -137,9 +146,9 @@ CAD)</td>
 <tr>
 <td><code>^Mus-14</code></td>
 <td>both</td>
-<td>SCREW: upright on its bracket's 4 bosses, M1.7 × 6 ×4; the bracket
-M1.7 × 6 ×2 on the carrier's −X post pair</td>
-<td>Assembly §16f.1 / §16g.4 step 2 (CAD 041dba78)</td>
+<td>SNAP: upright in the drop-in cradle on the front fence's inner wall,
+dropped in from above, held by its snap tab; ports UP; no screws</td>
+<td>Assembly §16f.1 / §16g.4 step 2 (CTO 12-03, fence cradle)</td>
 </tr>
 <tr>
 <td><code>INA-(MAIN|BATT|SERVO) VBUS jumper</code></td>
@@ -159,8 +168,8 @@ F31 / F32 (ceiling)</td>
 <td>both</td>
 <td>PLUG + TIE: straight 4-way Dupont plugged from above (the header
 pins bent vertical, operator 12-03; never re-bend); one tie round the
-free Mus-14 post (228, −118) round its leads, re-checked at the bench
-now the plug stands up (F28 takes no tie on the current carrier)</td>
+free post (228, −118) round its leads, re-checked at the bench now the
+plug stands up (F28 takes no tie on the current carrier)</td>
 <td>CAD tie-thread gate 12-03 (gated with the plug lying flat; CAD
 re-gates)</td>
 </tr>
@@ -255,8 +264,8 @@ tied either side</td>
 <td><code>HV6 join [+−]</code></td>
 <td>both</td>
 <td>TIE: no joint (the same two wires); F2 + F3 (desk) / F4 (ceiling) +
-one tie round the free Mus-14 post (228, −106) (F28 takes no tie on the
-current carrier; CAD tie-thread gate 12-03)</td>
+one tie round the free post (228, −106) (F28 takes no tie on the current
+carrier; CAD tie-thread gate 12-03)</td>
 <td>Bench sheet</td>
 </tr>
 <tr>

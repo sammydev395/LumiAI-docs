@@ -22,18 +22,18 @@ its open items are the ends held by nothing yet).</p>
 <p><strong>Left / right on this sheet:</strong> top view, component face
 up, PSU end toward you, fans away.</p>
 <p><strong>⚠️ TEMPORARY bring-up, Ultra desk only (CTO 2026-12-02): no
-Mus-14 until its bracket is printed.</strong> The Mus-14 now stands
-<strong>upright on its own bracket</strong> on the carrier's −X post
-pair (CAD 041dba78, routes e95f790d, every robot), but the bracket's
-print is <strong>held for the #14 plug caliper</strong> ("Not settled"
-above). Until it is fitted, <strong>the HAT runs from the Pi's own 5 V
-through the 40-pin header</strong>, the way Halo's HAT runs today
-(Electronics Bay §3.6: the header feed is the HAT's default; the Mus-14
-only offloads the Pi), and its POWER USB-C stays empty. <strong>Don't
-mount the Mus-14, and don't solder or lay #12 (Mus-14 input) or fit #14
-(its USB-C cable); HL-PBB A5 / B5 stay empty; wire everything
-else.</strong> The steps marked <strong>"Once the bracket is
-fitted"</strong> below are the permanent build. Never on a ceiling
+Mus-14 until its fence cradle is printed.</strong> The Mus-14 stands
+<strong>upright in a drop-in cradle on the front fence's inner
+wall</strong>, ports UP (CTO 2026-12-03, every robot; nothing on the
+carrier). The cradle is part of the desk front fence half (plate H2S 25,
+on HOLD while CAD gates it). Until it is printed, <strong>the HAT runs
+from the Pi's own 5 V through the 40-pin header</strong>, the way Halo's
+HAT runs today (Electronics Bay §3.6: the header feed is the HAT's
+default; the Mus-14 only offloads the Pi), and its POWER USB-C stays
+empty. <strong>Don't fit the Mus-14, and don't solder or lay #12 (Mus-14
+input) or fit #14 (its USB-C cable); HL-PBB A5 / B5 stay empty; wire
+everything else.</strong> The steps marked <strong>"Once the cradle is
+printed"</strong> below are the permanent build. Never on a ceiling
 build.</p>
 <h2 id="not-settled-yet-close-at-the-bench-assembly-16f6">Not settled
 yet (close at the bench, Assembly §16f.6)</h2>
@@ -191,14 +191,15 @@ mm is too short: cut a new pair).</li>
 <li>VBUS jumpers: 3 short red 22 AWG pieces, cut to reach at fit
 (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
-<li>Mus-14 input (#12): red + black 22 AWG, 390 mm each (IN− lands 20
-further along the board's top edge than IN+). <strong>Not laid until the
-bracket is fitted (TEMPORARY bring-up, top of this sheet).</strong></li>
+<li>Mus-14 input (#12): red + black 22 AWG, length from CAD (pending).
+<strong>Not laid until the cradle is printed (TEMPORARY bring-up, top of
+this sheet).</strong></li>
 <li>Fan 1 power (#13): red + black 22 AWG, 130 mm each. Fan 2 power
 (#27): red + black 22 AWG, 175 mm each.</li>
-<li>Mus-14 USB-C cable (#14): factory, 0.46 m, not cut. <strong>Not
-fitted until the bracket is fitted (TEMPORARY bring-up).</strong> Phone
-USB-C cable (#16): bought, 1.5 m, not cut.</li>
+<li>Mus-14 USB-C cable (#14): the HOTNOW, 90° ends, 0.46 m, not cut.
+<strong>Not fitted until the cradle is printed (TEMPORARY
+bring-up).</strong> Phone USB-C cable (#16): bought, 1.5 m, not
+cut.</li>
 <li>Phone-charger feed (#15): red + black 22 AWG, 410 mm each.</li>
 <li>No air-sensor leads: Creator has no SPS30 / ZE15 and no PIRs
 (operator 2026-11-30). Run number 17 is skipped on this map, so the
@@ -275,17 +276,12 @@ alt="Ultra&#39;s rear fence, seen from behind the robot, not a top view: both fa
 <ul>
 <li><strong>Before any INA226 is screwed down:</strong> set its address
 bridges and lift its two pull-ups (§2 below; Soldering Guide §5).</li>
-<li><strong>Once the bracket is fitted (skip during the TEMPORARY
-bring-up), the Mus-14 in this order:</strong> (1) the bracket onto the
-−X post pair, M1.7 × 6 ×2, heads on top (the upright rests on the front
-ear); (2) #14's right-angle plug into the board's <strong>−X bottom
-USB-C port, in hand</strong>, plug pointing DOWN, cable leaving +Y; (3)
-lower the board with its plug down the upright's face onto the bracket's
-4 bosses; (4) M1.7 × 6 ×4 from the front; (5) #14 is tied in step 14;
-(6) #12 soldered in step 11. The IN pads are on the component face
-(facing +Y), 5 mm in from each <strong>top</strong> corner: <strong>IN+
-(red) at the −X corner, nearer the G469; IN− (black) 20 mm further
-+X</strong>.</li>
+<li><strong>The Mus-14 is not on the carrier:</strong> it stands upright
+in its cradle on the front fence's inner wall, ports UP, its parts
+facing the buck. It goes in last, in step 11 (#12 soldered to it first).
+Its IN pads are on the board's <strong>bottom</strong> edge, 19.5 mm
+apart: <strong>IN+ (red) at the +X end (the ⊕ mark), IN− (black) at the
+−X end</strong>.</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes (Ultra already has one); the ALERT hole stays
 bare.</li>
@@ -303,9 +299,7 @@ ends go into the G469 in step 14.</li>
 fit only if each is 0.55 mm thick or less (the AIRIC violet is
 bench-proven with four 26 AWG wires, 0.52 mm²); if they're thicker, stop
 and tell Electronics before crimping.</li>
-<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4). The
-Mus-14 and its bracket <strong>stay off during the TEMPORARY
-bring-up</strong> (their order is the bullet above).</li>
+<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4).</li>
 <li>Push the battery fuse holder (6 × 30 mm glass fuse, 10 A) into its
 saddles (no screws), <strong>with the fuse OUT</strong>: it stays out
 until first power step 4. Zip-tie it to both saddle posts: one tie
@@ -470,7 +464,7 @@ tether on the desk build).</li>
 <li>HL-PBB, A4 screw: fan 2 power + (#27). B4 screw: fan 2 power −
 (#27). E0508 ferrules.</li>
 <li>HL-PBB, A5 / B5 (Mus-14 input #12): <strong>empty during the
-TEMPORARY bring-up.</strong> Once the bracket is fitted: A5 = #12 +, B5
+TEMPORARY bring-up.</strong> Once the cradle is printed: A5 = #12 +, B5
 = #12 −, E0508 ferrules.</li>
 <li>HL-PBB, A6 screw: phone charger + (#15), E0508 ferrule.</li>
 <li>HL-PBB, B6 screw: phone charger − (#15) and the rocker's LAMP wire
@@ -500,7 +494,7 @@ and tie point F1. Crimp one contact per wire (INA-SERVO is the end of
 the chain) into INA-SERVO's housing and onto INA-SERVO's header.
 INA-SERVO's header pins are bent vertical: the straight 1 × 4 plugs in
 from above. Never re-bend those pins (they fatigue). Its plug's hold is
-a tie at a free Mus-14 post in step 14.</li>
+a tie at a free post at the front wall in step 14.</li>
 </ul></li>
 <li><p><strong>The other ends of the step-7 wires:</strong></p>
 <ul>
@@ -540,10 +534,13 @@ front, up to the lid window. No tie point.</li>
 <ul>
 <li>CH1 (#3): zip-tie also at F10.</li>
 <li>Mus-14 input (#12): <strong>not laid during the TEMPORARY
-bring-up.</strong> Once the bracket is fitted: on from its step-6 tie,
-F10, F9, then up over the stretch posts F6 and tie point F1, over the
-upright Mus-14's top edge and down onto its IN pads; slide 3 mm
-heat-shrink on, solder IN+ (red) and IN− (black).</li>
+bring-up.</strong> Once the cradle is printed: on from its step-6 tie,
+F10, F9, then up over the stretch posts F6 and tie point F1, then down
+in front of the Mus-14's place to its IN pads on the board's bottom
+edge. With the board in hand, slide 3 mm heat-shrink on, solder IN+
+(red, the +X pad) and IN− (black). With the carrier in the fence, drop
+the board into its cradle from above, ports UP, parts toward the buck,
+until the snap tab clicks.</li>
 <li>Fan 1's lead (#18): zip-tie also at F10 and F9. <strong>F9 probably
 won't thread:</strong> INA-MAIN's post closes the back of its tunnel
 (the same fault as F28). Try it; if it won't go, skip it: #12 and #18
@@ -618,8 +615,8 @@ c4edb2af).</li>
 <li><strong>Post F28 (at the buck's front edge) takes no tie on the
 current carrier:</strong> its tie tunnel is closed at the back by the
 buck's seat bar (operator 12-03). Lay no tie there; its two holds move
-to the Mus-14's two <strong>free</strong> posts (the +X pair; the
-bracket uses only the −X pair) in step 14.</li>
+to two <strong>free</strong> posts at the front wall (the +X pair of the
+four; nothing mounts on them) in step 14.</li>
 <li><strong>Polarity, before the XT30 ever mates</strong> (pack
 unplugged): put the fuse in for this check only. Male XT30 + cup to the
 CH2 BAT+ joint: beeps. − cup to the CH2 BAT− joint: beeps. + cup to −
@@ -660,9 +657,9 @@ on the + side, silicone).</li>
 <li><strong>Up through the opening:</strong></li>
 </ol>
 <ul>
-<li><strong>F28: no tie</strong> (step 12). Instead, two ties on the
-Mus-14's two <strong>free</strong> posts (the +X pair; the bracket uses
-only the −X pair):
+<li><strong>F28: no tie</strong> (step 12). Instead, two ties on two
+<strong>free</strong> posts at the front wall (the +X pair of the four;
+nothing mounts on them):
 <ul>
 <li><strong>BUCK-OUT (#10):</strong> one tie round the free post
 <strong>nearer the buck</strong> (6.5 mm from the run): the band round
@@ -676,14 +673,15 @@ Electronics what holds the plug.</li>
 <li>#14 never goes in either tie.</li>
 </ul></li>
 <li>Mus-14 USB-C cable (#14): <strong>not fitted during the TEMPORARY
-bring-up.</strong> Once the bracket is fitted (its plug went into the
-board in step 3): tie the cable at the post on the bracket's pad, snug,
-the plug-to-post run taut (slack 0.3 mm or less). It bends up before the
-HV6 pair; push its slack up through the lid window and lay it as one
-flat loop over the STM32 board, under the lid, never over the Pi's
-cooler. Its HAT end stays unplugged until first power step 2.</li>
-<li>Then HV6 (#10) at the stretch post F3 (the USB-C cable ties only at
-the Mus-14 bracket's post).</li>
+bring-up.</strong> Once the cradle is printed: its plug into the
+Mus-14's <strong>right (+X) port, from above</strong>; the cable leaves
+toward the buck and goes up over the buck's front corner into the lid
+window. Where it is tied comes with CAD's route (pending). Push its
+slack up through the lid window and lay it as one flat loop over the
+STM32 board, under the lid, never over the Pi's cooler. Its HAT end
+stays unplugged until first power step 2.</li>
+<li>Then HV6 (#10) at the stretch post F3 (the USB-C cable takes no
+F-hold).</li>
 <li>Measure HV6's climb to the STM32 and cut it there (the 490 / 450
 cuts assume a ~280 climb, so expect to trim a lot).</li>
 <li>Solder HV6's two wires into the <strong>female</strong> Deans (HV6
@@ -842,7 +840,7 @@ the PSU strip): <strong>13.8 V</strong> (13.5–14.1 V).</li>
 <li>Power block A to B: <strong>13.8 V</strong> (13.5–14.1 V).</li>
 <li>The Mus-14's USB-C output: <strong>during the TEMPORARY bring-up
 there's no Mus-14;</strong> the HAT runs from the Pi's header 5 V, its
-POWER USB-C stays empty. Once the bracket is fitted: <strong>5.0–5.2
+POWER USB-C stays empty. Once the cradle is printed: <strong>5.0–5.2
 V</strong>, then plug the USB-C's HAT end into HAT POWER.</li>
 <li>The IP6518 phone charger: touchable after 1 minute.</li>
 <li>Both fans spin.</li>
