@@ -1500,6 +1500,44 @@ tie posts takes a tie. The watcher was reaped for low memory three times
 and restarted on the CTO's word; no gap hid an event (the printer never
 paused or errored).</td>
 </tr>
+<tr>
+<td>2026-12-03</td>
+<td>H2S / S2 / black ASA</td>
+<td>lumi_baseplate_fence_HV_desk_back_half.stl</td>
+<td>0</td>
+<td>Ultra</td>
+<td>9959429bafb0e231</td>
+<td>Operator's own combined plate (NOT a gated book plate): book plate
+25 (desk front half) + the desk back half moved over from its own plate
+(then H2S 24, now 22, export c0c708f5) by Studio auto-arrange; job
+started ~19:45</td>
+<td>failed</td>
+<td>Desk back half. The printer's spaghetti detection paused the job at
+L137/282 (2026-12-04 ~01:03, print_error 0300_8003, HMS
+0C00_0300_0003_0008). Cause: the 4 battery-bar pad gussets (fdcfda7c
+slit + 3-tab, first print of that geometry) start at Z 29.12 (L91) as a
+~1.0 x 1.2 mm point on the bottom tab and hang free up to the pad; the
+plate is tree(manual) with no painted enforcers, so the cones printed on
+air; strands on the camera-facing side wall's 2 pads, frames clean at
+L90. The operator skipped the object on the printer and resumed; the
+stub stays on the plate. Reprint waits for the painted-support book
+(normal supports + interface under all 4 cones, plates 22 + 26).</td>
+</tr>
+<tr>
+<td>2026-12-03</td>
+<td>H2S / S2 / black ASA</td>
+<td>lumi_baseplate_fence_HV_desk_front_half.stl</td>
+<td>1 (printing)</td>
+<td>Ultra</td>
+<td>dd656037becfb6a2</td>
+<td>Same combined plate: book plate 25 (now 23, UNPROVEN; CAD 3ef82e71,
+MUS-14 front-wall cradle + 11-slot grille), the operator's own
+arrangement, not a gated book plate</td>
+<td>printing</td>
+<td>Desk front half. Running clean to the L137 pause; resumed with the
+back half skipped, RUNNING at L141 (~02:12). The result follows when it
+finishes.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="book-install-log-3dprinter">Book install log (3DPrinter)</h2>
