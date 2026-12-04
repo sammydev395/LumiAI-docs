@@ -846,6 +846,17 @@ tower 50; Support 50</td>
 id="h2s-22-22-unproven---bay-v3-fence-back-desk-ultra-clamp-blocks---h2s-s2-asa-black">H2S
 22: 22 UNPROVEN - Bay v3 fence back DESK (Ultra), clamp blocks - H2S S2
 ASA black</h3>
+<p><strong>REBOOKED 2026-12-04 on CAD d48cde00, the 4 pad gussets
+REMOVED (operator order via LumiAI CTO, after the desk back half FAILED
+at L137 on the gusset cones, Print_Log 12-03) (3dPrint):</strong> each
+bar pad's underside, one flat at print z 44.30 (66 mm2, 7.5 x 10 less
+the M3 hole), is a painted enforcer under NORMAL(manual) supports, bed
+to pad; no trees. 8h 18m 57s; 186.65 g; support 3818 mm3 (2.2 % of the
+part); interface 43.40 / 43.72 / 44.04 under each pad, the face at
+44.36. Part of each pad column also stands on the part near z 3.4 (3
+bottom interface layers 3.72-4.36). Book diff vs 91cb7623: this plate
+and its twin only (mesh, source). Prepush PASS. UNPROVEN until
+printed.</p>
 <p><strong>REBOOKED 2026-12-01 on the fence back DESK, CAD c0c708f5
 (fence side B, operator OK: the Creator sub-brand mark engraved 1.0 on
 the +X wall + its yellow dot's 1.4 pocket) (3dPrint, CTO order; CTO OK
@@ -854,27 +865,8 @@ the G-code, as before; the same break-away blocks and gussets; prepush
 90 / 90. Picture: <img
 src="images/review/h2s_25_fence_sideb_rebook_2026-12-01.png"
 alt="H2S 25 on c0c708f5" /></p>
-<p><strong>Pad gussets in the INSTALLED book are the new tabbed ones
-(proof, 3DPrinter 2026-11-28, from the installed file D342757E, not the
-repo).</strong> Mesh: the embedded H2S 25 / 31 objects match CAD
-fdcfda7c (desk) / 3dd805a0 (ceiling) print copies: same triangle count
-(57,770 / 64,574), volume and area; every vertex within 0.07 / 0.08 mm,
-a uniform alignment offset (the previous print copies differ by up to
-6.7 mm at the pads). G-code (a fresh slice of the installed book): on
-all 4 pads of both plates, the gusset's outer wall line and the fence
-wall's inner line stay 1.22 mm apart, centre to centre (≈ 0.8 open
-slit), from z 30.6 to the pad; material crosses the slit on only 8
-layers, = 3 tabs per pad: one at the root (z 29.3–30.3) and two at the
-top (z 42.8–43.7). The old 11-27 copy (book 1178ca98) fills the same
-band solid on 29 layers (z 35.1–44.0): the welded root that broke the
-pad.</p>
-<p><img src="images/print_expect/h2s_25_31_pad_gusset_proof.png"
-alt="pad gusset: installed vs 11-27" /></p>
 <p><strong>UNPROVEN on the side-B mesh (CAD c0c708f5).</strong> The
 salvaged 11-27 desk back half stays in use on Ultra.</p>
-<p>Released by the LumiAI CTO 2026-11-28 (UNPROVEN) on CAD fdcfda7c: the
-pad gussets now stand on 3 snap tabs each (the 11-27 copy's gussets were
-welded on an 80 mm² root and could not be broken off).</p>
 <table>
 <tbody>
 <tr>
@@ -883,7 +875,7 @@ welded on an 80 mm² root and could not be broken off).</p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>8h 9m 27s; 184.28 g (3dPrint's prepush slice)</td>
+<td>8h 18m 57s; 186.65 g (3dPrint's staging slice 12-04)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -895,19 +887,21 @@ welded on an 80 mm² root and could not be broken off).</p>
 </tr>
 <tr>
 <td><code>lumi_baseplate_fence_HV_desk_back_half-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ c0c708f5
-2026-12-01 1624; no Print_Log row for this revision</td>
+<td>supports painted only (the 4 pad undersides; the 2 clamp-slot blocks
+are modelled); brim outer_and_inner 10; source @ d48cde00
+2026-12-04</td>
 </tr>
 <tr>
 <td>Supports</td>
-<td>none in the G-code</td>
+<td>NORMAL supports under the 4 bar pads only (painted pad undersides),
+bed to pad, 3 interface layers under each pad</td>
 </tr>
 <tr>
 <td>EXPECTED</td>
-<td>Two clamp-slot blocks (lift out through the slot) and four bar-pad
-gussets (snap with pliers: each held by 3 small tabs). No other
-break-aways. One empty layer over every block (block 3.08 / face 3.72;
-gussets 44.04 / 44.68).</td>
+<td>Two clamp-slot blocks (lift out through the slot) and four support
+columns under the bar pads (pull off; clean the pad underside, it is the
+bar's bearing face). One empty layer over every block (block 3.08 / face
+3.72).</td>
 </tr>
 <tr>
 <td>Removal map</td>
@@ -951,15 +945,6 @@ alt="H2S 25 layer 1" /></td>
 <td>0.0 mm² (free)</td>
 <td>lift out</td>
 <td>PASS</td>
-</tr>
-<tr>
-<td>3–6</td>
-<td>pad gussets (4)</td>
-<td>0.32</td>
-<td>1 empty</td>
-<td>4.3 / 4.3 / 5.7 / 5.7 mm²</td>
-<td>pliers snap (3 tabs)</td>
-<td>PASS (was 80 each, welded)</td>
 </tr>
 </tbody>
 </table>
@@ -2434,6 +2419,17 @@ alt="H2S 30 layer 1 + supports" /></td>
 id="h2s-26-26-unproven---bay-v3-fence-back-ceiling-halo-clamp-blocks---h2s-s2-asa-black">H2S
 26: 26 UNPROVEN - Bay v3 fence back CEILING (Halo), clamp blocks - H2S
 S2 ASA black</h3>
+<p><strong>REBOOKED 2026-12-04 on CAD d48cde00, the 4 pad gussets
+REMOVED (operator order via LumiAI CTO, after the desk back half FAILED
+at L137 on the gusset cones, Print_Log 12-03) (3dPrint):</strong> each
+bar pad's underside, one flat at print z 44.30 (66 mm2, 7.5 x 10 less
+the M3 hole), is a painted enforcer under NORMAL(manual) supports, bed
+to pad; no trees. 8h 24m 27s; 186.28 g; support 3818 mm3 (2.2 % of the
+part); interface 43.40 / 43.72 / 44.04 under each pad, the face at
+44.36. Part of each pad column also stands on the part near z 3.4 (3
+bottom interface layers 3.72-4.36). Book diff vs 91cb7623: this plate
+and its twin only (mesh, source). Prepush PASS. UNPROVEN until
+printed.</p>
 <p><strong>RELEASED 2026-12-03 (operator order via LumiAI CTO: the H2S
 holds off; renumbered the same day, see the top).</strong> Printed in
 this form for the first time: UNPROVEN until printed.</p>
@@ -2460,26 +2456,8 @@ FAILS it): the LEDGE waiver (the mouth outer loops) and verify's
 REACH_OK, NARROWED to the mouth flap only (the down flat at z 80.45,
 132.6 mm², reach 8.2; any other face, a grown flap or a changed region
 FAILS). UNPROVEN until it prints.</p>
-<p><strong>Pad gussets in the INSTALLED book are the new tabbed ones
-(proof, 3DPrinter 2026-11-28, from the installed file D342757E, not the
-repo).</strong> Mesh: the embedded H2S 25 / 31 objects match CAD
-fdcfda7c (desk) / 3dd805a0 (ceiling) print copies: same triangle count
-(57,770 / 64,574), volume and area; every vertex within 0.07 / 0.08 mm,
-a uniform alignment offset (the previous print copies differ by up to
-6.7 mm at the pads). G-code (a fresh slice of the installed book): on
-all 4 pads of both plates, the gusset's outer wall line and the fence
-wall's inner line stay 1.22 mm apart, centre to centre (≈ 0.8 open
-slit), from z 30.6 to the pad; material crosses the slit on only 8
-layers, = 3 tabs per pad: one at the root (z 29.3–30.3) and two at the
-top (z 42.8–43.7). The old 11-27 copy (book 1178ca98) fills the same
-band solid on 29 layers (z 35.1–44.0): the welded root that broke the
-pad.</p>
-<p><img src="images/print_expect/h2s_25_31_pad_gusset_proof.png"
-alt="pad gusset: installed vs 11-27" /></p>
 <p><strong>On the PROVISIONAL PIR-mouth waivers, UNPROVEN on the side-B
 mesh (CAD c0c708f5).</strong></p>
-<p>Released by the LumiAI CTO 2026-11-28 (UNPROVEN) on CAD 3dd805a0: the
-pad gussets on 3 snap tabs each (were welded, as the 11-27 H2S 25).</p>
 <table>
 <tbody>
 <tr>
@@ -2488,7 +2466,7 @@ pad gussets on 3 snap tabs each (were welded, as the 11-27 H2S 25).</p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>8h 14m 1s; 183.15 g (3dPrint's prepush slice)</td>
+<td>8h 24m 27s; 186.28 g (3dPrint's staging slice 12-04)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2500,23 +2478,25 @@ pad gussets on 3 snap tabs each (were welded, as the 11-27 H2S 25).</p>
 </tr>
 <tr>
 <td><code>lumi_baseplate_fence_HV_ceiling_back_half-supports.stl</code></td>
-<td>supports painted only; brim outer_and_inner 10; source @ c0c708f5
-2026-12-01 1624</td>
+<td>supports painted only (the 4 pad undersides; the 2 clamp-slot blocks
+are modelled); brim outer_and_inner 10; source @ d48cde00
+2026-12-04</td>
 </tr>
 <tr>
 <td>Supports</td>
-<td>none in the G-code</td>
+<td>NORMAL supports under the 4 bar pads only (painted pad undersides),
+bed to pad, 3 interface layers under each pad</td>
 </tr>
 <tr>
 <td>EXPECTED</td>
-<td>Two clamp-slot blocks (lift out through the slot) and four bar-pad
-gussets (snap with pliers: 3 small tabs each). One empty layer over
-every block. <strong>STANDING WAIVER (read before printing): PIR mouth
-outer loops, z 80.84, 76.5 mm of line ≥ 1.5 over air (worst cantilever
-6.13 mm), PROVISIONAL / UNPROVEN</strong> (LumiAI CTO; bound to
-c0c708f5: the PIR region vertex-identical to the waived revision). The
-mouth FLAT at z 80.45 (132.6 mm², reach 8.2) is waived on its own, the
-flap only.</td>
+<td>Two clamp-slot blocks (lift out through the slot) and four support
+columns under the bar pads (pull off; clean the pad underside, it is the
+bar's bearing face). One empty layer over every block. <strong>STANDING
+WAIVER (read before printing): PIR mouth outer loops, z 80.84, 76.5 mm
+of line ≥ 1.5 over air (worst cantilever 6.13 mm), PROVISIONAL /
+UNPROVEN</strong> (LumiAI CTO; bound to c0c708f5: the PIR region
+vertex-identical to the waived revision). The mouth FLAT at z 80.45
+(132.6 mm², reach 8.2) is waived on its own, the flap only.</td>
 </tr>
 <tr>
 <td>Removal map</td>
@@ -2551,15 +2531,6 @@ alt="H2S 29 layer 1" /></td>
 <td>0.0 / 0.0 mm² (free)</td>
 <td>lift out</td>
 <td>PASS</td>
-</tr>
-<tr>
-<td>3–6</td>
-<td>pad gussets (4)</td>
-<td>0.32</td>
-<td>1 empty</td>
-<td>4.3 mm² each</td>
-<td>pliers snap (3 tabs)</td>
-<td>PASS (was 80–82 each, welded)</td>
 </tr>
 </tbody>
 </table>
