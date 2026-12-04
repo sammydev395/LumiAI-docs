@@ -42,13 +42,6 @@ the free post on Ultra's printed carrier, F28 on Halo / Nova's); the
 STM32 side needs a post</td>
 </tr>
 <tr>
-<td>PSU CH2 inline fuse holder (ceiling)</td>
-<td>ceiling</td>
-<td>OPEN, to CAD: Halo / Nova's carrier (CAD 9a64c3dd) moved F15 off the
-CH2 pair's run, so the holder has no tie point; it hangs on its lead
-until CAD names one</td>
-</tr>
-<tr>
 <td>USB-C plug at the NVMe HAT</td>
 <td>both</td>
 <td>OPEN, to CAD: no post on the upper deck</td>
@@ -72,19 +65,19 @@ ceiling) is tied once in the groove on the window liner's front bar,
 where it rises into the lid window (CAD 0caa7989). the C13 cord plug in
 the C14 (ceiling) is held by CAD's C13 retainer (76d452e2): the cord in
 its yoke slot + one zip tie, the bracket on the C14 flange (Assembly
-§16g step 1). The PSU CH2 inline fuse holder is tied at F15 on Ultra's
-printed carrier (desk map), where CAD's c4edb2af brings the CH2 pair's
-deck run (Halo / Nova: open, above). CAD 177ed9db (CTO accepted): the
-PIR-FR / PIR-BL / PIR-BR plugs are each tied at their own fence tie lug
-on the slant beside the PIR (ceiling fence); the SPS30 ZH1.5 lead is
-tied through the 2 tie slots between the M4 screws on the SPS30 carrier
-(mark BY-SP); the pack side of the XT30 is tied in the HV front bar's
-tie slot (mark BY-BS). F28 (site 23), whose tie tunnel is closed at the
-back by the buck's seat bar on the current carrier (operator 12-03): its
-holds move to two free posts at the front wall (the +X pair of the
-four), BUCK-OUT at (228, −106) and the INA-SERVO plug at (228, −118),
-both through CAD's tie-thread gate (12-03, PASS desk + ceiling; F28
-itself FAILs it).</p>
+§16g step 1). The PSU CH2 inline fuse holder is tied at F15 (both maps),
+where the CH2 pair's deck run passes (CAD c4edb2af; on Halo / Nova's
+carrier re-seated at F15 by CAD 70249b44, with a route-gate retention
+row). CAD 177ed9db (CTO accepted): the PIR-FR / PIR-BL / PIR-BR plugs
+are each tied at their own fence tie lug on the slant beside the PIR
+(ceiling fence); the SPS30 ZH1.5 lead is tied through the 2 tie slots
+between the M4 screws on the SPS30 carrier (mark BY-SP); the pack side
+of the XT30 is tied in the HV front bar's tie slot (mark BY-BS). F28
+(site 23), whose tie tunnel is closed at the back by the buck's seat bar
+on the current carrier (operator 12-03): its holds move to two free
+posts at the front wall (the +X pair of the four), BUCK-OUT at (228,
+−106) and the INA-SERVO plug at (228, −118), both through CAD's
+tie-thread gate (12-03, PASS desk + ceiling; F28 itself FAILs it).</p>
 <h2 id="register">Register</h2>
 <table>
 <thead>
@@ -316,16 +309,10 @@ post's slot (9e6d727f)</td>
 </tr>
 <tr>
 <td><code>^PSU CH2 inline fuse holder</code></td>
-<td>desk</td>
+<td>both</td>
 <td>TIE: its own zip tie to F15, on the CH2 pair's deck run</td>
-<td>CAD c4edb2af (retention item 8)</td>
-</tr>
-<tr>
-<td><code>^PSU CH2 inline fuse holder</code></td>
-<td>ceiling</td>
-<td>NOTHING</td>
-<td>OPEN: Halo / Nova's carrier (CAD 9a64c3dd) moved F15 off the CH2
-pair's run; no tie point, to CAD</td>
+<td>CAD c4edb2af (retention item 8); Halo / Nova: CAD 70249b44
+(RETENTION_HOLDS)</td>
 </tr>
 <tr>
 <td><code>CH2 BAT[+−]</code></td>

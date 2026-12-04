@@ -4263,7 +4263,7 @@ edge, so one tie holds them all; no second tie is needed.</li>
 </ul></li>
 <li>At <strong>F14:</strong> #8, #20, #21, #22, #23, and fan 2 power
 (#31) where it turns up the lane.</li>
-<li>At <strong>F15:</strong> CH1 (#3).</li>
+<li>At <strong>F15:</strong> CH1 (#3) and #8.</li>
 </ul></li>
 <li><strong>Now the five boards: screw them on, then connect their POWER
 wires</strong> (the I²C signal wires are step 7):
@@ -4650,9 +4650,8 @@ BAT+</strong> lead, and the pack − wire straight to the <strong>CH2
 BAT−</strong> lead (never through INA-BATT): if the CH2 lead ends in a
 connector, fit its matching half (named from Ultra's PSC-100 at its
 build); if it ends bare, solder end to end with 5 mm heat-shrink over
-each joint; the PSU's CH2 inline fuse holder has no tie point on this
-carrier yet (open with CAD: F15 moved off the CH2 pair's run); leave it
-hanging on its lead and tell Electronics;</li>
+each joint; then zip-tie the PSU's CH2 inline fuse holder with its own
+tie to Part 1's CH1 tie point (the CH2 pair's deck run passes it);</li>
 <li>if Halo's pack lead ends in a barrel: cut it off and solder an XT30
 female on (pack + red, − black, 3 mm heat-shrink); the battery stays
 unmated.</li>
