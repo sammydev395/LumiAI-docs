@@ -1520,8 +1520,9 @@ slit + 3-tab, first print of that geometry) start at Z 29.12 (L91) as a
 plate is tree(manual) with no painted enforcers, so the cones printed on
 air; strands on the camera-facing side wall's 2 pads, frames clean at
 L90. The operator skipped the object on the printer and resumed; the
-stub stays on the plate. Reprint waits for the painted-support book
-(normal supports + interface under all 4 cones, plates 22 + 26).</td>
+stub stays on the plate. The reprint uses the gussetless book 4eaccc53
+(pad gussets removed, CAD d48cde00; painted normal supports straight
+under the 4 pad undersides), plate 22.</td>
 </tr>
 <tr>
 <td>2026-12-03</td>
@@ -1916,6 +1917,26 @@ interface layers, build-plate-only off; both slice with no warning (22:
 plate from the bed to Z 44.68, cone apex (Z 29.12) on interface, every
 per-plate gate PASS incl. both floating gates. 22 and 26 read UNPROVEN
 until printed.</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>07:58:10</td>
+<td>H2S <code>lumiAi_Complete_PROD_H2S.3mf</code></td>
+<td>Installed 4eaccc53 (477FDB66D3B2ADCD = the 3dPrint/CAD staging book
+gated at 04:26; operator OK on the pad pictures via the CTO) with
+<code>install_books.ps1 -Book H2S -NoWait</code>, Studio closed, on-disk
+book unmodified before overwrite (B970F8896090CD29 = 91cb7623). Change
+vs 91cb7623: plates 22 (desk back half) and 26 (ceiling back half) only.
+Both are on CAD d48cde00 with the 4 battery-bar pad gussets removed and
+normal(manual) supports painted straight under the 4 pad undersides; the
+committed gate tools re-bind the PIR-mouth waiver PROVISIONAL to
+d48cde00 (region identical, 1520/1520) and drop the 4 stale gusset
+registrations per plate. name_slot, gate_slots, canonical_mesh,
+parts_coverage and verify PASS. 22 (480.0 min, 186.65 g) and 26 (486.8
+min, 186.28 g) slice with no warning and pass every per-plate gate,
+including both floating gates. 4 support columns per plate run from the
+bed to interface at Z 44.04 under each pad. Hash verified on disk. 22
+and 26 read UNPROVEN until printed.</td>
 </tr>
 </tbody>
 </table></body></html>
