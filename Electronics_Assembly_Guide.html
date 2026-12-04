@@ -1964,11 +1964,12 @@ the STM32. All three runs are <strong>16 AWG</strong> red / black
 silicone (stock, ~4 m each) with <strong>E1508</strong> ends. Cuts: <a
 href="Power_Bay_Design.html#16c-carrier-harness-build-list--every-harness-by-cad-route-id-carrier-builds-2026-10-23">Power_Bay
 §16c</a>.</p>
-<p><strong>Stock:</strong> 4 in total. Unit 1 arrives before Nov 28 and
-takes the bench gate (~Nov 27–28); the other 3 (Halo, Nova, +1) arrive
-in the first week of December. Ultra and Nova can be wired in full
-before it arrives, but the STM32 and Pi can't power up without it: the
-Pi boots from the STM32's 5 V port.</p>
+<p><strong>Stock:</strong> 4 on hand: unit 1 (Ultra, received Nov 25)
+and units 2–4 (Halo, Nova, 1 spare; received Dec 4). <strong>Every unit
+takes the same §5c setup and bench gate on the bench before it goes on a
+robot</strong>: CV 7.50 V, MPPT pot fully down, CC 18 A, power-on
+default ON, CV pot sealed. The STM32 and Pi can't power up without it:
+the Pi boots from the STM32's 5 V port.</p>
 <p><strong>Setup (bench, e-load, meter on the output), before it ever
 connects to the STM32:</strong></p>
 <ol type="1">
@@ -2344,8 +2345,9 @@ build</td>
 <td><strong>1 (unit 1)</strong></td>
 <td>1</td>
 <td>1</td>
-<td><strong>Halo: units 2–4 not yet in hand (~Dec 6). Halo's bay is
-pre-built without it, and the swap waits for it (§16g)</strong></td>
+<td><strong>In hand: units 2–4 (Halo, Nova, spare). Each passes the
+Power_Bay §5c setup and bench gate before it is fitted; Halo's swap
+waits for its unit's gate (§16g)</strong></td>
 </tr>
 </tbody>
 </table>
@@ -3578,8 +3580,8 @@ the tray holes and swap steps 5–6)</td>
 <tr>
 <td>Buck</td>
 <td>Unit 1, fitted at E9</td>
-<td><strong>Fitted on the bench before the swap</strong>, once a unit
-has passed its gate (~Dec 6)</td>
+<td><strong>Fitted on the bench before the swap</strong>, once its unit
+(in hand) has passed its §5c gate</td>
 </tr>
 </tbody>
 </table>
@@ -3746,9 +3748,9 @@ ADD0 → GND, pull-ups</td>
 <tr>
 <td>ZK-SJ20</td>
 <td>1</td>
-<td><strong>Unit 2–4 (~Dec 6)</strong></td>
-<td>Bench test (<a href="Power_Bay_Design.html">Power_Bay §5c</a>),
-dry-fit, then fitted in Part 1 step 11</td>
+<td><strong>One of units 2–4 (in hand)</strong></td>
+<td>Setup + bench gate (<a href="Power_Bay_Design.html">Power_Bay
+§5c</a>), dry-fit, then fitted in Part 1 step 11</td>
 </tr>
 <tr>
 <td>Screws, ferrules, housings, heat-shrink, ties</td>
@@ -4790,7 +4792,7 @@ Ultra's PSC-100 at its build)</td>
 <td>Part 1, before crimping the PSU ends</td>
 </tr>
 <tr>
-<td>ZK-SJ20 unit 2–4 arrival (~Dec 6) and its §5c gate</td>
+<td>Halo's ZK-SJ20 (in hand): its §5c setup and bench gate</td>
 <td>Part 1 step 11, then Part 3</td>
 </tr>
 </tbody>
@@ -5316,9 +5318,9 @@ Ultra, Nova, Halo's rebuild. 🔴 Halo HV needs 1 more</td>
 (WAVGAT)</td>
 <td>1</td>
 <td>HL-PBB A1 / B1 → STM32 7.5 V (§16e)</td>
-<td>🟡 <strong>ORDERED</strong>, 4 in total: unit 1 before Nov 28 (bench
-gate ~Nov 27–28); 3 more (Halo, Nova, +1) in the first week of
-December</td>
+<td>🟢 <strong>ON HAND</strong>, 4: unit 1 (Ultra, Nov 25); units 2–4
+(Halo, Nova, 1 spare; Dec 4). Each takes the Power_Bay §5c setup and
+bench gate before any robot</td>
 </tr>
 <tr>
 <td>HAT 5 V supply: the <strong>dual-USB-C buck, doc name MusRock
@@ -6052,8 +6054,8 @@ female pairs (AliExpress). Not stated as genuine Amass: before first
 use, solder one pair and check the housing doesn't soften at the cup,
 and meter polarity per <a href="Power_Bay_Design.html">Power_Bay
 §16b.1</a>.</li>
-<li>The STM32 rail is the ZK-SJ20 (ordered, §17.4). The battery pack is
-on hand (§17.4): nothing to buy.</li>
+<li>The STM32 rail is the ZK-SJ20 (4 on hand, §17.4). The battery pack
+is on hand (§17.4): nothing to buy.</li>
 </ul>
 <p><strong>Cables:</strong></p>
 <ul>
