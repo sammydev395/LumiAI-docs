@@ -1,0 +1,1079 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wand_Harness_Build</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="wand-harness-build">Wand harness build</h1>
+<p><strong>What this is:</strong> the build in four parts, in this
+order. <strong>Part 1, parts / board prep:</strong> the boards in hand.
+<strong>Part 2, wire prep:</strong> every wire cut, by gauge and colour.
+<strong>Part 3, run prep:</strong> the leads soldered onto boards, then
+the joins and housings. <strong>Part 4, runs:</strong> each wire from
+its start through every tie to its landing, tagged with its step number
+on the <a href="images/lumi_wand/wand_harness.html">map</a>; then
+close-up. The build steps are <a
+href="Lumi_Wand_Integration.html">Integration §10.5.8</a>, quoted live;
+each wire's words are the map's wire cards (a checker keeps the guide,
+the map and the cut table equal).</p>
+<p><strong>Label every wire at both ends as you cut it</strong> (its #
+on the map, plus the label its card asks for).</p>
+<h2 id="part-1-parts-and-board-prep">Part 1: Parts and board prep</h2>
+<p><strong>Step 1, Cut three rails from one BusBoard ST1
+board</strong></p>
+<ul>
+<li>Mark 6 strips × 20 holes, 17 × 50 mm as cut for each rail (1 strip
+is waste).</li>
+<li>Score through the hole centres and snap; sand the edges square.</li>
+</ul>
+<p><strong>Step 2, Drill the two M2 holes in each rail</strong></p>
+<ul>
+<li>Centre them between strips 3 and 4, at cols 4 and 17, with a 2.2 mm
+drill.</li>
+<li>Meter 3V3 ↔︎ GND-logic (strips 3 and 4): it must read OPEN.</li>
+<li>Meter strips 3 and 4: each continuous end to end. There is nothing
+else to cut.</li>
+</ul>
+<p><strong>Step 3, Fit the pin headers on rails 30° and
+150°</strong></p>
+<ul>
+<li>plastic bodies on the bare face, pins soldered on the copper face
+(the face that ends up toward the wall).</li>
+<li>Rail 30°, a 4-pin header across strips 1-4 at each of: col 7 (SIG
+IN), col 11 (PCA), col 13 (TMP).</li>
+<li>Rail 30°, strips 5 and 6: one 4-pin header along strip 5 and one
+along strip 6, both at cols 7-10 (the four driver columns, two pins
+each); a 2-pin header across strips 5-6 at col 12 (PWR IN) and at col 14
+(FAN).</li>
+<li>Rail 150°: the same two 4-pin driver pin headers at cols 7-10, and
+the 2-pin PWR IN at col 12. Nothing on strips 1-4.</li>
+<li>Rail 270°: no pin header (its plugs would hit the PCA); its leads
+solder straight into the holes (step 6).</li>
+<li>Put no solder in cols 3–5 or 16–18 (the mounting posts press the
+copper there).</li>
+<li>No JST-XH on any rail.</li>
+</ul>
+<p><strong>Step 4, Build the 12 drivers' leads (the driver build card,
+from §10.5.9), on the bench, one driver at a time</strong></p>
+<ul>
+<li>First board only: beep each header pin to its signal before
+clipping: pin 1 VIN+ · 2 VIN+ · 3 VIN− · 4 VIN− · 5 PWM · 6 LED+ · 7
+LED−.</li>
+<li>Bench-test each driver on its full-length pins (current at 100 %,
+dimming) before clipping.</li>
+<li>First board only: caliper the header (how far its plastic body
+overhangs the board edge, the body height, the pin height) and send the
+numbers to CAD.</li>
+<li>Clip every pin to 2.0 mm or less out from the board edge, with flush
+cutters, holding the board so the cut does not lever the pads. The 1 kΩ
+resistor on pads 4–5 is not touched.</li>
+</ul>
+<p><strong>Step 7, The PCA first, then the other 8 drivers</strong></p>
+<ul>
+<li>Set the PCA's address: bridge pad A0 only (all other address pads
+open) → 0x41.</li>
+</ul>
+<p><strong>Step 9, Connect the PCA9685 and the TMP102, one 4-pin lead
+each</strong></p>
+<ul>
+<li>TMP102 address: on its back, cut the factory 0x48 bridge and bridge
+the 0x49 pair.</li>
+<li>Before the TMP102 goes on: trim the PCA9685's top-end I/O solder
+joints flush on its back face, and solder the TMP102's 4-pin XH header
+with its 2.35 mm face toward the PCA (§10.5.4.1 a / b).</li>
+</ul>
+<h2 id="part-2-wire-prep">Part 2: Wire prep</h2>
+<h3 id="21-cut-by-gauge-and-colour-label-each">2.1 Cut, by gauge and
+colour (label each)</h3>
+<ul>
+<li><strong>22 AWG red:</strong> 80 × 3 (#14, #26, #38); 90 × 9 (#5, #8,
+#11, #17, #20, #23, #29, #32, #35); 110 (#1); 130 (#2); 150 (#3)</li>
+<li><strong>22 AWG black:</strong> 80 × 3 (#14, #26, #38); 90 × 9 (#5,
+#8, #11, #17, #20, #23, #29, #32, #35); 110 (#1); 130 (#2); 150
+(#3)</li>
+<li><strong>26 AWG red:</strong> 70 × 3 (#7, #19, #31); 110 (#41); 130
+(#42); 140 (#4)</li>
+<li><strong>26 AWG black:</strong> 70 × 3 (#7, #19, #31); 100 × 3 (#10,
+#22, #34); 110 (#41); 120 × 3 (#13, #25, #37); 130 × 4 (#16, #28, #40,
+#42); 140 (#4)</li>
+<li><strong>26 AWG blue:</strong> 110 (#41); 120 × 3 (#13, #25, #37);
+130 (#42); 140 (#4)</li>
+<li><strong>26 AWG green:</strong> 100 × 3 (#10, #22, #34)</li>
+<li><strong>26 AWG yellow:</strong> 110 (#41); 130 × 4 (#16, #28, #40,
+#42); 140 (#4)</li>
+<li><strong>26 AWG white:</strong> 70 × 2 (#12, #33); 80 (#39); 90 × 2
+(#15, #30); 100 (#36); 110 × 2 (#6, #27); 120 × 3 (#9, #21, #24); 140
+(#18)</li>
+<li><strong>fan lead red:</strong> 110 (#43)</li>
+<li><strong>fan lead black:</strong> 110 (#43)</li>
+<li><strong>fan lead blue:</strong> 110 (#44)</li>
+</ul>
+<h3 id="22-single-wire-ends-a-crimp-or-terminal-on-one-wire">2.2
+Single-wire ends (a crimp or terminal on one wire)</h3>
+<p>None on this build: every end is soldered onto a board or crimped
+into a housing (Part 3).</p>
+<h2 id="part-3-run-prep">Part 3: Run prep</h2>
+<h3 id="31-leads-soldered-onto-boards">3.1 Leads soldered onto
+boards</h3>
+<p><strong>Step 4, Build the 12 drivers' leads (the driver build card,
+from §10.5.9), on the bench, one driver at a time</strong></p>
+<ul>
+<li>Cut the DP, DW and DL leads to the per-seat lengths (§10.5.9); strip
+2 mm; tin. Label each lead at both ends: seat, signal, and CHn on the
+PWM wire.</li>
+<li>Lap-solder each lead along its stub at 350 °C: VIN+ on stub 1 or 2,
+VIN− on 3 or 4, PWM on 5, LED+ on 6, LED− on 7. Heat-shrink each joint.
+Nothing may stand proud of the board's back (the VHB face).</li>
+<li>Beep stub to stub: 4↔︎5, 5↔︎6 and 6↔︎7 must read OPEN. PWM↔︎VIN− must
+read 1 kΩ (the fitted resistor). If it reads open, fit a 1 kΩ from PWM
+to VIN−.</li>
+<li>Dab RTV 81158 over each end's joints and lead roots; let it
+cure.</li>
+<li>Twist the DP pair (red / black) and the DL pair, about 1 turn per 20
+mm. The DW wire stays single.</li>
+<li>Check: VIN+↔︎VIN− not short; PWM↔︎VIN− about 1 kΩ; LED+↔︎LED− open or
+LED-like on diode test.</li>
+</ul>
+<p><strong>Step 6, Rail 270° goes in as one bench-soldered unit with its
+4 drivers (240°-Lo, 240°-Hi, 300°-Lo, 300°-Hi). On the
+bench</strong></p>
+<ul>
+<li>Push their DP leads and P270 into rail 270's holes from the bare
+face; solder them on the copper face (the face that ends up toward the
+wall): red into strip 6, black into strip 5, at cols 7-10 (drivers) and
+col 12 (P270).</li>
+</ul>
+<p><strong>Step 7, The PCA first, then the other 8 drivers</strong></p>
+<ul>
+<li>Trim the 6-pin header at the PCA's TOP end; bridge OE to GND with a
+short link at the pads; lap-solder the 4-wire PCA lead (GND / VCC / SDA
+/ SCL, by the silk on this board; meter each pad).</li>
+</ul>
+<p><strong>Step 8, The cradle board (W10) at the 6-pin (90°) side, built
+on the bench in this order (Soldering Guide §9.5.3; Assembly Guide
+§14a.2)</strong></p>
+<ul>
+<li>Solder the leads into the MIDDLE row first: S30's four wires in the
+columns of socket pins 3, 4, 5, 6.</li>
+<li>Then fit the B6B-XH-A socket: its body UNDER the board, its pins
+pushed UP through the OUTER row; solder them on the top face. Pin 1 is
+the column nearest the wand's 0° side.</li>
+<li>Then lap-solder P30, P150 and P270: red along the TOP face of the
+13.8 V strip (pin 1's column), black along the GND-power strip (pin 2's
+column). The socket's own pins keep their holes.</li>
+<li>Continuity-check end to end and column to column.</li>
+</ul>
+<h3 id="32-per-wire-housings-twists-joins-from-each-wire-card">3.2 Per
+wire: housings, twists, joins (from each wire card)</h3>
+<p><strong>#1 P30</strong></p>
+<ul>
+<li>Cut TWO 22 AWG wires, red (13.8 V) and black (GND-power), 110 mm
+each. Twist them together.</li>
+<li>Cradle-board end: lap-solder red along the TOP face of the 13.8 V
+strip (the column of connector pin 1) and black along the GND-power
+strip (pin 2). The connector's own pins keep their holes.</li>
+<li>Rail end: crimp a Dupont contact on each into a 2-pin female
+housing; mark the red side '+'.</li>
+</ul>
+<p><strong>#2 P150</strong></p>
+<ul>
+<li>Cut TWO 22 AWG wires, red (13.8 V) and black (GND-power), 130 mm
+each. Twist them together.</li>
+<li>Cradle-board end: lap-solder red along the TOP face of the 13.8 V
+strip (pin 1's column) and black along the GND-power strip (pin 2's
+column).</li>
+<li>Rail end: crimp into a 2-pin female housing; mark the red side '+'.
+Plug onto rail 150's PWR IN at column 12: red on strip 6, black on strip
+5. Meter first.</li>
+</ul>
+<p><strong>#3 P270</strong></p>
+<ul>
+<li>Cut TWO 22 AWG wires, red (13.8 V) and black (GND-power), 150 mm
+each. Twist them together.</li>
+<li>Rail end, on the bench before rail 270 is mounted: push the wires
+into rail 270's holes at column 12 from the bare face and solder them on
+the copper face: red into strip 6, black into strip 5.</li>
+<li>Cradle-board end: lap-solder red along the TOP face of the 13.8 V
+strip (pin 1's column) and black along the GND-power strip (pin 2's
+column).</li>
+</ul>
+<p><strong>#4 S30</strong></p>
+<ul>
+<li>Cradle-board end: solder one wire per hole in the board's middle
+row: pin 3 column (SDA), pin 4 (SCL), pin 5 (3V3), pin 6
+(GND-logic).</li>
+<li>Rail end: crimp a Dupont contact on each into a 4-pin female
+housing, in the same order.</li>
+</ul>
+<p><strong>DP, all 12 seats (#5, #8, #11, #14, #17, #20, #23, #26, #29,
+#32, #35, #38).</strong> The lines are #5's (DP 60°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 22 AWG wires, red (VIN+) and black (VIN−), 90 mm each. Label
+both ends '60°-Hi'. Twist them together, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder red onto header stub 1 or 2 (VIN+) and black
+onto stub 3 or 4 (VIN−); heat-shrink each joint. The 7 stubs: 1-2 VIN+,
+3-4 VIN−, 5 PWM, 6 LED+, 7 LED− (beep them on the first board).</li>
+<li>Rail end: crimp a Dupont contact on each and push them into a 2-pin
+female housing. Mark the red side of the housing '+'.</li>
+</ul>
+<p><strong>DW, all 12 seats (#6, #9, #12, #15, #18, #21, #24, #27, #30,
+#33, #36, #39).</strong> The lines are #6's (DW 60°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut ONE white 26 AWG wire, 110 mm. Tag both ends 'CH0' (the PCA
+channel).</li>
+<li>Driver end: lap-solder onto header stub 5 (PWM); heat-shrink. The 1
+kΩ pull-down is already fitted on the driver: nothing to add.</li>
+<li>PCA end: crimp a Dupont contact; push it into LED1's 4-pin housing,
+at the place for CH0 (the housing holds its star's four channels in
+order: CH0-3 for LED1, CH4-7 for LED2, CH8-11 for LED3).</li>
+<li>The housing plugs onto the PCA's outer row of pins (the PWM row),
+covering that row's 4 pins for its channels. Its first cavity holds the
+lowest channel (CH0 / CH4 / CH8) and goes on the PCA pin printed with
+that channel number. Seat it FULLY: seated, it clears the 0° drivers by
+only 1.0 mm.</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #7's (DL 60°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, red (LED+) and black (LED−), 70 mm each. Twist
+them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder red onto header stub 6 (LED+) and black onto
+stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED1's R+ and R− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #10's (DL 120°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, green (LED+) and black (LED−), 100 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder green onto header stub 6 (LED+) and black
+onto stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED1's G+ and G− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #13's (DL 60°-Lo); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, blue (LED+) and black (LED−), 120 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder blue onto header stub 6 (LED+) and black onto
+stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED1's B+ and B− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #16's (DL 120°-Lo); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, yellow (LED+) and black (LED−), 130 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder yellow onto header stub 6 (LED+) and black
+onto stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED1's W+ and W− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DW, all 12 seats (#6, #9, #12, #15, #18, #21, #24, #27, #30,
+#33, #36, #39).</strong> The lines are #18's (DW 180°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut ONE white 26 AWG wire, 140 mm. Tag both ends 'CH4' (the PCA
+channel).</li>
+<li>Driver end: lap-solder onto header stub 5 (PWM); heat-shrink. The 1
+kΩ pull-down is already fitted on the driver: nothing to add.</li>
+<li>PCA end: crimp a Dupont contact; push it into LED2's 4-pin housing,
+at the place for CH4 (the housing holds its star's four channels in
+order: CH0-3 for LED1, CH4-7 for LED2, CH8-11 for LED3).</li>
+<li>The housing plugs onto the PCA's outer row of pins (the PWM row),
+covering that row's 4 pins for its channels. Its first cavity holds the
+lowest channel (CH0 / CH4 / CH8) and goes on the PCA pin printed with
+that channel number. Seat it FULLY: seated, it clears the 0° drivers by
+only 1.0 mm.</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #19's (DL 180°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, red (LED+) and black (LED−), 70 mm each. Twist
+them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder red onto header stub 6 (LED+) and black onto
+stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED2's R+ and R− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DP, all 12 seats (#5, #8, #11, #14, #17, #20, #23, #26, #29,
+#32, #35, #38).</strong> The lines are #20's (DP 240°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 22 AWG wires, red (VIN+) and black (VIN−), 90 mm each. Label
+both ends '240°-Hi'. Twist them together, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder red onto header stub 1 or 2 (VIN+) and black
+onto stub 3 or 4 (VIN−); heat-shrink each joint. The 7 stubs: 1-2 VIN+,
+3-4 VIN−, 5 PWM, 6 LED+, 7 LED− (beep them on the first board).</li>
+<li>Rail end: on the bench, before rail 270 is mounted, push the wires
+into rail 270's holes at column 8 from the bare face and solder them on
+the copper face: red into strip 6 (13.8 V), black into strip 5
+(GND-power).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #22's (DL 240°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, green (LED+) and black (LED−), 100 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder green onto header stub 6 (LED+) and black
+onto stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED2's G+ and G− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #25's (DL 180°-Lo); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, blue (LED+) and black (LED−), 120 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder blue onto header stub 6 (LED+) and black onto
+stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED2's B+ and B− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DP, all 12 seats (#5, #8, #11, #14, #17, #20, #23, #26, #29,
+#32, #35, #38).</strong> The lines are #26's (DP 240°-Lo); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 22 AWG wires, red (VIN+) and black (VIN−), 80 mm each. Label
+both ends '240°-Lo'. Twist them together, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder red onto header stub 1 or 2 (VIN+) and black
+onto stub 3 or 4 (VIN−); heat-shrink each joint. The 7 stubs: 1-2 VIN+,
+3-4 VIN−, 5 PWM, 6 LED+, 7 LED− (beep them on the first board).</li>
+<li>Rail end: on the bench, before rail 270 is mounted, push the wires
+into rail 270's holes at column 7 from the bare face and solder them on
+the copper face: red into strip 6 (13.8 V), black into strip 5
+(GND-power).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #28's (DL 240°-Lo); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, yellow (LED+) and black (LED−), 130 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder yellow onto header stub 6 (LED+) and black
+onto stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED2's W+ and W− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DP, all 12 seats (#5, #8, #11, #14, #17, #20, #23, #26, #29,
+#32, #35, #38).</strong> The lines are #29's (DP 300°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 22 AWG wires, red (VIN+) and black (VIN−), 90 mm each. Label
+both ends '300°-Hi'. Twist them together, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder red onto header stub 1 or 2 (VIN+) and black
+onto stub 3 or 4 (VIN−); heat-shrink each joint. The 7 stubs: 1-2 VIN+,
+3-4 VIN−, 5 PWM, 6 LED+, 7 LED− (beep them on the first board).</li>
+<li>Rail end: on the bench, before rail 270 is mounted, push the wires
+into rail 270's holes at column 10 from the bare face and solder them on
+the copper face: red into strip 6 (13.8 V), black into strip 5
+(GND-power).</li>
+</ul>
+<p><strong>DW, all 12 seats (#6, #9, #12, #15, #18, #21, #24, #27, #30,
+#33, #36, #39).</strong> The lines are #30's (DW 300°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut ONE white 26 AWG wire, 90 mm. Tag both ends 'CH8' (the PCA
+channel).</li>
+<li>Driver end: lap-solder onto header stub 5 (PWM); heat-shrink. The 1
+kΩ pull-down is already fitted on the driver: nothing to add.</li>
+<li>PCA end: crimp a Dupont contact; push it into LED3's 4-pin housing,
+at the place for CH8 (the housing holds its star's four channels in
+order: CH0-3 for LED1, CH4-7 for LED2, CH8-11 for LED3).</li>
+<li>The housing plugs onto the PCA's outer row of pins (the PWM row),
+covering that row's 4 pins for its channels. Its first cavity holds the
+lowest channel (CH0 / CH4 / CH8) and goes on the PCA pin printed with
+that channel number. Seat it FULLY: seated, it clears the 0° drivers by
+only 1.0 mm.</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #31's (DL 300°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, red (LED+) and black (LED−), 70 mm each. Twist
+them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder red onto header stub 6 (LED+) and black onto
+stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED3's R+ and R− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #34's (DL 0°-Hi); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, green (LED+) and black (LED−), 100 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder green onto header stub 6 (LED+) and black
+onto stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED3's G+ and G− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DP, all 12 seats (#5, #8, #11, #14, #17, #20, #23, #26, #29,
+#32, #35, #38).</strong> The lines are #35's (DP 300°-Lo); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 22 AWG wires, red (VIN+) and black (VIN−), 90 mm each. Label
+both ends '300°-Lo'. Twist them together, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder red onto header stub 1 or 2 (VIN+) and black
+onto stub 3 or 4 (VIN−); heat-shrink each joint. The 7 stubs: 1-2 VIN+,
+3-4 VIN−, 5 PWM, 6 LED+, 7 LED− (beep them on the first board).</li>
+<li>Rail end: on the bench, before rail 270 is mounted, push the wires
+into rail 270's holes at column 9 from the bare face and solder them on
+the copper face: red into strip 6 (13.8 V), black into strip 5
+(GND-power).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #37's (DL 300°-Lo); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, blue (LED+) and black (LED−), 120 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder blue onto header stub 6 (LED+) and black onto
+stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED3's B+ and B− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>DL, all 12 seats (#7, #10, #13, #16, #19, #22, #25, #28, #31,
+#34, #37, #40).</strong> The lines are #40's (DL 0°-Lo); every seat is
+built the same way, with its own label, length and rail column (Part 2
+and its card on the map).</p>
+<ul>
+<li>Cut TWO 26 AWG wires, yellow (LED+) and black (LED−), 130 mm each.
+Twist them, about 1 turn per 20 mm.</li>
+<li>Driver end: lap-solder yellow onto header stub 6 (LED+) and black
+onto stub 7 (LED−); heat-shrink.</li>
+<li>Star end: solder to LED3's W+ and W− pads (the star's own pad
+marks).</li>
+</ul>
+<p><strong>#41 PCA</strong></p>
+<ul>
+<li>PCA end, before the PCA goes on its holder: trim the 6-pin header at
+the PCA's TOP end; bridge OE to GND with a short link at the pads;
+lap-solder the four wires to the pads. Read the silk on THIS board (two
+orders are on record) and meter each pad.</li>
+<li>Wire 1: PCA GND (with OE) → rail strip 4 (GND-logic). Wire 2: PCA
+VCC → strip 3 (3V3). Wire 3: PCA SDA → strip 1. Wire 4: PCA SCL → strip
+2. It is NOT one-to-one: crimp by signal, not by position.</li>
+<li>Rail end: crimp into a 4-pin female housing so each wire meets its
+strip; mark the strip-1 (SDA) end of the housing. Plug onto rail 30's
+PCA pins at column 11.</li>
+</ul>
+<p><strong>#42 TMP</strong></p>
+<ul>
+<li>TMP102 board first: solder a 4-pin JST-XH header into GND / 3V3 /
+SDA / SCL (ALERT hole bare), its 2.35 mm face toward the PCA9685 (the
+other way it hits); trim flush on the back (the face bonded to the
+heatsink). Trim the PCA's top-end I/O joints flush on its back before
+fitting.</li>
+<li>TMP102 end of the lead: crimp a plain 4-pin XH housing (XHP-4), one
+wire per contact, by signal GND / 3V3 / SDA / SCL; plug it onto that
+header.</li>
+<li>Rail end: crimp into a 4-pin female housing so each wire meets its
+strip; mark the strip-1 (SDA) end. Plug onto rail 30's TMP pins at
+column 13.</li>
+</ul>
+<p><strong>#43 FAN-P</strong></p>
+<ul>
+<li>Crimp a Dupont contact on each into a 2-pin female housing; mark the
+V+ side '+'.</li>
+</ul>
+<p><strong>#44 FAN-W</strong></p>
+<ul>
+<li>Crimp a Dupont contact into a 1-pin female housing; plug it onto the
+PCA's CH13 PWM pin.</li>
+</ul>
+<h2 id="part-4-runs">Part 4: Runs</h2>
+<ol type="1">
+<li><strong>#3 P270.</strong> [map steps 6, 8] Start: Soldered as LAP
+JOINTS on the TOP face of that net's strip (CAD fdda60c: ≥ 5.1 mm
+headroom there; no room for a 4th row, it would sit 1.44 mm into the
+fan). The strip is the star (W10); the XH pin keeps its own hole.
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: P30 / P150: 2-pin Dupont F. P270: SOLDERED into rail 270 (CAD
+check 5).</li>
+</ul></li>
+<li><strong>#20 DP 240°-Hi.</strong> [map steps 4, 6] Start: the
+driver's clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 270 · 8: 13.8 V strip 6 / GND-power strip 5 (SOLDERED
+into the strip holes: rail 270 has no pin header).</li>
+</ul></li>
+<li><strong>#26 DP 240°-Lo.</strong> [map steps 4, 6] Start: the
+driver's clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 270 · 7: 13.8 V strip 6 / GND-power strip 5 (SOLDERED
+into the strip holes: rail 270 has no pin header).</li>
+</ul></li>
+<li><strong>#29 DP 300°-Hi.</strong> [map steps 4, 6] Start: the
+driver's clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 270 · 10: 13.8 V strip 6 / GND-power strip 5 (SOLDERED
+into the strip holes: rail 270 has no pin header).</li>
+</ul></li>
+<li><strong>#35 DP 300°-Lo.</strong> [map steps 4, 6] Start: the
+driver's clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 270 · 9: 13.8 V strip 6 / GND-power strip 5 (SOLDERED
+into the strip holes: rail 270 has no pin header).</li>
+</ul></li>
+<li><strong>#5 DP 60°-Hi.</strong> [map steps 4, 7] Start: the driver's
+clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4 (soldered).
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 30 · 10: 13.8 V strip 6 / GND-power strip 5, one 2-pin
+Dupont on the driver pin header.</li>
+</ul></li>
+<li><strong>#6 DW 60°-Hi.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH0 PWM pin, in the LED1 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul></li>
+<li><strong>#8 DP 120°-Hi.</strong> [map steps 4, 7] Start: the driver's
+clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4 (soldered).
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 150 · 8: 13.8 V strip 6 / GND-power strip 5, one 2-pin
+Dupont on the driver pin header.</li>
+</ul></li>
+<li><strong>#9 DW 120°-Hi.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH1 PWM pin, in the LED1 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul></li>
+<li><strong>#11 DP 60°-Lo.</strong> [map steps 4, 7] Start: the driver's
+clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 30 · 9: 13.8 V strip 6 / GND-power strip 5, one 2-pin
+Dupont on the driver pin header.</li>
+</ul>
+<ol start="11" type="1">
+<li><strong>#12 DW 60°-Lo.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH2 PWM pin, in the LED1 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul>
+<ol start="12" type="1">
+<li><strong>#14 DP 120°-Lo.</strong> [map steps 4, 7] Start: the
+driver's clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 150 · 7: 13.8 V strip 6 / GND-power strip 5, one 2-pin
+Dupont on the driver pin header.</li>
+</ul>
+<ol start="13" type="1">
+<li><strong>#15 DW 120°-Lo.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH3 PWM pin, in the LED1 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul>
+<ol start="14" type="1">
+<li><strong>#17 DP 180°-Hi.</strong> [map steps 4, 7] Start: the
+driver's clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 150 · 10: 13.8 V strip 6 / GND-power strip 5, one 2-pin
+Dupont on the driver pin header.</li>
+</ul>
+<ol start="15" type="1">
+<li><strong>#18 DW 180°-Hi.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH4 PWM pin, in the LED2 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul>
+<ol start="16" type="1">
+<li><strong>#21 DW 240°-Hi.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH5 PWM pin, in the LED2 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul>
+<ol start="17" type="1">
+<li><strong>#23 DP 180°-Lo.</strong> [map steps 4, 7] Start: the
+driver's clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 150 · 9: 13.8 V strip 6 / GND-power strip 5, one 2-pin
+Dupont on the driver pin header.</li>
+</ul>
+<ol start="18" type="1">
+<li><strong>#24 DW 180°-Lo.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH6 PWM pin, in the LED2 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul>
+<ol start="19" type="1">
+<li><strong>#27 DW 240°-Lo.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH7 PWM pin, in the LED2 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul>
+<ol start="20" type="1">
+<li><strong>#30 DW 300°-Hi.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH8 PWM pin, in the LED3 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul>
+<ol start="21" type="1">
+<li><strong>#32 DP 0°-Hi.</strong> [map steps 4, 7] Start: the driver's
+clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 30 · 8: 13.8 V strip 6 / GND-power strip 5, one 2-pin
+Dupont on the driver pin header.</li>
+</ul>
+<ol start="22" type="1">
+<li><strong>#33 DW 0°-Hi.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH9 PWM pin, in the LED3 4-pin Dupont housing (seat it
+FULLY).</li>
+</ul>
+<ol start="23" type="1">
+<li><strong>#36 DW 300°-Lo.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH10 PWM pin, in the LED3 4-pin Dupont housing (seat
+it FULLY).</li>
+</ul>
+<ol start="24" type="1">
+<li><strong>#38 DP 0°-Lo.</strong> [map steps 4, 7] Start: the driver's
+clipped header stubs: VIN+ on pin 1 or 2, VIN− on pin 3 or 4
+(soldered).</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: rail 30 · 7: 13.8 V strip 6 / GND-power strip 5, one 2-pin
+Dupont on the driver pin header.</li>
+</ul>
+<ol start="25" type="1">
+<li><strong>#39 DW 0°-Lo.</strong> [map steps 4, 7, 11] Start: the
+driver's stub pin 5 (PWM), soldered; the 1 kΩ pull-down to VIN− stays at
+the driver.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: PCA9685 CH11 PWM pin, in the LED3 4-pin Dupont housing (seat
+it FULLY).</li>
+</ul>
+<ol start="26" type="1">
+<li><strong>#41 PCA.</strong> [map steps 7, 9] Start: SOLDERED to the
+I/O pads, that end's 6-pin header TRIMMED. OE bridged to GND with a
+short link at the pads, so 4 conductors leave the board. Do it before
+the PCA goes on its forks.</li>
+</ol>
+<ul>
+<li>Land: 4-pin Dupont F.</li>
+</ul>
+<ol start="27" type="1">
+<li><strong>#1 P30.</strong> [map step 8] Start: Soldered as LAP JOINTS
+on the TOP face of that net's strip (CAD fdda60c: ≥ 5.1 mm headroom
+there; no room for a 4th row, it would sit 1.44 mm into the fan). The
+strip is the star (W10); the XH pin keeps its own hole.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: P30 / P150: 2-pin Dupont F. P270: SOLDERED into rail 270 (CAD
+check 5).</li>
+</ul>
+<ol start="28" type="1">
+<li><strong>#2 P150.</strong> [map step 8] Start: Soldered as LAP JOINTS
+on the TOP face of that net's strip (CAD fdda60c: ≥ 5.1 mm headroom
+there; no room for a 4th row, it would sit 1.44 mm into the fan). The
+strip is the star (W10); the XH pin keeps its own hole.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: P30 / P150: 2-pin Dupont F. P270: SOLDERED into rail 270 (CAD
+check 5).</li>
+</ul>
+<ol start="29" type="1">
+<li><strong>#4 S30.</strong> [map steps 8, 11] Start: Soldered, one wire
+per middle-row hole.</li>
+</ol>
+<ul>
+<li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
+pigtails serving this rail to it, clear of the fan forks.</li>
+<li>Land: 4-pin Dupont F.</li>
+</ul>
+<ol start="30" type="1">
+<li><strong>#42 TMP.</strong> [map step 9] Start: XHP-4, XH crimps, by
+net GND / 3V3 / SDA / SCL, onto the TMP102's 4-pin XH header (2.35 face
+toward the PCA; ALERT bare; §10.5.4.1).</li>
+</ol>
+<ul>
+<li>Land: 4-pin Dupont F.</li>
+</ul>
+<ol start="31" type="1">
+<li><strong>#7 DL 60°-Hi.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED1 pads R+ / R− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="32" type="1">
+<li><strong>#10 DL 120°-Hi.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED1 pads G+ / G− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="33" type="1">
+<li><strong>#13 DL 60°-Lo.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED1 pads B+ / B− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="34" type="1">
+<li><strong>#16 DL 120°-Lo.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED1 pads W+ / W− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="35" type="1">
+<li><strong>#19 DL 180°-Hi.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED2 pads R+ / R− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="36" type="1">
+<li><strong>#22 DL 240°-Hi.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED2 pads G+ / G− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="37" type="1">
+<li><strong>#25 DL 180°-Lo.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED2 pads B+ / B− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="38" type="1">
+<li><strong>#28 DL 240°-Lo.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED2 pads W+ / W− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="39" type="1">
+<li><strong>#31 DL 300°-Hi.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED3 pads R+ / R− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="40" type="1">
+<li><strong>#34 DL 0°-Hi.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED3 pads G+ / G− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="41" type="1">
+<li><strong>#37 DL 300°-Lo.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED3 pads B+ / B− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="42" type="1">
+<li><strong>#40 DL 0°-Lo.</strong> [map steps 4, 11, 12] Start: the
+driver's stubs pin 6 (LED+) / pin 7 (LED−), soldered.</li>
+</ol>
+<ul>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 30°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 150°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Tie: <strong>L-tab shelf tie (the DL bundle)</strong> (L-tab shelf
+at 270°): one zip tie round the 24-wire LED bundle where it passes the
+L-tab shelf.</li>
+<li>Land: star LED3 pads W+ / W− (soldered); runs up the heatsink
+annulus.</li>
+</ul>
+<ol start="43" type="1">
+<li><strong>#43 FAN-P.</strong> [map step 12] Start: —.</li>
+</ol>
+<ul>
+<li>Land: 2-pin Dupont F.</li>
+</ul>
+<ol start="44" type="1">
+<li><strong>#44 FAN-W.</strong> [map step 12] Start: —.</li>
+</ol>
+<ul>
+<li>Land: 1-pin Dupont F.</li>
+</ul>
+<h2 id="close-up-the-build-steps-word-for-word">Close-up (the build
+steps, word for word)</h2>
+<p><strong>Step 10, Verify wiring before anything is
+powered</strong></p>
+<ul>
+<li>Check continuity on every wire, end to end.</li>
+<li>On each rail, meter the five pairs of neighbouring strips: SDA ↔︎
+SCL, SCL ↔︎ 3V3, 3V3 ↔︎ GND-logic, GND-logic ↔︎ GND-power, GND-power ↔︎ 13.8
+V. All must read OPEN. They are open by construction, so a short is a
+solder bridge.</li>
+<li>Then power it through the cradle's 6-pin socket (the bay tether, or
+the extension) and run an I²C scan: wand PCA at 0x41, wand TMP102 at
+0x49.</li>
+</ul>
+<p><strong>Step 11, Ties</strong></p>
+<ul>
+<li>Run the 24-wire LED bundle (DL) up the heatsink gap (13 mm at Ø86);
+give it one zip tie at the L-tab shelf (the ledge at the top of the
+driver pockets).</li>
+<li>Keep the DW runs and the S30 / P leads tied to the rail they serve,
+clear of the fan's holder.</li>
+</ul>
+<p><strong>Step 12, Close it up</strong></p>
+<ul>
+<li>Push the fan into its holder; plug FAN-P onto rail 30's FAN (col 14)
+and FAN-W onto the PCA's CH13 PWM pin.</li>
+<li>Before the heatsink goes in: solder each driver's DL pair to its
+star's pads (stars bonded to the heatsink's top face with 8329TCM, on a
+30 mm circle: LED1 at 90°, LED2 at 210°, LED3 at 330°).</li>
+<li>Each star takes the four drivers beside it: LED1 = 60° and 120°,
+LED2 = 180° and 240°, LED3 = 300° and 0°. R = the first angle's Hi
+driver, G = the second angle's Hi, B = the first angle's Lo, W = the
+second angle's Lo (e.g. LED1 R = 60°-Hi, W = 120°-Lo).</li>
+<li>Put the heatsink in; close the halves.</li>
+<li>Fit the end plate and end ring, then the lens plate and the head
+ring.</li>
+</ul>
+<p><strong>The tether at the end plate</strong> (<a
+href="Lumi_Wand_Integration.html#93b-end-cap--end-plate--retaining-ring-v911-active-3d-printed">Integration
+§9.3b</a>): plug the XHP-6 fully home through the plate, then pass one
+2.5 mm tie through the bridge tunnel and round <strong>all six tether
+conductors</strong> (both legs). Leave <strong>a little slack</strong>
+between the tie and the plug, so a pull stops at the tie before it
+reaches the housing. Turn the <strong>tie head away from the
+plug</strong>, and trim the tail flush. To disconnect, cut the tie and
+pull the housing, not the wires.</p></body></html>
