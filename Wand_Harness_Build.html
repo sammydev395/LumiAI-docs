@@ -12,21 +12,32 @@ href="Lumi_Wand_Integration.html">Integration §10.5.8</a>, quoted live;
 each wire's words are the map's wire cards (a checker keeps the guide,
 the map and the cut table equal).</p>
 <p><strong>Label every wire at both ends as you cut it</strong> (its #
-on the map, plus the label its card asks for). Label: a masking-tape
-flag ~25 mm back from BOTH ends (clear of the strip and the ferrule).
-Write the # in fine marker, with + / − on pairs (e.g. 10+ / 10−). Wires
-sharing a ferrule or housing each keep their own flag. Leave the flags
-on until the bay passes first power; then remove them, or keep the ones
-at board ends for service.</p>
+on the map, plus the label its card asks for). Label: the label maker.
+Each label is the wire's number only ("1", "2" … "10"; no + / −, the
+colour gives polarity), printed long with a blank tail so it wraps round
+the wire and the adhesive holds. Print the whole list first (the first
+step of the wire prep), then stick one ~25 mm back from each end of
+every conductor as you cut it. Wires sharing a ferrule or housing each
+keep their own label. Leave the labels on until the bay passes first
+power; then remove them, or keep the ones at board ends for service.</p>
 <h2 id="part-1-parts-and-board-prep">Part 1: Parts and board prep</h2>
-<p><strong>Step 1, Cut three rails from one BusBoard ST1
-board</strong></p>
+<p><strong>Step 1, Cut three rails from one BusBoard ST1 board</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">Integration
+§10.5.3, the rails</a>; <a
+href="Electronics_Soldering_Guide.html#94--the-st1-rail--what-you-actually-build-v911-three-of-them-and-nothing-to-cut">Soldering
+§9.4, the ST1 rail</a>.</p>
 <ul>
 <li>Mark 6 strips × 20 holes, 17 × 50 mm as cut for each rail (1 strip
 is waste).</li>
 <li>Score through the hole centres and snap; sand the edges square.</li>
 </ul>
-<p><strong>Step 2, Drill the two M2 holes in each rail</strong></p>
+<p><strong>Step 2, Drill the two M2 holes in each rail</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">Integration
+§10.5.3, the rails</a>; <a
+href="Electronics_Soldering_Guide.html#94--the-st1-rail--what-you-actually-build-v911-three-of-them-and-nothing-to-cut">Soldering
+§9.4, the ST1 rail</a>.</p>
 <ul>
 <li>Centre them between strips 3 and 4, at cols 4 and 17, with a 2.2 mm
 drill.</li>
@@ -34,8 +45,12 @@ drill.</li>
 <li>Meter strips 3 and 4: each continuous end to end. There is nothing
 else to cut.</li>
 </ul>
-<p><strong>Step 3, Fit the pin headers on rails 30° and
-150°</strong></p>
+<p><strong>Step 3, Fit the pin headers on rails 30° and 150°</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">Integration
+§10.5.3, the rails</a>; <a
+href="Electronics_Soldering_Guide.html#94--the-st1-rail--what-you-actually-build-v911-three-of-them-and-nothing-to-cut">Soldering
+§9.4, the ST1 rail</a>.</p>
 <ul>
 <li>plastic bodies on the bare face, pins soldered on the copper face
 (the face that ends up toward the wall).</li>
@@ -54,7 +69,12 @@ copper there).</li>
 <li>No JST-XH on any rail.</li>
 </ul>
 <p><strong>Step 4, Build the 12 drivers' leads (the driver build card,
-from §10.5.9), on the bench, one driver at a time</strong></p>
+from §10.5.9), on the bench, one driver at a time</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#build-card--driver-leads-soldering-guide-12a">Integration
+§10.5.9, driver build card</a>; <a
+href="Electronics_Soldering_Guide.html#12a-led-drivers--keshy-at-all-12-seats-header-pins-clipped-to-2-mm-stubs-leads-soldered-to-the-stubs">Soldering
+§12a, LED drivers</a>.</p>
 <ul>
 <li>First board only: beep each header pin to its signal before
 clipping: pin 1 VIN+ · 2 VIN+ · 3 VIN− · 4 VIN− · 5 PWM · 6 LED+ · 7
@@ -68,13 +88,24 @@ numbers to CAD.</li>
 cutters, holding the board so the cut does not lever the pads. The 1 kΩ
 resistor on pads 4–5 is not touched.</li>
 </ul>
-<p><strong>Step 7, The PCA first, then the other 8 drivers</strong></p>
+<p><strong>Step 7, The PCA first, then the other 8 drivers</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#63-pca9685-breakout">Integration §6.3,
+PCA9685 (address 0x41)</a>; <a
+href="Lumi_Wand_Integration.html#21-pca9685-wand--verify-defaults--cable-bench">§21,
+PCA9685 bench</a>.</p>
 <ul>
 <li>Set the PCA's address: bridge pad A0 only (all other address pads
 open) → 0x41.</li>
 </ul>
 <p><strong>Step 9, Connect the PCA9685 and the TMP102, one 4-pin lead
-each</strong></p>
+each</strong> <strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#20-tmp102-wand-local--address-mod--thermal-bond--wiring-bench">Integration
+§20, TMP102 address 0x49</a>; <a
+href="Electronics_Soldering_Guide.html#7-part-3-tmp102-wand--address-mod-0x48--0x49--header-solder">Soldering
+§7, TMP102 (wand)</a>; <a
+href="Lumi_Wand_Integration.html#1054-neither-the-pca-nor-the-tmp102-cable-is-11--build-to-this-table">Integration
+§10.5.4, the PCA + TMP leads</a>.</p>
 <ul>
 <li>TMP102 address: on its back, cut the factory 0x48 bridge and bridge
 the 0x49 pair.</li>
@@ -83,8 +114,61 @@ joints flush on its back face, and solder the TMP102's 4-pin XH header
 with its 2.35 mm face toward the PCA (§10.5.4.1 a / b).</li>
 </ul>
 <h2 id="part-2-wire-prep">Part 2: Wire prep</h2>
+<h3 id="20-print-the-labels-label-maker">2.0 Print the labels (label
+maker)</h3>
+<p>The wire number only, 2 per conductor (one at each end), printed long
+with a blank tail.</p>
+<ul>
+<li><strong>1</strong> × 4</li>
+<li><strong>2</strong> × 4</li>
+<li><strong>3</strong> × 4</li>
+<li><strong>4</strong> × 8</li>
+<li><strong>5</strong> × 4</li>
+<li><strong>6</strong> × 2</li>
+<li><strong>7</strong> × 4</li>
+<li><strong>8</strong> × 4</li>
+<li><strong>9</strong> × 2</li>
+<li><strong>10</strong> × 4</li>
+<li><strong>11</strong> × 4</li>
+<li><strong>12</strong> × 2</li>
+<li><strong>13</strong> × 4</li>
+<li><strong>14</strong> × 4</li>
+<li><strong>15</strong> × 2</li>
+<li><strong>16</strong> × 4</li>
+<li><strong>17</strong> × 4</li>
+<li><strong>18</strong> × 2</li>
+<li><strong>19</strong> × 4</li>
+<li><strong>20</strong> × 4</li>
+<li><strong>21</strong> × 2</li>
+<li><strong>22</strong> × 4</li>
+<li><strong>23</strong> × 4</li>
+<li><strong>24</strong> × 2</li>
+<li><strong>25</strong> × 4</li>
+<li><strong>26</strong> × 4</li>
+<li><strong>27</strong> × 2</li>
+<li><strong>28</strong> × 4</li>
+<li><strong>29</strong> × 4</li>
+<li><strong>30</strong> × 2</li>
+<li><strong>31</strong> × 4</li>
+<li><strong>32</strong> × 4</li>
+<li><strong>33</strong> × 2</li>
+<li><strong>34</strong> × 4</li>
+<li><strong>35</strong> × 4</li>
+<li><strong>36</strong> × 2</li>
+<li><strong>37</strong> × 4</li>
+<li><strong>38</strong> × 4</li>
+<li><strong>39</strong> × 2</li>
+<li><strong>40</strong> × 4</li>
+<li><strong>41</strong> × 8</li>
+<li><strong>42</strong> × 8</li>
+<li><strong>43</strong> × 4</li>
+<li><strong>44</strong> × 2</li>
+<li><strong>Total: 162 labels</strong></li>
+</ul>
 <h3 id="21-cut-by-gauge-and-colour-label-each">2.1 Cut, by gauge and
 colour (label each)</h3>
+<p>Stick the label on as you cut each wire, ~25 mm back from each
+end.</p>
 <ul>
 <li><strong>22 AWG red:</strong> 150 (#3); 130 (#2); 110 (#1); 90 × 9
 (#5, #8, #11, #17, #20, #23, #29, #32, #35); 80 × 3 (#14, #26, #38)</li>
@@ -115,7 +199,12 @@ into a housing (Part 3).</p>
 <h3 id="31-leads-soldered-onto-boards">3.1 Leads soldered onto
 boards</h3>
 <p><strong>Step 4, Build the 12 drivers' leads (the driver build card,
-from §10.5.9), on the bench, one driver at a time</strong></p>
+from §10.5.9), on the bench, one driver at a time</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#build-card--driver-leads-soldering-guide-12a">Integration
+§10.5.9, driver build card</a>; <a
+href="Electronics_Soldering_Guide.html#12a-led-drivers--keshy-at-all-12-seats-header-pins-clipped-to-2-mm-stubs-leads-soldered-to-the-stubs">Soldering
+§12a, LED drivers</a>.</p>
 <ul>
 <li>Cut the DP, DW and DL leads to the per-seat lengths (§10.5.9); strip
 2 mm; tin. Label each lead at both ends: seat, signal, and CHn on the
@@ -134,15 +223,22 @@ mm. The DW wire stays single.</li>
 LED-like on diode test.</li>
 </ul>
 <p><strong>Step 6, Rail 270° goes in as one bench-soldered unit with its
-4 drivers (240°-Lo, 240°-Hi, 300°-Lo, 300°-Hi). On the
-bench</strong></p>
+4 drivers (240°-Lo, 240°-Hi, 300°-Lo, 300°-Hi). On the bench</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#1058-hand-assembly-sequence">Integration
+§10.5.8, hand-assembly sequence</a>.</p>
 <ul>
 <li>Push their DP leads and P270 into rail 270's holes from the bare
 face; solder them on the copper face (the face that ends up toward the
 wall): red into strip 6, black into strip 5, at cols 7-10 (drivers) and
 col 12 (P270).</li>
 </ul>
-<p><strong>Step 7, The PCA first, then the other 8 drivers</strong></p>
+<p><strong>Step 7, The PCA first, then the other 8 drivers</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Integration.html#63-pca9685-breakout">Integration §6.3,
+PCA9685 (address 0x41)</a>; <a
+href="Lumi_Wand_Integration.html#21-pca9685-wand--verify-defaults--cable-bench">§21,
+PCA9685 bench</a>.</p>
 <ul>
 <li>Trim the 6-pin header at the PCA's TOP end; bridge OE to GND with a
 short link at the pads; lap-solder the 4-wire PCA lead (GND / VCC / SDA
@@ -150,7 +246,11 @@ short link at the pads; lap-solder the 4-wire PCA lead (GND / VCC / SDA
 </ul>
 <p><strong>Step 8, The cradle board (W10) at the 6-pin (90°) side, built
 on the bench in this order (Soldering Guide §9.5.3; Assembly Guide
-§14a.2)</strong></p>
+§14a.2)</strong> <strong>Details:</strong> <a
+href="Electronics_Soldering_Guide.html#953-pin-1-is-defined-by-the-shell-not-by-the-board">Soldering
+§9.5.3, pin 1</a>; <a
+href="Lumi_Wand_Integration.html#10544-the-y-cradle--what-lands-on-it">Integration
+§10.5.4.4, the +Y cradle</a>.</p>
 <ul>
 <li>Solder the leads into the MIDDLE row first: S30's four wires in the
 columns of socket pins 3, 4, 5, 6.</li>

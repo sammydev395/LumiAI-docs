@@ -38,8 +38,9 @@ connector or bare? What is its inline fuse rating (10 A or more)?</li>
 size): measure it before crimping the PSU ends.</li>
 <li>Take a top photo of the buck (ZK-SJ20) for CAD, before the buck goes
 in.</li>
-<li>Measure the Pi cooler lead's length to the G469 (the Pi's
-screw-terminal board).</li>
+<li>Pi cooler extension (#31): note for CAD how much of the 150 mm per
+lead you trimmed off at the G469 (CAD has no cooler plug positions
+yet).</li>
 <li>Caliper HV6's twisted 16 AWG pair: its widest and narrowest width
 across.</li>
 <li>While wiring, note for CAD whether a tie threads at
@@ -147,13 +148,17 @@ that can null its leads.</li>
 shortest path to a powered bay</h2>
 <ol start="0" type="1">
 <li><p><strong>Cut these wires first, before anything else.</strong> Cut
-each one long; trim it when you fit it. <strong>Label:</strong> a
-masking-tape flag ~25 mm back from BOTH ends (clear of the strip and the
-ferrule). Write the # in fine marker, with + / − on pairs (e.g. 10+ /
-10−). Wires sharing a ferrule or housing each keep their own flag. Leave
-the flags on until the bay passes first power; then remove them, or keep
-the ones at board ends for service. The G469 lengths cover the board
-either way round (both pin-1 cases).</p>
+each one long; trim it when you fit it. <strong>Label:</strong> the
+label maker. Each label is the wire's number only (no + / −, the colour
+gives polarity), printed long with a blank tail so it wraps round the
+wire and the adhesive holds. Print the list in <a
+href="Bay_Harness_Build_Ultra_desk.html#10-print-the-labels-label-maker">the
+harness guide's label print list</a> first, then stick one ~25 mm back
+from each end of every conductor as you cut it. Wires sharing a ferrule
+or housing each keep their own label. Leave the labels on until the bay
+passes first power; then remove them, or keep the ones at board ends for
+service. The G469 lengths cover the board either way round (both pin-1
+cases).</p>
 <ul>
 <li>Mains, all 18 AWG mains-rated (600 V marked) wire: live L (#1, it
 carries on in the #2 bundle), brown, 330 mm; neutral N (#2), blue, 275
@@ -172,8 +177,12 @@ each.</li>
 <li>Buck output HV6 (#10): red 16 AWG silicone 360 mm, black 315 mm, cut
 long: trim to fit at the STM32 terminal. It runs straight to the STM32's
 blue terminal (no inline connector, no separate STM32 lead).</li>
-<li>VBUS jumpers: 3 short red 22 AWG pieces, cut to reach at fit
-(INA-MAIN, INA-BATT, INA-SERVO).</li>
+<li>VBUS jumpers: 3 red 22 AWG pieces, bare twisted ends, no ferrule:
+<strong>INA-MAIN 35 mm</strong> (VBUS to ISENSE+, one terminal pitch,
+5.3 mm), <strong>INA-BATT 40 mm</strong> (VBUS to ISENSE−, two pitches,
+10.6 mm), <strong>INA-SERVO 35 mm</strong> (VBUS to ISENSE+, one pitch);
+each = the span + 7 mm strip at each end + an arch over the block,
+rounded up.</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
 <li>Mus-14 input (#12): red 22 AWG 395 mm, black 22 AWG 415 mm (the IN−
 pad is 19.5 mm further along the board edge), cut long.</li>
@@ -271,10 +280,11 @@ bare.</li>
 crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
 on.</li>
 <li>Make the Pi cooler's extension: two pairs of 26 AWG wire (PWR red /
-black, SIG blue / yellow), each measured at fit (a "Not settled" item).
-On one end of each pair, solder a 2-pin JST-PH housing (3 mm
-heat-shrink): it plugs into the cooler's own PWR or SIG plug. The other
-ends go into the G469 in step 14.</li>
+black, SIG blue / yellow), 150 mm each (an upper bound from the Pi
+envelope; trim the G469 end to length as you land it). On one end of
+each pair, solder a 2-pin JST-PH housing (3 mm heat-shrink): it plugs
+into the cooler's own PWR or SIG plug. The other ends go into the G469
+in step 14.</li>
 <li>Test-crimp the G469 terminal 17 (printed 3V3) ferrule now: caliper a
 10 k resistor leg, then crimp two legs into one AIRIC violet. Two legs
 fit only if each is 0.55 mm thick or less (the AIRIC violet is
@@ -283,12 +293,14 @@ and tell Electronics before crimping.</li>
 <li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4).</li>
 <li>Battery fuse holder (6 × 30 mm glass fuse, 10 A), no screws,
 <strong>fuse OUT until first power step 4</strong>. Push the holder's
-<strong>body half</strong> (the lead side that stays put) into its
-saddle and zip-tie it through that saddle post's slot. Lay the
-<strong>cap half</strong> in its saddle <strong>untied, no fuse in
-it</strong> (the halves only hold together with the fuse inside): its
-tie comes at first power step 4. For a fuse change: snip the cap-side
-tie, open, swap the fuse, close, re-tie.</li>
+<strong>body half</strong> (here: its <strong>battery-end</strong> half,
+the yellow square "fuse in", where the pack − ties sit; it stays put)
+into its saddle and zip-tie it through that saddle post's slot. Lay the
+<strong>cap half</strong> (its <strong>fused-end</strong> half, "fuse
+out", toward INA-BATT; the only side that opens) in its saddle
+<strong>untied, no fuse in it</strong> (the halves only hold together
+with the fuse inside): its tie comes at first power step 4. For a fuse
+change: snip the cap-side tie, open, swap the fuse, close, re-tie.</li>
 <li><strong>Wait for INA-MAIN, INA-BATT, the breakout + G469 and the
 HL-PBB:</strong> their wires are zip-tied under and beside them first
 (step 6), and INA-MAIN sits over a carrier bar screw that goes in when
@@ -400,9 +412,9 @@ its top.</li>
 src="images/hardware/ultra_build/ultra_bay_boards_placed_top_2026-11-29.png"
 alt="Ultra&#39;s boards placed on the carrier, NOT yet screwed down, top view (fans away, PSU end toward you)." /></p>
 <ul>
-<li>INA-MAIN, VBUS screw: clamp one end of a short red 22 AWG jumper,
-cut to reach, bare twisted end, no ferrule (it gives the voltage
-reading); its other end goes into ISENSE+.</li>
+<li>INA-MAIN, VBUS screw: clamp one end of its red 22 AWG jumper (35 mm,
+step 0), bare twisted end, no ferrule (it gives the voltage reading);
+its other end goes into ISENSE+.</li>
 <li>INA-MAIN, ISENSE+ screw: CH1 + from the PSU (#3) in an E1008
 ferrule, with the jumper's other end in the clamp beside the
 ferrule.</li>
@@ -410,9 +422,9 @@ ferrule.</li>
 (#4), in an E1008 ferrule.</li>
 <li>INA-MAIN, GND screw: CH1 − (#3) and the block-input − (#5) together
 in ONE E2508 ferrule.</li>
-<li>INA-BATT, VBUS screw: clamp one end of a short red 22 AWG jumper,
-cut to reach, bare twisted end, no ferrule; its other end goes into
-ISENSE− (the pack side).</li>
+<li>INA-BATT, VBUS screw: clamp one end of its red 22 AWG jumper (40 mm,
+step 0), bare twisted end, no ferrule; its other end goes into ISENSE−
+(the pack side).</li>
 <li>INA-BATT, ISENSE− screw: battery + coming from the fuse (#7) in an
 E1008 ferrule, with the jumper's other end beside it.</li>
 <li>INA-BATT, ISENSE+ screw: battery + going on to the PSU's CH2 (#8),
@@ -616,8 +628,8 @@ cup: no beep. Then take the fuse out again.</li>
 buck's IN+ and IN− (E1508 ferrules).</li>
 <li>INA-SERVO's screws run from the buck end to the front-wall end:
 VBUS, ISENSE+, ISENSE−, GND.</li>
-<li>INA-SERVO, VBUS screw: clamp one end of a short red 22 AWG jumper,
-cut to reach, bare twisted end, no ferrule; its other end goes into
+<li>INA-SERVO, VBUS screw: clamp one end of its red 22 AWG jumper (35
+mm, step 0), bare twisted end, no ferrule; its other end goes into
 ISENSE+, in the clamp beside the wire.</li>
 <li>INA-SERVO, ISENSE+ screw: HV6a (#11) from the buck's OUT+, E1508 at
 both ends (not tied: it drops past post F2).</li>

@@ -13,15 +13,19 @@ The build steps are <a href="Lumi_Wand_Flashlight_Variant.html">Flashlight
 §4.1.1</a>, quoted live; each wire's words are the map's wire cards (a
 checker keeps the guide, the map and the cut table equal).</p>
 <p><strong>Label every wire at both ends as you cut it</strong> (its #
-on the map, plus the label its card asks for). Label: a masking-tape
-flag ~25 mm back from BOTH ends (clear of the strip and the ferrule).
-Write the # in fine marker, with + / − on pairs (e.g. 10+ / 10−). Wires
-sharing a ferrule or housing each keep their own flag. Leave the flags
-on until the bay passes first power; then remove them, or keep the ones
-at board ends for service.</p>
+on the map, plus the label its card asks for). Label: the label maker.
+Each label is the wire's number only ("1", "2" … "10"; no + / −, the
+colour gives polarity), printed long with a blank tail so it wraps round
+the wire and the adhesive holds. Print the whole list first (the first
+step of the wire prep), then stick one ~25 mm back from each end of
+every conductor as you cut it. Wires sharing a ferrule or housing each
+keep their own label. Leave the labels on until the bay passes first
+power; then remove them, or keep the ones at board ends for service.</p>
 <h2 id="part-1-parts-and-board-prep">Part 1: Parts and board prep</h2>
 <p><strong>Step 1, Ground-bus board first, on the bench
-(§3.8.4)</strong></p>
+(§3.8.4)</strong> <strong>Details:</strong> <a
+href="Lumi_Wand_Flashlight_Variant.html#384-p-ground-bus-board-40--locked-2026-09-19">Flashlight
+§3.8.4, ground-bus board</a>.</p>
 <ul>
 <li>Drill the four mounting holes (strips 2 and 5, holes 1 and 9) out to
 2.2 mm.</li>
@@ -34,13 +38,22 @@ h6; the insulated jumper from strip 1 h5 to strip 6 h5.</li>
 reads OPEN across the cut.</li>
 <li>Screw the board down (4 × M2).</li>
 </ul>
-<p><strong>Step 2, USB panel (§3.8.3)</strong></p>
+<p><strong>Step 2, USB panel (§3.8.3)</strong> <strong>Details:</strong>
+<a
+href="Lumi_Wand_Flashlight_Variant.html#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">Flashlight
+§3.8.3, USB-C jacks + panel</a>.</p>
 <ul>
 <li>Solder the two USB-C jacks onto the panel board; their grounds stay
 as two separate islands.</li>
 <li>Meter one jack's GND to the other's: OPEN.</li>
 </ul>
-<p><strong>Step 4, Assembly order</strong></p>
+<p><strong>Step 4, Assembly order</strong> <strong>Details:</strong> <a
+href="Lumi_Wand_Flashlight_Variant.html#411-extension-harness--rocker-buck-and-pd-trigger-wiring">Flashlight
+§4.1.1, rocker / buck / PD wiring</a>; <a
+href="Lumi_Wand_Flashlight_Variant.html#381-pd-trigger-dip-switch-voltage-config">§3.8.1,
+PD trigger DIP</a>; <a
+href="Electronics_Soldering_Guide.html#14-part-10-5-v-buck--pd-trigger--pad-soldering-only-if-the-units-arrive-bare-pad">Soldering
+§14, 5 V buck + PD trigger</a>.</p>
 <ul>
 <li>Find the rocker's blades first: LOAD is the centre one. Switch the
 rocker ON and beep LOAD to each outer blade: the one that beeps is LINE;
@@ -52,8 +65,37 @@ ask.</li>
 Unplug the charger.</li>
 </ul>
 <h2 id="part-2-wire-prep">Part 2: Wire prep</h2>
+<h3 id="20-print-the-labels-label-maker">2.0 Print the labels (label
+maker)</h3>
+<p>The wire number only, 2 per conductor (one at each end), printed long
+with a blank tail.</p>
+<ul>
+<li><strong>1</strong> × 2</li>
+<li><strong>2</strong> × 2</li>
+<li><strong>3</strong> × 10</li>
+<li><strong>4</strong> × 2</li>
+<li><strong>5</strong> × 2</li>
+<li><strong>6</strong> × 2</li>
+<li><strong>7</strong> × 2</li>
+<li><strong>8</strong> × 2</li>
+<li><strong>9</strong> × 2</li>
+<li><strong>10</strong> × 2</li>
+<li><strong>11</strong> × 2</li>
+<li><strong>12</strong> × 6</li>
+<li><strong>13</strong> × 6</li>
+<li><strong>14</strong> × 2</li>
+<li><strong>15</strong> × 2</li>
+<li><strong>16</strong> × 12</li>
+<li><strong>17</strong> × 12</li>
+<li><strong>18</strong> × 2</li>
+<li><strong>19</strong> × 2</li>
+<li><strong>20</strong> × 12</li>
+<li><strong>Total: 86 labels</strong></li>
+</ul>
 <h3 id="21-cut-by-gauge-and-colour-label-each">2.1 Cut, by gauge and
 colour (label each)</h3>
+<p>Stick the label on as you cut each wire, ~25 mm back from each
+end.</p>
 <ul>
 <li><strong>18 AWG red:</strong> 80 (#6); 70 (#1); 60 (#4)</li>
 <li><strong>18 AWG black:</strong> 90 × 2 (#5, #19); 80 (#2)</li>
@@ -78,7 +120,10 @@ Single-wire ends (a crimp or terminal on one wire)</h3>
 <h2 id="part-3-run-prep">Part 3: Run prep</h2>
 <h3 id="31-leads-soldered-onto-boards">3.1 Leads soldered onto
 boards</h3>
-<p><strong>Step 0, Cartridge connectors (§3.6.1.4a)</strong></p>
+<p><strong>Step 0, Cartridge connectors (§3.6.1.4a)</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Flashlight_Variant.html#3614a-cartridge-connectors--xt30-for-the-main-leads--5-pin-jst-xh-for-balance-operator-2026-10-24">Flashlight
+§3.6.1.4a, cartridge connectors</a>.</p>
 <ul>
 <li>Fit the XT30 FEMALE plug on the cartridge: E16 PK+ / PK−, 18
 AWG.</li>

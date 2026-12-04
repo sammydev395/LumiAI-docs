@@ -18,12 +18,15 @@ map is the reference, this is the order of work. The cut lengths and
 ends are the map's wire cards, the same as the <a
 href="Bay_Wiring_Bench_Sheet_Ultra_desk.html">bench sheet</a> (a checker
 keeps them equal).</p>
-<p><strong>Label every wire with its # as you cut it.</strong> Label: a
-masking-tape flag ~25 mm back from BOTH ends (clear of the strip and the
-ferrule). Write the # in fine marker, with + / − on pairs (e.g. 10+ /
-10−). Wires sharing a ferrule or housing each keep their own flag. Leave
-the flags on until the bay passes first power; then remove them, or keep
-the ones at board ends for service.</p>
+<p><strong>Label every wire with its # as you cut it.</strong> Label:
+the label maker. Each label is the wire's number only ("1", "2" … "10";
+no + / −, the colour gives polarity), printed long with a blank tail so
+it wraps round the wire and the adhesive holds. Print the whole list
+first (the first step of the wire prep), then stick one ~25 mm back from
+each end of every conductor as you cut it. Wires sharing a ferrule or
+housing each keep their own label. Leave the labels on until the bay
+passes first power; then remove them, or keep the ones at board ends for
+service.</p>
 <p>Part 4's rules:</p>
 <ul>
 <li><strong>4.0 comes first.</strong> A few boards sit over tie points
@@ -41,8 +44,41 @@ left free, labelled with its #, and landed at that board's <strong>Board
 on</strong> step.</li>
 </ul>
 <h2 id="part-1-wire-prep">Part 1: Wire prep</h2>
+<h3 id="10-print-the-labels-label-maker">1.0 Print the labels (label
+maker)</h3>
+<p>The wire number only, 2 per conductor (one at each end), printed long
+with a blank tail. Factory cables (#14, #16, #18, #19, #30) and the
+unnumbered VBUS jumpers take none.</p>
+<ul>
+<li><strong>1</strong> × 2</li>
+<li><strong>2</strong> × 4</li>
+<li><strong>3</strong> × 4</li>
+<li><strong>4</strong> × 4</li>
+<li><strong>5</strong> × 4</li>
+<li><strong>6</strong> × 4</li>
+<li><strong>7</strong> × 2</li>
+<li><strong>8</strong> × 2</li>
+<li><strong>9</strong> × 4</li>
+<li><strong>10</strong> × 4</li>
+<li><strong>11</strong> × 2</li>
+<li><strong>12</strong> × 4</li>
+<li><strong>13</strong> × 4</li>
+<li><strong>15</strong> × 4</li>
+<li><strong>20</strong> × 8</li>
+<li><strong>21</strong> × 8</li>
+<li><strong>22</strong> × 8</li>
+<li><strong>23</strong> × 8</li>
+<li><strong>24</strong> × 8</li>
+<li><strong>27</strong> × 4</li>
+<li><strong>28</strong> × 2</li>
+<li><strong>29</strong> × 2</li>
+<li><strong>31</strong> × 8</li>
+<li><strong>Total: 104 labels</strong></li>
+</ul>
 <h3 id="11-cut-by-gauge-and-colour-label-each-with-its-">1.1 Cut, by
 gauge and colour (label each with its #)</h3>
+<p>Stick the label on as you cut each wire, ~25 mm back from each
+end.</p>
 <p>Every hookup wire in stock is silicone (Assembly §1);
 <strong>mains</strong> = the 18 AWG spool marked 600 V.</p>
 <ul>
@@ -59,12 +95,16 @@ gauge and colour (label each with its #)</h3>
 <li><strong>22 AWG black:</strong> 430 (#15); 415 (#12); 215 (#4); 200
 (#27); 130 (#13)</li>
 <li><strong>Also cut (sheet step 0, 22 AWG):</strong> VBUS jumpers: 3
-short red 22 AWG pieces, cut to reach at fit (INA-MAIN, INA-BATT,
-INA-SERVO).</li>
+red 22 AWG pieces, bare twisted ends, no ferrule: <strong>INA-MAIN 35
+mm</strong> (VBUS to ISENSE+, one terminal pitch, 5.3 mm),
+<strong>INA-BATT 40 mm</strong> (VBUS to ISENSE−, two pitches, 10.6 mm),
+<strong>INA-SERVO 35 mm</strong> (VBUS to ISENSE+, one pitch); each =
+the span + 7 mm strip at each end + an arch over the block, rounded
+up.</li>
 <li><strong>26 AWG:</strong> 255 (#24: black, red, blue, yellow); 225
 (#20: blue, green, blue, white); 160 (#21: red, blue, yellow, black);
-105 (#22: black, yellow, blue, red); 105 (#23: black, yellow, blue,
-red); measured at fit (#31: red, black, blue, yellow)</li>
+150 (#31: red, black, blue, yellow); 105 (#22: black, yellow, blue,
+red); 105 (#23: black, yellow, blue, red)</li>
 <li><strong>Not cut (factory cables / leads):</strong> #14 USB-C, #16
 PHONE-C, #18 FAN1, #19 FAN2, #30 FFC</li>
 </ul>
@@ -132,36 +172,52 @@ on</strong> steps.</p>
 <h3 id="21-work-in-hand">2.1 Work in hand</h3>
 <ul>
 <li><strong>Before any INA226 is screwed down:</strong> set its address
-bridges and lift its two pull-ups (§2 below; Soldering Guide §5).</li>
+bridges and lift its two pull-ups (§2 below; Soldering Guide §5).
+<strong>Details:</strong> <a
+href="Electronics_Soldering_Guide.html#5-part-1-ina226--address-bridges--pull-up-disable">Soldering
+§5, INA226 address + pull-ups</a>; <a
+href="Power_Bay_Design.html#5-ina226-power-monitor-install--mount--3-pad-mods--wiring">Power_Bay
+§5, INA226 install</a>.</li>
 <li><strong>The Mus-14 is not on the carrier:</strong> it stands upright
 in its cradle on the front fence's inner wall, ports UP, its parts
 facing the buck. It goes in last, in step 11 (#12 soldered to it first).
 Its IN pads are on the board's <strong>bottom</strong> edge, 19.5 mm
 apart: <strong>IN+ (red) on the pad marked ⊕ on the board, the end
-nearer the G469; IN− (black) on the other pad</strong>.</li>
+nearer the G469; IN− (black) on the other pad</strong>.
+<strong>Details:</strong> <a
+href="Electronics_Bay_Design.html#362-bay-fed-5-v-rail--musrock-mus-14">Electronics
+Bay §3.6.2, Mus-14</a>.</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes (Ultra already has one); the ALERT hole stays
-bare.</li>
+bare. <strong>Details:</strong> <a
+href="Electronics_Soldering_Guide.html#6-part-2-tmp102-bay--4-pin-jst-xh-pcb-mount-header-solder">Soldering
+§6, TMP102 header</a>; <a
+href="Power_Bay_Design.html#62-address--keep-at-factory-0x48-no-pad-change">Power_Bay
+§6.2, TMP102 address 0x48</a>.</li>
 <li>Test-crimp the G469 terminal 17 (printed 3V3) ferrule now: caliper a
 10 k resistor leg, then crimp two legs into one AIRIC violet. Two legs
 fit only if each is 0.55 mm thick or less (the AIRIC violet is
 bench-proven with four 26 AWG wires, 0.52 mm²); if they're thicker, stop
-and tell Electronics before crimping.</li>
-<li>Battery fuse holder (6 × 30 mm glass fuse, 10 A), no screws,
-<strong>fuse OUT until first power step 4</strong>. Push the holder's
-<strong>body half</strong> (the lead side that stays put) into its
-saddle and zip-tie it through that saddle post's slot. Lay the
-<strong>cap half</strong> in its saddle <strong>untied, no fuse in
-it</strong> (the halves only hold together with the fuse inside): its
-tie comes at first power step 4. For a fuse change: snip the cap-side
-tie, open, swap the fuse, close, re-tie.</li>
+and tell Electronics before crimping. <strong>Details:</strong> <a
+href="Power_Bay_Design.html#1122-wiring--cut-off-stock-4-pin-spade-lug-the-12-v-pair-land-gpio-wires-direct-at-g469">Power_Bay
+§11.2.2, fan TACH pull-ups</a>.</li>
 <li>Dry-fit the buck: try all 4 M3 × 12 screws and a 2.5–3 mm
 screwdriver on all 4 terminal screws. Then take it off for its bench
 test and set-up (Assembly §16e, Power_Bay §5c): CV 7.50 V (never above
-8.4 V), MPPT pot fully down, CC 18 A.</li>
+8.4 V), MPPT pot fully down, CC 18 A. <strong>Details:</strong> <a
+href="Electronics_Assembly_Guide.html#16e-servo-rail-buck-zk-sj20--every-build-setup-and-bench-gate">Assembly
+§16e, ZK-SJ20 set-up + bench gate</a>; <a
+href="Power_Bay_Design.html#5c-servo-rail-buck--zk-sj20-buck-boost-all-builds">Power_Bay
+§5c</a>.</li>
 </ul>
 <p><strong>INA226 addresses</strong> (the same on every build; bench
-sheet §2):</p>
+sheet §2): <strong>Details:</strong> <a
+href="Bay_Wiring_Bench_Sheet_Ultra_desk.html#2-ina226-addresses-godiymodules-board">bench
+sheet §2</a>; <a
+href="Power_Bay_Design.html#52-address-pads--set-0x44">Power_Bay §5.2
+(MAIN 0x44)</a>; <a href="Power_Bay_Design.html#5a2-address--0x45">§5a.2
+(BATT 0x45)</a>; <a href="Power_Bay_Design.html#5b2-address--0x47">§5b.2
+(SERVO 0x47)</a>.</p>
 <p><strong>The board:</strong> one edge has two rows of 4 small address
 pads. <strong>Top row = A0, bottom row = A1.</strong> Left to right each
 row reads <strong>G U L A</strong> (G = GND, U = VCC, L = SCL, A = SDA).
@@ -202,29 +258,62 @@ remove any factory bridge in a row before adding yours.</p>
 </table>
 <ul>
 <li>All three: <strong>lift both "01C" pull-ups (R4 / R5).</strong> The
-TMP102 keeps its pull-up (it is the bus pull-up).</li>
+TMP102 keeps its pull-up (it is the bus pull-up).
+<strong>Details:</strong> <a
+href="Power_Bay_Design.html#53-pull-up-disable--lift-both-01c-smd-resistors">Power_Bay
+§5.3, pull-ups</a>; <a
+href="Electronics_Soldering_Guide.html#52-pull-up-disable--lift-r4--r5-technique-42">Soldering
+§5.2</a>.</li>
 <li>A board already set and read back (MAIN read 0x44 / 13.71 V through
-the full chain): only check it.</li>
+the full chain): only check it. <strong>Details:</strong> <a
+href="Power_Bay_Design.html#21-i²c-address-assignment--mod-recipes--quick-reference">Power_Bay
+§2.1, I²C addresses</a>.</li>
 </ul>
 <h3 id="22-leads-soldered-onto-boards-before-they-mount">2.2 Leads
 soldered onto boards before they mount</h3>
 <ul>
 <li><strong>#12 MUS-IN:</strong> Mus-14 end: solder to the IN+ and IN−
 pads on the board's bottom edge with the board in hand, before it drops
-into its cradle; 3 mm heat-shrink on each.</li>
+into its cradle; 3 mm heat-shrink on each. <strong>Details:</strong> <a
+href="Power_Bay_Design.html#b5--musrock-feed-pair-d16d17-added-2026-10-13">Power_Bay
+B5, Mus-14 feed</a>; <a
+href="Electronics_Bay_Design.html#362-bay-fed-5-v-rail--musrock-mus-14">Electronics
+Bay §3.6.2</a>.</li>
 <li><strong>#15 PHONE-IN:</strong> Charger end, first, on the bench
 before the IP6518 is mounted: solder to the IP6518's DC jack rear legs:
-red (+) on the centre-pin leg, black (−) on the sleeve leg. Meter
-it.</li>
+red (+) on the centre-pin leg, black (−) on the sleeve leg. Meter it.
+<strong>Details:</strong> <a
+href="Electronics_Bay_Design.html#365-phone-charger--creator-edition-musrock-ip6518-candidate-operator-rulings-2026-10-27">Electronics
+Bay §3.6.5, IP6518</a>.</li>
 </ul>
 <h3 id="23-the-early-boards-screw-them-on-now">2.3 The early boards:
 screw them on now</h3>
 <ul>
-<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4).</li>
+<li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4).
+<strong>Details:</strong> <a
+href="Power_Bay_Design.html#5b6-position--on-the-carrier-at-the-bucks-out-end">Power_Bay
+§5b.6, INA-SERVO position</a>; <a
+href="Power_Bay_Design.html#6-tmp102-power-bay--header-solder--mount--wiring">§6,
+TMP102 mount</a>.</li>
+<li>Battery fuse holder (6 × 30 mm glass fuse, 10 A), no screws,
+<strong>fuse OUT until first power step 4</strong>. Push the holder's
+<strong>body half</strong> (here: its <strong>battery-end</strong> half,
+the yellow square "fuse in", where the pack − ties sit; it stays put)
+into its saddle and zip-tie it through that saddle post's slot. Lay the
+<strong>cap half</strong> (its <strong>fused-end</strong> half, "fuse
+out", toward INA-BATT; the only side that opens) in its saddle
+<strong>untied, no fuse in it</strong> (the halves only hold together
+with the fuse inside): its tie comes at first power step 4. For a fuse
+change: snip the cap-side tie, open, swap the fuse, close, re-tie.
+<strong>Details:</strong> <a
+href="Power_Bay_Design.html#1132a-fuse--switch-chain-every-build">Power_Bay
+§11.3.2a, fuse chain</a>.</li>
 <li><strong>Wait for INA-MAIN, INA-BATT, the breakout + G469 and the
 HL-PBB:</strong> their wires are zip-tied under and beside them first
 (step 6), and INA-MAIN sits over a carrier bar screw that goes in when
-the carrier is screwed into the bay.</li>
+the carrier is screwed into the bay. <strong>Details:</strong> <a
+href="Electronics_Assembly_Guide.html#16f2-mount-order-components-first-except-four-boards">Assembly
+§16f.2, mount order</a>.</li>
 </ul>
 <h2 id="part-3-run-prep-the-work-that-joins-wires">Part 3: Run prep (the
 work that joins wires)</h2>
