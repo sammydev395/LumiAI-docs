@@ -2017,20 +2017,19 @@ meter checks, first power.</p>
 <p><strong>Carrier on the bench = TEST piece (operator
 2026-12-01):</strong> the carrier printed 11-25 is used to refine these
 maps and find carrier faults; nothing is wired on it for keeps. Ultra's
-carrier is the one printed 2026-12-02 (CAD 9e6d727f, <strong>H2S
-26</strong>). Halo and Nova get the new carrier (CAD 9a64c3dd: the same
-routes, some tie posts moved; H2S 26 rebooked, HOLD until Halo's bay is
-next). Builds differ only as the desk or the ceiling build (Ultra =
-desk, Halo = ceiling). <strong>The build:</strong> Ultra as the Creator
-desk unit: <strong>phone only, no wand tether</strong> (operator,
-2026-11-25), <strong>no PIRs</strong> (desk fence, CAD 30eda168),
-PSC-100-12. <strong>Arm:</strong> the <strong>BigClaw gripper (HTS-25L
-servo, 85 mm jaw) replaces Ultra's stock gripper</strong> (operator,
-2026-11-29). The carrier is Ultra's printed one
-(<strong>9e6d727f</strong>), the fence the desk halves of rev
-<strong>11-25b (30eda168)</strong>. Route numbers (<strong>#n</strong>)
-and holds (<strong>Fn</strong>) are the <strong>desk</strong> routing
-map's, <a
+carrier is the one printed 2026-12-02 (CAD 9e6d727f). Halo and Nova get
+the new carrier (CAD 9a64c3dd: the same routes, some tie posts moved;
+<strong>H2S 24</strong>, released). Builds differ only as the desk or
+the ceiling build (Ultra = desk, Halo = ceiling). <strong>The
+build:</strong> Ultra as the Creator desk unit: <strong>phone only, no
+wand tether</strong> (operator, 2026-11-25), <strong>no PIRs</strong>
+(desk fence, CAD 30eda168), PSC-100-12. <strong>Arm:</strong> the
+<strong>BigClaw gripper (HTS-25L servo, 85 mm jaw) replaces Ultra's
+stock gripper</strong> (operator, 2026-11-29). The carrier is Ultra's
+printed one (<strong>9e6d727f</strong>), the fence the desk halves of
+rev <strong>11-25b (30eda168)</strong>. Route numbers
+(<strong>#n</strong>) and holds (<strong>Fn</strong>) are the
+<strong>desk</strong> routing map's, <a
 href="images/power_bay/carrier_routing_desk.html"><code>carrier_routing_desk.html</code></a>
 (30 runs, #1–#31 with #17 unused; 31 holds, F1–F31). The design data
 behind every line is <a
@@ -2109,7 +2108,7 @@ A1)</td>
 front-to-back, the front bar's 2 L tabs left-right</td>
 </tr>
 <tr>
-<td><strong>Short battery tray</strong> (CAD e2f703a2, X1C 12, UNPROVEN
+<td><strong>Short battery tray</strong> (CAD e2f703a2, X1C 8, UNPROVEN
 until reprinted; replaces the full-width tray, whose back corners hit
 the rear studs)</td>
 <td>1</td>
@@ -2122,7 +2121,7 @@ centred everywhere)</td>
 <tr>
 <td>Battery bars (PETG): <strong>back bar notched round the rear
 studs</strong> (a5a39de9) + <strong>front bar with 2 L tabs</strong>
-(78d15566), both X1C 12</td>
+(78d15566), both X1C 8</td>
 <td>2</td>
 <td><strong>M3 × 16 pan self-tap ×4</strong>, down through the fence
 pads and the whole bar end (tip 2.7 under the bar, ≥ 2.78 off the pack;
@@ -2163,7 +2162,8 @@ through the fence face's Ø4.0 bore into the fan's near flange
 PHONE-IN is soldered)</td>
 </tr>
 <tr>
-<td>Carrier (9e6d727f, H2S 26)</td>
+<td>Carrier (Ultra: 9e6d727f, printed; Halo / Nova: 9a64c3dd, H2S
+24)</td>
 <td>1</td>
 <td><strong>M3 × 10 pan self-tap ×2</strong> through the front ears into
 the fence's front pads + <strong>M3 × 8 + 2 × M3 washers (DIN 125, 0.5
@@ -3498,15 +3498,14 @@ fence with <strong>4 PIRs</strong> and the ceiling logo.</li>
 <li>The <strong>wand tether IN</strong> (rows 14–15). <strong>No
 phone.</strong> <strong>SPS30 + ZE15 IN</strong> (#17; operator
 2026-11-30: hazard sensors on Halo and Nova, none on Creator).</li>
-<li><strong>Carrier: Halo and Nova's new one (CAD 9a64c3dd, H2S 26): the
+<li><strong>Carrier: Halo and Nova's new one (CAD 9a64c3dd, H2S 24): the
 same routes as Ultra's, some tie posts moved (F28 ties, F33 is
 new).</strong> INA-MAIN sits on <strong>native raised posts</strong> at
 the adapter's spot (X 165.5–186.5 / Y 40–65, seat 58.0), so <strong>no
-adapter</strong>: M1.7 × 6 ×2 straight into the posts. <strong>H2S 26
-rebooked on 9a64c3dd (2026-12-03), HOLD until Halo's bay is next;
-UNPROVEN until its first-print check passes.</strong> The carrier → bar
-screw at (174.6, 62.5) still sits under MAIN's footprint: drive it
-before MAIN.</li>
+adapter</strong>: M1.7 × 6 ×2 straight into the posts. <strong>H2S 24
+(9a64c3dd), released; UNPROVEN until its first-print check
+passes.</strong> The carrier → bar screw at (174.6, 62.5) still sits
+under MAIN's footprint: drive it before MAIN.</li>
 <li>The same buck seat and the other screws as Ultra.</li>
 <li>Halo keeps <strong>its own base plate and its PSC-100</strong>.</li>
 <li><strong>Prerequisite:</strong> Ultra's bay (§16f) built first, or at
@@ -3649,11 +3648,11 @@ inventory)</h3>
 <tbody>
 <tr>
 <td><strong>Prints:</strong> the carrier (the new one, CAD 9a64c3dd,
-<strong>H2S 26</strong>, HOLD); the ceiling fence front half
-(<strong>H2S 27</strong>, HOLD) and back half (<strong>H2S 28</strong>,
-HOLD), and the rear cap (<strong>H2S 19</strong>, the same part as the
-desk's); the <strong>short battery tray + notched back bar + L-tab front
-bar (X1C 12</strong>, the same set as Ultra)</td>
+<strong>H2S 24</strong>, released); the ceiling fence front half
+(<strong>H2S 25</strong>, released) and back half (<strong>H2S
+26</strong>, released), and the rear cap (<strong>H2S 17</strong>, the
+same part as the desk's); the <strong>short battery tray + notched back
+bar + L-tab front bar (X1C 8</strong>, the same set as Ultra)</td>
 <td>1 set</td>
 <td><a href="print_books_expect.html">Print books</a> (ask 3dPrint by
 these plate IDs)</td>
@@ -3673,8 +3672,8 @@ type; they replace the C14's own 2 pan screws)</td>
 <td>1 + 1</td>
 <td>Stock (2 sets: Halo and Nova)</td>
 <td>On their printed carriers (SPS30 carrier plate + strap, ZE15
-carrier: print book X1C 9); fitted on the Hiwonder plate at the
-swap</td>
+carrier: print book X1C 6, the same set also on H2S 9); fitted on the
+Hiwonder plate at the swap</td>
 </tr>
 <tr>
 <td>Sensor carrier screws</td>
