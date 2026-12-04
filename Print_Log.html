@@ -1970,5 +1970,26 @@ support) and 25 (186.8 min, 72.49 g) slice with no warning and pass
 every per-plate gate. Hash verified on disk. 23 and 25 read UNPROVEN
 until printed.</td>
 </tr>
+<tr>
+<td>2026-12-04</td>
+<td>13:07:23</td>
+<td>H2S <code>lumiAi_Complete_PROD_H2S.3mf</code></td>
+<td>Installed 73f79b9b's book from d6f54086 (DBEA16963FE1FE0D): only
+plate 7 changed (HOLD), the +Y Waveshare half on CAD d272c965 with 2
+painted normal support columns under the slot end (support
+normal(manual), style default, build-plate-only off). Installed with
+<code>install_books.ps1 -Book H2S -NoWait</code> on the CTO's OK; the
+H2S book was not open in Studio, and the on-disk book was unmodified
+before overwrite (909EC34B = 69bc28e7). The first attempt was refused:
+the ledge waiver row was a plain string, covering the whole part on any
+revision. d6f54086 pins the three extension-half flange-top waivers to
+their revisions, region-locked and limited to print z &gt;= 170.
+name_slot, gate_slots (1 warning: H2S AMS tray 3 empty), canonical_mesh,
+parts_coverage and verify PASS. 7 (210.6 min, 73.82 g) slices with no
+warning and passes the ledge gate only inside the band; the band and
+region bites both FAIL it, as they should. 6 (316.7 min, 133.17 g) keeps
+its recorded lintel FAIL (31.6 bridge at z 87.80) and stays HELD. Hash
+verified on disk.</td>
+</tr>
 </tbody>
 </table></body></html>
