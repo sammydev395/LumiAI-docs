@@ -54,16 +54,8 @@ size): measure it before crimping the PSU ends.</li>
 in.</li>
 <li>Measure the Pi cooler lead's length to the G469 (the Pi's
 screw-terminal board).</li>
-<li>The Deans: sizes come from the vendor drawing (Power_Bay §11.3.9,
-cable ODs). Caliper only if convenient: the mated pair with its
-heat-shrink boots on, length × width × thickness.</li>
-<li>Caliper the STM32 lead's twisted 16 AWG pair: its widest and
-narrowest width across.</li>
-<li>On Ultra, trace the STM32 lead's real path from the Deans at the
-riser to the STM32's blue terminal: which opening it passes, where the
-Deans sits, and whether the 150 mm leg reaches the terminal with a
-little slack (CAD's shortest path is 134 mm; note the length it really
-needs).</li>
+<li>Caliper HV6's twisted 16 AWG pair: its widest and narrowest width
+across.</li>
 <li>While wiring, note for CAD whether a tie threads at
 <strong>F5</strong> (under the breakout's edge), <strong>F19</strong>
 (under INA-BATT's edge) and <strong>F9</strong> (beside INA-MAIN), and
@@ -146,7 +138,6 @@ push-on blade terminal (straight on the C14 and AC rocker,
 <strong>flag</strong> = the right-angle kind on the DC rocker).
 <strong>Dupont</strong> = a 2.54 mm crimp housing (PEBA contacts);
 <strong>XHP-4</strong> = a JST XH 2.5 mm housing (SXH contacts).
-<strong>Deans</strong> = the 2-pin buck-output connector to the STM32.
 <strong>Saddle</strong> = the printed cradle the battery fuse holder
 pushes into. <strong>Stretch post</strong> = a tall post that lifts
 wires over a board (F1, F3, F6). <strong>The opening</strong> = the
@@ -186,9 +177,9 @@ each.</li>
 <li>Battery + pieces: #6 120 mm, #7 70 mm, #8 165 mm (red 18 AWG). Pack
 −: black 18 AWG, 375 mm.</li>
 <li>Buck input HV5 (#9): red + black 16 AWG silicone, 150 mm each.</li>
-<li>Buck output HV6 (#10): red 16 AWG silicone 490 mm, black 450 mm. The
-STM32 lead: red + black 16 AWG, 150 mm each (a lead already cut at 100
-mm is too short: cut a new pair).</li>
+<li>Buck output HV6 (#10): red + black 16 AWG silicone, length: from CAD
+(pending). It runs straight to the STM32's blue terminal (no inline
+connector, no separate STM32 lead).</li>
 <li>VBUS jumpers: 3 short red 22 AWG pieces, cut to reach at fit
 (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
@@ -656,7 +647,7 @@ INA-SERVO's terminal screws and off its header end. It lies beside HV6's
 <li>HV6's black − wire (drawn as #25): from the buck's OUT− screw
 (E1508), about 4 mm to the buck's front edge.</li>
 <li>There the + and − pair up (no splice, the same two wires) and run on
-as HV6 (#10) up the opening. Cut lengths: + 490 mm, − 450 mm (Assembly
+as HV6 (#10) up the opening. Cut lengths: from CAD (pending) (Assembly
 §16f.3). The + crosses over HV6a just in front of the buck: fine (both
 on the + side, silicone).</li>
 </ul>
@@ -694,19 +685,11 @@ under the lid, never over the Pi's cooler. Its HAT end stays unplugged
 until first power step 2.</li>
 <li>Then HV6 (#10) at the stretch post F3 (the USB-C cable takes no
 F-hold).</li>
-<li>Measure HV6's climb to the STM32 and cut it there (the 490 / 450
-cuts assume a ~280 climb, so expect to trim a lot).</li>
-<li>Solder HV6's two wires into the <strong>female</strong> Deans (HV6
-is the live side): red on +, black on −, 3 mm heat-shrink over each
-cup.</li>
-<li>The STM32 lead (cut in step 0): solder one end into the
-<strong>male</strong> Deans (red on +, black on −, 3 mm heat-shrink);
-E1508 ferrules on the other ends, red into the STM32 blue terminal's +,
-black into −, by its silk. Leave the Deans unmated. The lead runs from
-the Deans at the riser through the back panel's oval to the blue
-terminal's −X entry (CAD's shortest path 134 mm, 2 bends): feed the two
-wires through the oval one at a time, not as a twisted pair, and put the
-ferrules into the terminal last.</li>
+<li>HV6's STM32 end: up the riser, then feed the two wires through the
+back panel's oval one at a time, not as a twisted pair, to the STM32
+blue terminal's −X entry. An E1508 ferrule on each. <strong>Leave both
+ferrules OUT of the terminal, apart, until first power step 3</strong>
+(red goes on +, black on −, by its silk).</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
 end. From the breakout's connector it goes up the gap beside the buck's
@@ -843,10 +826,11 @@ wire.</li>
 power, in this order (measure each; stop at any miss)</h2>
 <ol type="1">
 <li><strong>Mains only</strong> (DC rocker OFF, battery unplugged, the
-fuse out of the battery fuse holder, the Deans plug unmated, the HAT end
-of the USB-C unplugged): plug in mains and switch the AC rocker ON,
-hands out of the bay. Meter INA-MAIN's ISENSE+ to its GND screw (not at
-the PSU strip): <strong>13.8 V</strong> (13.5–14.1 V).</li>
+fuse out of the battery fuse holder, HV6's ferrules out of the STM32
+terminal and apart, the HAT end of the USB-C unplugged): plug in mains
+and switch the AC rocker ON, hands out of the bay. Meter INA-MAIN's
+ISENSE+ to its GND screw (not at the PSU strip): <strong>13.8 V</strong>
+(13.5–14.1 V).</li>
 <li><strong>DC rocker ON:</strong>
 <ul>
 <li>Power block A to B: <strong>13.8 V</strong> (13.5–14.1 V).</li>
@@ -859,10 +843,10 @@ power USB-C, plug #14 so its cable leaves toward the long-side USB-A
 <li>The IP6518 phone charger: touchable after 1 minute.</li>
 <li>Both fans spin.</li>
 </ul></li>
-<li><strong>Buck:</strong> at the unmated female Deans, red to black:
-<strong>7.45–7.55 V</strong>. Beep each STM32-lead wire to its
-blue-terminal screw. Then mate the Deans: the STM32 powers, then the
-Pi.</li>
+<li><strong>Buck:</strong> across HV6's two ferrules, held apart, red to
+black: <strong>7.45–7.55 V</strong>. Then DC rocker OFF; red into the
+STM32 blue terminal's +, black into −, by its silk; screws down; DC
+rocker ON: the STM32 powers, then the Pi.</li>
 <li><strong>Battery:</strong> put the fuse into the battery fuse holder;
 mate the XT30. If the front bar carries the tie slot (part mark BY-BS),
 tie the XT30's pack side in it: down the slot, under the stacked pair,

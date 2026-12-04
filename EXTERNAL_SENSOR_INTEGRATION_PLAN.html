@@ -443,7 +443,7 @@ href="Power_Bay_Design.html#5a-ina226-batt--second-ina226-on-the-ups-battery-lea
 <td><strong>Selected:</strong> A1 = VS (bottom-row <strong>U</strong>),
 A0 = SCL (top-row <strong>L</strong>): one pad off INA226-BATT's 0x45.
 One bridge per row; continuity-check first. Both 01C pull-ups lifted.
-Shunt in series in DROK OUT+ (IN+ DROK side, IN− toward the Deans); GND
+Shunt in series in DROK OUT+ (IN+ DROK side, IN− toward the STM32); GND
 screw EMPTY. <strong>Reads the STM32 board's TOTAL draw, not the servos
 alone:</strong> servos, Ultra's mecanum motors and the board's 5 V
 converter (which powers the Pi) all sit behind the DROK. When the DROK

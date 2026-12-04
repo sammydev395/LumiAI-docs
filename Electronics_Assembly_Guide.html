@@ -727,17 +727,10 @@ stock</strong>.</td>
 </tr>
 <tr>
 <td><strong>Deans (T-plug) 2-pin polarity-keyed connectors — male +
-female pairs</strong>. RC-hobby standard polarity-keyed 2-conductor
-power connector, rated ~30-40 A continuous. Solder-cup terminals; wrap
-the exposed metal in heat-shrink after soldering + mating. <strong>In
-active use</strong> — the servo-rail buck output → STM32 blue terminal
-block link uses one Deans pair as a mid-cable serviceable disconnect
-(Power_Bay §16c row 6: buck-side pigtail → Deans solder joint →
-STM32-side pigtail with an E1508 (16 AWG); heat-shrink over the exposed
-Deans blades). Advantage over the 2 mm / 3.5 mm bullets: polarity-keyed
-housing prevents reverse-plugging, 2-conductor pair carried by ONE
-housing (not two separate bullets), heat-shrink outside instead of
-individual per-bullet.</td>
+female pairs</strong>. RC-hobby 2-conductor power connector, solder
+cups. <strong>Not used in the bay:</strong> HV6 (BUCK-OUT) runs from the
+buck straight into the STM32 blue terminal with E1508 ferrules, no
+inline connector (operator 2026-12-04).</td>
 <td>Deans T-plug M + F</td>
 <td><strong>Stock — inherited from RC ESC / motor bench
 stock</strong>.</td>
@@ -1967,11 +1960,11 @@ carrier's +5.0 seat, heatsink through the deck opening, on 4 × M3 × 12
 pan self-tap. Every robot gets the same carrier; nothing goes on the
 front wall but the logo. Board data, photos and the HV numbers: <a
 href="HV_Bay_Design.html"><code>HV_Bay_Design.md</code> §1</a>. Wiring:
-block A1 / B1 → ZK IN, ZK OUT → STM32 blue terminal via the Deans, ZK
-OUT+ → INA-SERVO (INA226 0x47, on the carrier) → on to the STM32. All
-three runs are <strong>16 AWG</strong> red / black silicone (stock, ~4 m
-each) with <strong>E1508</strong> ends; bare twisted strands where an
-E1508 won't seat. Cuts: <a
+block A1 / B1 → ZK IN, ZK OUT → STM32 blue terminal (no inline
+connector), ZK OUT+ → INA-SERVO (INA226 0x47, on the carrier) → on to
+the STM32. All three runs are <strong>16 AWG</strong> red / black
+silicone (stock, ~4 m each) with <strong>E1508</strong> ends; bare
+twisted strands where an E1508 won't seat. Cuts: <a
 href="Power_Bay_Design.html#16c-carrier-harness-build-list--every-harness-by-cad-route-id-carrier-builds-2026-10-23">Power_Bay
 §16c</a>.</p>
 <p><strong>Stock:</strong> 4 in total. Unit 1 arrives before Nov 28 and
@@ -2437,18 +2430,14 @@ double-crimped)</td>
 <td>1</td>
 </tr>
 <tr>
-<td>Deans T-plug pair</td>
-<td>1</td>
-</tr>
-<tr>
 <td>10 k ¼ W resistors (fan tach pull-ups)</td>
 <td>2</td>
 </tr>
 <tr>
 <td>Heat-shrink (stock kit)</td>
 <td><strong>Ø3</strong>: every single solder joint (fan splices, XT30
-cups, Deans cups, Mus-14 pads, resistor bodies). <strong>Ø5</strong>:
-the F1 pigtail joints and any 2–3-conductor joint</td>
+cups, Mus-14 pads, resistor bodies). <strong>Ø5</strong>: the F1 pigtail
+joints and any 2–3-conductor joint</td>
 </tr>
 <tr>
 <td>Zip ties (stock, small)</td>
@@ -2468,7 +2457,7 @@ forks, ring.</li>
 <li><strong>Flag-terminal crimper</strong> (91-pc kit's tool): the DC
 rocker flags.</li>
 <li><strong>PEBA crimper</strong>: the 2.54 mm I²C contacts.</li>
-<li><strong>Soldering iron</strong>: XT30, Deans, F1 pigtail joints, fan
+<li><strong>Soldering iron</strong>: XT30, F1 pigtail joints, fan
 splices, Mus-14 pads, IP6518 DC jack legs.</li>
 <li><strong>Hot-air gun</strong>: heat-shrink.</li>
 <li><strong>Strippers</strong>: the automatic stripper (AWG 24–10) for
@@ -2842,15 +2831,16 @@ if it won't seat</td>
 <tr>
 <td><strong>#10 HV6 BUCK-OUT</strong></td>
 <td>2 × 16, red / black</td>
-<td><strong>+ 490 · − 450</strong> · cut long</td>
+<td>length: from CAD (pending)</td>
 <td>+ from INA-SERVO <strong>IN−: E1508</strong>, round INA-SERVO's +X
 end (the + leg); − from ZK <strong>OUT−: E1508</strong> (the − leg, ~4
 mm); the two pair up at the buck's front edge, no splice</td>
-<td>Deans (solder; 3 mm heat-shrink over each cup) → <strong>STM32
-leg</strong> 2 × 16, cut <strong>100</strong>: E1508 at the blue
-terminal</td>
-<td>Bay ~160 (+) / ~120 (−) to the lid window + the climb (est. ~280).
-Twist above the lid window</td>
+<td><strong>STM32 blue terminal: E1508</strong> each (red +, black −, by
+its silk), no inline connector: up the riser, then the two wires one at
+a time through the back panel's oval to the terminal's −X entry</td>
+<td>Bay ~160 (+) / ~120 (−) to the lid window, then the climb and the
+STM32 leg (CAD re-measures the whole length). Twist above the lid
+window</td>
 </tr>
 <tr>
 <td><strong>#11 HV6a</strong></td>
@@ -3132,8 +3122,8 @@ stay ≤ 150</td>
 <td>E9</td>
 </tr>
 <tr>
-<td>BUCK-OUT, STM32 end + Deans</td>
-<td>The climb up the servo opening is measured at fit</td>
+<td>BUCK-OUT, STM32 end</td>
+<td>Its whole length comes from CAD (pending)</td>
 <td>E10</td>
 </tr>
 <tr>
@@ -3312,10 +3302,10 @@ tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
 <li><p><strong>Up through the opening:</strong></p>
 <ul>
 <li><strong>BUCK-OUT</strong> (#10): tied at the stretch post
-<strong>F3</strong>, climb measured, Deans soldered, STM32 leg 150 from
-the Deans at the riser through the back panel's oval to the blue
-terminal's −X entry (wire by wire through the oval, ferrules into the
-terminal last); Deans left unmated;</li>
+<strong>F3</strong>, up the riser, then the two wires one at a time
+through the back panel's oval to the STM32 blue terminal's −X entry; its
+two E1508 ferrules stay OUT of the terminal, apart, until first power
+step 3;</li>
 <li><strong>F28</strong>: no tie on the current carrier (its tie tunnel
 is closed at the back by the buck's seat bar (operator 12-03)). Instead,
 two ties on two <strong>free</strong> posts at the front wall (the +X
@@ -3387,7 +3377,8 @@ before step E9.</li>
 stop at any miss):</p>
 <ol type="1">
 <li><strong>AC only</strong>: DC rocker OFF, battery unmated, F1 fuse
-out, Deans unmated. PSU CH1 <strong>13.8 V</strong>.</li>
+out, HV6's ferrules out of the STM32 terminal and apart. PSU CH1
+<strong>13.8 V</strong>.</li>
 <li><strong>DC rocker ON:</strong>
 <ul>
 <li>HL-PBB A ↔︎ B <strong>13.8 V</strong>;</li>
@@ -3396,8 +3387,10 @@ in</strong>;</li>
 <li>IP6518: no smoke, no heat;</li>
 <li>fans spin.</li>
 </ul></li>
-<li><strong>ZK-SJ20 output 7.50 V</strong> at the Deans (unmated). Then
-mate the Deans: the STM32 powers, then the Pi.</li>
+<li><strong>ZK-SJ20 output 7.50 V</strong> across HV6's two ferrules,
+held apart. Then DC rocker OFF, the ferrules into the STM32 blue
+terminal (red +, black −, by its silk), screws down, DC rocker ON: the
+STM32 powers, then the Pi.</li>
 <li><strong>Battery:</strong>
 <ul>
 <li>fuse into F1;</li>
@@ -3772,9 +3765,9 @@ the bar-tab washers (bare M3 × 8 ×4); <strong>plus</strong> PIR
 </tr>
 <tr>
 <td>Connectors</td>
-<td>XT30 male ×1 (pack end), Deans half ×1 (BUCK-OUT), 10 k resistor ×2
-(fan TACH pull-ups), JST XHP-4 ×1 + XHP-6 ×1 with SXH contacts (TMP102,
-tether wand end), Dupont 4-way ×3 + 3-way ×4 with PEBA contacts</td>
+<td>XT30 male ×1 (pack end), 10 k resistor ×2 (fan TACH pull-ups), JST
+XHP-4 ×1 + XHP-6 ×1 with SXH contacts (TMP102, tether wand end), Dupont
+4-way ×3 + 3-way ×4 with PEBA contacts</td>
 <td>Stock</td>
 <td>—</td>
 </tr>
@@ -3803,12 +3796,6 @@ and the fence posts;</li>
 <li>the <strong>upper deck</strong> (Hiwonder plate with the STM32, Pi
 5, HAT and arm);</li>
 <li>the <strong>wand</strong>;</li>
-<li><strong>Halo's STM32 leg with its Deans half</strong> (16 AWG, from
-the old DROK): reused, so BUCK-OUT's mating Deans half is soldered in
-Part 1. It must run from the Deans at the riser through the back panel's
-oval to the blue terminal's −X entry (CAD's shortest path 134 mm): if
-Halo's leg is shorter than ~150 mm, cut a new 150 mm leg and solder a
-male Deans on it.</li>
 </ul>
 <p>Everything else is new.</p>
 <h3 id="16g3-crimp--cut-list-rows-that-differ-from-16f3">16g.3 Crimp +
@@ -4000,7 +3987,8 @@ RXD → <strong>24</strong>, TXD → <strong>21</strong> (E0208)</td>
 <td>HV5's block end: E1508 at A1 / B1 in step 6; every buck end in step
 11</td>
 <td>—</td>
-<td>Halo reuses its STM32 leg, so no new STM32 leg is cut</td>
+<td>#10's STM32 end: E1508 each, into Halo's STM32 blue terminal at the
+swap</td>
 </tr>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
@@ -4102,12 +4090,10 @@ bare</strong> until the swap.</li>
 <li><strong>BATT #6, pack end:</strong> Halo's pack lead and pigtail are
 measured on the running robot without unplugging it; #6's XT30 male is
 fitted in Part 1.</li>
-<li><strong>BUCK-OUT's Deans:</strong> Halo already has an STM32 leg
-with a Deans half (from the old DROK), and it's reused. Measure the
-climb from the lid window to that Deans on the running Halo without
-unplugging anything, then cut BUCK-OUT (+ = 210 + climb, − = 170 +
-climb, mm; §16f.3's 490 / 450 assume a 280 climb) and solder the
-<strong>mating Deans half</strong> in Part 1.</li>
+<li><strong>BUCK-OUT (#10):</strong> no inline connector: it runs from
+the buck straight into Halo's STM32 blue terminal, E1508 on both
+conductors. Its length: from CAD (pending). Halo's old STM32 leg (from
+the DROK) comes out at the swap.</li>
 <li>the <strong>tether's wand end:</strong> measure the run on the
 running Halo (riser top, the opening up to the upper deck → wand 6-pin
 across the arm's poses) without touching its wiring, then crimp the
@@ -4149,8 +4135,7 @@ the cord end is a C13). <strong>Faston</strong> = a 4.8 mm insulated
 push-on blade terminal. <strong>Dupont</strong> = a 2.54 mm crimp
 housing (PEBA kit contacts); <strong>XHP-4 / XHP-6</strong> = JST XH 2.5
 mm housings (SXH contacts). <strong>XT30</strong> = the battery
-connector; <strong>Deans</strong> = the buck-output connector to the
-STM32. <strong>HV5</strong> = the buck's input pair, <strong>HV6 /
+connector. <strong>HV5</strong> = the buck's input pair, <strong>HV6 /
 BUCK-OUT</strong> = its output pair to the STM32, <strong>HV6a</strong>
 = the short buck OUT+ → INA-SERVO piece. <strong>CH1</strong> = the
 PSU's 12 V output; <strong>CH2</strong> = its battery / charger lead.
@@ -4507,8 +4492,8 @@ INA-SERVO's terminal screws and off its header end. It lies beside HV6's
 (E1508), about 4 mm to the buck's front edge. There the two pair up (no
 splice) and run on as HV6 (#10); its ties come in step 12, with the
 USB-C cable. Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
-<li>Solder the mating Deans half onto BUCK-OUT's end at the measured
-length (§16g.3), 3 mm heat-shrink over each cup; leave it unmated.</li>
+<li>BUCK-OUT's STM32 end: an E1508 ferrule on each wire (length:
+§16g.3); they go into Halo's STM32 blue terminal at the swap.</li>
 </ul></li>
 <li><strong>USB-C cable</strong> (#16, the spare from §16g.2),
 <strong>once the cradle is printed (front fence cradle, ports
@@ -4585,8 +4570,8 @@ V</td>
 <td>✅</td>
 </tr>
 <tr>
-<td>Buck: 7.50 V at the unmated Deans, no load (Halo is this LV build;
-Halo HV is a separate robot at 12.0 V)</td>
+<td>Buck: 7.50 V at HV6's STM32 ferrules (held apart), no load (Halo is
+this LV build; Halo HV is a separate robot at 12.0 V)</td>
 <td>Supply on (buck fitted)</td>
 <td>✅, no load only (the bench supply's CC is the limit)</td>
 </tr>
@@ -4624,7 +4609,8 @@ then AC rocker OFF; unplug the C14; unmate the battery.</li>
 <li>the old FFC at the elec-bay breakout (it comes out with the old
 bay);</li>
 <li>the Mus-14 → HAT USB-C at the Mus-14;</li>
-<li>the old DROK's Deans at the STM32 leg;</li>
+<li>Halo's old STM32 leg (from the DROK): unscrew it from the STM32 blue
+terminal; it comes out with the old bay;</li>
 <li><strong>the old tether:</strong> unplug it at the wand's 6-pin and
 cut it free of the arm's ties; it comes out with the old fence.</li>
 </ul></li>
@@ -4682,8 +4668,10 @@ and the fuse out until step 11).</li>
 </ul></li>
 <li><strong>Through the opening and the deck back on:</strong>
 <ul>
-<li>run the buck output HV6 up the servo-base opening (the riser) to
-Halo's STM32 lead's Deans plug (leave it unmated);</li>
+<li>run the buck output HV6 up the servo-base opening (the riser), then
+the two wires one at a time through the back panel's oval to the STM32
+blue terminal; its ferrules stay OUT of the terminal, apart, until step
+11;</li>
 <li><strong>the new tether</strong> up the opening and along the arm's
 route, tied where the old one was; <strong>before the XHP-6 ever mates
 the wand, meter it by net</strong>: pin 1 ↔︎ HL-PBB A2 and pin 2 ↔︎ B2
@@ -4708,18 +4696,21 @@ the Hiwonder plate (screws as §16g.2) and plug the SPS30's ZH1.5 pigtail
 into the sensor; turn its lead −Y at the plug and tie it with one tie
 through the 2 tie slots between the carrier's M4 screws (carrier mark
 BY-SP). Then lower the upper deck back onto the posts and refit its
-screws from step 3. Deans left unmated.</li>
+screws from step 3. HV6's ferrules still out of the terminal.</li>
 </ul></li>
 <li><strong>Power up</strong> per §16f.5 (no IP6518 step); stop at any
 miss:
 <ul>
 <li><strong>AC only:</strong> mains lead into the C14 (and into the
 retainer's slot, tied), AC rocker ON; DC rocker OFF, battery unmated,
-fuse out, Deans unmated. PSU CH1 <strong>13.6–14.0 V</strong>;</li>
+fuse out, HV6's ferrules out of the STM32 terminal and apart. PSU CH1
+<strong>13.6–14.0 V</strong>;</li>
 <li>DC rocker ON: HL-PBB bus 13.6–14.0 V, Mus-14 5.0–5.2 V (<strong>once
 the Mus-14 is fitted</strong>), fans spin;</li>
-<li>buck <strong>7.45–7.55 V</strong> at the Deans → mate the Deans →
-the STM32 powers, then the Pi;</li>
+<li>buck <strong>7.45–7.55 V</strong> across HV6's two ferrules, held
+apart → DC rocker OFF → the ferrules into the STM32 blue terminal (red
++, black −, by its silk), screws down → DC rocker ON → the STM32 powers,
+then the Pi;</li>
 <li>battery: fuse into the battery fuse holder, mate the pack (XT30);
 INA-BATT reads positive (BringUp Phase 7.7). Tie the pack side of the
 XT30 in the HV front bar's tie slot (bar mark BY-BS): down the slot,
@@ -4743,9 +4734,9 @@ href="Electronics_BringUp_Plan.html">BringUp Phases 3–7</a>.</li>
 <p><strong>12 steps.</strong> Steps 1–5 strip the old bay; 6–10 fit the
 new one; 11–12 bring it up. On the robot: screwing down the PSU
 terminals, the pack and CH2 connections, routing the new tether along
-the arm, fitting the two sensors, and plugging in the FFC, the Deans and
-USB-C. No crimping. Soldering only if the PSU's CH2 lead ends bare or
-Halo's pack lead ends in a barrel.</p>
+the arm, fitting the two sensors, landing HV6 in the STM32 terminal, and
+plugging in the FFC and USB-C. No crimping. Soldering only if the PSU's
+CH2 lead ends bare or Halo's pack lead ends in a barrel.</p>
 <h3 id="16g7-open-items-for-the-halo-pre-build">16g.7 Open items for the
 Halo pre-build</h3>
 <table>
@@ -4786,11 +4777,6 @@ the poses)</td>
 <td>PSC-100 terminal screw size; CH2 lead end + its fuse rating (from
 Ultra's PSC-100 at its build)</td>
 <td>Part 1, before crimping the PSU ends</td>
-</tr>
-<tr>
-<td>BUCK-OUT climb to Halo's existing Deans, measured on the running
-Halo</td>
-<td>Part 1, before the Deans is soldered</td>
 </tr>
 <tr>
 <td>ZK-SJ20 unit 2–4 arrival (~Dec 6) and its §5c gate</td>
@@ -5361,12 +5347,6 @@ fuses.</td>
 <td>Battery lead</td>
 <td>🟢 <strong>ON HAND</strong>: ≥ 10 spare 6 × 30 glass holders and
 glass fuses; fuse counts and F/T marking ⏳ to read</td>
-</tr>
-<tr>
-<td>Deans T-plug pair</td>
-<td>1</td>
-<td>Buck out → STM32 disconnect</td>
-<td>🟡 <strong>SPARE</strong> (RC stock, no count)</td>
 </tr>
 <tr>
 <td>Mating XT30 for the pack lead (opposite half to the pack's own)</td>

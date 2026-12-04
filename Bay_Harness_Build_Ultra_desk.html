@@ -44,8 +44,10 @@ gauge and colour (label each with its #)</h3>
 <li><strong>18 AWG red:</strong> 155 (#3); 215 (#4); 110 (#5); 120 (#6);
 70 (#7); 165 (#8)</li>
 <li><strong>18 AWG black:</strong> 155 (#3); 110 (#5); 375 (#6)</li>
-<li><strong>16 AWG red:</strong> 150 (#9); 490 (#10); 60 (#11)</li>
-<li><strong>16 AWG black:</strong> 150 (#9); 450 (#10)</li>
+<li><strong>16 AWG red:</strong> 150 (#9); #10: length from CAD
+(pending); 60 (#11)</li>
+<li><strong>16 AWG black:</strong> 150 (#9); #10: length from CAD
+(pending)</li>
 <li><strong>22 AWG red:</strong> 395 (#12, on hold); 130 (#13); 430
 (#15); 200 (#27)</li>
 <li><strong>22 AWG black:</strong> 215 (#4); 415 (#12, on hold); 130
@@ -57,9 +59,6 @@ yellow); measured at fit (#31: red, black, blue, yellow)</li>
 <li><strong>18 AWG mains blue:</strong> 275 (#2); 150 (#29)</li>
 <li><strong>18 AWG mains brown:</strong> 330 (#1); 135 (#28)</li>
 <li><strong>18 AWG mains green / yellow:</strong> 295 (#2)</li>
-<li><strong>Also cut (sheet step 0):</strong> The STM32 lead: red +
-black 16 AWG, 150 mm each (a lead already cut at 100 mm is too short:
-cut a new pair).</li>
 <li><strong>Also cut (sheet step 0):</strong> VBUS jumpers: 3 short red
 22 AWG pieces, cut to reach at fit (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li><strong>Not cut (factory cables / leads):</strong> #14 USB-C, #16
@@ -96,6 +95,8 @@ ferrule</li>
 <li><strong>#9 HV5:</strong> red at HL-PBB A1: E1508 ferrule; red at
 buck IN+: E1508, or bare twisted strands; black at HL-PBB B1: E1508
 ferrule; black at buck IN−: E1508, or bare twisted strands</li>
+<li><strong>#10 HV6:</strong> red at STM32 power +: E1508 ferrule; black
+at STM32 power −: E1508 ferrule</li>
 <li><strong>#11 HV6a:</strong> red at buck OUT+: E1508, or bare twisted
 strands; red at INA-SERVO ISENSE+: E1508, or bare twisted strands</li>
 <li><strong>#12 MUS-IN (on hold):</strong> red at HL-PBB A5: E0508
@@ -327,9 +328,8 @@ IN−.</li>
 <p><strong>#10 HV6</strong></p>
 <ul>
 <li>From the buck's front edge the two run together (no splice) up to
-the riser and on to the Deans plug.</li>
-<li>Far end: solder each into its Deans plug cup; 3 mm heat-shrink over
-each cup.</li>
+the riser, then one at a time through the back panel's oval to the STM32
+blue terminal's −X entry.</li>
 </ul>
 <p><strong>#11 HV6a</strong></p>
 <ul>

@@ -1051,7 +1051,7 @@ G469.</strong></td>
 <td><strong>E0208</strong></td>
 </tr>
 <tr>
-<td>STM32 blue terminal block (D14 / D15, Deans pigtails)</td>
+<td>STM32 blue terminal block (D14 / D15, HV6 straight in)</td>
 <td>16 AWG</td>
 <td><strong>E1508</strong> (in the XHF kit; bare twisted strands if it
 won't seat)</td>
@@ -1912,15 +1912,16 @@ PCA9685, 0x44 MAIN, 0x45 BATT, <strong>0x47 INA-SERVO</strong>, 0x48 /
 <h3 id="5b4-power-wiring--in-the-buck-output--lead">5b.4 Power wiring —
 in the buck output + lead</h3>
 <p>ZK-SJ20 OUT+ → <strong>IN+</strong> … <strong>IN−</strong> → on to
-the Deans (+) → STM32 (§16c rows 6 / 6a). OUT− goes to the Deans
-<strong>direct</strong>. Both legs are <strong>16 AWG</strong> (CC 18 A,
-§5c). At IN+ / IN−: <strong>E1508</strong>, or bare twisted strands if
-it won't seat; never tinned. The board's R002 shunt reads to ~40 A.
-<strong>GND screw stays EMPTY</strong> (as on INA226-BATT): its ground
-comes on the I²C chain, and the buck is non-isolated, so OUT− is already
-common with logic GND through the board and Pi; a power ground here
-would make a second logic-to-power tie. VBUS jumpered as on the other
-two boards, so V reads the rail going to the board.</p>
+the STM32 blue terminal (+) (§16c rows 6 / 6a), no inline connector.
+OUT− goes to the STM32 terminal (−) <strong>direct</strong>. Both legs
+are <strong>16 AWG</strong> (CC 18 A, §5c). At IN+ / IN−:
+<strong>E1508</strong>, or bare twisted strands if it won't seat; never
+tinned. The board's R002 shunt reads to ~40 A. <strong>GND screw stays
+EMPTY</strong> (as on INA226-BATT): its ground comes on the I²C chain,
+and the buck is non-isolated, so OUT− is already common with logic GND
+through the board and Pi; a power ground here would make a second
+logic-to-power tie. VBUS jumpered as on the other two boards, so V reads
+the rail going to the board.</p>
 <h3 id="5b5-logic--on-the-bay-i²c-chain">5b.5 Logic — on the bay I²C
 chain</h3>
 <p>G469 → INA226-MAIN → INA226-BATT → TMP102-bay →
@@ -2663,7 +2664,7 @@ id="step-7-is-on-hold--not-installed-and-probably-should-not-be-2026-09-30">STEP
 ground</strong> (the fans read PWM and drive tach relative to the
 distribution block's GND bus where their black wires land): the ZK-SJ20
 is <strong>non-isolated</strong>, so its input− and output− are the same
-node, and the chain Pi GND → STM32 → Deans → ZK-SJ20 → D9 → B1 already
+node, and the chain Pi GND → STM32 → HV6 − → ZK-SJ20 → D9 → B1 already
 ties Pi ground to the fan ground bus. The jumper would not create the
 reference — it would add a <strong>second, parallel</strong> one.</p>
 <p><strong>The margins do not need it:</strong></p>
@@ -2702,10 +2703,10 @@ the jumper takes roughly <strong>11 %</strong> of the Pi's return —
 order of <strong>half an amp</strong>, against a table that calls it
 “mA-scale signal return only”. A wire fitted to be a <em>quiet</em>
 reference would instead carry a share of the Pi's switching return.</li>
-<li>🔴 <strong>It is an unfused sneak path.</strong> If the Deans
-connector backs out or D9 loosens, the <strong>entire</strong> Pi return
-— up to 5 A — comes home through a 22 AWG signal wire. Nothing in the
-bay limits it.</li>
+<li>🔴 <strong>It is an unfused sneak path.</strong> If an HV6 ferrule
+backs out of the STM32 terminal or D9 loosens, the
+<strong>entire</strong> Pi return — up to 5 A — comes home through a 22
+AWG signal wire. Nothing in the bay limits it.</li>
 </ol>
 <p>⚠️ <em>Those resistance figures are estimates from wire tables, not
 measurements — the current could be 50 mA or 1.5 A. The structure of the
@@ -2849,7 +2850,7 @@ Wall AC (E) → C14 inlet E → PSU ⏚
 
 PSU CH1 +13.8 V → INA226-MAIN (ISENSE+ → shunt → ISENSE−) → DC rocker LINE → DC rocker LOAD → HL-PBB IN-A (fed end)
 PSU CH1 −V      → INA226-MAIN GND ───────────────────────────────────────────────→ HL-PBB IN-B (GND is never switched)
-   A1 / B1: ZK-SJ20 IN (16 AWG) → ZK OUT → INA-SERVO → Deans → STM32 blue terminal → servos; STM32 5 V port → Pi5
+   A1 / B1: ZK-SJ20 IN (16 AWG) → ZK OUT → INA-SERVO → STM32 blue terminal → servos; STM32 5 V port → Pi5
    A2 / B2: wand tether
    A3 / B3: fan #1          A4 / B4: fan #2
    A5 / B5: Mus-14 → HAT    A6: PHONE-IN V+ (Creator)    B6: DC rocker LAMP (+ PHONE-IN GND on Creator)
@@ -3332,22 +3333,22 @@ pull-up pigtails GPIO5→3V3 and GPIO6→3V3</td>
 <tr>
 <td><strong>D14</strong></td>
 <td>ZK-SJ20 <strong>OUT+</strong> → <strong>INA-SERVO IN+</strong>;
-INA-SERVO <strong>IN−</strong> → <strong>Deans (T-plug)</strong> (+) →
-STM32 controller <strong>blue terminal V+</strong> (up through the
-base-servo hole into the electronics bay)</td>
+INA-SERVO <strong>IN−</strong> → STM32 controller <strong>blue terminal
+V+</strong> (up through the base-servo hole into the electronics bay; no
+inline connector)</td>
 <td><strong>16 AWG</strong> red, twisted with D15</td>
 <td><strong>E1508</strong> at ZK OUT+ and at INA-SERVO IN+ / IN− (bare
-if it won't seat); Deans solder joint; <strong>E1508</strong> at the
-STM32 terminal (bare if it won't seat). The OUT+ → INA-SERVO IN+ hop is
-§16c row 6a</td>
+if it won't seat); <strong>E1508</strong> at the STM32 terminal (bare if
+it won't seat). The OUT+ → INA-SERVO IN+ hop is §16c row 6a</td>
 </tr>
 <tr>
 <td><strong>D15</strong></td>
-<td>ZK-SJ20 <strong>OUT−</strong> → Deans (−) → STM32 controller
-<strong>blue terminal GND</strong> (direct, not through INA-SERVO)</td>
+<td>ZK-SJ20 <strong>OUT−</strong> → STM32 controller <strong>blue
+terminal GND</strong> (direct, not through INA-SERVO; no inline
+connector)</td>
 <td><strong>16 AWG</strong> black</td>
 <td><strong>E1508</strong> at ZK OUT− and at the STM32 terminal (bare if
-it won't seat); Deans solder joint</td>
+it won't seat)</td>
 </tr>
 <tr>
 <td><strong>D16</strong></td>
@@ -4419,10 +4420,10 @@ PHONE-IN GND in one E7508)</td>
 <td>STM32 power</td>
 <td>2</td>
 <td>16</td>
-<td>ZK-SJ20 OUT+ → <strong>INA-SERVO IN+ … IN−</strong> → Deans; OUT− →
-Deans <strong>direct</strong>; Deans pair (twisted) up the servo-base
-opening to the Deans at the riser; the 150 mm STM32 leg through the back
-panel's oval, wire by wire, to the blue terminal's −X entry</td>
+<td>ZK-SJ20 OUT+ → <strong>INA-SERVO IN+ … IN−</strong> → STM32 (+);
+OUT− → STM32 (−) <strong>direct</strong>; the pair (twisted) up the
+servo-base opening to the riser, then through the back panel's oval,
+wire by wire, to the blue terminal's −X entry; no inline connector</td>
 </tr>
 <tr>
 <td>MUS-IN</td>
@@ -4673,9 +4674,8 @@ header row (§4 step 1 photos).</li>
 <li><strong>PIR leads</strong> run individually to the G469 (3 × 26 AWG,
 no Ys, §16c row 16), on the signal side.</li>
 <li><strong>Servo-base opening = one shared hole</strong> for the
-tether, FFC, BUCK-OUT (Deans pair) and SPS30 / ZE15: edge protection
-where cables bear, the FFC on the opposite side from the power
-pairs.</li>
+tether, FFC, BUCK-OUT (HV6 pair) and SPS30 / ZE15: edge protection where
+cables bear, the FFC on the opposite side from the power pairs.</li>
 <li><strong>Fan splice point:</strong> the stock Noctua lead stays at
 full length (~250 mm); the 4 solder-and-heat-shrink joints sit where
 ~250 mm of route from each fan ends, between forks, never inside
@@ -4701,17 +4701,7 @@ caliper, 2026-11-25); 3 lightly twisted ≈ Ø2.4 envelope.</li>
 depending on the fan, Noctua vs AliExpress (operator's caliper,
 2026-11-25). Hold them in tied lane bundles where possible; any hook
 that retains a fan lead alone is checked at Ø0.7.</li>
-<li>Deans pair, 16 AWG, twisted: ~Ø5.5 envelope (2 × 2.75).</li>
-<li><strong>Deans (T-plug) bodies: VENDOR DRAWING, not caliper</strong>
-(operator via the CTO, 2026-12-03). <strong>Male:</strong> body 7.62 W ×
-6.40 L × 13.21 H (narrow end 6.43 W); its solder tab sticks out 7.82
-past the body, on the side away from the mating blades.
-<strong>Female:</strong> body 7.62 W × 10.26 L × 13.21 H (narrow end
-6.43 W), rear tabs out 5.23, 15.49 L overall. Tabs 1.14 and 4.06 thick;
-every corner R1.9. <strong>Mated, estimated from the drawing:</strong> ≈
-7.62 × 13.21 × ~30 L (male solder tab 7.82 + male body 6.40 + female
-body 10.26 + female rear tabs 5.23 = 29.7); add ~1 per side for the
-heat-shrink boots.</li>
+<li>HV6 pair, 16 AWG, twisted: ~Ø5.5 envelope (2 × 2.75).</li>
 <li><strong>Ferrules don't change:</strong> they're sized by conductor
 area, not jacket. Every insulated collar (ØW, table above) takes its
 wire's jacket with room; the tightest is the B6 E7508 twin, two 22 AWG
@@ -5816,12 +5806,12 @@ one won't seat)</td>
 <td>+ leg 45.5 (INA-SERVO IN− round INA-SERVO's +X end to the join at
 the buck's front edge, X 245) + 109.4; − leg 4.5 (OUT− to the join) +
 115.7 (CAD 55f533c2)</td>
-<td><strong>+ 490, − 450</strong> (bay + the climb up the servo opening,
-est. ~280; Assembly §16f.3)</td>
+<td>length: from CAD (pending) (bay + the climb + the STM32 leg;
+Assembly §16f.3)</td>
 <td>ZK-SJ20 <strong>OUT−: E1508</strong> (direct); OUT+ via row 6a</td>
-<td><strong>Deans (T-plug)</strong> solder joint → STM32 blue terminal
-<strong>E1508</strong> (bare if it won't seat)</td>
-<td>+ leg: INA-SERVO IN− → Deans. Keep + and − side by side, twisted
+<td>STM32 blue terminal <strong>E1508</strong> each (bare if it won't
+seat), no inline connector</td>
+<td>+ leg: INA-SERVO IN− → STM32. Keep + and − side by side, twisted
 above the lid window. Rises beside the tether, FFC on the far side</td>
 </tr>
 <tr>

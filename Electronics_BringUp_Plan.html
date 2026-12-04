@@ -300,8 +300,9 @@ GND.</li>
 <li><strong>Mus-14</strong> USB-C = 5.0–5.2 V no-load,
 <strong>before</strong> the HAT cable goes in (it feeds the HAT's own
 loads; the HAT doesn't backfeed the Pi).</li>
-<li><strong>ZK-SJ20</strong> = <strong>7.50 V</strong> at the unmated
-Deans; mated, the STM32 blue terminal reads 7.5 V, the STM32 boots and
+<li><strong>ZK-SJ20</strong> = <strong>7.50 V</strong> across HV6's two
+ferrules, held apart before they land; landed (DC rocker off while
+landing), the STM32 blue terminal reads 7.5 V, the STM32 boots and
 <strong>powers the Pi5 from its 5 V port</strong> (green + red LEDs; SSH
 reachable). <strong>Halo: until its buck lands (§16g.7), the STM32 and
 the Pi stay dark; only the power-side lines here can be
