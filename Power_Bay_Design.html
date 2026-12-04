@@ -1053,8 +1053,7 @@ G469.</strong></td>
 <tr>
 <td>STM32 blue terminal block (D14 / D15, HV6 straight in)</td>
 <td>16 AWG</td>
-<td><strong>E1508</strong> (in the XHF kit; bare twisted strands if it
-won't seat)</td>
+<td><strong>E1508</strong> (in the XHF kit)</td>
 </tr>
 <tr>
 <td>INA226-MAIN / INA226-BATT screw terminals</td>
@@ -1067,14 +1066,12 @@ ferrule won't seat (operator 2026-11-16)</td>
 <td>ZK-SJ20 IN / OUT terminals, HL-PBB A1 / B1, STM32 blue terminal
 (buck runs)</td>
 <td><strong>16 AWG</strong></td>
-<td><strong>E1508</strong> (XHF kit, black); bare twisted strands where
-one won't seat (§5c)</td>
+<td><strong>E1508</strong> (XHF kit, black) (§5c)</td>
 </tr>
 <tr>
 <td>INA-SERVO (INA226-DROK) IN+ / IN−</td>
 <td>16 AWG</td>
-<td><strong>E1508</strong>, or bare twisted strands if it won't seat
-(§5b.4)</td>
+<td><strong>E1508</strong></td>
 </tr>
 </tbody>
 </table>
@@ -1915,13 +1912,12 @@ in the buck output + lead</h3>
 the STM32 blue terminal (+) (§16c rows 6 / 6a), no inline connector.
 OUT− goes to the STM32 terminal (−) <strong>direct</strong>. Both legs
 are <strong>16 AWG</strong> (CC 18 A, §5c). At IN+ / IN−:
-<strong>E1508</strong>, or bare twisted strands if it won't seat; never
-tinned. The board's R002 shunt reads to ~40 A. <strong>GND screw stays
-EMPTY</strong> (as on INA226-BATT): its ground comes on the I²C chain,
-and the buck is non-isolated, so OUT− is already common with logic GND
-through the board and Pi; a power ground here would make a second
-logic-to-power tie. VBUS jumpered as on the other two boards, so V reads
-the rail going to the board.</p>
+<strong>E1508</strong>; never tinned. The board's R002 shunt reads to
+~40 A. <strong>GND screw stays EMPTY</strong> (as on INA226-BATT): its
+ground comes on the I²C chain, and the buck is non-isolated, so OUT− is
+already common with logic GND through the board and Pi; a power ground
+here would make a second logic-to-power tie. VBUS jumpered as on the
+other two boards, so V reads the rail going to the board.</p>
 <h3 id="5b5-logic--on-the-bay-i²c-chain">5b.5 Logic — on the bay I²C
 chain</h3>
 <p>G469 → INA226-MAIN → INA226-BATT → TMP102-bay →
@@ -3285,8 +3281,8 @@ bulkhead</td>
 <td>HL-PBB <strong>A1 / B1</strong> → ZK-SJ20 <strong>IN+ / IN−</strong>
 (BUCK-IN)</td>
 <td><strong>16 AWG</strong> silicone, red / black, twisted pair</td>
-<td><strong>E1508</strong> at A1 / B1 and at the ZK-SJ20 IN block (bare
-twisted strands where one won't seat). GND is not switched</td>
+<td><strong>E1508</strong> at A1 / B1 and at the ZK-SJ20 IN block. GND
+is not switched</td>
 </tr>
 <tr>
 <td><strong>D10</strong></td>
@@ -3337,9 +3333,9 @@ INA-SERVO <strong>IN−</strong> → STM32 controller <strong>blue terminal
 V+</strong> (up through the base-servo hole into the electronics bay; no
 inline connector)</td>
 <td><strong>16 AWG</strong> red, twisted with D15</td>
-<td><strong>E1508</strong> at ZK OUT+ and at INA-SERVO IN+ / IN− (bare
-if it won't seat); <strong>E1508</strong> at the STM32 terminal (bare if
-it won't seat). The OUT+ → INA-SERVO IN+ hop is §16c row 6a</td>
+<td><strong>E1508</strong> at ZK OUT+ and at INA-SERVO IN+ / IN−;
+<strong>E1508</strong> at the STM32 terminal. The OUT+ → INA-SERVO IN+
+hop is §16c row 6a</td>
 </tr>
 <tr>
 <td><strong>D15</strong></td>
@@ -3347,8 +3343,7 @@ it won't seat). The OUT+ → INA-SERVO IN+ hop is §16c row 6a</td>
 terminal GND</strong> (direct, not through INA-SERVO; no inline
 connector)</td>
 <td><strong>16 AWG</strong> black</td>
-<td><strong>E1508</strong> at ZK OUT− and at the STM32 terminal (bare if
-it won't seat)</td>
+<td><strong>E1508</strong> at ZK OUT− and at the STM32 terminal</td>
 </tr>
 <tr>
 <td><strong>D16</strong></td>
@@ -5795,8 +5790,7 @@ or on Creator builds inside PHONE-IN's GND <strong>E7508</strong></td>
 <td><strong>150</strong> (incl. ~40 service loop: the buck is wired
 lid-off)</td>
 <td>HL-PBB <strong>A1 / B1: E1508</strong></td>
-<td>ZK-SJ20 <strong>IN+ / IN−: E1508</strong> (bare twisted strands if
-one won't seat)</td>
+<td>ZK-SJ20 <strong>IN+ / IN−: E1508</strong></td>
 <td>Unfused. ⏳ Caliper the ZK-SJ20 terminal opening on arrival</td>
 </tr>
 <tr>
@@ -5810,8 +5804,8 @@ the buck's front edge, X 245) + 109.4; − leg 4.5 (OUT− to the join) +
 the e-bay floor + 10 strip, then the STM32 leg 175: CAD db80c94e 136
 routed + 10 strip; Assembly §16f.3)</td>
 <td>ZK-SJ20 <strong>OUT−: E1508</strong> (direct); OUT+ via row 6a</td>
-<td>STM32 blue terminal <strong>E1508</strong> each (bare if it won't
-seat), no inline connector</td>
+<td>STM32 blue terminal <strong>E1508</strong> each, no inline
+connector</td>
 <td>+ leg: INA-SERVO IN− → STM32. Keep + and − side by side, twisted
 above the lid window. Rises beside the tether, FFC on the far side</td>
 </tr>
@@ -5822,8 +5816,7 @@ above the lid window. Rises beside the tether, FFC on the far side</td>
 <td>24.1</td>
 <td><strong>60</strong></td>
 <td>ZK-SJ20 <strong>OUT+: E1508</strong></td>
-<td>INA-SERVO <strong>IN+: E1508</strong> (bare if it won't seat,
-§5b.4)</td>
+<td>INA-SERVO <strong>IN+: E1508</strong> (§5b.4)</td>
 <td>INA-SERVO IN− continues as BUCK-OUT's + leg</td>
 </tr>
 <tr>

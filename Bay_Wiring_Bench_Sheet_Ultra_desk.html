@@ -22,25 +22,11 @@ href="Bay_Retention_Register.html">Bay Retention Register</a> (desk rows;
 its open items are the ends held by nothing yet).</p>
 <p><strong>Left / right on this sheet:</strong> top view, component face
 up, PSU end toward you, fans away.</p>
-<p><strong>⚠️ TEMPORARY bring-up, Ultra desk only (CTO 2026-12-02): no
-Mus-14 until its fence cradle is printed.</strong> The Mus-14 stands
-<strong>upright in a drop-in cradle on the front fence's inner
-wall</strong>, ports UP (CTO 2026-12-03, every robot; nothing on the
-carrier). The cradle is part of the desk front fence half (plate H2S 25,
-on HOLD while CAD gates it). Until it is printed, <strong>the HAT runs
-from the Pi's own 5 V through the 40-pin header</strong>, the way Halo's
-HAT runs today (Electronics Bay §3.6: the header feed is the HAT's
-default; the Mus-14 only offloads the Pi), and its POWER USB-C stays
-empty. <strong>Don't fit the Mus-14, and don't solder or lay #12 (Mus-14
-input) or fit #14 (its USB-C cable); HL-PBB A5 / B5 stay empty; wire
-everything else.</strong> The steps marked <strong>"Once the cradle is
-printed"</strong> below are the permanent build. Never on a ceiling
-build.</p>
 <h2 id="not-settled-yet-close-at-the-bench-assembly-16f6">Not settled
 yet (close at the bench, Assembly §16f.6)</h2>
 <ul>
 <li>The buck's (ZK-SJ20) terminals: try an E1508 ferrule on a 16 AWG
-wire. If it won't seat, use bare twisted strands.</li>
+wire (the only end used); tell CAD if it won't seat.</li>
 <li>The buck's bench test: note the electronic load's current and power
 limits; have a meter with MIN / MAX (or a scope).</li>
 <li>The battery pack's own short lead (its factory pigtail) and the
@@ -105,9 +91,10 @@ own wires, not on the screw strip).</li>
 <li><strong>Mus-14</strong> = the 5 V USB-C supply for the Pi HAT.
 <strong>Buck</strong> = the ZK-SJ20 that makes the servo voltage.
 <strong>HV5</strong> = the buck's input wires; <strong>HV6</strong> =
-its output wires to the STM32 (one pair: its + leg and − leg are drawn
-as two runs); <strong>HV6a</strong> = the short jumper from the buck's
-OUT+ to INA-SERVO.</li>
+its output pair to the STM32 (#10: red from INA-SERVO ISENSE−, black
+from the buck's OUT−, each one wire to the STM32 terminal);
+<strong>HV6a</strong> = the short jumper from the buck's OUT+ to
+INA-SERVO.</li>
 <li><strong>Battery fuse holder</strong> = the fuse holder on the
 carrier in the battery + wire (the map's yellow squares "fuse in" /
 "fuse out"). <strong>Tie point Fn</strong> = a zip-tie point on the map
@@ -189,15 +176,11 @@ blue terminal (no inline connector, no separate STM32 lead).</li>
 (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
 <li>Mus-14 input (#12): red 22 AWG 395 mm, black 22 AWG 415 mm (the IN−
-pad is 19.5 mm further along the board edge), cut long. <strong>Not laid
-until the cradle is printed (TEMPORARY bring-up, top of this
-sheet).</strong></li>
+pad is 19.5 mm further along the board edge), cut long.</li>
 <li>Fan 1 power (#13): red + black 22 AWG, 130 mm each. Fan 2 power
 (#27): red + black 22 AWG, 200 mm each.</li>
 <li>Mus-14 USB-C cable (#14): the HOTNOW, 90° ends, 0.46 m, not cut.
-<strong>Not fitted until the cradle is printed (TEMPORARY
-bring-up).</strong> Phone USB-C cable (#16): bought, 1.5 m, not
-cut.</li>
+Phone USB-C cable (#16): bought, 1.5 m, not cut.</li>
 <li>Phone-charger feed (#15): red + black 22 AWG, 430 mm each.</li>
 <li>No air-sensor leads: Creator has no SPS30 / ZE15 and no PIRs
 (operator 2026-11-30). Run number 17 is skipped on this map, so the
@@ -373,9 +356,8 @@ tie: the fork holds the run.</li>
 <li>At F19: battery + after the fuse (#7), battery to the PSU's CH2
 (#8), fan 1's lead (#18), fan 2's lead (#19), and the three power-block
 back-row wires on their way over the battery fuse holder: Mus-14 input
-(#12), phone-charger feed (#15), fan 2 power (#27). Lay #15 and #27 now,
-block ends free. <strong>#12 is not laid tonight (TEMPORARY
-bring-up):</strong> cinch F19 without it and re-tie F19 when it goes in.
+(#12), phone-charger feed (#15), fan 2 power (#27). Lay #12, #15 and #27
+now, block ends free.
 <ul>
 <li>The F19 tie's far side has to slip under INA-BATT's PCB edge (4 mm
 posts). If it won't go, skip this tie and tell Electronics: every run
@@ -462,9 +444,8 @@ tether on the desk build).</li>
 (#13). E0508 ferrules.</li>
 <li>HL-PBB, A4 screw: fan 2 power + (#27). B4 screw: fan 2 power −
 (#27). E0508 ferrules.</li>
-<li>HL-PBB, A5 / B5 (Mus-14 input #12): <strong>empty during the
-TEMPORARY bring-up.</strong> Once the cradle is printed: A5 = #12 +, B5
-= #12 −, E0508 ferrules.</li>
+<li>HL-PBB, A5 / B5 (Mus-14 input #12): A5 = #12 +, B5 = #12 −, E0508
+ferrules.</li>
 <li>HL-PBB, A6 screw: phone charger + (#15), E0508 ferrule.</li>
 <li>HL-PBB, B6 screw: phone charger − (#15) and the rocker's LAMP wire
 together in ONE E7508 ferrule.</li>
@@ -532,18 +513,16 @@ front, up to the lid window. No tie point.</li>
 </ol>
 <ul>
 <li>CH1 (#3): zip-tie also at F10.</li>
-<li>Mus-14 input (#12): <strong>not laid during the TEMPORARY
-bring-up.</strong> Once the cradle is printed: on from its step-6 tie,
-F10, F9, then up over the stretch posts F6 and tie point F1, then down
-in front of the Mus-14's place to its IN pads on the board's bottom
-edge. With the board in hand, slide 3 mm heat-shrink on, solder IN+
-(red) on the pad marked ⊕ (the end nearer the G469) and IN− (black) on
-the other. Before first power, meter #12 with the power off: A5 (red, +)
-beeps through to the pad marked ⊕ on the board, the end nearer the G469,
-B5 to the other pad. With the carrier in the fence, drop the board
-straight into its cradle from above, ports UP, parts toward the buck,
-until both side clips snap. To remove it: press both clips out and
-lift.</li>
+<li>Mus-14 input (#12): on from its step-6 tie, F10, F9, then up over
+the stretch posts F6 and tie point F1, then down in front of the
+Mus-14's place to its IN pads on the board's bottom edge. With the board
+in hand, slide 3 mm heat-shrink on, solder IN+ (red) on the pad marked ⊕
+(the end nearer the G469) and IN− (black) on the other. Before first
+power, meter #12 with the power off: A5 (red, +) beeps through to the
+pad marked ⊕ on the board, the end nearer the G469, B5 to the other pad.
+With the carrier in the fence, drop the board straight into its cradle
+from above, ports UP, parts toward the buck, until both side clips snap.
+To remove it: press both clips out and lift.</li>
 <li>Fan 1's lead (#18): zip-tie also at F10 and F9. <strong>F9 probably
 won't thread:</strong> INA-MAIN's post closes the back of its tunnel
 (the same fault as F28). Try it; if it won't go, skip it: #12 and #18
@@ -639,18 +618,18 @@ cut to reach, bare twisted end, no ferrule; its other end goes into
 ISENSE+, in the clamp beside the wire.</li>
 <li>INA-SERVO, ISENSE+ screw: HV6a (#11) from the buck's OUT+, E1508 at
 both ends (not tied: it drops past post F2).</li>
-<li>INA-SERVO, ISENSE− screw: HV6's red + wire (drawn as #26), E1508.
-From ISENSE−, run it round INA-SERVO's +X end, then along to the buck's
-front edge.</li>
+<li>INA-SERVO, ISENSE− screw: HV6's red + wire (#10), E1508. From
+ISENSE−, run it round INA-SERVO's +X end, then along to the buck's front
+edge.</li>
 <li>Zip-tie F2 (close it from the side): it holds that + wire
-(#26).</li>
+(#10).</li>
 <li>INA-SERVO, GND screw: leave it EMPTY.</li>
 <li><strong>HV6a route:</strong> from the buck's OUT+ straight down,
 then along INA-SERVO's buck-side edge into ISENSE+ from +X. Keep it off
 INA-SERVO's terminal screws and off its header end. It lies beside HV6's
 + wire (both on the + side of the shunt, millivolts apart).</li>
-<li>HV6's black − wire (drawn as #25): from the buck's OUT− screw
-(E1508), about 4 mm to the buck's front edge.</li>
+<li>HV6's black − wire (#10): from the buck's OUT− screw (E1508), about
+4 mm to the buck's front edge.</li>
 <li>There the + and − pair up (no splice, the same two wires) and run on
 as HV6 (#10) up the opening. Cut lengths: + 360 mm, − 315 mm (Assembly
 §16f.3). The + crosses over HV6a just in front of the buck: fine (both
@@ -675,19 +654,18 @@ now stands up on the bent pins, so CAD re-checks this tie; tell
 Electronics what holds the plug.</li>
 <li>#14 never goes in either tie.</li>
 </ul></li>
-<li>Mus-14 USB-C cable (#14): <strong>not fitted during the TEMPORARY
-bring-up.</strong> Once the cradle is printed: its plug into the
-Mus-14's <strong>port nearer INA-SERVO, from above</strong>. Plug #14
-into the port nearer INA-SERVO, cable leaving toward the G469; the other
-port stays empty. Bend the cable through the soft black boot, starting
-at its middle, toward the back of the robot, round the fence corner;
-never bend at the metal barrel. It runs back past the front of the G469,
-then bends up into the lid window. <strong>ONE tie in the groove on the
-window liner's front bar</strong> (the bar nearer the front fence),
-round the cable where it rises; snug, not crushing it. Push its slack up
-through the lid window and lay it as one flat loop over the STM32 board,
-under the lid, never over the Pi's cooler. Its HAT end stays unplugged
-until first power step 2.</li>
+<li>Mus-14 USB-C cable (#14): its plug into the Mus-14's <strong>port
+nearer INA-SERVO, from above</strong>. Plug #14 into the port nearer
+INA-SERVO, cable leaving toward the G469; the other port stays empty.
+Bend the cable through the soft black boot, starting at its middle,
+toward the back of the robot, round the fence corner; never bend at the
+metal barrel. It runs back past the front of the G469, then bends up
+into the lid window. <strong>ONE tie in the groove on the window liner's
+front bar</strong> (the bar nearer the front fence), round the cable
+where it rises; snug, not crushing it. Push its slack up through the lid
+window and lay it as one flat loop over the STM32 board, under the lid,
+never over the Pi's cooler. Its HAT end stays unplugged until first
+power step 2.</li>
 <li>Then HV6 (#10) at the stretch post F3 (the USB-C cable takes no
 F-hold).</li>
 <li>HV6's STM32 end: up the riser, then feed the two wires through the
@@ -840,12 +818,10 @@ V</strong> (13.5–14.1 V).</li>
 <li><strong>DC rocker ON:</strong>
 <ul>
 <li>Power block A to B: <strong>13.8 V</strong> (13.5–14.1 V).</li>
-<li>The Mus-14's USB-C output: <strong>during the TEMPORARY bring-up
-there's no Mus-14;</strong> the HAT runs from the Pi's header 5 V, its
-POWER USB-C stays empty. Once the cradle is printed: <strong>5.0–5.2
-V</strong>, then plug the USB-C's HAT end into HAT POWER. At the HAT's
-power USB-C, plug #14 so its cable leaves toward the long-side USB-A
-(the one on the same edge), away from the M.2 corner.</li>
+<li>The Mus-14's USB-C output: <strong>5.0–5.2 V</strong>, then plug the
+USB-C's HAT end into HAT POWER. At the HAT's power USB-C, plug #14 so
+its cable leaves toward the long-side USB-A (the one on the same edge),
+away from the M.2 corner.</li>
 <li>The IP6518 phone charger: touchable after 1 minute.</li>
 <li>Both fans spin.</li>
 </ul></li>

@@ -1963,8 +1963,7 @@ href="HV_Bay_Design.html"><code>HV_Bay_Design.md</code> §1</a>. Wiring:
 block A1 / B1 → ZK IN, ZK OUT → STM32 blue terminal (no inline
 connector), ZK OUT+ → INA-SERVO (INA226 0x47, on the carrier) → on to
 the STM32. All three runs are <strong>16 AWG</strong> red / black
-silicone (stock, ~4 m each) with <strong>E1508</strong> ends; bare
-twisted strands where an E1508 won't seat. Cuts: <a
+silicone (stock, ~4 m each) with <strong>E1508</strong> ends. Cuts: <a
 href="Power_Bay_Design.html#16c-carrier-harness-build-list--every-harness-by-cad-route-id-carrier-builds-2026-10-23">Power_Bay
 §16c</a>.</p>
 <p><strong>Stock:</strong> 4 in total. Unit 1 arrives before Nov 28 and
@@ -2064,16 +2063,6 @@ housing each keep their own flag. Leave the flags on until the bay
 passes first power; then remove them, or keep the ones at board ends for
 service. <strong>One parts tray per robot.</strong></li>
 </ul>
-<p><strong>⚠️ TEMPORARY bring-up, Ultra desk only (CTO 2026-12-02): no
-Mus-14 until its fence cradle is printed.</strong> The Mus-14 stands
-<strong>upright in a drop-in cradle on the front fence's inner
-wall</strong>, ports UP (CTO 2026-12-03, every robot; nothing on the
-carrier); the cradle is part of the desk front fence half (plate H2S 25,
-on HOLD while CAD gates it). Until it is printed, <strong>the HAT runs
-from the Pi's own 5 V through the 40-pin header</strong>, the way Halo's
-HAT runs today (Electronics Bay §3.6), its POWER USB-C empty:
-<strong>don't fit the Mus-14, don't lay #12 or fit #14, HL-PBB A5 / B5
-empty; wire everything else.</strong> Never on a ceiling build.</p>
 <h3 id="16f1-parts-and-tools-laid-out">16f.1 Parts and tools laid
 out</h3>
 <p><strong>On the base plate and fence:</strong></p>
@@ -2827,8 +2816,7 @@ the LOAD blade takes BLK-IN's + flag (#5)</td>
 <td>2 × 16, red / black, twisted</td>
 <td><strong>150</strong> · buck end long</td>
 <td>HL-PBB <strong>A1 / B1: E1508</strong></td>
-<td>ZK-SJ20 IN+ / IN−: <strong>E1508</strong>, or bare twisted strands
-if it won't seat</td>
+<td>ZK-SJ20 IN+ / IN−: <strong>E1508</strong></td>
 <td>Buck end waits on the terminal-opening caliper</td>
 </tr>
 <tr>
@@ -2852,7 +2840,7 @@ window</td>
 <td>1 × 16 red</td>
 <td><strong>60</strong></td>
 <td>ZK <strong>OUT+: E1508</strong></td>
-<td>INA-SERVO <strong>IN+: E1508</strong> (bare if it won't seat)</td>
+<td>INA-SERVO <strong>IN+: E1508</strong></td>
 <td>—</td>
 </tr>
 <tr>
@@ -2882,8 +2870,7 @@ pigtail): <strong>measure that lead first</strong></td>
 <td><strong>+ 395 · − 415</strong> · cut long (routed 349 to IN+; the
 IN− pad is 19.5 further along the board edge: over the F1 holder →
 behind it → lane X 208 → the stretch posts → down in front of the cradle
-board to its bottom edge). <strong>Not laid during the TEMPORARY
-bring-up</strong></td>
+board to its bottom edge)</td>
 <td>HL-PBB <strong>A5 / B5: E0508</strong></td>
 <td>Mus-14 IN+ / IN− pads on the cradle board's bottom edge (solder; 3
 mm heat-shrink)</td>
@@ -2993,17 +2980,15 @@ into it (live, about 13.8 V)</td>
 <td>Mus-14 USB-C port nearer INA-SERVO, plug from above</td>
 <td>HAT POWER, cable toward the long-side USB-A, away from the M.2
 corner</td>
-<td><strong>Not fitted during the TEMPORARY bring-up</strong> (the HAT
-on the Pi's header 5 V). Plug #14 into the port nearer INA-SERVO, cable
-leaving toward the G469; the other port stays empty. Bend the cable
-through the soft black boot, starting at its middle, toward the back of
-the robot, round the fence corner; never bend at the metal barrel. It
-runs back past the front of the G469, then bends up into the lid
-window's −Y lobe (79 in the bay, the bend to the plate top); no F-hold;
-<strong>ONE tie in the groove on the window liner's front bar</strong>
-(the bar nearer the front fence), round the cable where it rises; snug,
-not crushing it. The slack is one flat loop over the STM32 core board,
-under the lid</td>
+<td>Plug #14 into the port nearer INA-SERVO, cable leaving toward the
+G469; the other port stays empty. Bend the cable through the soft black
+boot, starting at its middle, toward the back of the robot, round the
+fence corner; never bend at the metal barrel. It runs back past the
+front of the G469, then bends up into the lid window's −Y lobe (79 in
+the bay, the bend to the plate top); no F-hold; <strong>ONE tie in the
+groove on the window liner's front bar</strong> (the bar nearer the
+front fence), round the cable where it rises; snug, not crushing it. The
+slack is one flat loop over the STM32 core board, under the lid</td>
 </tr>
 <tr>
 <td><strong>#16 PHONE-C</strong></td>
@@ -3301,8 +3286,8 @@ ever mates.</strong></li>
 <ul>
 <li>drop it on the seat, <strong>M3 × 12 ×4</strong>;</li>
 <li>land #9 HV5 at IN (no deck tie), #11 HV6a OUT+ → INA-SERVO IN+ (not
-tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
-#10 HV6 OUT− and INA-SERVO IN−.</li>
+tied); tie <strong>F2</strong> (from the side) holds #10's red; #10 HV6
+at OUT− (black) and INA-SERVO IN− (red).</li>
 </ul></li>
 <li><p><strong>Up through the opening:</strong></p>
 <ul>
@@ -3428,7 +3413,7 @@ Open items only the operator can close at the bench</h3>
 <tbody>
 <tr>
 <td>ZK-SJ20 terminal opening: does an <strong>E1508 on 16 AWG</strong>
-seat? (else bare twisted strands)</td>
+seat? (E1508 is the only end; tell CAD if it won't)</td>
 <td>C2 / E9</td>
 </tr>
 <tr>
@@ -3595,14 +3580,6 @@ HV6 + = <strong>#30</strong> · #27 FAN2-P = <strong>#31</strong> · #28 /
 <strong>#34</strong>. Not on Halo: desk #15 PHONE-IN, #16 PHONE-C, #31
 Pi5 cooler. Halo only: #14 TETHER-P, #15 TETHER-S, #17 SPS30 / ZE15,
 #18–#21 PIRs.</p>
-<p><strong>🛑 ON HOLD: the Mus-14 fence cradle (CTO
-2026-12-03).</strong> The Mus-14 stands upright in a drop-in cradle on
-the front fence's inner wall, ports UP (the same on every robot; nothing
-on the carrier); the ceiling fence halves (H2S 27 front + H2S 28 back)
-are on HOLD while CAD gates it. Until the cradle is printed,
-<strong>don't fit the Mus-14 and don't lay #12 or fit #16</strong>; wire
-everything else. Ultra's TEMPORARY no-Mus-14 bring-up (§16f) never
-applies to a ceiling build.</p>
 <h3
 id="16g1-part-0-halos-4-pirs-out-now-the-only-touch-to-the-running-halo">16g.1
 Part 0: Halo's 4 PIRs out (now, the only touch to the running Halo)</h3>
@@ -4005,8 +3982,7 @@ swap</td>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22</td>
 <td><strong>+ 395 · − 415</strong> · cut long (routed 349 to IN+; the
-IN− pad is 19.5 further along the board edge; as §16f). <strong>Not laid
-until the cradle is printed</strong> (ON HOLD banner above)</td>
+IN− pad is 19.5 further along the board edge; as §16f)</td>
 <td>as §16f</td>
 <td>as §16f</td>
 <td>—</td>
@@ -4258,10 +4234,9 @@ side); F9 holds PIR-BR (#21, back-right, fan side); F8 holds the tether
 power wires TETHER-P (#14).</li>
 <li>At <strong>F19:</strong> battery + after the fuse and battery to the
 PSU (#7, #8), the PIR leads #20 and #21, fan 1's lead (#22), fan 2's
-lead (#23), and the back-row wires Mus-14 input (#12, <strong>once the
-cradle is printed (front fence cradle, ports UP)</strong>) and fan 2
-power (#31) on their way over the battery fuse holder (lay them now,
-ends free).
+lead (#23), and the back-row wires Mus-14 input (#12) and fan 2 power
+(#31) on their way over the battery fuse holder (lay them now, ends
+free).
 <ul>
 <li>F19 is sized for this 8.0 mm bundle and sits clear of INA-BATT's
 edge, so one tie holds them all; no second tie is needed.</li>
@@ -4322,9 +4297,8 @@ E1508 ferrules.</li>
 (#13). E0508 ferrules.</li>
 <li>HL-PBB, A4 screw: fan 2 power + (#31). B4 screw: fan 2 power −
 (#31). E0508 ferrules.</li>
-<li>HL-PBB, A5 / B5 (Mus-14 input #12): empty until then; <strong>once
-the cradle is printed (front fence cradle, ports UP)</strong>: A5 screw
-= #12 +, B5 screw = #12 −, E0508 ferrules.</li>
+<li>HL-PBB, A5 / B5 (Mus-14 input #12): A5 screw = #12 +, B5 screw = #12
+−, E0508 ferrules.</li>
 <li>HL-PBB, A6 screw: leave it EMPTY (no phone charger on Halo).</li>
 <li>HL-PBB, B6 screw: the rocker's LAMP wire alone, in its own E0508
 ferrule.</li>
@@ -4374,8 +4348,7 @@ swap.</li>
 </ul></li>
 <li><strong>The rest of the deck:</strong>
 <ul>
-<li>Mus-14 input (#12), <strong>once the cradle is printed (front fence
-cradle, ports UP)</strong>, on from its step-5 tie: zip-tie at F11, then
+<li>Mus-14 input (#12), on from its step-5 tie: zip-tie at F11, then
 F10, then over the stretch posts F6 and tie point F1, then down in front
 of the Mus-14's place to its IN pads on the board's bottom edge: with
 the board in hand, solder IN+ (red) on the pad marked ⊕ (the end nearer
@@ -4489,40 +4462,38 @@ cut to reach, bare twisted end, no ferrule; its other end goes into
 ISENSE+.</li>
 <li>INA-SERVO, ISENSE+ screw: HV6a (#11) from the buck's OUT+, E1508 at
 both ends (not tied: it drops past post F2).</li>
-<li>INA-SERVO, ISENSE− screw: HV6's red + wire (drawn on the map as
-#30), E1508. From ISENSE−, run it round INA-SERVO's +X end to the buck's
-front edge.</li>
+<li>INA-SERVO, ISENSE− screw: HV6's red + wire (#10), E1508. From
+ISENSE−, run it round INA-SERVO's +X end to the buck's front edge.</li>
 <li>Zip-tie <strong>F2</strong> (close it from the side): it holds that
-+ wire (#30).</li>
++ wire (#10).</li>
 <li>INA-SERVO, GND screw: leave it EMPTY.</li>
 <li><strong>HV6a route:</strong> from the buck's OUT+ straight down,
 then along INA-SERVO's buck-side edge into ISENSE+ from +X. Keep it off
 INA-SERVO's terminal screws and off its header end. It lies beside HV6's
 + wire (both on the + side of the shunt, millivolts apart).</li>
-<li>HV6's black − wire (drawn on the map as #29): from the buck's OUT−
-(E1508), about 4 mm to the buck's front edge. There the two pair up (no
-splice) and run on as HV6 (#10); its ties come in step 12, with the
-USB-C cable. Cut lengths: + 490 mm, − 450 mm (§16f.3).</li>
+<li>HV6's black − wire (#10): from the buck's OUT− (E1508), about 4 mm
+to the buck's front edge. There the two pair up (no splice) and run on
+as HV6 (#10); its ties come in step 12, with the USB-C cable. Cut
+lengths: + 360 mm, − 315 mm (§16f.3).</li>
 <li>BUCK-OUT's STM32 end: an E1508 ferrule on each wire (length:
 §16g.3); they go into Halo's STM32 blue terminal at the swap.</li>
 </ul></li>
-<li><strong>USB-C cable</strong> (#16, the spare from §16g.2),
-<strong>once the cradle is printed (front fence cradle, ports
-UP)</strong>: its plug goes into the Mus-14's port nearer INA-SERVO from
-above once the board is in its cradle (at the swap). Plug #16 into the
-port nearer INA-SERVO, cable leaving toward the G469; the other port
-stays empty. Bend the cable through the soft black boot, starting at its
-middle, toward the back of the robot, round the fence corner; never bend
-at the metal barrel. It runs back past the front of the G469, then bends
-up into the lid window. No F-hold; <strong>ONE tie in the groove on the
-window liner's front bar</strong> (the bar nearer the front fence),
-round the cable where it rises; snug, not crushing it.
-<strong>F28</strong> (at the buck's front edge): one tie round BUCK-OUT
-(#10) and the TMP102 → INA-SERVO hop (#28); snug, not crushing the
-silicone. Never this cable at an F-hold. #10 alone at
-<strong>F4</strong>; the HAT end leaves through the lid window. Nothing
-else is left but the ends under <em>Finished in Part 1 from
-measurements</em> (§16g.3) that wait for the swap.</li>
+<li><strong>USB-C cable</strong> (#16, the spare from §16g.2): its plug
+goes into the Mus-14's port nearer INA-SERVO from above once the board
+is in its cradle (at the swap). Plug #16 into the port nearer INA-SERVO,
+cable leaving toward the G469; the other port stays empty. Bend the
+cable through the soft black boot, starting at its middle, toward the
+back of the robot, round the fence corner; never bend at the metal
+barrel. It runs back past the front of the G469, then bends up into the
+lid window. No F-hold; <strong>ONE tie in the groove on the window
+liner's front bar</strong> (the bar nearer the front fence), round the
+cable where it rises; snug, not crushing it. <strong>F28</strong> (at
+the buck's front edge): one tie round BUCK-OUT (#10) and the TMP102 →
+INA-SERVO hop (#28); snug, not crushing the silicone. Never this cable
+at an F-hold. #10 alone at <strong>F4</strong>; the HAT end leaves
+through the lid window. Nothing else is left but the ends under
+<em>Finished in Part 1 from measurements</em> (§16g.3) that wait for the
+swap.</li>
 </ol>
 <h3 id="16g5-part-2-bench-check-of-the-pre-built-unit-no-robot">16g.5
 Part 2: bench check of the pre-built unit (no robot)</h3>

@@ -48,31 +48,27 @@ gauge and colour (label each with its #)</h3>
 <p>Every hookup wire in stock is silicone (Assembly §1);
 <strong>mains</strong> = the 18 AWG spool marked 600 V.</p>
 <ul>
-<li><strong>18 AWG red:</strong> 155 (#3); 215 (#4); 110 (#5); 120 (#6);
-70 (#7); 165 (#8)</li>
-<li><strong>18 AWG black:</strong> 155 (#3); 110 (#5); 375 (#6)</li>
-<li><strong>16 AWG red:</strong> 150 (#9); 360 (#10); 60 (#11)</li>
-<li><strong>16 AWG black:</strong> 150 (#9); 315 (#10)</li>
-<li><strong>22 AWG red:</strong> 395 (#12, on hold); 130 (#13); 1.21 m
-(#14); 200 (#31)</li>
-<li><strong>22 AWG black:</strong> 215 (#4); 415 (#12, on hold); 130
-(#13); 1.21 m (#14); 1.13 m (#15); 200 (#31)</li>
-<li><strong>26 AWG:</strong> 1.13 m (#15: red, blue, yellow); 210 (#17:
-red, white, green, black, red, white, green, black); 145 (#18: red,
-yellow, black); 330 (#19: red, white, black); 325 (#20: red, blue,
-black); 375 (#21: red, green, black); 225 (#24: blue, green, blue,
-white); 160 (#25: red, blue, yellow, black); 105 (#26: black, yellow,
-blue, red); 105 (#27: black, yellow, blue, red); 255 (#28: black, red,
-blue, yellow)</li>
-<li><strong>18 AWG mains blue:</strong> 275 (#2); 150 (#33)</li>
+<li><strong>16 AWG red:</strong> 360 (#10); 150 (#9); 60 (#11)</li>
+<li><strong>16 AWG black:</strong> 315 (#10); 150 (#9)</li>
+<li><strong>18 AWG red:</strong> 215 (#4); 165 (#8); 155 (#3); 120 (#6);
+110 (#5); 70 (#7)</li>
+<li><strong>18 AWG black:</strong> 375 (#6); 155 (#3); 110 (#5)</li>
 <li><strong>18 AWG mains brown:</strong> 330 (#1); 135 (#32)</li>
+<li><strong>18 AWG mains blue:</strong> 275 (#2); 150 (#33)</li>
 <li><strong>18 AWG mains green / yellow:</strong> 295 (#2)</li>
+<li><strong>22 AWG red:</strong> 1.21 m (#14); 395 (#12); 200 (#31); 130
+(#13)</li>
+<li><strong>22 AWG black:</strong> 1.21 m (#14); 1.13 m (#15); 415
+(#12); 215 (#4); 200 (#31); 130 (#13)</li>
+<li><strong>26 AWG:</strong> 1.13 m (#15: red, blue, yellow); 375 (#21:
+red, green, black); 330 (#19: red, white, black); 325 (#20: red, blue,
+black); 255 (#28: black, red, blue, yellow); 225 (#24: blue, green,
+blue, white); 210 (#17: red, white, green, black, red, white, green,
+black); 160 (#25: red, blue, yellow, black); 145 (#18: red, yellow,
+black); 105 (#26: black, yellow, blue, red); 105 (#27: black, yellow,
+blue, red)</li>
 <li><strong>Not cut (factory cables / leads):</strong> #16 USB-C, #22
 FAN1, #23 FAN2, #34 FFC</li>
-<li><strong>#29:</strong> no separate wire: it is the same wire as #10
-(the join has no joint).</li>
-<li><strong>#30:</strong> no separate wire: it is the same wire as #10
-(the join has no joint).</li>
 </ul>
 <h3
 id="12-single-wire-ends-one-wire-one-terminal-the-leads-soldered-onto-boards-are-in-part-2">1.2
@@ -100,14 +96,15 @@ ferrule</li>
 <li><strong>#8 BATT:</strong> red at INA-BATT ISENSE+: E1008
 ferrule</li>
 <li><strong>#9 HV5:</strong> red at HL-PBB A1: E1508 ferrule; red at
-buck IN+: E1508, or bare twisted strands; black at HL-PBB B1: E1508
-ferrule; black at buck IN−: E1508, or bare twisted strands</li>
-<li><strong>#10 HV6:</strong> red at STM32 power +: E1508 ferrule; black
-at STM32 power −: E1508 ferrule</li>
-<li><strong>#11 HV6a:</strong> red at buck OUT+: E1508, or bare twisted
-strands; red at INA-SERVO ISENSE+: E1508, or bare twisted strands</li>
-<li><strong>#12 MUS-IN (on hold):</strong> red at HL-PBB A5: E0508
-ferrule; black at HL-PBB B5: E0508 ferrule</li>
+buck IN+: E1508 ferrule; black at HL-PBB B1: E1508 ferrule; black at
+buck IN−: E1508 ferrule</li>
+<li><strong>#10 HV6:</strong> red at INA-SERVO ISENSE−: E1508 ferrule;
+red at STM32 power +: E1508 ferrule; black at buck OUT−: E1508 ferrule;
+black at STM32 power −: E1508 ferrule</li>
+<li><strong>#11 HV6a:</strong> red at buck OUT+: E1508 ferrule; red at
+INA-SERVO ISENSE+: E1508 ferrule</li>
+<li><strong>#12 MUS-IN:</strong> red at HL-PBB A5: E0508 ferrule; black
+at HL-PBB B5: E0508 ferrule</li>
 <li><strong>#13 FAN-P:</strong> red at HL-PBB A3: E0508 ferrule; black
 at HL-PBB B3: E0508 ferrule</li>
 <li><strong>#14 TETHER-P:</strong> red at HL-PBB A2: E0508 ferrule; red
@@ -138,10 +135,6 @@ terminal; green at G469 11: E0208 ferrule</li>
 <li><strong>#28 I2C:</strong> black at INA-SERVO hdr GND: Dupont
 contact; red at INA-SERVO hdr VCC: Dupont contact; blue at INA-SERVO hdr
 SDA: Dupont contact; yellow at INA-SERVO hdr SCL: Dupont contact</li>
-<li><strong>#29 HV6:</strong> black at buck OUT−: E1508, or bare twisted
-strands</li>
-<li><strong>#30 HV6:</strong> red at INA-SERVO ISENSE−: E1508, or bare
-twisted strands</li>
 <li><strong>#31 FAN-P:</strong> red at HL-PBB A4: E0508 ferrule; black
 at HL-PBB B4: E0508 ferrule</li>
 <li><strong>#32 JMP1:</strong> brown at C14 L: straight red Faston
@@ -218,10 +211,9 @@ the full chain): only check it.</li>
 <h3 id="22-leads-soldered-onto-boards-before-they-mount">2.2 Leads
 soldered onto boards before they mount</h3>
 <ul>
-<li><strong>#12 MUS-IN (on hold: once the cradle is printed):</strong>
-Mus-14 end: solder to the IN+ and IN− pads on the board's bottom edge
-with the board in hand, before it drops into its cradle; 3 mm
-heat-shrink on each.</li>
+<li><strong>#12 MUS-IN:</strong> Mus-14 end: solder to the IN+ and IN−
+pads on the board's bottom edge with the board in hand, before it drops
+into its cradle; 3 mm heat-shrink on each.</li>
 <li><strong>#17 SENSORS:</strong> ZE15, sensor end: solder to its header
 pins (VCC, its pin 7 RXD, its pin 8 TXD, GND); 3 mm heat-shrink on
 each.</li>
@@ -368,9 +360,6 @@ the joint.</li>
 <ul>
 <li>Cut TWO 16 AWG silicone wires, one red, one black, 150 mm each (cut
 the buck end long). Twist them together.</li>
-<li>Buck end: crimp an E1508 ferrule on each (or leave bare twisted
-strands if a ferrule won't seat). Red into the buck's IN+, black into
-IN−.</li>
 </ul>
 <p><strong>#10 HV6</strong></p>
 <ul>
@@ -378,13 +367,7 @@ IN−.</li>
 the riser, then one at a time through the back panel's oval to the STM32
 blue terminal's −X entry.</li>
 </ul>
-<p><strong>#11 HV6a</strong></p>
-<ul>
-<li>Other end: crimp an E1508 ferrule (or bare twisted strands if it
-won't seat); into INA-SERVO's ISENSE+ screw. The short VBUS jumper goes
-in that clamp, beside it.</li>
-</ul>
-<p><strong>#12 MUS-IN (on hold)</strong></p>
+<p><strong>#12 MUS-IN</strong></p>
 <ul>
 <li>Cut TWO 22 AWG wires, red (+) 395 mm, black (−) 415 mm (the IN− pad
 is 19.5 mm further along the board edge); cut long. Twist them
@@ -539,6 +522,30 @@ CH2 BAT+; leave those ends long, labelled #8.</li>
 on:</strong> INA-BATT; leave those ends free, labelled #8, until its
 Board on step.</li>
 </ul></li>
+<li><strong>#12 MUS-IN.</strong> [map steps 2, 5, 6, 9] Start: red at
+HL-PBB A5; black at HL-PBB B5.
+<ul>
+<li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
+the middle): leave it open (#31 comes later, 4.0 (under the late
+boards)).</li>
+<li>Through tie point <strong>F11</strong> (beside TMP102, fan end, the
+middle): leave it open (#13 comes later, 4.6, Fans).</li>
+<li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
+non-mains edge): leave it open (#22 comes later, 4.0 (under the late
+boards)).</li>
+<li>Over the stretch post <strong>F6</strong> (beside buck, the
+non-mains edge): leave it open (#28 comes later, 4.7, I²C chain and the
+FFC).</li>
+<li>Over the stretch post <strong>F1</strong> (beside buck, PSU end, the
+non-mains edge): leave it open (#28 comes later, 4.7, I²C chain and the
+FFC).</li>
+<li>Mus-14 IN pads: meter #12 before first power: red/+ on the pad
+marked ⊕ on the board, the end nearer the G469; A5 beeps to it, B5 to
+the other pad</li>
+<li>Land: red at Mus-14 IN+; black at Mus-14 IN−. <strong>Not yet
+on:</strong> HL-PBB (the power block); leave those ends free, labelled
+#12, until its Board on step.</li>
+</ul></li>
 <li><strong>#14 TETHER-P.</strong> [map steps 5, 6, 9] Start: red at
 HL-PBB A2; black at HL-PBB B2.
 <ul>
@@ -631,7 +638,8 @@ yet on:</strong> the breakout + G469; leave those ends free, labelled
 </ul></li>
 <li><strong>#22 FAN1.</strong> [map steps 5, 9] Start: yellow at fan1
 at-fan V+; black at fan1 at-fan GND; blue at fan1 at-fan PWM; green at
-fan1 at-fan TACH.
+fan1 at-fan TACH.</li>
+</ol>
 <ul>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
 the middle): leave it open (#31 comes later, 4.0 (under the late
@@ -642,11 +650,12 @@ boards)).</li>
 <li>Through tie point <strong>F11</strong> (beside TMP102, fan end, the
 middle): leave it open (#13 comes later, 4.6, Fans).</li>
 <li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
-non-mains edge): <strong>tie it now</strong> (it holds #20, #21,
+non-mains edge): <strong>tie it now</strong> (it holds #12, #20, #21,
 #22).</li>
 <li>Land: yellow at fan1 V+; black at fan1 GND; blue at fan1 PWM; green
 at fan1 TACH.</li>
-</ul></li>
+</ul>
+<ol start="11" type="1">
 <li><strong>#23 FAN2.</strong> [map steps 5, 9] Start: yellow at fan2
 at-fan V+; black at fan2 at-fan GND; blue at fan2 at-fan PWM; green at
 fan2 at-fan TACH.</li>
@@ -665,7 +674,7 @@ middle): leave it open (#13 comes later, 4.6, Fans).</li>
 <li>Land: yellow at fan2 V+; black at fan2 GND; blue at fan2 PWM; green
 at fan2 TACH.</li>
 </ul>
-<ol start="11" type="1">
+<ol start="12" type="1">
 <li><strong>#24 FAN-SIG.</strong> [map steps 5, 9] Start: blue at fan1
 PWM; green at fan1 TACH; blue at fan2 PWM; white at fan2 TACH.</li>
 </ol>
@@ -681,7 +690,7 @@ G469 29; resistor leg at G469 29; white at G469 31; resistor leg at G469
 on:</strong> the breakout + G469; leave those ends free, labelled #24,
 until its Board on step.</li>
 </ul>
-<ol start="12" type="1">
+<ol start="13" type="1">
 <li><strong>#31 FAN-P.</strong> [map steps 5, 6, 9] Start: red at fan2
 V+; black at fan2 GND.</li>
 </ol>
@@ -690,13 +699,13 @@ V+; black at fan2 GND.</li>
 middle): <strong>tie it now</strong> (it holds #8, #20, #21, #22, #23,
 #31).</li>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): <strong>tie it now</strong> (it holds #7, #8, #20, #21,
-#22, #23, #31).</li>
+the middle): <strong>tie it now</strong> (it holds #7, #8, #12, #20,
+#21, #22, #23, #31).</li>
 <li>Land: red at HL-PBB A4; black at HL-PBB B4. <strong>Not yet
 on:</strong> HL-PBB (the power block); leave those ends free, labelled
 #31, until its Board on step.</li>
 </ul>
-<ol start="13" type="1">
+<ol start="14" type="1">
 <li><strong>Board on: the breakout + G469</strong> (its ties F5 are
 closed). Screw it down, then land the ends that waited:</li>
 </ol>
@@ -709,14 +718,14 @@ closed). Screw it down, then land the ends that waited:</li>
 G469 29; resistor leg at G469 29; white at G469 31; resistor leg at G469
 31; the two blue wires at G469 32 (one AIRIC violet)</li>
 </ul>
-<ol start="14" type="1">
+<ol start="15" type="1">
 <li><strong>Board on: INA-MAIN</strong> (its ties F14 are closed). Screw
 it down, then land the ends that waited:</li>
 </ol>
 <ul>
 <li>#3: red at INA-MAIN ISENSE+; black at INA-MAIN GND</li>
 </ul>
-<ol start="15" type="1">
+<ol start="16" type="1">
 <li><strong>Board on: INA-BATT</strong> (its ties F19 are closed). Screw
 it down, then land the ends that waited:</li>
 </ol>
@@ -724,17 +733,18 @@ it down, then land the ends that waited:</li>
 <li>#7: red at INA-BATT ISENSE−</li>
 <li>#8: red at INA-BATT ISENSE+</li>
 </ul>
-<ol start="16" type="1">
+<ol start="17" type="1">
 <li><strong>Board on: the TMP102</strong> (its ties F7 + F8 + F9 are
 closed). Screw it down.</li>
 <li><strong>Board on: HL-PBB (the power block)</strong> (its ties F14 +
 F15 are closed). Screw it down, then land the ends that waited:</li>
 </ol>
 <ul>
+<li>#12: red at HL-PBB A5; black at HL-PBB B5</li>
 <li>#14: red at HL-PBB A2; black at HL-PBB B2</li>
 <li>#31: red at HL-PBB A4; black at HL-PBB B4</li>
 </ul>
-<ol start="18" type="1">
+<ol start="19" type="1">
 <li><strong>Board on: the front-left PIR (PIR-FL)</strong> (its ties F3
 are closed). Screw it down, then land the ends that waited:</li>
 </ol>
@@ -836,9 +846,12 @@ black at HL-PBB B1.
 <ul>
 <li>Land: black at buck IN−; red at buck IN+.</li>
 </ul></li>
-<li><strong>#10 HV6.</strong> [map steps 11, 12] Start: red at HV6 join
-+; black at HV6 join −.
+<li><strong>#10 HV6.</strong> [map steps 11, 12] Start: red at INA-SERVO
+ISENSE−; black at buck OUT−.
 <ul>
+<li>Through tie point <strong>F2</strong> (beside buck, PSU end, the
+middle): <strong>tie it now</strong> (it holds #10). <strong>close it
+from the side.</strong></li>
 <li>Through tie point <strong>F28</strong> (beside buck, PSU end, the
 middle): leave it open (#28 comes later, 4.7, I²C chain and the FFC).
 <strong>one tie round BUCK-OUT (#10) + the I²C hop (#28): snug, not
@@ -859,22 +872,10 @@ STM32 power +; black at STM32 power −; leave those ends long, labelled
 <ul>
 <li>Land: red at INA-SERVO ISENSE+.</li>
 </ul></li>
-<li><strong>#29 HV6.</strong> [map step 11] Start: black at buck OUT−.
-<ul>
-<li>Land: black at HV6 join −.</li>
-</ul></li>
-<li><strong>#30 HV6.</strong> [map step 11] Start: red at INA-SERVO
-ISENSE−.
-<ul>
-<li>Through tie point <strong>F2</strong> (beside buck, PSU end, the
-middle): <strong>tie it now</strong> (it holds #30). <strong>close it
-from the side.</strong></li>
-<li>Land: red at HV6 join +.</li>
-</ul></li>
 </ol>
 <h3 id="45-5-v-the-mus-14-feed">4.5 5 V (the Mus-14 feed)</h3>
 <ol type="1">
-<li><strong>#12 MUS-IN:</strong> on hold (the last section, 4.11).</li>
+<li><strong>#12 MUS-IN:</strong> laid, tied and landed in 4.0.</li>
 </ol>
 <h3 id="46-fans">4.6 Fans</h3>
 <ol type="1">
@@ -886,8 +887,8 @@ from the side.</strong></li>
 black at fan1 GND.
 <ul>
 <li>Through tie point <strong>F11</strong> (beside TMP102, fan end, the
-middle): <strong>tie it now</strong> (it holds #3, #13, #14, #20, #21,
-#22, #23).</li>
+middle): <strong>tie it now</strong> (it holds #3, #12, #13, #14, #20,
+#21, #22, #23).</li>
 <li>Land: red at HL-PBB A3; black at HL-PBB B3.</li>
 </ul></li>
 </ol>
@@ -930,10 +931,10 @@ TMP102 GND; red at TMP102 3V3; blue at TMP102 SDA; yellow at TMP102 SCL.
 <li>Through tie point <strong>F30</strong> (beside TMP102, the non-mains
 edge): <strong>tie it now</strong> (it holds #27, #28).</li>
 <li>Over the stretch post <strong>F6</strong> (beside buck, the
-non-mains edge): <strong>tie it now</strong> (it holds #14, #19, #24,
-#28).</li>
+non-mains edge): <strong>tie it now</strong> (it holds #12, #14, #19,
+#24, #28).</li>
 <li>Over the stretch post <strong>F1</strong> (beside buck, PSU end, the
-non-mains edge): <strong>tie it now</strong> (it holds #28).</li>
+non-mains edge): <strong>tie it now</strong> (it holds #12, #28).</li>
 <li>Through tie point <strong>F28</strong> (beside buck, PSU end, the
 middle): <strong>tie it now</strong> (it holds #10, #28). (see F28
 above)</li>
@@ -954,8 +955,32 @@ at elec-bay breakout (off-map); leave those ends long, labelled
 </ol>
 <h3 id="48-usb-c-run-the-mus-14-to-the-hat">4.8 USB-C run (the Mus-14 to
 the HAT)</h3>
+<p><strong>HAT end:</strong> at the HAT's power USB-C, plug #16 so its
+cable leaves toward the long-side USB-A (the one on the same edge), away
+from the M.2 corner (<a href="Electronics_Bay_Design.html">Electronics Bay
+E10</a>).</p>
 <ol type="1">
-<li><strong>#16 USB-C:</strong> on hold (the last section, 4.11).</li>
+<li><strong>#16 USB-C.</strong> [map steps 12, S10] Start: black at
+Mus-14 USB-C.
+<ul>
+<li>Mus-14 in the fence cradle: ports UP; drop straight in from above
+until both side clips snap; to remove, press both clips out and lift.
+Plug #16 into the port nearer INA-SERVO, cable leaving toward the G469;
+the other port stays empty. Bend the cable through the soft black boot,
+starting at its middle, toward the back of the robot, round the fence
+corner; never bend at the metal barrel.</li>
+<li>#16 USB-C: ONE tie in the groove on the window liner's front bar
+(the bar nearer the front fence), round the cable where it rises; snug,
+not crushing it</li>
+<li>#15 TETHER-S: keep it LOW, flat across the buck's display end (under
+#16 where they cross); turn it up only at the lobe end, on a gentle bend
+(about R 8 mm), never a sharp 90°</li>
+<li>#16 USB-C: runs along just in front of the G469, then rises into the
+front lobe</li>
+<li><strong>At the swap (on the robot, Assembly §16g.6):</strong> black
+at USB-C to the NVMe HAT; leave those ends long, labelled #16.</li>
+<li>Land: nothing on the bench (it lands at the swap).</li>
+</ul></li>
 </ol>
 <h3 id="49-tether">4.9 Tether</h3>
 <ol type="1">
@@ -1009,61 +1034,11 @@ pack ends; step 10: through the opening).</p>
 <li>#6 BATT: red at pack +; black at pack −; black at CH2 BAT−</li>
 <li>#10 HV6: red at STM32 power +; black at STM32 power −</li>
 <li>#34 FFC: grey at elec-bay breakout (off-map)</li>
+<li>#16 USB-C: black at USB-C to the NVMe HAT</li>
 <li>#15 TETHER-S: blue at tether SDA (wand 6-pin 3); yellow at tether
 SCL (wand 6-pin 4); red at tether 3V3 (wand 6-pin 5); black at tether
 GND-logic (wand 6-pin 6)</li>
 <li>#17 SENSORS: red at SPS30 VDD; white at SPS30 RX; green at SPS30 TX;
 black at SPS30 GND; red at ZE15 VCC; white at ZE15 RXD; green at ZE15
 TXD; black at ZE15 GND</li>
-</ul>
-<h3 id="411-once-the-cradle-is-printed-on-hold-now-12-16">4.11 Once the
-cradle is printed (on hold now: #12, #16)</h3>
-<p><strong>On hold:</strong> #12: Not fitted until the Mus-14 cradle is
-printed (the ON HOLD banner, Assembly §16g).</p>
-<p><strong>On hold:</strong> #16: Not fitted until the Mus-14 cradle is
-printed (the ON HOLD banner, Assembly §16g).</p>
-<p><strong>HAT end:</strong> at the HAT's power USB-C, plug #16 so its
-cable leaves toward the long-side USB-A (the one on the same edge), away
-from the M.2 corner (<a href="Electronics_Bay_Design.html">Electronics Bay
-E10</a>).</p>
-<ol type="1">
-<li><strong>#12 MUS-IN.</strong> [map steps 2, 5, 6, 9] Start: red at
-HL-PBB A5; black at HL-PBB B5.
-<ul>
-<li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): cut its tie, add #12, tie it again.</li>
-<li>Through tie point <strong>F11</strong> (beside TMP102, fan end, the
-middle): cut its tie, add #12, tie it again.</li>
-<li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
-non-mains edge): cut its tie, add #12, tie it again.</li>
-<li>Over the stretch post <strong>F6</strong> (beside buck, the
-non-mains edge): cut its tie, add #12, tie it again.</li>
-<li>Over the stretch post <strong>F1</strong> (beside buck, PSU end, the
-non-mains edge): cut its tie, add #12, tie it again.</li>
-<li>Mus-14 IN pads: meter #12 before first power: red/+ on the pad
-marked ⊕ on the board, the end nearer the G469; A5 beeps to it, B5 to
-the other pad</li>
-<li>Land: red at Mus-14 IN+; black at Mus-14 IN−.</li>
-</ul></li>
-<li><strong>#16 USB-C.</strong> [map steps 12, S10] Start: black at
-Mus-14 USB-C.
-<ul>
-<li>Mus-14 in the fence cradle: ports UP; drop straight in from above
-until both side clips snap; to remove, press both clips out and lift.
-Plug #16 into the port nearer INA-SERVO, cable leaving toward the G469;
-the other port stays empty. Bend the cable through the soft black boot,
-starting at its middle, toward the back of the robot, round the fence
-corner; never bend at the metal barrel.</li>
-<li>#16 USB-C: ONE tie in the groove on the window liner's front bar
-(the bar nearer the front fence), round the cable where it rises; snug,
-not crushing it</li>
-<li>#15 TETHER-S: keep it LOW, flat across the buck's display end (under
-#16 where they cross); turn it up only at the lobe end, on a gentle bend
-(about R 8 mm), never a sharp 90°</li>
-<li>#16 USB-C: runs along just in front of the G469, then rises into the
-front lobe</li>
-<li><strong>At the swap (on the robot, Assembly §16g.6):</strong> black
-at USB-C to the NVMe HAT; leave those ends long, labelled #16.</li>
-<li>Land: nothing on the bench (it lands at the swap).</li>
-</ul></li>
-</ol></body></html>
+</ul></body></html>
