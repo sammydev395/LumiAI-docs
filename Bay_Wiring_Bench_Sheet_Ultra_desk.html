@@ -177,9 +177,9 @@ each.</li>
 <li>Battery + pieces: #6 120 mm, #7 70 mm, #8 165 mm (red 18 AWG). Pack
 −: black 18 AWG, 375 mm.</li>
 <li>Buck input HV5 (#9): red + black 16 AWG silicone, 150 mm each.</li>
-<li>Buck output HV6 (#10): red + black 16 AWG silicone, length: from CAD
-(pending). It runs straight to the STM32's blue terminal (no inline
-connector, no separate STM32 lead).</li>
+<li>Buck output HV6 (#10): red 16 AWG silicone 360 mm, black 315 mm, cut
+long: trim to fit at the STM32 terminal. It runs straight to the STM32's
+blue terminal (no inline connector, no separate STM32 lead).</li>
 <li>VBUS jumpers: 3 short red 22 AWG pieces, cut to reach at fit
 (INA-MAIN, INA-BATT, INA-SERVO).</li>
 <li>HV6a (#11): red 16 AWG silicone, 60 mm.</li>
@@ -647,7 +647,7 @@ INA-SERVO's terminal screws and off its header end. It lies beside HV6's
 <li>HV6's black − wire (drawn as #25): from the buck's OUT− screw
 (E1508), about 4 mm to the buck's front edge.</li>
 <li>There the + and − pair up (no splice, the same two wires) and run on
-as HV6 (#10) up the opening. Cut lengths: from CAD (pending) (Assembly
+as HV6 (#10) up the opening. Cut lengths: + 360 mm, − 315 mm (Assembly
 §16f.3). The + crosses over HV6a just in front of the buck: fine (both
 on the + side, silicone).</li>
 </ul>
@@ -687,9 +687,10 @@ until first power step 2.</li>
 F-hold).</li>
 <li>HV6's STM32 end: up the riser, then feed the two wires through the
 back panel's oval one at a time, not as a twisted pair, to the STM32
-blue terminal's −X entry. An E1508 ferrule on each. <strong>Leave both
-ferrules OUT of the terminal, apart, until first power step 3</strong>
-(red goes on +, black on −, by its silk).</li>
+blue terminal's −X entry. Trim each to fit at the terminal, then an
+E1508 ferrule on each. <strong>Leave both ferrules OUT of the terminal,
+each capped (tape or a heat-shrink boot) and kept apart, until first
+power step 3</strong> (red goes on +, black on −, by its silk).</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
 end. From the breakout's connector it goes up the gap beside the buck's
@@ -827,10 +828,10 @@ power, in this order (measure each; stop at any miss)</h2>
 <ol type="1">
 <li><strong>Mains only</strong> (DC rocker OFF, battery unplugged, the
 fuse out of the battery fuse holder, HV6's ferrules out of the STM32
-terminal and apart, the HAT end of the USB-C unplugged): plug in mains
-and switch the AC rocker ON, hands out of the bay. Meter INA-MAIN's
-ISENSE+ to its GND screw (not at the PSU strip): <strong>13.8 V</strong>
-(13.5–14.1 V).</li>
+terminal, capped and apart, the HAT end of the USB-C unplugged): plug in
+mains and switch the AC rocker ON, hands out of the bay. Meter
+INA-MAIN's ISENSE+ to its GND screw (not at the PSU strip): <strong>13.8
+V</strong> (13.5–14.1 V).</li>
 <li><strong>DC rocker ON:</strong>
 <ul>
 <li>Power block A to B: <strong>13.8 V</strong> (13.5–14.1 V).</li>
@@ -843,9 +844,9 @@ power USB-C, plug #14 so its cable leaves toward the long-side USB-A
 <li>The IP6518 phone charger: touchable after 1 minute.</li>
 <li>Both fans spin.</li>
 </ul></li>
-<li><strong>Buck:</strong> across HV6's two ferrules, held apart, red to
-black: <strong>7.45–7.55 V</strong>. Then DC rocker OFF; red into the
-STM32 blue terminal's +, black into −, by its silk; screws down; DC
+<li><strong>Buck:</strong> on HV6's capped ferrule tips, red to black:
+<strong>7.45–7.55 V</strong>. Then DC rocker OFF; uncap; red into the
+STM32 blue terminal's +, black into −, by its silk; tug test each; DC
 rocker ON: the STM32 powers, then the Pi.</li>
 <li><strong>Battery:</strong> put the fuse into the battery fuse holder;
 mate the XT30. If the front bar carries the tie slot (part mark BY-BS),

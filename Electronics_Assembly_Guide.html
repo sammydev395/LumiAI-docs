@@ -2831,15 +2831,17 @@ if it won't seat</td>
 <tr>
 <td><strong>#10 HV6 BUCK-OUT</strong></td>
 <td>2 × 16, red / black</td>
-<td>length: from CAD (pending)</td>
+<td><strong>+ 360 · − 315</strong> · cut long, trim to fit at the STM32
+terminal</td>
 <td>+ from INA-SERVO <strong>IN−: E1508</strong>, round INA-SERVO's +X
 end (the + leg); − from ZK <strong>OUT−: E1508</strong> (the − leg, ~4
 mm); the two pair up at the buck's front edge, no splice</td>
 <td><strong>STM32 blue terminal: E1508</strong> each (red +, black −, by
 its silk), no inline connector: up the riser, then the two wires one at
 a time through the back panel's oval to the terminal's −X entry</td>
-<td>Bay ~160 (+) / ~120 (−) to the lid window, then the climb and the
-STM32 leg (CAD re-measures the whole length). Twist above the lid
+<td>Bay + 167.5 / − 125.6 routed to the e-bay floor + 10 strip, then the
+STM32 leg <strong>175</strong> (CAD db80c94e: 136 routed + 10 strip; cut
+long for the slanted exit under the servo). Twist above the lid
 window</td>
 </tr>
 <tr>
@@ -3123,7 +3125,7 @@ stay ≤ 150</td>
 </tr>
 <tr>
 <td>BUCK-OUT, STM32 end</td>
-<td>Its whole length comes from CAD (pending)</td>
+<td>Cut + 360 / − 315, trimmed to fit at the terminal</td>
 <td>E10</td>
 </tr>
 <tr>
@@ -3303,9 +3305,10 @@ tied); tie <strong>F2</strong> (from the side) holds the HV6+ leg (#26);
 <ul>
 <li><strong>BUCK-OUT</strong> (#10): tied at the stretch post
 <strong>F3</strong>, up the riser, then the two wires one at a time
-through the back panel's oval to the STM32 blue terminal's −X entry; its
-two E1508 ferrules stay OUT of the terminal, apart, until first power
-step 3;</li>
+through the back panel's oval to the STM32 blue terminal's −X entry;
+trimmed to fit at the terminal, then its two E1508 ferrules, which stay
+OUT of the terminal, each capped (tape or a heat-shrink boot), apart,
+until first power step 3;</li>
 <li><strong>F28</strong>: no tie on the current carrier (its tie tunnel
 is closed at the back by the buck's seat bar (operator 12-03)). Instead,
 two ties on two <strong>free</strong> posts at the front wall (the +X
@@ -3377,8 +3380,8 @@ before step E9.</li>
 stop at any miss):</p>
 <ol type="1">
 <li><strong>AC only</strong>: DC rocker OFF, battery unmated, F1 fuse
-out, HV6's ferrules out of the STM32 terminal and apart. PSU CH1
-<strong>13.8 V</strong>.</li>
+out, HV6's ferrules out of the STM32 terminal, each capped (tape or a
+heat-shrink boot) and kept apart. PSU CH1 <strong>13.8 V</strong>.</li>
 <li><strong>DC rocker ON:</strong>
 <ul>
 <li>HL-PBB A ↔︎ B <strong>13.8 V</strong>;</li>
@@ -3387,10 +3390,10 @@ in</strong>;</li>
 <li>IP6518: no smoke, no heat;</li>
 <li>fans spin.</li>
 </ul></li>
-<li><strong>ZK-SJ20 output 7.50 V</strong> across HV6's two ferrules,
-held apart. Then DC rocker OFF, the ferrules into the STM32 blue
-terminal (red +, black −, by its silk), screws down, DC rocker ON: the
-STM32 powers, then the Pi.</li>
+<li><strong>ZK-SJ20 output 7.50 V</strong> (7.45–7.55) on HV6's capped
+ferrule tips. Then DC rocker OFF; uncap; red into the STM32 blue
+terminal's +, black into −, by its silk; tug test each; DC rocker ON:
+the STM32 powers, then the Pi.</li>
 <li><strong>Battery:</strong>
 <ul>
 <li>fuse into F1;</li>
@@ -4092,8 +4095,8 @@ measured on the running robot without unplugging it; #6's XT30 male is
 fitted in Part 1.</li>
 <li><strong>BUCK-OUT (#10):</strong> no inline connector: it runs from
 the buck straight into Halo's STM32 blue terminal, E1508 on both
-conductors. Its length: from CAD (pending). Halo's old STM32 leg (from
-the DROK) comes out at the swap.</li>
+conductors. Cut + 360 / − 315 (§16f.3), trimmed to fit at the terminal.
+Halo's old STM32 leg (from the DROK) comes out at the swap.</li>
 <li>the <strong>tether's wand end:</strong> measure the run on the
 running Halo (riser top, the opening up to the upper deck → wand 6-pin
 across the arm's poses) without touching its wiring, then crimp the
@@ -4570,7 +4573,7 @@ V</td>
 <td>✅</td>
 </tr>
 <tr>
-<td>Buck: 7.50 V at HV6's STM32 ferrules (held apart), no load (Halo is
+<td>Buck: 7.50 V on HV6's capped STM32 ferrule tips, no load (Halo is
 this LV build; Halo HV is a separate robot at 12.0 V)</td>
 <td>Supply on (buck fitted)</td>
 <td>✅, no load only (the bench supply's CC is the limit)</td>
@@ -4670,8 +4673,8 @@ and the fuse out until step 11).</li>
 <ul>
 <li>run the buck output HV6 up the servo-base opening (the riser), then
 the two wires one at a time through the back panel's oval to the STM32
-blue terminal; its ferrules stay OUT of the terminal, apart, until step
-11;</li>
+blue terminal; its ferrules stay OUT of the terminal, each capped (tape
+or a heat-shrink boot), apart, until step 11;</li>
 <li><strong>the new tether</strong> up the opening and along the arm's
 route, tied where the old one was; <strong>before the XHP-6 ever mates
 the wand, meter it by net</strong>: pin 1 ↔︎ HL-PBB A2 and pin 2 ↔︎ B2
@@ -4703,14 +4706,15 @@ miss:
 <ul>
 <li><strong>AC only:</strong> mains lead into the C14 (and into the
 retainer's slot, tied), AC rocker ON; DC rocker OFF, battery unmated,
-fuse out, HV6's ferrules out of the STM32 terminal and apart. PSU CH1
-<strong>13.6–14.0 V</strong>;</li>
+fuse out, HV6's ferrules out of the STM32 terminal, each capped (tape or
+a heat-shrink boot) and kept apart. PSU CH1 <strong>13.6–14.0
+V</strong>;</li>
 <li>DC rocker ON: HL-PBB bus 13.6–14.0 V, Mus-14 5.0–5.2 V (<strong>once
 the Mus-14 is fitted</strong>), fans spin;</li>
-<li>buck <strong>7.45–7.55 V</strong> across HV6's two ferrules, held
-apart → DC rocker OFF → the ferrules into the STM32 blue terminal (red
-+, black −, by its silk), screws down → DC rocker ON → the STM32 powers,
-then the Pi;</li>
+<li>buck <strong>7.45–7.55 V</strong> on HV6's capped ferrule tips → DC
+rocker OFF → uncap → red into the STM32 blue terminal's +, black into −,
+by its silk → tug test each → DC rocker ON → the STM32 powers, then the
+Pi;</li>
 <li>battery: fuse into the battery fuse holder, mate the pack (XT30);
 INA-BATT reads positive (BringUp Phase 7.7). Tie the pack side of the
 XT30 in the HV front bar's tie slot (bar mark BY-BS): down the slot,
