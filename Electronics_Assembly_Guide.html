@@ -2057,14 +2057,12 @@ pins still take the I²C chain, one conductor each.</li>
 <li><strong>"Crimp everything" = every end in the table except the ones
 marked LONG.</strong> The <em>Left long</em> list says when each of
 those gets finished.</li>
-<li><strong>One labelling rule:</strong> a masking-tape flag on
-<strong>both ends</strong> of every conductor, 25 mm from the strip,
-reading <strong>robot + route ID + end</strong>: e.g.
-<code>U HV5 A1</code>, <code>U HV5 BUCK IN+</code>,
-<code>U BATT F1&gt;INA</code> (<strong>U</strong> = Ultra,
-<strong>H</strong> = Halo; the two maps number their runs differently).
-<strong>One parts tray per robot.</strong> Remove the flags after the
-§16.1 checks pass.</li>
+<li><strong>One labelling rule:</strong> a masking-tape flag ~25 mm back
+from BOTH ends (clear of the strip and the ferrule). Write the # in fine
+marker, with + / − on pairs (e.g. 10+ / 10−). Wires sharing a ferrule or
+housing each keep their own flag. Leave the flags on until the bay
+passes first power; then remove them, or keep the ones at board ends for
+service. <strong>One parts tray per robot.</strong></li>
 </ul>
 <p><strong>⚠️ TEMPORARY bring-up, Ultra desk only (CTO 2026-12-02): no
 Mus-14 until its fence cradle is printed.</strong> The Mus-14 stands
@@ -2637,6 +2635,11 @@ posts</strong> (X 165.5–186.5 / Y 40–65, seat 58.0, header −Y, terminals
 cut below is final: CAD's desk wired bay with MAIN in this spot passes
 (0 FAIL; route gates pass desk + ceiling).</p>
 </blockquote>
+<p><strong>Label:</strong> a masking-tape flag ~25 mm back from BOTH
+ends (clear of the strip and the ferrule). Write the # in fine marker,
+with + / − on pairs (e.g. 10+ / 10−). Wires sharing a ferrule or housing
+each keep their own flag. Leave the flags on until the bay passes first
+power; then remove them, or keep the ones at board ends for service.</p>
 <p>Cuts are §16c's, checked against CAD's desk wired bay (MAIN in that
 spot); the desk map draws 30 runs (#1–#31, #17 unused). Every cut covers
 its desk length + strips + ~20. The PSU-strip ends (MAINS, #3 CH1, #8 to
@@ -3803,6 +3806,11 @@ and the fence posts;</li>
 <p>Everything else is new.</p>
 <h3 id="16g3-crimp--cut-list-rows-that-differ-from-16f3">16g.3 Crimp +
 cut list (rows that differ from §16f.3)</h3>
+<p><strong>Label:</strong> a masking-tape flag ~25 mm back from BOTH
+ends (clear of the strip and the ferrule). Write the # in fine marker,
+with + / − on pairs (e.g. 10+ / 10−). Wires sharing a ferrule or housing
+each keep their own flag. Leave the flags on until the bay passes first
+power; then remove them, or keep the ones at board ends for service.</p>
 <p>Wire colours: §16f.3's table (PIR, SPS30 / ZE15 and tether rows apply
 here). All of it is cut, crimped and tied in Part 1 except the ends
 under <em>Finished in Part 1 from measurements</em> below, which wait
