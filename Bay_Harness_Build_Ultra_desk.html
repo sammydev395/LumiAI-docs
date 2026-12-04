@@ -511,12 +511,12 @@ the wires that pass under the late boards</h3>
 PSU +V; black at PSU −V.
 <ul>
 <li>Through tie point <strong>F15</strong> (under HL-PBB, fan end, the
-middle): leave it open (#8 comes later, 4.0 (under the late boards)).
-<strong>pull snug: it flattens the bundle under the power block's edge,
-or it won't thread.</strong></li>
+middle): leave it open: #8 goes through here next, at step 4.0.3; tie it
+then. <strong>pull snug: it flattens the bundle under the power block's
+edge, or it won't thread.</strong></li>
 <li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
-middle): leave it open (#13 comes later, 4.6, Fans and the Pi
-cooler).</li>
+middle): leave it open: #12 goes through here next, at step 4.0.4; still
+open after it, until #13 at step 4.6.5 ties it.</li>
 <li>Land: red at INA-MAIN ISENSE+; black at INA-MAIN GND. <strong>Not
 yet on:</strong> INA-MAIN; leave those ends free, labelled #3, until its
 Board on step.</li>
@@ -525,11 +525,11 @@ Board on step.</li>
 out.
 <ul>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): leave it open (#27 comes later, 4.0 (under the late
-boards)). <strong>try: its far side slips under INA-BATT's edge. Won't
-go: skip it; #7 and #27 then rest in their forks only. Won't close snug:
-take #12 + #15 out, a 2nd tie round them and the bundle just
-behind.</strong></li>
+the middle): leave it open: #8 goes through here next, at step 4.0.3;
+still open after it, until #27 at step 4.0.9 ties it. <strong>try: its
+far side slips under INA-BATT's edge. Won't go: skip it; #7 and #27 then
+rest in their forks only. Won't close snug: take #12 + #15 out, a 2nd
+tie round them and the bundle just behind.</strong></li>
 <li>Land: red at INA-BATT ISENSE−. <strong>Not yet on:</strong>
 INA-BATT; leave those ends free, labelled #7, until its Board on
 step.</li>
@@ -538,14 +538,20 @@ step.</li>
 INA-BATT ISENSE+.
 <ul>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): leave it open (#27 comes later, 4.0 (under the late
-boards)). (see F19 above)</li>
+the middle): leave it open: #12 goes through here next, at step 4.0.4;
+still open after it, until #27 at step 4.0.9 ties it. <strong>try: its
+far side slips under INA-BATT's edge. Won't go: skip it; #7 and #27 then
+rest in their forks only. Won't close snug: take #12 + #15 out, a 2nd
+tie round them and the bundle just behind.</strong></li>
 <li>Through tie point <strong>F14</strong> (under HL-PBB, fan end, the
-middle): leave it open (#27 comes later, 4.0 (under the late boards)).
-(the same note as F15 above)</li>
+middle): leave it open: #18 goes through here next, at step 4.0.6; still
+open after it, until #27 at step 4.0.9 ties it. <strong>pull snug: it
+flattens the bundle under the power block's edge, or it won't
+thread.</strong></li>
 <li>Through tie point <strong>F15</strong> (under HL-PBB, fan end, the
-middle): <strong>tie it now</strong> (it holds #3, #8). (see F15
-above)</li>
+middle): <strong>tie it now</strong> (it holds #3, #8). <strong>pull
+snug: it flattens the bundle under the power block's edge, or it won't
+thread.</strong></li>
 <li>Land: red at CH2 BAT+. <strong>Not yet on:</strong> INA-BATT; leave
 those ends free, labelled #8, until its Board on step.</li>
 </ul></li>
@@ -553,22 +559,25 @@ those ends free, labelled #8, until its Board on step.</li>
 HL-PBB A5; black at HL-PBB B5.
 <ul>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): leave it open (#27 comes later, 4.0 (under the late
-boards)). (see F19 above)</li>
+the middle): leave it open: #15 goes through here next, at step 4.0.5;
+still open after it, until #27 at step 4.0.9 ties it. <strong>try: its
+far side slips under INA-BATT's edge. Won't go: skip it; #7 and #27 then
+rest in their forks only. Won't close snug: take #12 + #15 out, a 2nd
+tie round them and the bundle just behind.</strong></li>
 <li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
-middle): leave it open (#13 comes later, 4.6, Fans and the Pi
-cooler).</li>
+middle): leave it open: #18 goes through here next, at step 4.0.6; still
+open after it, until #13 at step 4.6.5 ties it.</li>
 <li>Through tie point <strong>F9</strong> (beside INA-MAIN, fan end, the
-non-mains edge): leave it open (#18 comes later, 4.0 (under the late
-boards)). <strong>probably won't thread (INA-MAIN's post blocks its
-tunnel). Try; won't go: skip it, its runs rest in their forks
+non-mains edge): leave it open: #18 goes through here next, at step
+4.0.6; tie it then. <strong>probably won't thread (INA-MAIN's post
+blocks its tunnel). Try; won't go: skip it, its runs rest in their forks
 only.</strong></li>
 <li>Over the stretch post <strong>F6</strong> (beside buck, the
-non-mains edge): leave it open (#24 comes later, 4.7, I²C chain and the
-FFC).</li>
+non-mains edge): leave it open: #20 goes through here next, at step
+4.0.8; still open after it, until #24 at step 4.7.4 ties it.</li>
 <li>Over the stretch post <strong>F1</strong> (beside buck, PSU end, the
-non-mains edge): leave it open (#24 comes later, 4.7, I²C chain and the
-FFC).</li>
+non-mains edge): leave it open: #24 goes through here next, at step
+4.7.4; tie it then.</li>
 <li>Mus-14 IN pads: meter #12 before first power: red/+ on the pad
 marked ⊕ on the board, the end nearer the G469; A5 beeps to it, B5 to
 the other pad</li>
@@ -589,8 +598,11 @@ side.</strong></li>
 <strong>tie it now</strong> (it holds #15). <strong>close it from the
 side.</strong></li>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): leave it open (#27 comes later, 4.0 (under the late
-boards)). (see F19 above)</li>
+the middle): leave it open: #18 goes through here next, at step 4.0.6;
+still open after it, until #27 at step 4.0.9 ties it. <strong>try: its
+far side slips under INA-BATT's edge. Won't go: skip it; #7 and #27 then
+rest in their forks only. Won't close snug: take #12 + #15 out, a 2nd
+tie round them and the bundle just behind.</strong></li>
 <li>Land: red at HL-PBB A6; black at HL-PBB B6. <strong>Not yet
 on:</strong> HL-PBB (the power block); leave those ends free, labelled
 #15, until its Board on step.</li>
@@ -600,17 +612,23 @@ at-fan V+; black at fan1 at-fan GND; blue at fan1 at-fan PWM; green at
 fan1 at-fan TACH.
 <ul>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): leave it open (#27 comes later, 4.0 (under the late
-boards)). (see F19 above)</li>
+the middle): leave it open: #19 goes through here next, at step 4.0.7;
+still open after it, until #27 at step 4.0.9 ties it. <strong>try: its
+far side slips under INA-BATT's edge. Won't go: skip it; #7 and #27 then
+rest in their forks only. Won't close snug: take #12 + #15 out, a 2nd
+tie round them and the bundle just behind.</strong></li>
 <li>Through tie point <strong>F14</strong> (under HL-PBB, fan end, the
-middle): leave it open (#27 comes later, 4.0 (under the late boards)).
-(the same note as F15 above)</li>
+middle): leave it open: #19 goes through here next, at step 4.0.7; still
+open after it, until #27 at step 4.0.9 ties it. <strong>pull snug: it
+flattens the bundle under the power block's edge, or it won't
+thread.</strong></li>
 <li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
-middle): leave it open (#13 comes later, 4.6, Fans and the Pi
-cooler).</li>
+middle): leave it open: #19 goes through here next, at step 4.0.7; still
+open after it, until #13 at step 4.6.5 ties it.</li>
 <li>Through tie point <strong>F9</strong> (beside INA-MAIN, fan end, the
-non-mains edge): <strong>tie it now</strong> (it holds #12, #18). (see
-F9 above)</li>
+non-mains edge): <strong>tie it now</strong> (it holds #12, #18).
+<strong>probably won't thread (INA-MAIN's post blocks its tunnel). Try;
+won't go: skip it, its runs rest in their forks only.</strong></li>
 <li>Land: yellow at fan1 V+; black at fan1 GND; blue at fan1 PWM; green
 at fan1 TACH.</li>
 </ul></li>
@@ -621,14 +639,18 @@ fan2 at-fan TACH.
 <li>Through tie point <strong>F24</strong> (fan end, the mains edge):
 <strong>tie it now</strong> (it holds #19).</li>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
-the middle): leave it open (#27 comes later, 4.0 (under the late
-boards)). (see F19 above)</li>
+the middle): leave it open: #27 goes through here next, at step 4.0.9;
+tie it then. <strong>try: its far side slips under INA-BATT's edge.
+Won't go: skip it; #7 and #27 then rest in their forks only. Won't close
+snug: take #12 + #15 out, a 2nd tie round them and the bundle just
+behind.</strong></li>
 <li>Through tie point <strong>F14</strong> (under HL-PBB, fan end, the
-middle): leave it open (#27 comes later, 4.0 (under the late boards)).
-(the same note as F15 above)</li>
+middle): leave it open: #27 goes through here next, at step 4.0.9; tie
+it then. <strong>pull snug: it flattens the bundle under the power
+block's edge, or it won't thread.</strong></li>
 <li>Through tie point <strong>F10</strong> (beside TMP102, fan end, the
-middle): leave it open (#13 comes later, 4.6, Fans and the Pi
-cooler).</li>
+middle): leave it open: #13 goes through here next, at step 4.6.5; tie
+it then.</li>
 <li>Land: yellow at fan2 V+; black at fan2 GND; blue at fan2 PWM; green
 at fan2 TACH.</li>
 </ul></li>
@@ -636,8 +658,8 @@ at fan2 TACH.</li>
 PWM; green at fan1 TACH; blue at fan2 PWM; white at fan2 TACH.
 <ul>
 <li>Over the stretch post <strong>F6</strong> (beside buck, the
-non-mains edge): leave it open (#24 comes later, 4.7, I²C chain and the
-FFC).</li>
+non-mains edge): leave it open: #24 goes through here next, at step
+4.7.4; tie it then.</li>
 <li>Through tie point <strong>F5</strong> (beside G469, the non-mains
 edge): <strong>tie it now</strong> (it holds #20). <strong>try: its far
 side slips under the breakout's edge. Won't go: skip it (the fork holds
@@ -652,11 +674,15 @@ until its Board on step.</li>
 V+; black at fan2 GND.
 <ul>
 <li>Through tie point <strong>F14</strong> (under HL-PBB, fan end, the
-middle): <strong>tie it now</strong> (it holds #8, #18, #19, #27). (the
-same note as F15 above)</li>
+middle): <strong>tie it now</strong> (it holds #8, #18, #19, #27).
+<strong>pull snug: it flattens the bundle under the power block's edge,
+or it won't thread.</strong></li>
 <li>Through tie point <strong>F19</strong> (beside INA-BATT, fan end,
 the middle): <strong>tie it now</strong> (it holds #7, #8, #12, #15,
-#18, #19, #27). (see F19 above)</li>
+#18, #19, #27). <strong>try: its far side slips under INA-BATT's edge.
+Won't go: skip it; #7 and #27 then rest in their forks only. Won't close
+snug: take #12 + #15 out, a 2nd tie round them and the bundle just
+behind.</strong></li>
 <li>Land: red at HL-PBB A4; black at HL-PBB B4. <strong>Not yet
 on:</strong> HL-PBB (the power block); leave those ends free, labelled
 #27, until its Board on step.</li>
@@ -702,7 +728,8 @@ LOAD.
 mains side): <strong>tie it now</strong> (it holds #1). <strong>strain
 relief: snug, mains only.</strong></li>
 <li>Through the fence tie lug <strong>F27</strong> (on the fence wall,
-mains side): leave it open (#29 comes later, 4.1, Mains). <strong>snug,
+mains side): leave it open: #28 goes through here next, at step 4.1.3;
+still open after it, until #29 at step 4.1.4 ties it. <strong>snug,
 mains only: the L leg + both jumpers.</strong></li>
 <li>Land: brown at PSU L.</li>
 </ul></li>
@@ -726,8 +753,9 @@ edge): <strong>tie it now</strong> (it holds #2).</li>
 <li><strong>#28 JMP1.</strong> [map step 5] Start: brown at C14 L.
 <ul>
 <li>Through the fence tie lug <strong>F27</strong> (on the fence wall,
-mains side): leave it open (#29 comes later, 4.1, Mains). <strong>snug,
-mains only: the L leg + both jumpers.</strong></li>
+mains side): leave it open: #29 goes through here next, at step 4.1.4;
+tie it then. <strong>snug, mains only: the L leg + both
+jumpers.</strong></li>
 <li>Land: brown at AC rocker LINE.</li>
 </ul></li>
 <li><strong>#29 JMP2.</strong> [map step 5] Start: blue at C14 N.
@@ -837,7 +865,8 @@ G469 18.</li>
 G469 3; yellow at G469 5; black at G469 9.
 <ul>
 <li>Through tie point <strong>F30</strong> (beside TMP102, the non-mains
-edge): leave it open (#22 comes later, 4.7, I²C chain and the FFC).</li>
+edge): leave it open: #22 goes through here next, at step 4.7.2; tie it
+then.</li>
 <li>Land: black at INA-MAIN hdr GND; yellow at INA-MAIN hdr SCL; blue at
 INA-MAIN hdr SDA; red at INA-MAIN hdr VCC.</li>
 </ul></li>
@@ -848,8 +877,8 @@ INA-MAIN hdr VCC.
 <li>Through tie point <strong>F30</strong> (beside TMP102, the non-mains
 edge): <strong>tie it now</strong> (it holds #21, #22).</li>
 <li>Through tie point <strong>F31</strong> (beside HL-PBB, fan end, the
-non-mains edge): leave it open (#23 comes later, 4.7, I²C chain and the
-FFC).</li>
+non-mains edge): leave it open: #23 goes through here next, at step
+4.7.3; tie it then.</li>
 <li>Land: black at INA-BATT hdr GND; yellow at INA-BATT hdr SCL; blue at
 INA-BATT hdr SDA; red at INA-BATT hdr VCC.</li>
 </ul></li>
@@ -860,7 +889,8 @@ INA-BATT hdr VCC.
 <li>Through tie point <strong>F31</strong> (beside HL-PBB, fan end, the
 non-mains edge): <strong>tie it now</strong> (it holds #22, #23).</li>
 <li>Through tie point <strong>F29</strong> (beside TMP102, the non-mains
-edge): leave it open (#24 comes later, 4.7, I²C chain and the FFC).</li>
+edge): leave it open: #24 goes through here next, at step 4.7.4; tie it
+then.</li>
 <li>Land: black at TMP102 GND; red at TMP102 3V3; blue at TMP102 SDA;
 yellow at TMP102 SCL.</li>
 </ul></li>
@@ -875,7 +905,9 @@ non-mains edge): <strong>tie it now</strong> (it holds #12, #20,
 <li>Over the stretch post <strong>F1</strong> (beside buck, PSU end, the
 non-mains edge): <strong>tie it now</strong> (it holds #12, #24).</li>
 <li>Through tie point <strong>F28</strong> (under buck, PSU end, the
-middle): lay it in its fork. (see F28 above)</li>
+middle): lay it in its fork. <strong>NO TIE: its tunnel is blocked by
+the buck's seat bar. BUCK-OUT (#10) and the I²C plug tie at the two
+marked free posts instead.</strong></li>
 <li>I²C plug (#24 at INA-SERVO): tie round this free post (instead of
 F28). CHECK AT THE BENCH: the plug now stands up</li>
 <li>Land: black at INA-SERVO hdr GND; yellow at INA-SERVO hdr SCL; blue
