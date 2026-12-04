@@ -1840,6 +1840,26 @@ tower 50</td>
 id="h2s-7-07-hold-do-not-print---alt-ext-y-waveshare-024---h2s-s2-asa-black">H2S
 7: 07 HOLD do not print - ALT Ext +Y Waveshare 0.24 - H2S S2 ASA
 black</h3>
+<p><strong>REBOOKED 2026-12-04 on the fixed +Y Waveshare half
+(3dPrint/CAD, LumiAI CTO 12-04):</strong> (1) the strap top corbels'
+inner edge moved |t| 6.5 → 6.7, so the board's USB-C plug path clears
+the half by 0.53 (was 0.33, ≥ 0.5 wanted; wired gate PASS); (2) the PCB
+slot end, option (B): the 2 strap end-leg tops (94.78 mm² each, print z
+83.08) and the 2 header-slot end lips beside them (7.62 mm² each, z
+82.38) are painted, NORMAL supports with a 3-layer interface: 2 columns
+from the bed to the leg tops, 4882 mm³ (7.5 %). 3h 49m 26s; 73.82 g;
+floating 0; verify: no slot-end finding. The LilyGO halves and the −Y
+half are byte-identical (STL). UNPROVEN until printed. <strong>Still
+HELD (LumiAI CTO 12-04): waits on Coupons_H2S 1 (the window-end lintel
+test, cut from both +Y halves); H2S 6 and H2S 7 come off together when
+it passes.</strong> The flange-end top ledge (73.2 mm at z 172.76)
+carries H2S 6's PROVISIONAL ledge waiver, extended by the CTO 12-04.</p>
+<p><strong>REMOVAL: pull the 2 slot-end columns out through the board
+slot (or the open split face); the leg top is the board end's face,
+clean it.</strong></p>
+<p><img
+src="images/review/review_1204_h2s7_waveshare_slot_end_columns.png"
+alt="H2S 7 slot-end columns" /></p>
 <table>
 <tbody>
 <tr>
@@ -1848,7 +1868,7 @@ black</h3>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>3h 37m 10s total, 198.2 min model; 68.78 g</td>
+<td>3h 49m 26s; 73.82 g (3dPrint's slice 12-04)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -1860,13 +1880,14 @@ black</h3>
 </tr>
 <tr>
 <td><code>lumi_wand_ext_half_plus_waveshare-supports.stl</code></td>
-<td>supports painted only; brim outer_only 15; source @ b03b25b7
-2026-11-25 1859; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
+<td>supports painted only (the 2 slot-end leg tops + 2 header-slot
+lips), NORMAL, interface 3; brim outer_only 15; source @ the fix commit
+2026-12-04</td>
 </tr>
 <tr>
 <td>Supports</td>
-<td>none in the G-code</td>
+<td>2 NORMAL columns, bed to the slot-end leg tops (z 83.08), 4882
+mm³</td>
 </tr>
 <tr>
 <td>Layer 1 speeds (moves)</td>
