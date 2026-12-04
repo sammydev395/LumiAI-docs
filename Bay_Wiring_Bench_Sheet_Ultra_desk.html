@@ -269,11 +269,12 @@ alt="Ultra&#39;s rear fence, seen from behind the robot, not a top view: both fa
 <li><strong>Before any INA226 is screwed down:</strong> set its address
 bridges and lift its two pull-ups (§2 below; Soldering Guide §5).</li>
 <li><strong>The Mus-14 is not on the carrier:</strong> it stands upright
-in its cradle on the front fence's inner wall, ports UP, its parts
-facing the buck. It goes in last, in step 11 (#12 soldered to it first).
-Its IN pads are on the board's <strong>bottom</strong> edge, 19.5 mm
-apart: <strong>IN+ (red) on the pad marked ⊕ on the board, the end
-nearer the G469; IN− (black) on the other pad</strong>.</li>
+on 4 screw posts on the front fence's inner wall, ports UP, its parts
+facing the buck. It goes on in this step, before the carrier (#12
+soldered to it first, board in hand). Its IN pads are on the board's
+<strong>bottom</strong> edge, 19.5 mm apart: <strong>IN+ (red) on the
+pad marked ⊕ on the board, the end nearer the G469; IN− (black) on the
+other pad</strong>.</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes (Ultra already has one); the ALERT hole stays
 bare.</li>
@@ -293,6 +294,15 @@ fit only if each is 0.55 mm thick or less (the AIRIC violet is
 bench-proven with four 26 AWG wires, 0.52 mm²); if they're thicker, stop
 and tell Electronics before crimping.</li>
 <li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4).</li>
+<li>Screw on the Mus-14 now, while the bay is EMPTY (the carrier goes in
+at step 4; the screws go in level, from inside the bay toward the front
+wall), #12 already soldered on, board in hand. It goes on the retrofit
+post frame glued on the front fence's inner wall. First drill Ø1.3 × 1.0
+mm deep into each fence rail through the frame's 4 pilot holes (it
+clears the screw tip; the frame carries the thread). Then the board,
+ports UP, its parts facing the bay: 4 × M1.7 × 6 pan self-tap; its back
+sits 4.5 mm off the wall. Coil #12 and tape it to the fence top, clear
+of the carrier, until it is laid (steps 6 and 11).</li>
 <li>Battery fuse holder (6 × 30 mm glass fuse, 10 A), no screws,
 <strong>fuse OUT until first power step 4</strong>. Push the holder's
 <strong>body half</strong> (here: its <strong>battery-end</strong> half,
@@ -531,15 +541,12 @@ front, up to the lid window. No tie point.</li>
 <ul>
 <li>CH1 (#3): zip-tie also at F10.</li>
 <li>Mus-14 input (#12): on from its step-6 tie, F10, F9, then up over
-the stretch posts F6 and tie point F1, then down in front of the
-Mus-14's place to its IN pads on the board's bottom edge. With the board
-in hand, slide 3 mm heat-shrink on, solder IN+ (red) on the pad marked ⊕
-(the end nearer the G469) and IN− (black) on the other. Before first
-power, meter #12 with the power off: A5 (red, +) beeps through to the
-pad marked ⊕ on the board, the end nearer the G469, B5 to the other pad.
-With the carrier in the fence, drop the board straight into its cradle
-from above, ports UP, parts toward the buck, until both side clips snap.
-To remove it: press both clips out and lift.</li>
+the stretch posts F6 and tie point F1, then down in front of the Mus-14
+to its IN pads on the board's bottom edge (soldered on in step 3: IN+
+(red) on the pad marked ⊕, the end nearer the G469; IN− (black) on the
+other). Before first power, meter #12 with the power off: A5 (red, +)
+beeps through to the pad marked ⊕ on the board, the end nearer the G469,
+B5 to the other pad.</li>
 <li>Fan 1's lead (#18): zip-tie also at F10 and F9. <strong>F9 probably
 won't thread:</strong> INA-MAIN's post closes the back of its tunnel
 (the same fault as F28). Try it; if it won't go, skip it: #12 and #18

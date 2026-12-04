@@ -2193,10 +2193,12 @@ pads</td>
 <tr>
 <td>Mus-14</td>
 <td>1</td>
-<td><strong>No screws:</strong> drops straight in from above into its
-cradle on the front fence's inner wall until both side clips snap (to
-remove: press both clips out and lift); ports UP, parts facing the buck;
-goes in last, #12 soldered to it first, board in hand</td>
+<td><strong>M1.7 × 6 pan self-tap ×4</strong> into 4 screw posts on the
+front fence's inner wall (Ultra's printed fence: the glued retrofit post
+frame, each rail drilled Ø1.3 × 1.0 through its pilots first; new
+fences: posts on pads), its back 4.5 off the wall; ports UP, parts
+facing the buck; <strong>mounted with the bay EMPTY</strong> (the screws
+go in level), #12 soldered to it first, board in hand</td>
 <td>IN pads on the bottom long edge, 19.5 apart: IN+ on the pad marked ⊕
 on the board, the end nearer the G469; IN− the other pad; #14 in the
 port nearer INA-SERVO</td>
@@ -2529,9 +2531,14 @@ onto the TMP102's 4-pin XH header;</li>
 <li>the cooler pigtails' PH housings. The other ends hang free until E2
 / E4.</li>
 </ul></li>
-<li><p>Then <strong>INA-SERVO, Mus-14, TMP102</strong>, and <strong>the
-F1 fuse holder</strong> in its saddles, each with its screws and
-pre-check (§16f.1).</p></li>
+<li><p>Then <strong>INA-SERVO, TMP102</strong>, and <strong>the F1 fuse
+holder</strong> in its saddles, each with its screws and pre-check
+(§16f.1). <strong>The Mus-14 goes on the fence now, while the bay is
+empty</strong> (before D: the screws go in level): #12 soldered on
+first, board in hand; drill Ø1.3 × 1.0 into each fence rail through the
+retrofit frame's 4 pilots; 4 × M1.7 × 6 pan self-tap, its back 4.5 off
+the wall (§16f.1); #12 coiled and taped to the fence top, clear of the
+carrier.</p></li>
 <li><p><strong>Buck dry-fit</strong> (unit 1, in hand, before its gate;
 nothing else waits on it): set it on the seat and try <strong>all 4 M3 ×
 12</strong> and a <strong>2.5–3 mm flat driver on all 4 terminal
@@ -2878,13 +2885,13 @@ pigtail): <strong>measure that lead first</strong></td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22, twisted</td>
-<td><strong>+ 395 · − 415</strong> · cut long (routed 349 to IN+; the
+<td><strong>+ 395 · − 415</strong> · cut long (routed 346 to IN+; the
 IN− pad is 19.5 further along the board edge: over the F1 holder →
-behind it → lane X 208 → the stretch posts → down in front of the cradle
-board to its bottom edge)</td>
+behind it → lane X 208 → the stretch posts → down in front of the Mus-14
+to its bottom edge)</td>
 <td>HL-PBB <strong>A5 / B5: E0508</strong></td>
-<td>Mus-14 IN+ / IN− pads on the cradle board's bottom edge (solder; 3
-mm heat-shrink)</td>
+<td>Mus-14 IN+ / IN− pads on the board's bottom edge (solder; 3 mm
+heat-shrink)</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2997,11 +3004,12 @@ corner</td>
 G469; the other port stays empty. Bend the cable through the soft black
 boot, starting at its middle, toward the back of the robot, round the
 fence corner; never bend at the metal barrel. It runs back past the
-front of the G469, then bends up into the lid window's −Y lobe (79 in
-the bay, the bend to the plate top); no F-hold; <strong>ONE tie in the
-groove on the window liner's front bar</strong> (the bar nearer the
-front fence), round the cable where it rises; snug, not crushing it. The
-slack is one flat loop over the STM32 core board, under the lid</td>
+front of the G469, then bends up into the lid window's −Y lobe (80 in
+the bay: it ends where its up-bend turns vertical, at the plate top); no
+F-hold; <strong>ONE tie in the groove on the window liner's front
+bar</strong> (the bar nearer the front fence), round the cable where it
+rises; snug, not crushing it. The slack is one flat loop over the STM32
+core board, under the lid</td>
 </tr>
 <tr>
 <td><strong>#16 PHONE-C</strong></td>
@@ -3265,14 +3273,11 @@ buck's front at Z 80 to the lid window.</li>
 <ul>
 <li><strong>MUS-IN</strong> (#12): on from its E2 tie: F10 → F9 → up to
 the stretch posts <strong>F6</strong> and <strong>F1</strong> → down in
-front of the Mus-14's place → soldered on its IN pads on the board's
-bottom edge, board in hand (3 mm heat-shrink; IN+ red on the pad marked
-⊕, the end nearer the G469). Before first power, meter #12 with the
-power off: A5 (red, +) beeps through to the pad marked ⊕ on the board,
-the end nearer the G469, B5 to the other pad. With the carrier in the
-fence, the board drops straight into its cradle from above, ports UP,
-until both side clips snap (to remove: press both clips out and
-lift).</li>
+front of the Mus-14 → its IN pads on the board's bottom edge (soldered
+on in C2, board in hand: IN+ red on the pad marked ⊕, the end nearer the
+G469). Before first power, meter #12 with the power off: A5 (red, +)
+beeps through to the pad marked ⊕ on the board, the end nearer the G469,
+B5 to the other pad.</li>
 <li><strong>Fan leads:</strong> FAN1 (#18) also at F10 / F9; FAN2 (#19)
 also at <strong>F24</strong> / F10. <strong>FAN1-P</strong> (#13) at
 F10; <strong>FAN2-P</strong> (#27) on from its E2 tie to fan 2's splice.
@@ -3327,8 +3332,8 @@ now stands up on the bent pins, so CAD re-checks this tie; tell
 Electronics what holds the plug.</li>
 </ul></li>
 <li><strong>USB-C</strong> (#14): its plug into the Mus-14's port nearer
-INA-SERVO from above, once the board is in its cradle. Plug #14 into the
-port nearer INA-SERVO, cable leaving toward the G469; the other port
+INA-SERVO from above (the board is on its fence posts). Plug #14 into
+the port nearer INA-SERVO, cable leaving toward the G469; the other port
 stays empty. Bend the cable through the soft black boot, starting at its
 middle, toward the back of the robot, round the fence corner; never bend
 at the metal barrel. It runs back past the front of the G469, then bends
@@ -4002,7 +4007,7 @@ swap</td>
 <tr>
 <td><strong>#12 MUS-IN</strong></td>
 <td>2 × 22</td>
-<td><strong>+ 395 · − 415</strong> · cut long (routed 349 to IN+; the
+<td><strong>+ 395 · − 415</strong> · cut long (routed 346 to IN+; the
 IN− pad is 19.5 further along the board edge; as §16f)</td>
 <td>as §16f</td>
 <td>as §16f</td>
@@ -4197,12 +4202,13 @@ F3.</li>
 <li><strong>Carrier on the bench, the boards that go on first</strong>
 (§16f C1):
 <ul>
-<li>The Mus-14 is not on the carrier: it stands upright in its cradle on
-the front fence's inner wall, ports UP, parts facing the buck, and goes
-in at the swap (#12 soldered to it in step 9, board in hand). Its IN
-pads are on the board's <strong>bottom</strong> edge, 19.5 apart:
-<strong>IN+ (red) on the pad marked ⊕ on the board, the end nearer the
-G469; IN− (black) on the other pad</strong>.</li>
+<li>The Mus-14 is not on the carrier: it stands upright on 4 screw posts
+on the front fence's inner wall, ports UP, parts facing the buck, and
+goes on in this step, before the carrier joins the fence (#12 soldered
+to it first, board in hand). Its IN pads are on the board's
+<strong>bottom</strong> edge, 19.5 apart: <strong>IN+ (red) on the pad
+marked ⊕ on the board, the end nearer the G469; IN− (black) on the other
+pad</strong>.</li>
 <li>Solder a 4-pin JST-XH top-entry male header into the TMP102's GND /
 3V3 / SDA / SCL holes; the ALERT hole stays bare.</li>
 <li>Crimp the TMP102 ends of the I²C hops #27 (from INA-BATT) and #28
@@ -4210,6 +4216,13 @@ G469; IN− (black) on the other pad</strong>.</li>
 crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
 on.</li>
 <li>Screw on INA-SERVO (M1.7 × 6 ×2).</li>
+<li>Screw on the Mus-14 now, on the fence from step 1 while nothing is
+in it (the carrier joins it at step 3; the screws go in level, from
+inside the bay toward the front wall), #12 already soldered on, board in
+hand. Ports UP, its parts facing the bay: 4 × M1.7 × 6 pan self-tap into
+the 4 screw posts on the front fence's inner wall; its back sits 4.5 mm
+off the wall. Coil #12 and tape it to the fence top, clear of the
+carrier, until it is laid (steps 5 and 9).</li>
 <li>Battery fuse holder, fuse OUT until the swap's power-up: Push the
 holder's <strong>body half</strong> (here: its
 <strong>battery-end</strong> half, the yellow square "fuse in", where
@@ -4379,14 +4392,11 @@ swap.</li>
 <ul>
 <li>Mus-14 input (#12), on from its step-5 tie: zip-tie at F11, then
 F10, then over the stretch posts F6 and tie point F1, then down in front
-of the Mus-14's place to its IN pads on the board's bottom edge: with
-the board in hand, solder IN+ (red) on the pad marked ⊕ (the end nearer
-the G469) and IN− (black) on the other, 3 mm heat-shrink. Before first
-power, meter #12 with the power off: A5 (red, +) beeps through to the
-pad marked ⊕ on the board, the end nearer the G469, B5 to the other pad.
-The board hangs on #12 until the carrier is in the fence; then it drops
-straight into its cradle from above, ports UP, until both side clips
-snap (to remove: press both clips out and lift).</li>
+of the Mus-14 to its IN pads on the board's bottom edge (soldered on in
+step 2: IN+ (red) on the pad marked ⊕, the end nearer the G469; IN−
+(black) on the other). Before first power, meter #12 with the power off:
+A5 (red, +) beeps through to the pad marked ⊕ on the board, the end
+nearer the G469, B5 to the other pad.</li>
 <li>Fan 1's lead (#22): zip-tie also at F11 and F10.</li>
 <li>Fan 2's lead (#23): zip-tie also at <strong>F24</strong> and
 F11.</li>
@@ -4508,8 +4518,8 @@ lengths: + 360 mm, − 315 mm (§16f.3).</li>
 §16g.3); they go into Halo's STM32 blue terminal at the swap.</li>
 </ul></li>
 <li><strong>USB-C cable</strong> (#16, the spare from §16g.2): its plug
-goes into the Mus-14's port nearer INA-SERVO from above once the board
-is in its cradle (at the swap). Plug #16 into the port nearer INA-SERVO,
+goes into the Mus-14's port nearer INA-SERVO from above (the board is on
+its fence posts from step 2). Plug #16 into the port nearer INA-SERVO,
 cable leaving toward the G469; the other port stays empty. Bend the
 cable through the soft black boot, starting at its middle, toward the
 back of the robot, round the fence corner; never bend at the metal
@@ -5326,8 +5336,8 @@ bench gate before any robot</td>
 <td>HAT 5 V supply: the <strong>dual-USB-C buck, doc name MusRock
 Mus-14</strong>: the operator's "the DROK we bought last week" (one
 2026-10-13 order, qty 5, fixed 5 V, 3 A with the bay's external
-cooling), <strong>upright in a drop-in cradle on the front
-fence</strong> (no screws)</td>
+cooling), <strong>upright on 4 screw posts on the front fence</strong>
+(M1.7 × 6 ×4)</td>
 <td>1</td>
 <td>HL-PBB → HAT POWER USB-C (D16–D18)</td>
 <td>🟢 <strong>ON HAND</strong> from the 5-pack. Interim buck; planned
@@ -5835,14 +5845,14 @@ headroom): one added per fence post, between the plate stud and standoff
 2026-10-22; CAD self-tap-only gate): <strong>counts per robot:</strong>
 <strong>M1.7 × 6 button-head-with-washer self-tap ×6</strong>
 (INA226-MAIN × 2 on its raised posts; INA226-BATT × 2 on the carrier,
-INA226-DROK (INA-SERVO) × 2 on the carrier; the Mus-14 takes none, it
-drops into its fence cradle; Ø1.3 pilots; <strong>dry-fit one screw per
-board</strong>: if the washer flange sits on the INA226 header plastic,
-use a plain M1.7 pan head or a nylon washer instead); <strong>M2.5 × 8
-pan self-tap ×4</strong> for the one TMP102 (+ 2 for the IP6518 on the
-mains-side wall, Creator builds); <strong>M2 × 8 pan self-tap
-×2</strong> for the G469's 2 support posts (Ø1.6 pilots; posts stop
-0.1–0.5 under the seated board, shim at fit); <strong>M3 × 8 pan
+INA226-DROK (INA-SERVO) × 2 on the carrier; the Mus-14 takes M1.7 × 6
+pan self-tap ×4 into its fence posts; Ø1.3 pilots; <strong>dry-fit one
+screw per board</strong>: if the washer flange sits on the INA226 header
+plastic, use a plain M1.7 pan head or a nylon washer instead);
+<strong>M2.5 × 8 pan self-tap ×4</strong> for the one TMP102 (+ 2 for
+the IP6518 on the mains-side wall, Creator builds); <strong>M2 × 8 pan
+self-tap ×2</strong> for the G469's 2 support posts (Ø1.6 pilots; posts
+stop 0.1–0.5 under the seated board, shim at fit); <strong>M3 × 8 pan
 self-tap ×4</strong> (the block: HL-PBB ×2, breakout ×2); carrier →
 bars: <strong>M3 × 8 pan self-tap ×4, each with 2 M3 washers (DIN 125,
 0.5)</strong> through the bar tabs' Ø3.4 holes (or bare M3 × 8 after
@@ -6216,7 +6226,7 @@ confirm the part</td>
 <h3 id="1711-open-decisions">17.11 Open decisions</h3>
 <ol type="1">
 <li><strong>HAT 5 V source.</strong> The dual-USB-C buck (doc name
-Mus-14, fixed 5 V), 5 on hand, upright in a drop-in cradle on the front
+Mus-14, fixed 5 V), 5 on hand, upright on 4 screw posts on the front
 fence. It stays unless the ≥ 4.90 V gate fails at install; the interim
 until the LM25116 300 W CC/CV buck (🔴 not ordered; CAD reserves its
 carrier spot, ≈ 61 × 53 × 28).</li>
