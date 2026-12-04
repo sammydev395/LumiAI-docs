@@ -2222,9 +2222,10 @@ holes once</td>
 <tr>
 <td>F1 fuse holder (uxcell 6×30, 10 A glass)</td>
 <td>1</td>
-<td>In its two saddles, no screws; one zip tie through each saddle
-post's slot, round the holder</td>
-<td>Fuse <strong>out</strong> until power-up step 4</td>
+<td>In its two saddles, no screws: the body half tied through its saddle
+post's slot; the cap half laid untied (no fuse)</td>
+<td>Fuse <strong>out</strong> until power-up step 4: fuse in, close,
+then tie the cap half</td>
 </tr>
 <tr>
 <td>ZK-SJ20 (<strong>last</strong>, after the bench gate)</td>
@@ -3384,7 +3385,8 @@ terminal's +, black into −, by its silk; tug test each; DC rocker ON:
 the STM32 powers, then the Pi.</li>
 <li><strong>Battery:</strong>
 <ul>
-<li>fuse into F1;</li>
+<li>put the fuse in the battery fuse holder, close it, then zip-tie the
+<strong>cap half</strong> through its saddle post's slot;</li>
 <li>XT30 mated (polarity already metered); tie its pack side in the HV
 front bar's tie slot if the bar carries it (mark BY-BS): down the slot,
 under the stacked pair, up between the pair and the wall, over the
@@ -4189,9 +4191,13 @@ G469; IN− (black) on the other pad</strong>.</li>
 crimps), by net in the TMP102's order GND · 3V3 · SDA · SCL; plug it
 on.</li>
 <li>Screw on INA-SERVO (M1.7 × 6 ×2).</li>
-<li>Push the battery fuse holder into its saddles. Zip-tie it to both
-saddle posts: one tie through each post's slot, round the holder at that
-saddle. For a fuse change, snip the cap-side tie and re-tie.</li>
+<li>Battery fuse holder, fuse OUT until the swap's power-up: Push the
+holder's <strong>body half</strong> (the lead side that stays put) into
+its saddle and zip-tie it through that saddle post's slot. Lay the
+<strong>cap half</strong> in its saddle <strong>untied, no fuse in
+it</strong> (the halves only hold together with the fuse inside): its
+tie comes at the swap's power-up (§16g.6 step 11). For a fuse change:
+snip the cap-side tie, open, swap the fuse, close, re-tie.</li>
 </ul></li>
 <li><strong>Join the unit:</strong>
 <ul>
@@ -4694,11 +4700,12 @@ the Mus-14 is fitted</strong>), fans spin;</li>
 rocker OFF → uncap → red into the STM32 blue terminal's +, black into −,
 by its silk → tug test each → DC rocker ON → the STM32 powers, then the
 Pi;</li>
-<li>battery: fuse into the battery fuse holder, mate the pack (XT30);
-INA-BATT reads positive (BringUp Phase 7.7). Tie the pack side of the
-XT30 in the HV front bar's tie slot (bar mark BY-BS): down the slot,
-under the stacked pair, up between the pair and the wall, over the
-notched end.</li>
+<li>battery: put the fuse in the battery fuse holder, close it, then
+zip-tie the <strong>cap half</strong> through its saddle post's slot;
+mate the pack (XT30); INA-BATT reads positive (BringUp Phase 7.7). Tie
+the pack side of the XT30 in the HV front bar's tie slot (bar mark
+BY-BS): down the slot, under the stacked pair, up between the pair and
+the wall, over the notched end.</li>
 </ul></li>
 <li><strong>Pi-side checks:</strong>
 <ul>

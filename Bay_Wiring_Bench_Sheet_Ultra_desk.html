@@ -281,11 +281,14 @@ fit only if each is 0.55 mm thick or less (the AIRIC violet is
 bench-proven with four 26 AWG wires, 0.52 mm²); if they're thicker, stop
 and tell Electronics before crimping.</li>
 <li>Screw on INA-SERVO (M1.7 × 6 ×2) and the TMP102 (M2.5 × 8 ×4).</li>
-<li>Push the battery fuse holder (6 × 30 mm glass fuse, 10 A) into its
-saddles (no screws), <strong>with the fuse OUT</strong>: it stays out
-until first power step 4. Zip-tie it to both saddle posts: one tie
-through each post's slot, round the holder at that saddle. For a fuse
-change, snip the cap-side tie and re-tie.</li>
+<li>Battery fuse holder (6 × 30 mm glass fuse, 10 A), no screws,
+<strong>fuse OUT until first power step 4</strong>. Push the holder's
+<strong>body half</strong> (the lead side that stays put) into its
+saddle and zip-tie it through that saddle post's slot. Lay the
+<strong>cap half</strong> in its saddle <strong>untied, no fuse in
+it</strong> (the halves only hold together with the fuse inside): its
+tie comes at first power step 4. For a fuse change: snip the cap-side
+tie, open, swap the fuse, close, re-tie.</li>
 <li><strong>Wait for INA-MAIN, INA-BATT, the breakout + G469 and the
 HL-PBB:</strong> their wires are zip-tied under and beside them first
 (step 6), and INA-MAIN sits over a carrier bar screw that goes in when
@@ -829,12 +832,13 @@ away from the M.2 corner.</li>
 <strong>7.45–7.55 V</strong>. Then DC rocker OFF; uncap; red into the
 STM32 blue terminal's +, black into −, by its silk; tug test each; DC
 rocker ON: the STM32 powers, then the Pi.</li>
-<li><strong>Battery:</strong> put the fuse into the battery fuse holder;
-mate the XT30. If the front bar carries the tie slot (part mark BY-BS),
-tie the XT30's pack side in it: down the slot, under the stacked pair,
-up between the pair and the wall, over the notched end. INA-BATT (the
-battery current sensor) reads positive (charging; BringUp Plan Phase
-7.7).</li>
+<li><strong>Battery:</strong> put the fuse in the battery fuse holder,
+close it, then zip-tie the <strong>cap half</strong> through its saddle
+post's slot; mate the XT30. If the front bar carries the tie slot (part
+mark BY-BS), tie the XT30's pack side in it: down the slot, under the
+stacked pair, up between the pair and the wall, over the notched end.
+INA-BATT (the battery current sensor) reads positive (charging; BringUp
+Plan Phase 7.7).</li>
 <li><strong>Pi up:</strong>
 <ul>
 <li>To G469 terminal 9 (GND): terminal 1 reads 3.2–3.4 V; terminal 4
