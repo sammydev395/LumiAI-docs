@@ -2285,5 +2285,30 @@ plates changed. First install through the new sanctioned 0.6 target
 bf50a613); disk was the recorded 9666A7C7 before the overwrite. Gates:
 name_slot, gate_slots, verify (0 failures), gate_bed_fan PASS.</td>
 </tr>
+<tr>
+<td>2026-12-04</td>
+<td>19:53:01</td>
+<td>H2S <code>lumiAi_H2S_0.6.3mf</code></td>
+<td>Installed c0b10ab6 (57567756A713B3E0): plate 4 = both PAHT-CF cradle
+Ls (top_lock_L @ aba52e24 + top_lock_L_landscape @ 3ef9227b), RELEASED
+UNPROVEN; plates 1-3 unchanged (their meshes byte-identical and object
+settings identical; book_diff flags them only for the builder's new
+per-object source_file stamp). On the CTO's own OK on the layer-1 +
+supports picture; installed with
+<code>install_books.ps1 -Book H06 -ExpectDisk 21657706A93A823B</code>
+(Studio had not opened the 0.6 book). Gates (sliced on the DELL, GMKtec
+thermal-limited): name_slot, gate_slots, verify (0 failures),
+gate_bed_fan A/B/C, 0.6 nozzle gate, 0.6 hold gate PASS
+(LUMI_06_BITE_HOLD bite FAILs). Plate 4: 195.6 min, 68.7 g, 219 layers,
+0 warnings; brim_weld (blocking, nylon), brim_support_break, ztrim,
+l1_speed, gcode_floating, floating, breakaway, void, flex_slots,
+brim_blocks PASS. Waived on 7dafd2cd gate code (LumiAI CTO OK 12-04,
+EXPIRES on the first print's result): fill_cross 1 hand-over layer per L
+in band z 20.0..20.6; gcode_ledge the leg heel 3.0 mm at z 0.60 in band
+z 0..1 (the gate's 'UNNAMED one-layer gap' row is that heel);
+support_budget L 20.1 % &lt;= 21, L_landscape 23.2 % &lt;= 24. Bites
+LUMI_FILL_NO_WAIVERS / LUMI_LEDGE_NO_WAIVERS / LUMI_SUPPORT_NO_WAIVERS
+each FAIL. Plate 4 UNPROVEN.</td>
+</tr>
 </tbody>
 </table></body></html>
