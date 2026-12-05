@@ -1595,6 +1595,28 @@ turns auto bed leveling on, and restarts plate 13.</td>
 </tr>
 <tr>
 <td>2026-12-04</td>
+<td>X1C / S1 / black PETG</td>
+<td>lumi_bigclaw_phone_cradle_aback_base_portrait_C_print.stl +
+lumi_bigclaw_phone_cradle_aback_base_landscape_C_print.stl</td>
+<td>0</td>
+<td>Ultra</td>
+<td>cc003c34582a2349 / 41cc7ed04cc496e0</td>
+<td>X1C 13 @ 47cf953d (brim outer_only 10, gap 0; UNPROVEN; S1 preset-id
+waiver)</td>
+<td>cancelled</td>
+<td>Attempt 2, after the X1C vibration calibration and with auto bed
+leveling on. matcheck job PASS (filament 1 PETG -&gt; tray 0). The
+operator cancelled at L1/192 (FAILED, print_error 0, no HMS): the first
+layer was losing contact again (via CTO). L1 frame x1c_180739_L001.png.
+Root-cause candidates found by the CTO in the installed X1C book: bed
+type Engineering Plate on the textured PEI sheet (the machine start
+G-code's Textured-PEI Z -0.04 never applies from Studio), and every PETG
+slot's filament start G-code runs Bambu's PLA anti-jam aux fan (M106 P3
+S180) from layer 1; 3dPrint/CAD is fixing both. New check
+tools/gates/gate_bed_fan.py FAILs the installed X1C book on both.</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
 <td>H2S / S2 / black ASA</td>
 <td>lumi_wand_ext_window_end_test.stl (book object
 lumi_wand_ext_window_end_test-supports)</td>
@@ -2173,6 +2195,24 @@ gate_slots (no AMS) + selftest, canonical_mesh (102), parts_coverage
 warnings, every per-plate gate PASS; brim vs blocks PASS (0 of 4
 touched, nearest brim edge 16.65 mm). Pick the brim film out of each C2
 pivot-disc recess. Plate 13 UNPROVEN.</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>18:17:41</td>
+<td>tool <code>tools/gates/gate_bed_fan.py</code></td>
+<td>New gate (CTO order): A the book's bed type (project + per-plate) =
+the printer's physical sheet (X1C and H2S: Textured PEI Plate); B no
+non-PLA slot's filament start G-code runs a PLA aux-fan block (literal
+M106 P3 S&gt;0 or Bambu's 'Prevent PLA from jamming'); C with --gcode,
+the slice's bed type and no literal aux-fan command before the end of
+layer 1. <code>--selftest</code> PASS (faulty copy 3 FAIL rows, fixed
+copy 0, a PLA slot keeps its own block). Installed books: X1C 19edeb56
+FAIL (Engineering Plate + 4 PETG slots), Coupons_X1C 87ff0cd1 FAIL
+(Engineering + 3 PETG slots), H2S 87df423e PASS, Coupons_H2S 5c411868
+PASS. Blind spot found: the CLI slices in our gates came out Textured
+PEI (G29.1 Z-0.04 applied) although the book says Engineering Plate, so
+slice-based gates cannot see this fault; A on the book is the
+check.</td>
 </tr>
 </tbody>
 </table></body></html>
