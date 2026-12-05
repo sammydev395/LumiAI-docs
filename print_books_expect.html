@@ -1381,6 +1381,9 @@ unrecorded)</td>
 id="x1c-6-06-all-carriers--shroud---halo--nova-only-not-creator-mic-carrier--shroud--halo-only---x1c-s4-petg">X1C
 6: 06 All carriers + shroud - Halo + Nova only (not Creator) (mic
 carrier + shroud = Halo only) - X1C S4 PETG</h3>
+<p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
+outer_only 10, gap 0 (was auto_brim on the mic carrier + shroud, which
+laid nothing); gate_brim_blocks: no snap-out block touched.</p>
 <p><strong>REBOOKED 2026-12-03 on the SPS30 plate + strap, CAD 177ed9db
 (retention batch: the strap's 2 tie slots + the BY-SP mark) (3dPrint,
 CTO order; fixes CTO-approved 12-03):</strong> 3h 34m 17s; 60.38 g; no
@@ -1989,6 +1992,9 @@ Prime tower 50</td>
 </table>
 <h3 id="h2s-11-11-mic-carrier---x1c-s4-petg">H2S 11: 11 Mic carrier -
 X1C S4 PETG</h3>
+<p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
+outer_only 10, gap 0 (was auto_brim, which laid nothing);
+gate_brim_blocks: no snap-out block touched.</p>
 <table>
 <tbody>
 <tr>
@@ -2025,6 +2031,9 @@ Prime tower 50</td>
 </table>
 <h3 id="h2s-12-12-r818-shroud---x1c-s4-petg">H2S 12: 12 R818 shroud -
 X1C S4 PETG</h3>
+<p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
+outer_only 10, gap 0 (was auto_brim, which laid nothing);
+gate_brim_blocks: no snap-out block touched.</p>
 <table>
 <tbody>
 <tr>
@@ -2150,6 +2159,9 @@ tower 50</td>
 <h3
 id="h2s-18-18-unproven---cradle-bases-black-c2-logo---h2s-s3-black-petg">H2S
 18: 18 UNPROVEN - Cradle bases (black, C2 logo) - H2S S3 black PETG</h3>
+<p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
+outer_only 10, gap 0 (was no_brim; the 4 blocks stay 16.65 from the
+brim); gate_brim_blocks: no snap-out block touched.</p>
 <p><strong>REBOOKED 2026-12-03 on the PETG-leftover fixes (CTO order,
 before the black cradle prints; from 3DPrinter's breakaway
 audit):</strong> both bases' fixed-jaw face is now SOLID behind the
@@ -2193,6 +2205,11 @@ frame's ledge (as on the X1C).</p>
 the boss.</strong></p>
 <h3 id="h2s-20-20-ultra-drill-template-a4a---h2s-s4-petg">H2S 20: 20
 ULTRA DRILL TEMPLATE a4a - H2S S4 PETG</h3>
+<p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
+outer_only 10, gap 0 (was no_brim; the template turned 90 deg about Z so
+its 301 mm with brim runs along X: along Y it reached the H2S
+clumping-detection area and the CLI refused it); gate_brim_blocks: no
+snap-out block touched.</p>
 <p><strong>Swap 12-04: now RED</strong> (H2S slot 4 = the red Kingroon
 HS PETG; 281 mm long, it cannot go to the X1C; LumiAI CTO: stays). 2h
 55m 20s; 60.85 g (prepush slice; 10 mm³/s now, the yellow ran 15).</p>
@@ -3230,4 +3247,53 @@ alt="H2S 32 supports, bed from above" /></td>
 <p><strong>Installed 2026-11-29 13:33:23 at ead64ed3 (H2S book
 <code>D33B0B49D9426353</code>).</strong> Every gate PASS on plate 32 and
 the slice is clean (no warnings). UNPROVEN until slid onto the 11-29
-shell, screwed and gripped.</p></body></html>
+shell, screwed and gripped.</p>
+<h2 id="h2s-06-book-lumiai_h2s_063mf">H2S-0.6 book
+(lumiAi_H2S_0.6.3mf)</h2>
+<h3
+id="h2s-06-4-04-unproven---cradle-l-portrait--l-landscape---paht-cf">H2S-0.6
+4: 04 UNPROVEN - CRADLE L PORTRAIT + L LANDSCAPE - PAHT-CF</h3>
+<p><strong>Released UNPROVEN (operator via LumiAI CTO 12-04, picture
+approved):</strong> both cradle Ls in Bambu PAHT-CF on the H2S with the
+hardened 0.6 nozzle; the spool is factory-sealed and new, so no pre-dry.
+L_portrait = top_lock_L (the post foot), L_landscape =
+top_lock_L_landscape (no post mount, clean crossbar). 3h 15m 30s; 68.72
+g (prepush slice).</p>
+<table>
+<tbody>
+<tr>
+<td>Material / slot</td>
+<td>slot 3 Bambu PAHT-CF @BBL H2S 0.6 nozzle, black; textured PEI, glue;
+CHAMBER DOOR CLOSED</td>
+</tr>
+<tr>
+<td>First layer</td>
+<td>z-trim -0.05 (the slot's start G-code), brim outer 10 at gap 0
+WELDED (elephant-foot compensation 0)</td>
+</tr>
+<tr>
+<td>Supports</td>
+<td>tree strong, threshold 48, branches 5, 3 interface layers; feet land
+on the brim (first-layer gap 10.5)</td>
+</tr>
+<tr>
+<td>Fill</td>
+<td>zig-zag sparse + zig-zag solid (layers cross)</td>
+</tr>
+<tr>
+<td>Waivers (LumiAI CTO OK 12-04, EXPIRE on the first print's
+result)</td>
+<td>the one sparse-&gt;solid hand-over layer under the top skin (z 20.2
+/ 20.4); the leg heel's 3 mm one-layer step at z 0.60; L_landscape
+support 23.2 % (cap 24)</td>
+</tr>
+<tr>
+<td>EXPECTED</td>
+<td>Peel the brim; pull the trees from under the lips; check the leg
+grooves and the knob pinch on each L. Report the trees' removal and any
+lifted brim (the waivers end on this result).</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/review/review_1204_h2s06_p4_two_Ls_pahtcf.png"
+alt="H2S-0.6 plate 4" /></p></body></html>
