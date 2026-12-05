@@ -2095,5 +2095,47 @@ book = BOOK MISMATCH); live: Coupons_H2S 1 ASA PASS, X1C 13 PETG PASS.
 pstatus.py committed with it (its import; access codes are read from
 files, none in the code).</td>
 </tr>
+<tr>
+<td>2026-12-04</td>
+<td>17:34:30</td>
+<td>H2S <code>lumiAi_Complete_PROD_H2S.3mf</code></td>
+<td>Installed de8f982d (87DF423EEE10DDDD), the filament swap: S4 = RED
+Kingroon HS PETG (textured plate 75); plates 29 (main lock station, red)
+and 32 (QR twin station, red, HOLD) changed; 20 (drill template) now
+prints red through S4. Installed with
+<code>install_books.ps1 -Book H2S -NoWait</code> on the CTO's own OK;
+the book was not open in Studio, and disk was the installed 61FD8DDF
+before the overwrite. Gates from a de8f982d staging: name_slot PASS,
+gate_slots (no AMS) PASS + selftest PASS, canonical_mesh PASS (102),
+parts_coverage PASS (91), verify PASS (0 failures). Slices 20 / 29 / 32:
+175.9 / 99.2 / 114.5 min, 0 warnings, every per-plate gate PASS except
+H2S 32 VOID PROBE FAIL: the twin-station frame's two M2 x 8 rack-insert
+screw pilots (+y / -y) are not in the exported part (HOLD plate; sent to
+3dPrint/CAD). Plates 29 and 32 UNPROVEN. Live-tray gate_slots after red
+is loaded in S4.</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>17:34:31</td>
+<td>X1C <code>lumiAi_Complete.3mf</code></td>
+<td>Installed de8f982d (3BB3603A0284FBFD), the filament swap on top of
+316cb93e: S2 = YELLOW PETG (PolyLite PETG @BBL X1C + Inland PETG+);
+plates 7 (13 yellow inlays), 9 (yellow knob caps, HOLD) and 14 (post +
+boss, L removed) changed; 16 removed (15 plates); 13 and 15 unchanged.
+Installed with <code>install_books.ps1 -Book X1C -NoWait</code> on the
+CTO's own OK; the book was not open in Studio, and disk was the
+installed 224FB3BB before the overwrite. The S1 preset-id waiver (GFL04
+book vs GFG60 tray) now lives in gate_slots.SLOT_WAIVERS, pinned to this
+book hash (re-pin confirmed by the CTO); its selftest and
+LUMI_SLOT_NO_WAIVERS bite pass. Gates as for H2S, all PASS; slices 7 / 9
+/ 14: 24.2 / 37.1 / 97.0 min, 0 warnings, every per-plate gate PASS (14:
+the boss-block ledge waiver as before; gate_brim_blocks reports the grip
+post's 2 blocks touched by brim, 133 mm, the known report-only case).
+Plates 7 and 14 UNPROVEN. Plate-13 brim-vs-block check (CTO: no brim may
+touch a break-away block) proven on scratch copies: no_brim PASS 0/4,
+outer_only 5 PASS 0/4 (nearest brim edge 16.65 mm: these blocks sit
+inside the footprint), outer_and_inner 5 FAIL 4/4. Live-tray gate_slots
+after yellow is loaded in S2.</td>
+</tr>
 </tbody>
 </table></body></html>
