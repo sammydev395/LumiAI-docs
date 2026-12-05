@@ -1625,15 +1625,18 @@ lumi_wand_ext_window_end_test-supports)</td>
 <td>00b17f7c2ac59649</td>
 <td>Coupons_H2S 1 @ the installed coupon book 5C411868 (TEST: window
 end, LilyGO + Waveshare lintels)</td>
-<td>UNPROVEN</td>
+<td>ok (operator's photos 12-04; 1 Waveshare tab weak)</td>
 <td>Test coupon that decides the hold on H2S 6 / 7. 92/92 layers,
 finished on the benign end-of-print cutter pause (print_error
 134184961), no other errors / HMS; matcheck job PASS (filament 2 ASA
 -&gt; S2). Lintel checkpoint frames L49, L51 (bridge, Z 12.20), L53, L56
 and the finish frame (h2s_coupon1_finish.png): both coupons intact, no
 strands or blobs, brims flat; the camera is too far to judge bridge sag.
-UNPROVEN until the operator inspects the lintel bridges off the
-bed.</td>
+2026-12-04 (operator, four close photos, via CTO): the LilyGO lintel is
+one continuous band with no hanging strands (slightly wavy top); the
+Waveshare slot end is closed; one Waveshare tab broke easily. Result:
+H2S 6 (LilyGO) RELEASED UNPROVEN (f046ac9f); H2S 7 (Waveshare) stays
+HOLD for the weak tab.</td>
 </tr>
 </tbody>
 </table>
@@ -2242,6 +2245,45 @@ moved by mistake). On the CTO's own OK; disk was the installed 87FF0CD1
 before the overwrite. Gates: name_slot, gate_slots (no AMS), verify (0
 failures), gate_bed_fan A/B/C PASS; plate 1 slice 51.6 min, 0 warnings,
 every per-plate gate PASS.</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>18:53:38</td>
+<td>H2S <code>lumiAi_Complete_PROD_H2S.3mf</code></td>
+<td>Installed f046ac9f (259AB6B7AE78FA94): only plate 6 changed,
+RELEASED UNPROVEN (Ext +Y LilyGO + -Y 0.24, S2 ASA black); its ledge
+waivers pinned + region-locked to wand CAD c6c924e6 incl. the window-end
+lintel's 31.6 mm span at z 87.80, on the lintel coupon's result. H2S 7
+stays HOLD. On the CTO's own OK; Studio had only the X1C book open; disk
+was the installed 87DF423E before the overwrite. Gates: diff = plate 6
+only; name_slot, gate_slots (no AMS), verify (0 failures), gate_bed_fan,
+canonical_mesh (102), parts_coverage (91) PASS. Plate 6 slice: 335.7
+min, 133.2 g, 797 layers, 0 warnings, every per-plate gate PASS (ledge
+on the pinned waivers, region IDENTICAL 1380/1380; LUMI_LEDGE_NO_WAIVERS
+bite FAILs), gate_bed_fan C PASS. Plate 6 UNPROVEN: the first full half
+is the proof.</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>18:53:39</td>
+<td>H2S <code>lumiAi_Coupons_H2S.3mf</code></td>
+<td>Installed f046ac9f (DE61AD23DA041817): curr_bed_type now declared
+(verify FAILed on the undeclared override before; no waiver, CTO); new
+plate 4 = the QR test station on S4 red (was Coupons_X1C 3, same objects
+/ settings). On the CTO's own OK; disk was the installed 5C411868 before
+the overwrite. Gates: name_slot, gate_slots, verify (0 failures),
+gate_bed_fan PASS; plate 4 slice 188.2 min, 0 warnings, every per-plate
+gate PASS.</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>18:54:36</td>
+<td>H2S <code>lumiAi_H2S_0.6.3mf</code></td>
+<td>Installed f046ac9f (21657706A93A823B): curr_bed_type declared, 0
+plates changed. First install through the new sanctioned 0.6 target
+(<code>install_books.ps1 -Book H06 -ExpectDisk 9666A7C70B19C433</code>,
+bf50a613); disk was the recorded 9666A7C7 before the overwrite. Gates:
+name_slot, gate_slots, verify (0 failures), gate_bed_fan PASS.</td>
 </tr>
 </tbody>
 </table></body></html>
