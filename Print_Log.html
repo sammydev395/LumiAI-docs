@@ -2063,5 +2063,20 @@ different tray id ends it. Code waiver in gate_slots.py requested from
 one. If the operator sets the tray to PolyLite PETG, rerun the gate and
 drop the waiver.</td>
 </tr>
+<tr>
+<td>2026-12-04</td>
+<td>17:09:58</td>
+<td>tool <code>tools/printer/matcheck.py</code></td>
+<td>matcheck job now RESOLVES the book from the running job's name
+(<book stem>_<plate>), never defaults (CTO order). Cause: Coupons_H2S 1
+was checked against the main H2S book (its plate 1 = PETG S3) and gave a
+false HARD STOP; a wrong book could as easily PASS a wrong tray. Now:
+cannot tell -&gt; REFUSE (exit 3); job-name plate != plate_N.gcode -&gt;
+REFUSE; a given book that is not the job's -&gt; BOOK MISMATCH (exit 1).
+<code>matcheck.py selftest</code> 6/6 PASS (bite: coupon job vs main
+book = BOOK MISMATCH); live: Coupons_H2S 1 ASA PASS, X1C 13 PETG PASS.
+pstatus.py committed with it (its import; access codes are read from
+files, none in the code).</td>
+</tr>
 </tbody>
 </table></body></html>
