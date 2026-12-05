@@ -2214,5 +2214,34 @@ PEI (G29.1 Z-0.04 applied) although the book says Engineering Plate, so
 slice-based gates cannot see this fault; A on the book is the
 check.</td>
 </tr>
+<tr>
+<td>2026-12-04</td>
+<td>18:34:13</td>
+<td>X1C <code>lumiAi_Complete.3mf</code></td>
+<td>Installed fd94faa9 (EB9BA0FE9C4B1970), the bed + fan fix after X1C
+13's two L1 cancels: curr_bed_type Textured PEI Plate (was Engineering),
+slots 1-4 filament start G-code emptied (Bambu's PLA anti-jam M106 P3
+S180 block out), plate temps unchanged; S1 preset-id waiver re-pinned to
+eb9ba0fe. On the CTO's own OK; the book was not open in Studio, disk was
+the installed 19EDEB56 before the overwrite. Gates from a fd94faa9
+staging: diff = settings only (15 plates), name_slot, gate_slots (no
+AMS) + selftest, canonical_mesh (102), parts_coverage (91), verify,
+gate_bed_fan A/B (0d3dc8a7, with each plate's bed_type) all PASS. Plate
+13 slice: Textured PEI with G29.1 Z-0.04 applied, 0 literal aux-fan
+lines (3 before), 212.8 min, 0 warnings, every per-plate gate PASS, brim
+vs blocks PASS (0 of 4), gate_bed_fan C PASS. Plate 13 UNPROVEN.</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>18:38:32</td>
+<td>X1C <code>lumiAi_Coupons_X1C.3mf</code></td>
+<td>Installed fd94faa9 (4E0F46714C2B7F25): the same bed + fan fix on its
+own pre-swap profile; plate 3 (QR test station) removed (now Coupons_H2S
+4); plate 1's prime tower back at 40,200 (the held 4cc1b9bb copy had it
+moved by mistake). On the CTO's own OK; disk was the installed 87FF0CD1
+before the overwrite. Gates: name_slot, gate_slots (no AMS), verify (0
+failures), gate_bed_fan A/B/C PASS; plate 1 slice 51.6 min, 0 warnings,
+every per-plate gate PASS.</td>
+</tr>
 </tbody>
 </table></body></html>
