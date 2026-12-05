@@ -2334,5 +2334,43 @@ support_budget L 20.1 % &lt;= 21, L_landscape 23.2 % &lt;= 24. Bites
 LUMI_FILL_NO_WAIVERS / LUMI_LEDGE_NO_WAIVERS / LUMI_SUPPORT_NO_WAIVERS
 each FAIL. Plate 4 UNPROVEN.</td>
 </tr>
+<tr>
+<td>2026-12-04</td>
+<td>23:09:13</td>
+<td>X1C <code>lumiAi_Complete.3mf</code></td>
+<td>Installed badfcf83 (BADB464210AB12FE = the pushed LFS oid), on the
+CTO's own OK. It supersedes 62c9b570's X1C, never installed: its queued
+install was stopped (the 62c9 brim fix for X1C 6 is in this book; the
+CTO keeps the cartridge caps and the bed map brimless). Plate 9 = T knob
+caps 2 x O14 + 1 x O10 side_fixed, yellow S2, released UNPROVEN; S1
+preset-id waiver re-pinned to badb4642. Disk was the recorded EB9BA0FE
+before the overwrite (-ExpectDisk); the book was not open in Studio.
+Gates from a badfcf83 staging: name_slot, gate_slots (no AMS) +
+selftest, verify (0 failures), gate_bed_fan A/B, canonical_mesh (103),
+parts_coverage (92) PASS. Plate 9 slice: 25 min, 4.5 g, 62 layers, 0
+warnings; every per-plate gate PASS incl. ledge, brim vs blocks,
+gate_bed_fan C. Brim from the G-code, each cap its own: 1392 / 1392 /
+1137 mm (Studio emits two caps' brims under one label; the sweep now
+attributes brim by geometry and names per plate).</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>23:09:14</td>
+<td>H2S <code>lumiAi_Complete_PROD_H2S.3mf</code></td>
+<td>Installed d9b7df70 (5A7B6A876317EF17 = the pushed LFS oid), on the
+CTO's own OK. It supersedes 62c9b570's H2S, never installed: its queued
+install was stopped (the 62c9 brim fix for H2S 11/12/18/20 is in this
+book). Plate 30 = T knob caps 2 x O14 + 1 x O10 side_fixed, black S3,
+released UNPROVEN. H2S 6 stays released UNPROVEN, H2S 7 HOLD. Disk was
+the recorded 259AB6B7 before the overwrite (-ExpectDisk); the book was
+not open in Studio. Gates from a d9b7df70 staging: name_slot, gate_slots
++ selftest, verify (0 failures), gate_bed_fan A/B, canonical_mesh (104),
+parts_coverage (92) PASS. Plate 30 slice: 26 min, 4.5 g, 62 layers, 0
+warnings; every per-plate gate PASS incl. ledge, brim vs blocks,
+gate_bed_fan C; brim per cap 1392 / 1392 / 1137 mm. The first armed
+installs were killed by Claude Code's low-memory reaper (3.8 GB free)
+before writing; restarted on the operator's word after they closed
+applications.</td>
+</tr>
 </tbody>
 </table></body></html>
