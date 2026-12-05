@@ -2137,5 +2137,22 @@ outer_only 5 PASS 0/4 (nearest brim edge 16.65 mm: these blocks sit
 inside the footprint), outer_and_inner 5 FAIL 4/4. Live-tray gate_slots
 after yellow is loaded in S2.</td>
 </tr>
+<tr>
+<td>2026-12-04</td>
+<td>17:49:36</td>
+<td>X1C <code>lumiAi_Complete.3mf</code></td>
+<td>Installed 47cf953d (19EDEB56C47C74F6): only plate 13 changed, both
+cradle bases outer_only brim 10, gap 0 (were no_brim; the operator
+caught it on attempt 1). Brim 10 and the S1 preset-id waiver re-pin to
+19edeb56 on the CTO's own OK. Installed with
+<code>install_books.ps1 -Book X1C -NoWait</code>; the book was not open
+in Studio, and disk was the installed 3BB3603A before the overwrite.
+Gates from a 47cf953d staging: diff = plate 13 only; name_slot,
+gate_slots (no AMS) + selftest, canonical_mesh (102), parts_coverage
+(91), verify all PASS. Plate 13 slice: 212.8 min, 76.4 g, 192 layers, 0
+warnings, every per-plate gate PASS; brim vs blocks PASS (0 of 4
+touched, nearest brim edge 16.65 mm). Pick the brim film out of each C2
+pivot-disc recess. Plate 13 UNPROVEN.</td>
+</tr>
 </tbody>
 </table></body></html>
