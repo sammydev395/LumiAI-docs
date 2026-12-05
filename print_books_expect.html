@@ -11,6 +11,16 @@ where they sit and their interface heights; layer-1 speeds from the
 moves; and a three-view picture of every support cluster over the part
 (grey part, red support, orange interface).</p>
 <ul>
+<li><strong>H2S LOADOUT 2026-12-05</strong> (operator, via LumiAI CTO):
+the black PETG spool lives on X1C slot 1. H2S: S1 blue HS PETG, S2 black
+ASA, <strong>S3 RED Kingroon HS PETG</strong> (from S4, its preset and
+75 °C bed carried over), <strong>S4 EMPTY</strong> (kept defined in the
+book, no plate uses it; the builder refuses extruder 4), external PA-CF.
+H2S 20 / 29 / 32 and Coupons_H2S 4 moved S4 -&gt; S3 (same parts and
+settings); H2S 16 prints in ASA black S2; H2S 18 / 19 / 30 are
+placeholders that keep their numbers (operator-approved exception to the
+12-03 delete rule): the cradle prints on X1C 13 / 14 + 15, the knob caps
+on X1C 9 in yellow.</li>
 <li><strong>FILAMENT SWAP 2026-12-04</strong> (operator, via LumiAI
 CTO): X1C slot 2 = YELLOW PETG (the Inland PETG+ spool from H2S slot 4),
 H2S slot 4 = RED Kingroon HS PETG (from X1C slot 2). Every plate on
@@ -2128,23 +2138,28 @@ tower 50</td>
 </tr>
 </tbody>
 </table>
-<h3 id="h2s-16-16-unproven---wand-catch-bracket--pin---h2s-s3-petg">H2S
-16: 16 UNPROVEN - Wand catch bracket + pin - H2S S3 PETG</h3>
-<p><strong>brimrisk, resolved (3dPrint/CAD 11-28):</strong> the bracket
-now has an outer brim 10. It lies flat as booked (20.9 tall, 91 × 57
-overall; "91 tall" was the raw STL before the book's rotation), but its
-bed contact is an L of 8.2-wide arms up to 75 long, so the brim stays.
-UNPROVEN until printed.</p>
+<h3
+id="h2s-16-16-unproven---wand-catch-bracket--pin---h2s-s2-asa-black">H2S
+16: 16 UNPROVEN - Wand catch bracket + pin - H2S S2 ASA black</h3>
+<p><strong>ASA black on S2 (operator 12-05, via LumiAI CTO: anything
+wand-related is ASA or NylonX).</strong> Same parts, orientation and
+part settings (0.16, 4 walls, 40 % gyroid, no supports); the walls take
+the ASA preset's speeds. UNPROVEN in ASA until printed.
+<strong>Brim:</strong> the bracket now has an outer brim 10. It lies
+flat as booked (20.9 tall, 91 × 57 overall; "91 tall" was the raw STL
+before the book's rotation), but its bed contact is an L of 8.2-wide
+arms up to 75 long, so the brim stays. UNPROVEN until printed.</p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 3 PETG (PolyLite PETG @BBL H2S-1)</td>
+<td>slot 2 ASA black (Generic ASA @BBL H2S 0.4 nozzle), the S2 preset as
+every other S2 plate</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>1h 4m 38s; 17.34 g (3dPrint/CAD's prepush slice: the bracket's brim
-added)</td>
+<td>1h 11m 24s; 14.35 g (3dPrint/CAD's prepush slice, ASA S2,
+12-05)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2178,63 +2193,28 @@ tower 50</td>
 </tr>
 </tbody>
 </table>
-<h3
-id="h2s-18-18-unproven---cradle-bases-black-c2-logo---h2s-s3-black-petg">H2S
-18: 18 UNPROVEN - Cradle bases (black, C2 logo) - H2S S3 black PETG</h3>
-<p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
-outer_only 10, gap 0 (was no_brim; the 4 blocks stay 16.65 from the
-brim); gate_brim_blocks: no snap-out block touched.</p>
-<p><strong>REBOOKED 2026-12-03 on the PETG-leftover fixes (CTO order,
-before the black cradle prints; from 3DPrinter's breakaway
-audit):</strong> both bases' fixed-jaw face is now SOLID behind the
-phone, with no 0.7 x 1.0 groove under it (cradle row NO GROOVE: 0
-holes). 3h 21m 34s; 74.56 g; no supports; settings unchanged (0.2, 25 %,
-3 walls, no brim, break-away blocks). Full cradle runs (portrait,
-landscape, default) 259 / 261 / 268 ok, 0 FAIL; prepush PASS.</p>
-<p><img src="images/print_expect/h2s_20_1203.png"
-alt="H2S 20 from the G-code, 2026-12-03" /></p>
-<p><strong>Booked 2026-12-02 (CTO order, the cradle on the
-H2S):</strong> the portrait base and the landscape base (print copies,
-with the break-away blocks), the C2 Creator mark down on the bed face.
-Cradle macro 16b6ed0d: PETG only (no TPU pads), the C2 Creator mark; the
-single-mount bases' gates pass, the C2 dot pocket waived one hole each
-(1.05 &gt;= 1.0, bite proven). UNPROVEN: no black copy printed yet.
-Black PETG slot 3; Magigoo. 3dPrint's prepush slice: 3h 22m, 74.6 g, no
-supports, no brim.</p>
-<p><strong>Ø2.5 pilots: first screw in, check it drives without cracking
-the boss. Tear the break-away blocks out before assembly.</strong></p>
-<h3 id="h2s-19-19-unproven---cradle-parts-black---h2s-s3-black-petg">H2S
-19: 19 UNPROVEN - Cradle parts (black) - H2S S3 black PETG</h3>
-<p><strong>REBOOKED 2026-12-03 on the PETG-leftover fixes (CTO order,
-before the black cradle prints):</strong> the top lock L's stop now runs
-up into its lip, with no 0.35 slit under the lip (cradle row NO SLIT: 0
-holes at L 146.0 and 167.2). The jaw frame lost a 0.01 sliver (the
-retired TPU bead cut). 5h 01m 30s; 95.99 g; tree supports 4233 mm3 (was
-4341), still only under the L's lip and leg and the jaw frame's ledge;
-settings unchanged; prepush PASS.</p>
-<p><img src="images/print_expect/h2s_21_1203.png"
-alt="H2S 21 from the G-code, 2026-12-03" /></p>
-<p><strong>Booked 2026-12-02 (CTO order, the cradle on the
-H2S):</strong> grip post, top lock L, boss block, jaw frame, knob frame
-and the three T ledges, each in the orientation and supports it had on
-the X1C. Cradle macro 16b6ed0d: PETG only (no TPU pads), the C2 Creator
-mark; the single-mount bases' gates pass, the C2 dot pocket waived one
-hole each (1.05 &gt;= 1.0, bite proven). UNPROVEN: no black copy printed
-yet. Black PETG slot 3; Magigoo. 3dPrint's prepush slice: 5h 02m, 96.1
-g; tree supports 4,341 mm³, only under the L's lip and leg and the jaw
-frame's ledge (as on the X1C).</p>
-<p><strong>Ø2.5 pilots: first screw in, check it drives without cracking
-the boss.</strong></p>
-<h3 id="h2s-20-20-ultra-drill-template-a4a---h2s-s4-petg">H2S 20: 20
-ULTRA DRILL TEMPLATE a4a - H2S S4 PETG</h3>
+<h3 id="h2s-18-18-moved-to-x1c-13---do-not-print">H2S 18: 18 MOVED TO
+X1C 13 - do not print</h3>
+<p><strong>Placeholder (12-05):</strong> the cradle bases print on
+<strong>X1C 13</strong> (black PETG, S1). Nothing to print here; the
+plate keeps its number.</p>
+<h3 id="h2s-19-19-moved-to-x1c-1415---do-not-print">H2S 19: 19 MOVED TO
+X1C 14+15 - do not print</h3>
+<p><strong>Placeholder (12-05):</strong> the cradle parts print on
+<strong>X1C 14</strong> (grip post + boss block) and <strong>X1C
+15</strong> (jaw frame, knob frame, T ledges), black PETG S1; the top
+lock L prints in PAHT-CF on <strong>H2S-0.6 plate 4</strong>. Nothing to
+print here; the plate keeps its number.</p>
+<h3 id="h2s-20-20-ultra-drill-template-a4a---h2s-s3-petg">H2S 20: 20
+ULTRA DRILL TEMPLATE a4a - H2S S3 PETG</h3>
 <p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
 outer_only 10, gap 0 (was no_brim; the template turned 90 deg about Z so
 its 301 mm with brim runs along X: along Y it reached the H2S
 clumping-detection area and the CLI refused it); gate_brim_blocks: no
 snap-out block touched.</p>
-<p><strong>Swap 12-04: now RED</strong> (H2S slot 4 = the red Kingroon
-HS PETG; 281 mm long, it cannot go to the X1C; LumiAI CTO: stays). 2h
-55m 20s; 60.85 g (prepush slice; 10 mm³/s now, the yellow ran 15).</p>
+<p><strong>RED, slot 3</strong> (the red Kingroon HS PETG; 281 mm long,
+it cannot go to the X1C; LumiAI CTO: stays). 3h 1m 24s; 62.64 g (prepush
+slice 12-05, with the 12-04 outer brim 10).</p>
 <p><img
 src="images/review/review_1204_swap_h2s20_drill_template_red.png"
 alt="H2S 20 swap" /></p>
@@ -2242,11 +2222,11 @@ alt="H2S 20 swap" /></p>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 4 red PETG (Kingroon HS PETG, PolyLite PETG @BBL H2S-1)</td>
+<td>slot 3 red PETG (Kingroon HS PETG, PolyLite PETG @BBL H2S-1)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>2h 55m 20s; 60.85 g</td>
+<td>3h 1m 24s; 62.64 g</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2627,8 +2607,8 @@ alt="H2S 29 layer 1" /></td>
 (272.7, 132.2) / (272.7, 192.2). Attachment = mm² as measured by
 gate_breakaway_audit (calibrated: ≤ 20 snapped clean on H2S 32 / H2S 26;
 ~80 welded on the 11-27 H2S 25).</p>
-<h3 id="h2s-29-29-main-lock-station-pawl---h2s-s4-red-petg">H2S 29: 29
-Main lock station (pawl) - H2S S4 red PETG</h3>
+<h3 id="h2s-29-29-main-lock-station-pawl---h2s-s3-red-petg">H2S 29: 29
+Main lock station (pawl) - H2S S3 red PETG</h3>
 <p><strong>Moved from X1C 7 at the swap (12-04):</strong> same four
 objects, orientations and part settings (the block's painted PETG tree
 at top z 0.2), 0.2 layers, 100 % infill, brim 10. The X1C proofs carry
@@ -2637,7 +2617,7 @@ over (same STLs); first print on the H2S.</p>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 4 red PETG (Kingroon HS PETG, PolyLite PETG @BBL H2S-1)</td>
+<td>slot 3 red PETG (Kingroon HS PETG, PolyLite PETG @BBL H2S-1)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
@@ -2695,20 +2675,12 @@ alt="H2S 29 swap" /></td>
 </tr>
 </tbody>
 </table>
-<h3
-id="h2s-30-30-unproven---cradle-t-knob-caps-black-2-x-o14--o10-side_fixed---h2s-s3-black-petg">H2S
-30: 30 UNPROVEN - Cradle T knob caps (black, 2 x O14 + O10 side_fixed) -
-H2S S3 black PETG</h3>
-<p><strong>Rebooked 12-04 (LumiAI CTO, as X1C 9; CAD 25d99d7a):</strong>
-2 × Ø14 knob cap (top + L-side T) + 1 × Ø10 side_fixed cap (the
-side-fixed T; the Ø14 there hits the claw). Same 4.70 hex socket and
-vent on both (gate_void_probe + gate_gcode_coverage 100 %). Black PETG
-S3, socket up, no supports, 0.16, brim 10, its own plate (the H2S prime
-tower runs one layer height per plate); 26m 3s, 4.21 g (prepush slice,
-29 / 29 PASS). UNPROVEN: the Ø10 is a new size, and black PETG on the
-H2S.</p>
-<p><img src="images/review/review_1204_h2s30_caps_slice.png"
-alt="H2S 30 layer 1" /></p>
+<h3 id="h2s-30-30-moved-to-x1c-9-yellow---do-not-print">H2S 30: 30 MOVED
+TO X1C 9 (yellow) - do not print</h3>
+<p><strong>Placeholder (12-05):</strong> the cradle T knob caps (2 × Ø14
++ 1 × Ø10 side_fixed) print on <strong>X1C 9 in YELLOW PETG</strong>
+(operator: black-and-yellow contrast). Nothing to print here; the plate
+keeps its number.</p>
 <h3
 id="h2s-31-31-unproven---c13-cord-retainer-x2-ceiling-robots---h2s-s1-blue-hs-petg">H2S
 31: 31 UNPROVEN - C13 cord retainer x2 (ceiling robots) - H2S S1 blue HS
@@ -2721,8 +2693,8 @@ small, but auto slices NO brim and the brim-risk gate fails it bare
 (10.4 wide, L/W 6.0, 16 tall), so it keeps the book rule. 3dPrint's
 prepush slice: 1h 42m, 30.0 g.</p>
 <h3
-id="h2s-32-32-hold-do-not-print---qr-twin-pawl-station---h2s-s4-red-petg">H2S
-32: 32 HOLD do not print - QR twin-pawl station - H2S S4 red PETG</h3>
+id="h2s-32-32-hold-do-not-print---qr-twin-pawl-station---h2s-s3-red-petg">H2S
+32: 32 HOLD do not print - QR twin-pawl station - H2S S3 red PETG</h3>
 <p><strong>Moved from X1C 9 at the swap (12-04), still HOLD.</strong>
 H2S prepush slice 1h 54m 22s; 26.99 g; its 2 known FAILs
 (gate_void_probe pilots, gate_gcode_coverage pawl B tip) report as HELD
@@ -2757,7 +2729,7 @@ unassemblable.</p>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 4 red PETG (Kingroon HS PETG)</td>
+<td>slot 3 red PETG (Kingroon HS PETG)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
@@ -3128,13 +3100,13 @@ Print_Log row (the log starts 2026-11-19; older prints unrecorded)</td>
 </tbody>
 </table>
 <h3
-id="coupons_h2s-4-04-quick-release-test-station---h2s-s4-red-petg">Coupons_H2S
-4: 04 Quick release test station - H2S S4 red PETG</h3>
+id="coupons_h2s-4-04-quick-release-test-station---h2s-s3-red-petg">Coupons_H2S
+4: 04 Quick release test station - H2S S3 red PETG</h3>
 <p><strong>Moved from Coupons_X1C 3 (the filament swap, LumiAI CTO
-12-04):</strong> the red HS PETG is H2S slot 4 now; same nine objects,
-orientations and part settings; 3h 8m 11s, 48.03 g on the H2S prepush
-slice (the bracket's PETG trees written for the H2S, which has no X1C
-tree pass). Coupons_X1C is 2 plates; nothing else renumbered.</p>
+12-04):</strong> the red HS PETG is H2S slot 3 (12-05); same nine
+objects, orientations and part settings; 3h 8m 11s, 48.03 g on the H2S
+prepush slice (the bracket's PETG trees written for the H2S, which has
+no X1C tree pass). Coupons_X1C is 2 plates; nothing else renumbered.</p>
 <p><strong>Brim-break fix gated and installed (da9574bf):</strong> the
 bracket's tree feet held brim + 0.5 off it on layer 1
 (support_object_first_layer_gap 10.5). My gate slice 2h 56m model, 48.03
