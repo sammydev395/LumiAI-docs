@@ -11,6 +11,15 @@ where they sit and their interface heights; layer-1 speeds from the
 moves; and a three-view picture of every support cluster over the part
 (grey part, red support, orange interface).</p>
 <ul>
+<li><strong>FILAMENT SWAP 2026-12-04</strong> (operator, via LumiAI
+CTO): X1C slot 2 = YELLOW PETG (the Inland PETG+ spool from H2S slot 4),
+H2S slot 4 = RED Kingroon HS PETG (from X1C slot 2). Every plate on
+those slots changed book INTO THE VACATED NUMBERS (no plate shifted):
+X1C 7 inlays, X1C 9 caps (from X1C 16, now HOLD), H2S 29 lock station,
+H2S 32 twin station (HOLD); H2S 20 stays (red). Each slot keeps the
+values its spool ran before the swap (the yellow 235/240 C, eng plate
+70, z-hop 0.4, but the X1C's 10 mm³/s; the red 240 C, textured plate
+75).</li>
 <li><strong>RENUMBER 2026-12-03</strong> (operator, via LumiAI CTO: no
 dead plates; holds off). H2S, 31 plates: old 11 (U-bracket copy, prints
 on X1C 3), 17 (Aurora base copy, prints on X1C 5) and 34 (the obsolete
@@ -314,8 +323,8 @@ sideways through the notch. gate_mating_faces: 32 PASS at ecb0a8c7, FAIL
 at 3fbea4c2 (the bite); 4 PASS (both shells).</p>
 <h2 id="x1c-next-to-print-first">X1C, next to print first</h2>
 <h3
-id="x1c-13--16-the-cradle-set-in-black-petg-x1c-slot-1-operator-via-lumiai-cto-2026-12-04">X1C
-13 .. 16: the cradle set in BLACK PETG, X1C slot 1 (operator via LumiAI
+id="x1c-13--15-the-cradle-set-in-black-petg-x1c-slot-1-operator-via-lumiai-cto-2026-12-04">X1C
+13 .. 15: the cradle set in BLACK PETG, X1C slot 1 (operator via LumiAI
 CTO 2026-12-04)</h3>
 <p><strong>X1C SLOT 1 IS BLACK PETG</strong> (the operator moved the
 H2S's black PETG spool in; the Overture PLA white is out): PolyLite PETG
@@ -350,9 +359,10 @@ UNPROVEN on the X1C until printed.</p>
 </tr>
 <tr>
 <td>14</td>
-<td>grip post + top lock L (turned 90°) + boss block</td>
-<td>3h 10m 32s; 61.45 g</td>
-<td>strong trees on the L</td>
+<td>grip post + boss block (the L left 12-04: it prints in PAHT-CF on
+H2S-0.6 4)</td>
+<td>1h 37m 16s; 30.56 g</td>
+<td>none</td>
 </tr>
 <tr>
 <td>15</td>
@@ -360,16 +370,12 @@ UNPROVEN on the X1C until printed.</p>
 <td>1h 58m 49s; 34.78 g</td>
 <td>strong trees on the jaw frame</td>
 </tr>
-<tr>
-<td>16</td>
-<td>3 x T knob cap</td>
-<td>37m 5s; 5.20 g</td>
-<td>none</td>
-</tr>
 </tbody>
 </table>
 <p><img src="images/review/review_1204_x1c13_16_cradle_black_petg.png"
-alt="X1C 13 .. 16 cradle" /></p>
+alt="X1C 13 .. 16 cradle, as booked before the swap" /></p>
+<p><img src="images/review/review_1204_swap_x1c14_post_boss_black.png"
+alt="X1C 14 after the swap: post + boss" /></p>
 <h3
 id="x1c-12-12-unproven---mus-14-retrofit-post-frame-one-off-desk-fence---x1c-s4-clear-petg">X1C
 12: 12 UNPROVEN - MUS-14 retrofit post frame (one-off, desk fence) - X1C
@@ -409,139 +415,18 @@ pockets are the rail fit (0.20 clearance).</td>
 </tbody>
 </table>
 <h3
-id="x1c-9-09-hold-do-not-print---qr-twin-pawl-station---x1c-s2-red-petg">X1C
-9: 09 HOLD do not print - QR twin-pawl station - X1C S2 red PETG</h3>
-<p><strong>HOLD: the design failed (operator 2026-11-27). Do not print.
-Parked with QR. Known export defects, the starting point when QR reopens
-(3dPrint/CAD, from the exports, 2026-11-29):</strong></p>
-<ul>
-<li><strong>Rack-insert screw pilots (frame, ±y) are filled.</strong>
-Along their length the frame is solid; each pilot survives only as a
-sealed 0.7 mm³ pocket at its tip (z 1.0–1.7, x 25.6–27.4, y −4.2 /
-−26.2; the STL holds 3 bodies, the frame + two negative-volume shells).
-The later rev 2 dovetail fuses (d1dbdc29, 9b8ef2d1) refilled the cut.
-The M2 × 8 would drive into solid.</li>
-<li><strong>The pilot angle does not agree:</strong> gate_void_probe's
-axis is 25° (TW_SCREW), the surviving pocket's axis 30° (0.866, 0, 0.5).
-Settle which is right in the macro before re-cutting.</li>
-<li><strong>Pawl B's U-trough tip prints over air</strong> (pawl_my, x
-4.2–7.4, y −56.2 to −54.3, z 1.4–3.2): 2 % solid under it, no supports,
-so gate_gcode_coverage reads 0 % of 2.01 mm² at z 1.60. Needs geometry
-(tip to the bed, or a break-away block / painted tree), render
-first.</li>
-</ul>
-<p><strong>HOLD - design failed, do not print (operator 11-27):</strong>
-no frame holes for the insert screws; the screws don't stop the parts
-sliding out; the pawl's thin shaft-trough half didn't print; still
-unassemblable.</p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 2 PETG (PolyLite PETG @BBL X1C)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>1h 52m 15s; 27.00 g (3dPrint/CAD's prepush slice, Studio 2.9.1 CLI,
-CAD 9b8ef2d1)</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_frame-supports.stl</code></td>
-<td>supports painted only; brim outer_only 10; source @ 8588512c
-2026-11-26 2002; no Print_Log row (revision 2, never printed)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_block.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 1d9ef7ea 2026-11-26 1215
-(unchanged in rev 2); no Print_Log row</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_carrier.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 9b8ef2d1 2026-11-27 0738;
-no Print_Log row (revision 2, never printed)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_pawl_py.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 9b8ef2d1 2026-11-27 0738;
-no Print_Log row (revision 2, never printed)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_pawl_my.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 9b8ef2d1 2026-11-27 0738;
-no Print_Log row (revision 2, never printed)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_insert_py.stl</code></td>
-<td>supports off; brim outer_only 10; source @ dd57979c 2026-11-26 2006;
-no Print_Log row (revision 2, never printed)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_insert_my.stl</code></td>
-<td>supports off; brim outer_only 10; source @ dd57979c 2026-11-26 2006;
-no Print_Log row (revision 2, never printed)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>474 mm³ (Support 287, Support transition 76, Support interface 111),
-all on the frame (272 mm³ = 2.0 % of it by the support budget); top of
-support z 5.80; interface z 5.24–5.80; footprint X 51–70, Y 141–164</td>
-</tr>
-<tr>
-<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>two painted tree strips under the frame's two tunnel walls (Y
-141–148 and 158–164, X 51–70): pull them out through the channel's open
-end. Every other piece prints bare: the carrier's two one-flank DOVETAIL
-tongues (flat on top, 60° flank below; 2.5 off its +x face), the pawls'
-open-top shaft U / B's trough / the tabs' dovetail grooves (flat
-0.77-deep roof), the inserts' 30° mouth ramp and angled screw slot</td>
-</tr>
-<tr>
-<td>Not printed (bench stock)</td>
-<td>main spring 1.0 × 8 × 15; 3 × 0.5 × 4 × 5 springs on a 1.75 PETG
-filament shaft cut to 10.9 (pressed into pawl A's U); 2 × HanTof M2 × 8
-pan self-taps (one per insert, 25° from above)</td>
-</tr>
-<tr>
-<td>Assembly</td>
-<td>frame first (inserts, screws, ridge block, main spring relaxed) →
-bench: shaft into pawl A, 3 springs, pawl B → squeeze, drop into the
-carrier onto its rails → one thumb: ramp, click, locked. Steps:
-<code>docs/images/hardware/review/qr_twin_rev2_step1_frame.png</code> …
-<code>step6_locked.png</code>; ASSY STEP
-<code>cad/exports/step/coupons/lumi_bigclaw_phone_cradle_aback_qr_twin_station_ASSY.step</code></td>
-</tr>
-<tr>
-<td>Picture</td>
-<td><img src="images/print_expect/x1c_17.png"
-alt="X1C 17 supports" /></td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 103/105; Brim 30; Inner wall 30; Outer wall 30
-(settings unchanged from rev 1)</td>
-</tr>
-</tbody>
-</table>
-<p><em>3DPrinter check from the installed book's slice (ebc91d80, X1C
-<code>6AB3330D72B43C0D</code>, 20:11:39): 1 h 52 m 25 s, 26.99 g, zero
-warnings; supports 474 mm³ painted, top z 5.80, interface z 4.68–5.80,
-strips at X 50–70 / Y 139–164: matches. The 10 single-point 'support'
-entries at X 219–236 are not material and leave no blob: each is the
-layer-start un-retract of the -y PAWL (object 738,
-<code>..._pawl_my</code>) at the start of its inner wall, after the head
-arrives from the frame's tree strip, which retracted 0.7 + wiped 0.28
-there. The G1 E1 gives that back (net 0), and Studio labels it 'Support'
-only because the strip was the last feature. It is an ordinary layer
-seam on the pawl's inner wall: nothing to flick off, no blocker or paint
-needed (3dPrint/CAD, from the G-code).</em></p>
+id="x1c-9-09-hold-do-not-print---cradle-t-knob-caps-side_fixed-cap-under-redesign---x1c-s2-yellow-petg">X1C
+9: 09 HOLD do not print - Cradle T knob caps (side_fixed cap under
+redesign) - X1C S2 yellow PETG</h3>
+<p><strong>HOLD (LumiAI CTO 12-04)</strong> until CAD pushes the
+side_fixed cap as its own part
+(lumi_bigclaw_phone_cradle_aback_t_knob_cap_side_fixed, Ø10 × 10); the
+plate then becomes 2 × t_knob_cap (Ø14) + 1 × side_fixed. Moved here
+from X1C 16 at the swap; the caps print in YELLOW PETG (operator via
+CTO). As booked now: 3 × Ø14 knob cap, socket up, no supports, 0.16,
+brim 10; 37m 6s; 5.20 g (3dPrint's prepush slice).</p>
+<p><img src="images/review/review_1204_swap_x1c09_caps_yellow_HOLD.png"
+alt="X1C 9 layer 1" /></p>
 <h3
 id="x1c-10-10-unproven---respeaker-carrier-c-a-plate--leg---x1c-s4-clear-petg">X1C
 10: 10 UNPROVEN - reSpeaker carrier C A (plate + leg) - X1C S4 clear
@@ -819,74 +704,55 @@ alt="X1C 16 removal map" /></td>
 </tr>
 </tbody>
 </table>
-<h3 id="x1c-7-07-main-lock-station-pawl---x1c-s2-red-hs-petg">X1C 7: 07
-Main lock station (pawl) - X1C S2 red HS PETG</h3>
+<h3
+id="x1c-7-07-unproven---inlays-13---beam-3-o-desk-2-o-ceil-2-halo-2-dot-4---x1c-s2-yellow-petg">X1C
+7: 07 UNPROVEN - Inlays 13 - beam 3, o desk 2, o ceil 2, Halo 2, dot 4 -
+X1C S2 yellow PETG</h3>
+<p><strong>Moved from H2S 29 at the swap, TRIMMED (operator via LumiAI
+CTO 12-04)</strong> to the current builds + one spare per type: one desk
+fence (Creator), one ceiling fence (Halo), two cradle bases. Logo beam 2
++ 1, 'o' desk 1 + 1, 'o' ceiling 1 + 1, Halo beam (side B ceiling) 1 +
+1, Creator dot (side B desk) 1 fence + 2 cradle C2 tiles + 1 = 4. The
+Creator dot IS the cradle bases' C2 tile (the cradle macro cuts its
+pocket from CAD's sideb_mark(); STL 5.47 × 1.3).</p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 2 PETG (PolyLite PETG @BBL X1C)</td>
+<td>slot 2 yellow PETG (PolyLite PETG @BBL X1C + Inland PETG+,
+#FFF144)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>2h 43m 49s total, 155.9 min model; 47.40 g</td>
+<td>24m 11s; 3.72 g (3dPrint's prepush slice)</td>
 </tr>
 <tr>
-<td>Studio warnings</td>
-<td>none</td>
+<td>Orientation</td>
+<td>flat, SHOW FACE DOWN as exported</td>
 </tr>
 <tr>
-<td>Bed prep</td>
-<td>FlashForge glue stick (X1C house glue)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_lock_station_frame.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 62188079 2026-11-24 1046;
-proven 2026-11-24 (ok, same STL ed7bb5da8a457020)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_lock_station_block-supports.stl</code></td>
-<td>supports painted only; brim outer_only 10; source @ 12bffba0
-2026-11-24 1032; proven 2026-11-25 (printed, same STL
-e0362e1d7dabae49)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_lock_station_carrier.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 35ffb362 2026-11-24 1850;
-proven 2026-11-25 (printed, same STL 7e48c2ae7f9f2354)</td>
-</tr>
-<tr>
-<td><code>lumi_bigclaw_phone_cradle_aback_qr_lock_station_pawl.stl</code></td>
-<td>supports off; brim outer_only 10; source @ faa0db97 2026-11-25 0618;
-proven 2026-11-25 (printed, same STL ab24efef6072ad15)</td>
-</tr>
-<tr>
-<td><code>lumi_powerbay_latch_fork_coupon.stl</code></td>
-<td>supports off; brim outer_only 10; source @ 605ac631 2026-11-25 0805;
-proven 2026-11-25 (printed, same STL 9d7f3e6c58533f9b)</td>
+<td>Brim</td>
+<td>outer 10 at object gap <strong>0.1</strong> (the fit exception,
+LumiAI CTO 2026-12-01: peels clean, no flash in the 0.15 pocket)</td>
 </tr>
 <tr>
 <td>Supports</td>
-<td>197 mm³ (Support 81, Support transition 51, Support interface 66);
-top of support z 2.20; interface z bands 1.20–2.20; footprint X 61–222,
-Y 88–171</td>
+<td>none</td>
 </tr>
 <tr>
-<td>Support cluster 1</td>
-<td>X 61–78, Y 88–101; top z 2.20; interface z 1.20–2.20</td>
+<td>Back edge</td>
+<td>layer-1 brim ends at Y 197.2 (bed 256): clear of the X1C's back-edge
+zone</td>
 </tr>
 <tr>
-<td>Picture</td>
-<td><img src="images/print_expect/x1c_14.png"
-alt="X1C 14 supports" /></td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 30; Inner wall 30; Outer wall 30; Support
-30</td>
+<td>EXPECTED</td>
+<td>Peel the brims; test-fit one beam, one ring and one dot in their
+pockets before gluing.</td>
 </tr>
 </tbody>
 </table>
+<p><img src="images/review/review_1204_swap_x1c07_inlays13_yellow.png"
+alt="X1C 7 layer 1" /></p>
 <h3
 id="h2s-13-13-unproven---lens-plate-pva-glue-stick---h2s-s5-nylonx">H2S
 13: 13 UNPROVEN - Lens plate (PVA glue stick) - H2S S5 NylonX</h3>
@@ -2301,15 +2167,21 @@ frame's ledge (as on the X1C).</p>
 the boss.</strong></p>
 <h3 id="h2s-20-20-ultra-drill-template-a4a---h2s-s4-petg">H2S 20: 20
 ULTRA DRILL TEMPLATE a4a - H2S S4 PETG</h3>
+<p><strong>Swap 12-04: now RED</strong> (H2S slot 4 = the red Kingroon
+HS PETG; 281 mm long, it cannot go to the X1C; LumiAI CTO: stays). 2h
+55m 20s; 60.85 g (prepush slice; 10 mm³/s now, the yellow ran 15).</p>
+<p><img
+src="images/review/review_1204_swap_h2s20_drill_template_red.png"
+alt="H2S 20 swap" /></p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 4 PETG (PolyLite PETG @BBL H2S-1)</td>
+<td>slot 4 red PETG (Kingroon HS PETG, PolyLite PETG @BBL H2S-1)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>2h 43m 54s total, 157.0 min model; 60.85 g</td>
+<td>2h 55m 20s; 60.85 g</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2690,61 +2562,71 @@ alt="H2S 29 layer 1" /></td>
 (272.7, 132.2) / (272.7, 192.2). Attachment = mm² as measured by
 gate_breakaway_audit (calibrated: ≤ 20 snapped clean on H2S 32 / H2S 26;
 ~80 welded on the 11-27 H2S 25).</p>
-<h3
-id="h2s-29-29-unproven---fence-inlays-yellow---h2s-s4-yellow-petg">H2S
-29: 29 UNPROVEN - Fence inlays (yellow) - H2S S4 yellow PETG</h3>
-<p><strong>2026-12-03: the logo beam inlay re-exported by CAD
-177ed9db</strong> (its mesh changed in the book; same plate, same
-settings: no supports, outer brim 10 / gap 0.1); 22m 30s; 4.50 g;
-prepush PASS.</p>
-<p><img src="images/print_expect/h2s_31_1203.png"
-alt="H2S 31 from the G-code, 2026-12-03" /></p>
-<p><strong>The fence's yellow inlays (CAD 3a4db268, the operator OK'd
-the logos 12-01; LumiAI CTO OK on the picture 1a634c82):</strong> the
-logo beam (front halves) and the name's 'o' ring (side A), 1.3 thick,
-glued into the fence's 1.4 pockets with 0.15 clearance a side. One set
-per robot plus a spare: beam ×4, 'o' desk ×2 (Ultra), 'o' ceiling ×3
-(Halo, Nova). <strong>+ fence side B (CAD c0c708f5, operator OK 12-01;
-CTO OK on the picture 75b3bc48):</strong> the sub-brand marks' yellow
-parts, 1.3 thick in 1.4 pockets, 0.15 a side: the Halo BEAM ×3 (ceiling
-builds + a spare) and the Creator DOT ×3 (Ø5.47): two for the desk
-fences, ONE for the cradle's C2 logo pocket (the same part).</p>
+<h3 id="h2s-29-29-main-lock-station-pawl---h2s-s4-red-petg">H2S 29: 29
+Main lock station (pawl) - H2S S4 red PETG</h3>
+<p><strong>Moved from X1C 7 at the swap (12-04):</strong> same four
+objects, orientations and part settings (the block's painted PETG tree
+at top z 0.2), 0.2 layers, 100 % infill, brim 10. The X1C proofs carry
+over (same STLs); first print on the H2S.</p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 4 yellow PETG (PolyLite PETG @BBL H2S-1, #FFF144)</td>
+<td>slot 4 red PETG (Kingroon HS PETG, PolyLite PETG @BBL H2S-1)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>22m 32s; 4.50 g (3dPrint's prepush slice)</td>
+<td>1h 39m 18s; 23.40 g (3dPrint's prepush slice; the old X1C row
+included the retired latch-fork coupon)</td>
 </tr>
 <tr>
-<td>Orientation</td>
-<td>flat, SHOW FACE DOWN as exported (the bed side is the visible
-face)</td>
-</tr>
-<tr>
-<td>Brim</td>
-<td>outer 10 at object gap <strong>0.1</strong>: a FIT EXCEPTION (LumiAI
-CTO 2026-12-01) to the gap-0 rule, so the brim peels clean off the
-show-face edge; a fused brim leaves flash the 0.15 pocket clearance
-cannot take. verify_3mf waives it by name.</td>
-</tr>
-<tr>
-<td>Supports</td>
+<td>Studio warnings</td>
 <td>none</td>
 </tr>
 <tr>
-<td>EXPECTED</td>
-<td>Peel the brim off each part; no trimming of the edge should be
-needed. Test-fit one beam and one ring in their pockets before
-gluing.</td>
+<td>Bed prep</td>
+<td>regular Magigoo (H2S house glue)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_lock_station_frame.stl</code></td>
+<td>supports off; brim outer_only 10; source @ 62188079 2026-11-24 1046;
+proven 2026-11-24 (ok, same STL ed7bb5da8a457020)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_lock_station_block-supports.stl</code></td>
+<td>supports painted only; brim outer_only 10; source @ 12bffba0
+2026-11-24 1032; proven 2026-11-25 (printed, same STL
+e0362e1d7dabae49)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_lock_station_carrier.stl</code></td>
+<td>supports off; brim outer_only 10; source @ 35ffb362 2026-11-24 1850;
+proven 2026-11-25 (printed, same STL 7e48c2ae7f9f2354)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_lock_station_pawl.stl</code></td>
+<td>supports off; brim outer_only 10; source @ faa0db97 2026-11-25 0618;
+proven 2026-11-25 (printed, same STL ab24efef6072ad15)</td>
+</tr>
+<tr>
+<td>Supports</td>
+<td>197 mm³ (Support 81, Support transition 51, Support interface 66);
+top of support z 2.20; interface z bands 1.20–2.20; footprint X 61–222,
+Y 88–171</td>
+</tr>
+<tr>
+<td>Support cluster 1</td>
+<td>X 61–78, Y 88–101; top z 2.20; interface z 1.20–2.20</td>
 </tr>
 <tr>
 <td>Picture</td>
-<td><img src="images/print_expect/h2s_33.png"
-alt="H2S 33 top view" /></td>
+<td><img src="images/review/review_1204_swap_h2s29_lock_station_red.png"
+alt="H2S 29 swap" /></td>
+</tr>
+<tr>
+<td>Layer 1 speeds (moves)</td>
+<td>Bottom surface 105; Brim 30; Inner wall 30; Outer wall 30; Support
+30</td>
 </tr>
 </tbody>
 </table>
@@ -2766,6 +2648,147 @@ supports, outer brim 10: the CTO asked for auto brim on a part this
 small, but auto slices NO brim and the brim-risk gate fails it bare
 (10.4 wide, L/W 6.0, 16 tall), so it keeps the book rule. 3dPrint's
 prepush slice: 1h 42m, 30.0 g.</p>
+<h3
+id="h2s-32-32-hold-do-not-print---qr-twin-pawl-station---h2s-s4-red-petg">H2S
+32: 32 HOLD do not print - QR twin-pawl station - H2S S4 red PETG</h3>
+<p><strong>Moved from X1C 9 at the swap (12-04), still HOLD.</strong>
+H2S prepush slice 1h 54m 22s; 26.99 g; its 2 known FAILs
+(gate_void_probe pilots, gate_gcode_coverage pawl B tip) report as HELD
+FAILs.</p>
+<p><img
+src="images/review/review_1204_swap_h2s32_twin_station_red_HOLD.png"
+alt="H2S 32 swap" /></p>
+<p><strong>HOLD: the design failed (operator 2026-11-27). Do not print.
+Parked with QR. Known export defects, the starting point when QR reopens
+(3dPrint/CAD, from the exports, 2026-11-29):</strong></p>
+<ul>
+<li><strong>Rack-insert screw pilots (frame, ±y) are filled.</strong>
+Along their length the frame is solid; each pilot survives only as a
+sealed 0.7 mm³ pocket at its tip (z 1.0–1.7, x 25.6–27.4, y −4.2 /
+−26.2; the STL holds 3 bodies, the frame + two negative-volume shells).
+The later rev 2 dovetail fuses (d1dbdc29, 9b8ef2d1) refilled the cut.
+The M2 × 8 would drive into solid.</li>
+<li><strong>The pilot angle does not agree:</strong> gate_void_probe's
+axis is 25° (TW_SCREW), the surviving pocket's axis 30° (0.866, 0, 0.5).
+Settle which is right in the macro before re-cutting.</li>
+<li><strong>Pawl B's U-trough tip prints over air</strong> (pawl_my, x
+4.2–7.4, y −56.2 to −54.3, z 1.4–3.2): 2 % solid under it, no supports,
+so gate_gcode_coverage reads 0 % of 2.01 mm² at z 1.60. Needs geometry
+(tip to the bed, or a break-away block / painted tree), render
+first.</li>
+</ul>
+<p><strong>HOLD - design failed, do not print (operator 11-27):</strong>
+no frame holes for the insert screws; the screws don't stop the parts
+sliding out; the pawl's thin shaft-trough half didn't print; still
+unassemblable.</p>
+<table>
+<tbody>
+<tr>
+<td>Material / slot</td>
+<td>slot 4 red PETG (Kingroon HS PETG)</td>
+</tr>
+<tr>
+<td>Time / mass</td>
+<td>1h 52m 15s; 27.00 g (3dPrint/CAD's prepush slice, Studio 2.9.1 CLI,
+CAD 9b8ef2d1)</td>
+</tr>
+<tr>
+<td>Studio warnings</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Bed prep</td>
+<td>FlashForge glue stick (X1C house glue)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_frame-supports.stl</code></td>
+<td>supports painted only; brim outer_only 10; source @ 8588512c
+2026-11-26 2002; no Print_Log row (revision 2, never printed)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_block.stl</code></td>
+<td>supports off; brim outer_only 10; source @ 1d9ef7ea 2026-11-26 1215
+(unchanged in rev 2); no Print_Log row</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_carrier.stl</code></td>
+<td>supports off; brim outer_only 10; source @ 9b8ef2d1 2026-11-27 0738;
+no Print_Log row (revision 2, never printed)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_pawl_py.stl</code></td>
+<td>supports off; brim outer_only 10; source @ 9b8ef2d1 2026-11-27 0738;
+no Print_Log row (revision 2, never printed)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_pawl_my.stl</code></td>
+<td>supports off; brim outer_only 10; source @ 9b8ef2d1 2026-11-27 0738;
+no Print_Log row (revision 2, never printed)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_insert_py.stl</code></td>
+<td>supports off; brim outer_only 10; source @ dd57979c 2026-11-26 2006;
+no Print_Log row (revision 2, never printed)</td>
+</tr>
+<tr>
+<td><code>lumi_bigclaw_phone_cradle_aback_qr_twin_station_insert_my.stl</code></td>
+<td>supports off; brim outer_only 10; source @ dd57979c 2026-11-26 2006;
+no Print_Log row (revision 2, never printed)</td>
+</tr>
+<tr>
+<td>Supports</td>
+<td>474 mm³ (Support 287, Support transition 76, Support interface 111),
+all on the frame (272 mm³ = 2.0 % of it by the support budget); top of
+support z 5.80; interface z 5.24–5.80; footprint X 51–70, Y 141–164</td>
+</tr>
+<tr>
+<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
+<td>two painted tree strips under the frame's two tunnel walls (Y
+141–148 and 158–164, X 51–70): pull them out through the channel's open
+end. Every other piece prints bare: the carrier's two one-flank DOVETAIL
+tongues (flat on top, 60° flank below; 2.5 off its +x face), the pawls'
+open-top shaft U / B's trough / the tabs' dovetail grooves (flat
+0.77-deep roof), the inserts' 30° mouth ramp and angled screw slot</td>
+</tr>
+<tr>
+<td>Not printed (bench stock)</td>
+<td>main spring 1.0 × 8 × 15; 3 × 0.5 × 4 × 5 springs on a 1.75 PETG
+filament shaft cut to 10.9 (pressed into pawl A's U); 2 × HanTof M2 × 8
+pan self-taps (one per insert, 25° from above)</td>
+</tr>
+<tr>
+<td>Assembly</td>
+<td>frame first (inserts, screws, ridge block, main spring relaxed) →
+bench: shaft into pawl A, 3 springs, pawl B → squeeze, drop into the
+carrier onto its rails → one thumb: ramp, click, locked. Steps:
+<code>docs/images/hardware/review/qr_twin_rev2_step1_frame.png</code> …
+<code>step6_locked.png</code>; ASSY STEP
+<code>cad/exports/step/coupons/lumi_bigclaw_phone_cradle_aback_qr_twin_station_ASSY.step</code></td>
+</tr>
+<tr>
+<td>Picture</td>
+<td><img src="images/print_expect/x1c_17.png"
+alt="X1C 17 supports" /></td>
+</tr>
+<tr>
+<td>Layer 1 speeds (moves)</td>
+<td>Bottom surface 103/105; Brim 30; Inner wall 30; Outer wall 30
+(settings unchanged from rev 1)</td>
+</tr>
+</tbody>
+</table>
+<p><em>3DPrinter check from the installed book's slice (ebc91d80, X1C
+<code>6AB3330D72B43C0D</code>, 20:11:39): 1 h 52 m 25 s, 26.99 g, zero
+warnings; supports 474 mm³ painted, top z 5.80, interface z 4.68–5.80,
+strips at X 50–70 / Y 139–164: matches. The 10 single-point 'support'
+entries at X 219–236 are not material and leave no blob: each is the
+layer-start un-retract of the -y PAWL (object 738,
+<code>..._pawl_my</code>) at the start of its inner wall, after the head
+arrives from the frame's tree strip, which retracted 0.7 + wiped 0.28
+there. The G1 E1 gives that back (net 0), and Studio labels it 'Support'
+only because the strip was the last feature. It is an ordinary layer
+seam on the pawl's inner wall: nothing to flick off, no blocker or paint
+needed (3dPrint/CAD, from the G-code).</em></p>
 <h3
 id="coupons_h2s-1-01-test-window-end-lilygo--waveshare---h2s-s2-asa-black">Coupons_H2S
 1: 01 TEST window end LilyGO + Waveshare - H2S S2 ASA black</h3>
