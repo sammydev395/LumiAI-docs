@@ -6243,11 +6243,12 @@ href="#1059-wand-harness-build-list--every-route-by-id-2026-10-24">§10.5.9</a>)
 <p>The pigtails go <strong>straight up</strong> to the rails at 30°,
 150° and 270°, none crossing the fan band.</p>
 <p><strong>Build rule for both modules:</strong> label each conductor by
-<em>net</em> at both ends before crimping, and continuity-check every
-cable end-to-end before it is plugged into anything powered. ⚠️
-SunFounder and SparkFun have both shipped mirrored/reordered header silk
-across revisions — and this repo carries two different orders for the
-PCA header, so <strong>meter the board in your hand.</strong></p>
+<em>net</em> (one label, at its board end) before crimping, and
+continuity-check every cable end-to-end before it is plugged into
+anything powered. ⚠️ SunFounder and SparkFun have both shipped
+mirrored/reordered header silk across revisions — and this repo carries
+two different orders for the PCA header, so <strong>meter the board in
+your hand.</strong></p>
 <h5 id="10545-the-joint-seats-the-same-way-on-both-sides">10.5.4.5 The
 joint seats the same way on both sides</h5>
 <p><img src="images/hardware/joint_seating.png"
@@ -7118,7 +7119,7 @@ numbers to CAD.</li>
 cutters, holding the board so the cut does not lever the pads. The 1 kΩ
 resistor on pads 4–5 is not touched.</li>
 <li>Cut the DP, DW and DL leads to the per-seat lengths (§10.5.9); strip
-2 mm; tin. Label each lead at both ends: seat, signal, and
+2 mm; tin. Label each lead at its board end: seat, signal, and
 <code>CHn</code> on the PWM wire.</li>
 <li>Lap-solder each lead along its stub at 350 °C: VIN+ on stub 1 or 2,
 VIN− on 3 or 4, PWM on 5, LED+ on 6, LED− on 7. Heat-shrink each joint.
@@ -7761,8 +7762,8 @@ with flush cutters, holding the board so the cut does not lever the
 pads. <strong>The 0805 pull-down on pads 4–5 is untouched:</strong> the
 cut is out on the pins, away from the board, so it is not at risk.</li>
 <li><strong>Cut the leads to the per-seat lengths</strong>, strip 2 mm,
-tin. Label each lead at both ends: seat (e.g. <code>060H</code>), net,
-and <code>CHn</code> on the PWM.</li>
+tin. Label each lead at its board end: seat (e.g. <code>060H</code>),
+net, and <code>CHn</code> on the PWM.</li>
 <li><strong>Lap-solder each lead along its stub</strong>, 350 °C:
 <code>VIN+</code> on 1 or 2, <code>VIN−</code> on 3 or 4,
 <code>PWM</code> on 5, <code>LED+</code> on 6, <code>LED−</code> on 7.
