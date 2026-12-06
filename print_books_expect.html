@@ -3205,13 +3205,14 @@ alt="X1C 12 supports" /></td>
 <h3
 id="coupons_h2s-5-05-test-lilygo-retainers-top--bottom---h2s-s2-asa-black">Coupons_H2S
 5: 05 TEST LilyGO retainers top + bottom - H2S S2 ASA black</h3>
-<p><strong>For the operator's printed H2S 6 +Y LilyGO half (operator
-12-06, via LumiAI CTO; macro <code>lumi_wand_lilygo_retainers.py</code>,
-review
-<code>images/review/review_1206_lilygo_retainers.png</code>).</strong>
-Two screw-on inserts that hold the display down with NO glue: the top
-one fills the 5.0 band past the display's USB end, the bottom one the
-2.0 band at the non-USB end; each has R5 corner tongues and a 1.0 lip
+<p><strong>Printed 12-06: FAILED (design: too thin, fragile, they
+rolled, tiny holes). Replaced by the frame, Coupons_H2S 6.</strong> For
+the operator's printed H2S 6 +Y LilyGO half (operator 12-06, via LumiAI
+CTO; macro <code>lumi_wand_lilygo_retainers.py</code>, review
+<code>images/review/review_1206_lilygo_retainers.png</code>).** Two
+screw-on inserts that hold the display down with NO glue: the top one
+fills the 5.0 band past the display's USB end, the bottom one the 2.0
+band at the non-USB end; each has R5 corner tongues and a 1.0 lip
 lapping 0.8 over the display's end edge. No new geometry in the
 half.</p>
 <p><strong>EXPECTED:</strong></p>
@@ -3264,6 +3265,79 @@ bf30ba5f</td>
 <td>Layer 1</td>
 <td><img src="images/review/review_1206_coupons_h2s5_layer1.png"
 alt="Coupons_H2S 5 layer 1" /></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="coupons_h2s-6-test-lilygo-frame--half-window---h2s-s2-asa-black">Coupons_H2S
+6: TEST LilyGO FRAME + half window - H2S S2 ASA black</h3>
+<p><strong>The LilyGO display frame (operator 12-06, via LumiAI CTO; OK
+on review a7f13909; macro
+<code>lumi_wand_lilygo_frame.py</code>).</strong> One screw-on frame
+round the whole display, in a pocket in the NEW +Y LilyGO half, with 4
+bosses inside the bore. Two pieces: the frame, and a cut of the new half
+(|x| ≤ 30, z 93..168) with its window, pocket and 4 bosses. The bezel
+stands 2.6 proud of the OD.</p>
+<p><strong>EXPECTED:</strong></p>
+<ol type="1">
+<li>Snap the painted supports off the frame's USB end. They sit only
+under the USB-end band fill's window-end face, which is hidden inside
+the window after assembly. The top, the outer walls, the counterbores
+and the key holes have no support marks.</li>
+<li>Plug the dev lead into the LilyGO, then tilt it into the half
+window. The display beds on the seat.</li>
+<li>Drop the frame into the pocket. It locates itself and stays
+put.</li>
+<li>Drive 4 × <strong>HanTof M2 × 10 pan self-taps</strong> (stock)
+through the counterbores into the bosses (7.6 of thread), snug. The
+heads sit 0.1 below the bezel top.</li>
+<li>Check that the lip holds the display's edge all round, both keys
+press, and the dev plug clears. Read the gaps at both ends.</li>
+</ol>
+<table>
+<tbody>
+<tr>
+<td>Material / slot</td>
+<td>slot 2 ASA black (H2S)</td>
+</tr>
+<tr>
+<td>Time / mass</td>
+<td>1h 45m, 17.38 g (prepush slice)</td>
+</tr>
+<tr>
+<td>Studio warnings</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>0.24 (the +Y LilyGO half's settings)</td>
+</tr>
+<tr>
+<td><code>lumi_wand_lilygo_frame.stl</code></td>
+<td>standing on its USB end (print-up = macro -z, like the half);
+painted normal(manual) supports from the bed under the one 80 mm² face,
+4.0 up (hidden); the opening's non-USB end has a 45° bevel (prints
+bare); brim outer_only 10, supports start on the brim at layer 2; source
+@ 6d768be5</td>
+</tr>
+<tr>
+<td><code>lumi_wand_lilygo_frame_coupon.stl</code></td>
+<td>flange-down like the half (the z 168 cut on the bed); the bosses
+print on 45° gussets; no supports printed; brim 10; source @
+f6ea395e</td>
+</tr>
+<tr>
+<td>Gates</td>
+<td>all PASS except gate_gcode_floating, a HELD FAIL: one floating start
+(81 mm of overhang wall at z 68.36) on the window-end LINTEL. That is
+the same lintel Coupons_H2S 1 PROVED 12-04 and H2S 6 is released on.
+verify (REACH_OK) and the ledge gate name that face only, pinned to
+f6ea395e</td>
+</tr>
+<tr>
+<td>Layer 1 + supports</td>
+<td><img src="images/review/review_1206_coupons_h2s6_frame.png"
+alt="Coupons_H2S 6 layer 1 + supports" /></td>
 </tr>
 </tbody>
 </table>
