@@ -130,10 +130,10 @@
 <rect x="470.7" y="543.4" width="4.8" height="13" rx="1" fill="#128a4e"/>
 <text x="525.1" y="279.0" font-size="9.5" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">SHIELD legs</text>
 <text x="525.1" y="279.0" font-size="9.5" text-anchor="start" font-weight="700" fill="#3a4a5a">SHIELD legs</text>
-<text x="525.1" y="292.0" font-size="8.5" text-anchor="start" font-weight="400" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">structural — 100% of the</text>
-<text x="525.1" y="292.0" font-size="8.5" text-anchor="start" font-weight="400" fill="#6a7a8a">structural — 100% of the</text>
-<text x="525.1" y="303.0" font-size="8.5" text-anchor="start" font-weight="400" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">plug force. Solder FIRST.</text>
-<text x="525.1" y="303.0" font-size="8.5" text-anchor="start" font-weight="400" fill="#6a7a8a">plug force. Solder FIRST.</text>
+<text x="525.1" y="292.0" font-size="8.5" text-anchor="start" font-weight="400" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">structural — the only joints</text>
+<text x="525.1" y="292.0" font-size="8.5" text-anchor="start" font-weight="400" fill="#6a7a8a">structural — the only joints</text>
+<text x="525.1" y="303.0" font-size="8.5" text-anchor="start" font-weight="400" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">on pull-out. Solder FIRST.</text>
+<text x="525.1" y="303.0" font-size="8.5" text-anchor="start" font-weight="400" fill="#6a7a8a">on pull-out. Solder FIRST.</text>
 <text x="278.0" y="550.4" font-size="9.5" text-anchor="end" font-weight="700" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">6 SIGNAL legs</text>
 <text x="278.0" y="550.4" font-size="9.5" text-anchor="end" font-weight="700" fill="#444">6 SIGNAL legs</text>
 <text x="278.0" y="562.4" font-size="8.5" text-anchor="end" font-weight="400" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">fine pitch · never the</text>
@@ -230,14 +230,14 @@
 <text x="170.0" y="742.0" font-size="11" text-anchor="start" font-weight="700" fill="#7a3fb0">PATH B</text>
 <text x="240.0" y="742.0" font-size="10" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">they don’t line up  (the common case)</text>
 <text x="240.0" y="742.0" font-size="10" text-anchor="start" font-weight="700" fill="#111">they don’t line up  (the common case)</text>
-<text x="240.0" y="756.0" font-size="9.5" text-anchor="start" font-weight="400" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">carrier mount — anchor by the SHIELD legs (or VHB/epoxy the body), then solder flying leads straight to the 6 signal legs</text>
-<text x="240.0" y="756.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#555">carrier mount — anchor by the SHIELD legs (or VHB/epoxy the body), then solder flying leads straight to the 6 signal legs</text>
+<text x="240.0" y="756.0" font-size="9.5" text-anchor="start" font-weight="400" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">carrier mount — SHIELD legs through-hole, clinched, soldered both faces (no glue), then flying leads straight to the 6 signal legs</text>
+<text x="240.0" y="756.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#555">carrier mount — SHIELD legs through-hole, clinched, soldered both faces (no glue), then flying leads straight to the 6 signal legs</text>
 <text x="170.0" y="778.0" font-size="9.5" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">Electrically identical — there were never any nets on this board. Decide per jack, note which you used, and do not fight a mismatch.</text>
 <text x="170.0" y="778.0" font-size="9.5" text-anchor="start" font-weight="700" fill="#2d6a4f">Electrically identical — there were never any nets on this board. Decide per jack, note which you used, and do not fight a mismatch.</text>
 <text x="1210.0" y="168.0" font-size="14" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">Order — both jacks first, board bare and flat</text>
 <text x="1210.0" y="168.0" font-size="14" text-anchor="start" font-weight="700" fill="#111">Order — both jacks first, board bare and flat</text>
-<text x="1210.0" y="189.0" font-size="10" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">1.  SHIELD legs. Medium chisel, 350 °C, be generous. Structural joint.</text>
-<text x="1210.0" y="189.0" font-size="10" text-anchor="start" font-weight="700" fill="#111">1.  SHIELD legs. Medium chisel, 350 °C, be generous. Structural joint.</text>
+<text x="1210.0" y="189.0" font-size="10" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">1.  SHIELD legs through, clinched onto a pad, soldered BOTH faces. 350 °C, medium chisel.</text>
+<text x="1210.0" y="189.0" font-size="10" text-anchor="start" font-weight="700" fill="#111">1.  SHIELD legs through, clinched onto a pad, soldered BOTH faces. 350 °C, medium chisel.</text>
 <text x="1210.0" y="203.0" font-size="10" text-anchor="start" font-weight="400" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">     Check the body sits square and the opening is perpendicular to the board.</text>
 <text x="1210.0" y="203.0" font-size="10" text-anchor="start" font-weight="400" fill="#555">     Check the body sits square and the opening is perpendicular to the board.</text>
 <text x="1210.0" y="217.0" font-size="10" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round">2.  The 6 signal legs. Fine conical, 340–350 °C, 0.5 mm solder, flux dot first.</text>
