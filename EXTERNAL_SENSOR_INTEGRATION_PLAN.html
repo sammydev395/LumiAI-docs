@@ -979,9 +979,9 @@ label, different marking system.)</p>
 </blockquote>
 <h3 id="uart-hazard-sensors">UART (hazard sensors)</h3>
 <p><strong>Vendor datasheets (local copies in this repo):</strong> <a
-href="Sensirion_PM_Sensors_Datasheet_SPS30.pdf"><code>Sensirion_PM_Sensors_Datasheet_SPS30.pdf</code></a>
+href="datasheets/Sensirion_PM_Sensors_Datasheet_SPS30.pdf"><code>Sensirion_PM_Sensors_Datasheet_SPS30.pdf</code></a>
 (SHDLC command set + register map for the SPS30) + <a
-href="ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
+href="datasheets/ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
 (UART command set for the ZE15-CO). SPS30 mechanical guide + STEP CAD
 are cross-linked from the §3 physical section.</p>
 <p>Both hazard sensors run over UART, <strong>not</strong> the shared
@@ -1055,7 +1055,7 @@ row.</p>
 <p><img src="images/external_sensors/sps30_pinout.png"
 alt="SPS30 5-pin JST ZH 1.5 mm interface connector — located on the side of the sensor opposite the air inlet/outlet. Photo shows the connector with Pin 1 and Pin 5 labelled at the two ends. Pin assignment table on the right: PIN1=VDD 5V, PIN2=RX (UART) / SDA (I2C), PIN3=TX (UART) / SCL (I2C), PIN4=SEL (interface select — leave floating for UART, pull to GND for I2C — abs max 4 V), PIN5=GND (housing tied to GND)." /></p>
 <p><strong>ZE15-CO sensor-side pinout — CORRECTED 2026-08-09 per <a
-href="ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
+href="datasheets/ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
 v1.1 page 4:</strong></p>
 <p>The ZE15-CO has <strong>15 pins total</strong> split across two
 headers on opposite short edges of the PCB — a <strong>5-pin header
@@ -2648,16 +2648,16 @@ mechanical spec + carrier bracket (locked 2026-08-04)</h3>
 2026-08-09):</strong></p>
 <ul>
 <li><a
-href="Sensirion_PM_Sensors_Datasheet_SPS30.pdf"><code>Sensirion_PM_Sensors_Datasheet_SPS30.pdf</code></a>
+href="datasheets/Sensirion_PM_Sensors_Datasheet_SPS30.pdf"><code>Sensirion_PM_Sensors_Datasheet_SPS30.pdf</code></a>
 — full electrical + protocol datasheet (SHDLC UART command set, register
 map, I²C alt, timing, environmental spec).</li>
 <li><a
-href="Sensirion_Particulate_Matter_AppNotes_SPS30_Mechanical_Design_and_As%20%281%29.pdf"><code>Sensirion_Particulate_Matter_AppNotes_SPS30_Mechanical_Design_and_As (1).pdf</code></a>
+href="datasheets/Sensirion_Particulate_Matter_AppNotes_SPS30_Mechanical_Design_and_As%20%281%29.pdf"><code>Sensirion_Particulate_Matter_AppNotes_SPS30_Mechanical_Design_and_As (1).pdf</code></a>
 — mechanical design + assembly guidelines (housing / clearance / airflow
 / mounting orientation — this is the doc the "Sensor spec" section below
 is derived from).</li>
 <li><a
-href="Sensirion_PM_Sensors_SPS30_STEP_File.zip"><code>Sensirion_PM_Sensors_SPS30_STEP_File.zip</code></a>
+href="datasheets/Sensirion_PM_Sensors_SPS30_STEP_File.zip"><code>Sensirion_PM_Sensors_SPS30_STEP_File.zip</code></a>
 — vendor 3D CAD model (STEP). Unzip locally for FreeCAD
 interference-check against the <a
 href="../cad/freecad/lumi_sps30_carrier.py"><code>cad/freecad/lumi_sps30_carrier.py</code></a>
@@ -2666,7 +2666,7 @@ carrier bracket.</li>
 href="https://sensirion.com/products/catalog/SPS30">sensirion.com/products/catalog/SPS30</a>.</li>
 </ul>
 <p><strong>Sensor spec</strong> (from <a
-href="Sensirion_Particulate_Matter_AppNotes_SPS30_Mechanical_Design_and_As%20%281%29.pdf"><code>Sensirion_Particulate_Matter_AppNotes_SPS30_Mechanical_Design_and_As (1).pdf</code></a>
+href="datasheets/Sensirion_Particulate_Matter_AppNotes_SPS30_Mechanical_Design_and_As%20%281%29.pdf"><code>Sensirion_Particulate_Matter_AppNotes_SPS30_Mechanical_Design_and_As (1).pdf</code></a>
 — Mechanical Design and Assembly Guidelines v1.0 D1 Jan 2019):</p>
 <table>
 <thead>
@@ -2841,7 +2841,7 @@ mechanical spec + carrier bracket (locked 2026-08-04)</h3>
 2026-08-09):</strong></p>
 <ul>
 <li><a
-href="ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
+href="datasheets/ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
 — Winsen ZE15-CO Module Manual v1.1 (electrochemical CO sensor — UART
 command set, register map, calibration, cell life, PCB drawing with the
 5-pin + 10-pin header locations).</li>
@@ -2849,7 +2849,7 @@ command set, register map, calibration, cell life, PCB drawing with the
 href="https://www.winsen-sensor.com/d/files/ze15-co-module-manual-v1_1.pdf">winsen-sensor.com/.../ze15-co-module-manual-v1_1.pdf</a>.</li>
 </ul>
 <p><strong>Sensor PCB spec</strong> (from <a
-href="ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
+href="datasheets/ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
 — Winsen ZE15-CO Module Manual v1.1):</p>
 <table>
 <thead>
@@ -2967,7 +2967,7 @@ cable-inventory table above).</li>
 (pitch from the manual's Fig 1: pins 1–5 run 11.48 → 3.5 from the edge =
 4 × 2.0; ten pins at 2.54 would not fit the 22.4 edge), one on each
 short edge of the PCB (see <a
-href="ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
+href="datasheets/ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
 for the datasheet drawing):</p>
 <table>
 <thead>
@@ -3001,7 +3001,7 @@ sensor tail here (§2 cable inventory + §2 Master Connection Map).</td>
 </tbody>
 </table>
 <p><strong>Actual pin table (from <a
-href="ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
+href="datasheets/ze15-co-module-manual-v1_1.pdf"><code>ze15-co-module-manual-v1_1.pdf</code></a>
 v1.1 page 4 — Definition of Pins) — the 4 pins we care about for
 UART:</strong></p>
 <table>
@@ -4691,7 +4691,7 @@ legacy X mirrored):</p>
 <p>The four normals come in two symmetric pairs (PSU-end pair, fan-side
 pair), each mirrored across the bay's centre line.</p>
 <p><strong>Cone (datasheet, <a
-href="SR501%20Motion%20Sensor.pdf"><code>SR501 Motion Sensor.pdf</code></a>):</strong>
+href="datasheets/SR501%20Motion%20Sensor.pdf"><code>SR501 Motion Sensor.pdf</code></a>):</strong>
 <strong>110° cone, 3–7 m range</strong> (p. 3, "Device Area of
 Detection" figure). The p. 1 spec list gives "&lt; 120° within 7 m" as
 the upper bound. Our pots are set fully CW, so the range is ≈ 3 m
@@ -4916,7 +4916,7 @@ version (also in
 share the 5 V rail. Combined peak draw ~480 mA during simultaneous
 trigger; quiescent ~200 µA. Well within Pi 5 budget.</p>
 <p><strong>Vendor datasheet:</strong> <a
-href="SR501%20Motion%20Sensor.pdf"><code>SR501 Motion Sensor.pdf</code></a>
+href="datasheets/SR501%20Motion%20Sensor.pdf"><code>SR501 Motion Sensor.pdf</code></a>
 — Handson Technology user guide covering board pinout, pot rotation
 directions (⚠️ <strong>CW = LOW sensitivity per datasheet, but clones
 may invert — bench-verify per</strong> <a
