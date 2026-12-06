@@ -135,60 +135,144 @@ mm</strong>. Bare ends into a screw (the VBUS jumpers) <strong>7
 mm</strong>. Wires soldered to a board <strong>3 mm</strong>,
 tinned.</p>
 <ul>
-<li><strong>#1 MAINS-L:</strong> brown at AC rocker LOAD: straight red
-Faston (ratchet crimper), strip 6 mm; brown at PSU L: red fork lug
-(ratchet crimper), strip 6 mm</li>
-<li><strong>#2 MAINS:</strong> blue at PSU N: red fork lug (ratchet
-crimper), strip 6 mm; green / yellow at C14 E: straight red Faston
-(ratchet crimper), strip 6 mm; green / yellow at PSU ⏚: red ring lug
-(ratchet crimper), strip 6 mm</li>
-<li><strong>#3 CH1:</strong> red at PSU +V: red fork lug (ratchet
-crimper), strip 6 mm; red at INA-MAIN ISENSE+: E1008 ferrule, strip 10
-mm; black at PSU −V: red fork lug (ratchet crimper), strip 6 mm</li>
-<li><strong>#4 ROCKER:</strong> red at DC rocker LINE: red flag Faston
-(flag crimper), strip 6 mm; red at INA-MAIN ISENSE−: E1008 ferrule,
-strip 10 mm; black at DC rocker LAMP: red flag Faston (flag crimper),
-strip 6 mm</li>
-<li><strong>#5 BLK-IN:</strong> red at DC rocker LOAD: red flag Faston
-(flag crimper), strip 6 mm; red at HL-PBB IN-A: E1008 ferrule, strip 10
-mm; black at HL-PBB IN-B: E1008 ferrule, strip 10 mm</li>
-<li><strong>#7 BATT:</strong> red at INA-BATT ISENSE−: E1008 ferrule,
+<li><strong>#1 MAINS-L:</strong>
+<ul>
+<li><strong>brown 18 AWG mains, 330 mm:</strong> AC rocker LOAD end:
+straight red Faston (ratchet crimper), strip 6 mm; PSU L end: red fork
+lug (ratchet crimper), strip 6 mm</li>
+</ul></li>
+<li><strong>#2 MAINS:</strong>
+<ul>
+<li><strong>blue 18 AWG mains, 275 mm:</strong> PSU N end: red fork lug
+(ratchet crimper), strip 6 mm; C14 N end: shared, in 3.1</li>
+<li><strong>green / yellow 18 AWG mains, 295 mm:</strong> C14 E end:
+straight red Faston (ratchet crimper), strip 6 mm; PSU ⏚ end: red ring
+lug (ratchet crimper), strip 6 mm</li>
+</ul></li>
+<li><strong>#3 CH1:</strong>
+<ul>
+<li><strong>red 18 AWG, 155 mm:</strong> PSU +V end: red fork lug
+(ratchet crimper), strip 6 mm; INA-MAIN ISENSE+ end: E1008 ferrule,
 strip 10 mm</li>
-<li><strong>#8 BATT:</strong> red at INA-BATT ISENSE+: E1008 ferrule,
+<li><strong>black 18 AWG, 155 mm:</strong> PSU −V end: red fork lug
+(ratchet crimper), strip 6 mm; INA-MAIN GND end: shared, in 3.1</li>
+</ul></li>
+<li><strong>#4 ROCKER:</strong>
+<ul>
+<li><strong>red 18 AWG, 215 mm:</strong> DC rocker LINE end: red flag
+Faston (flag crimper), strip 6 mm; INA-MAIN ISENSE− end: E1008 ferrule,
 strip 10 mm</li>
-<li><strong>#9 HV5:</strong> red at HL-PBB A1: E1508 ferrule, strip 10
-mm; red at buck IN+: E1508 ferrule, strip 10 mm; black at HL-PBB B1:
-E1508 ferrule, strip 10 mm; black at buck IN−: E1508 ferrule, strip 10
-mm</li>
-<li><strong>#10 HV6:</strong> red at INA-SERVO ISENSE−: E1508 ferrule,
-strip 10 mm; red at STM32 power +: E1508 ferrule, strip 10 mm; black at
-buck OUT−: E1508 ferrule, strip 10 mm; black at STM32 power −: E1508
-ferrule, strip 10 mm</li>
-<li><strong>#11 HV6a:</strong> red at buck OUT+: E1508 ferrule, strip 10
-mm; red at INA-SERVO ISENSE+: E1508 ferrule, strip 10 mm</li>
-<li><strong>#12 MUS-IN:</strong> red at HL-PBB A5: E0508 ferrule, strip
-10 mm; black at HL-PBB B5: E0508 ferrule, strip 10 mm</li>
-<li><strong>#13 FAN-P:</strong> red at HL-PBB A3: E0508 ferrule, strip
-10 mm; black at HL-PBB B3: E0508 ferrule, strip 10 mm</li>
-<li><strong>#15 PHONE-IN:</strong> red at HL-PBB A6: E0508 ferrule,
-strip 10 mm</li>
-<li><strong>#21 I2C:</strong> red at G469 1: E0208 ferrule, strip 10 mm;
-blue at G469 3: E0208 ferrule, strip 10 mm; yellow at G469 5: E0208
-ferrule, strip 10 mm; black at G469 9: E0208 ferrule, strip 10 mm</li>
-<li><strong>#24 I2C:</strong> black at INA-SERVO hdr GND: Dupont
-contact, strip 2.5 mm; red at INA-SERVO hdr VCC: Dupont contact, strip
-2.5 mm; blue at INA-SERVO hdr SDA: Dupont contact, strip 2.5 mm; yellow
-at INA-SERVO hdr SCL: Dupont contact, strip 2.5 mm</li>
-<li><strong>#27 FAN-P:</strong> red at HL-PBB A4: E0508 ferrule, strip
-10 mm; black at HL-PBB B4: E0508 ferrule, strip 10 mm</li>
-<li><strong>#28 JMP1:</strong> brown at C14 L: straight red Faston
-(ratchet crimper), strip 6 mm; brown at AC rocker LINE: straight red
+<li><strong>black 22 AWG, 215 mm:</strong> DC rocker LAMP end: red flag
+Faston (flag crimper), strip 6 mm; HL-PBB B6 end: shared, in 3.1</li>
+</ul></li>
+<li><strong>#5 BLK-IN:</strong>
+<ul>
+<li><strong>red 18 AWG, 110 mm:</strong> DC rocker LOAD end: red flag
+Faston (flag crimper), strip 6 mm; HL-PBB IN-A end: E1008 ferrule, strip
+10 mm</li>
+<li><strong>black 18 AWG, 110 mm:</strong> HL-PBB IN-B end: E1008
+ferrule, strip 10 mm; INA-MAIN GND end: shared, in 3.1</li>
+</ul></li>
+<li><strong>#7 BATT:</strong>
+<ul>
+<li><strong>red 18 AWG, 70 mm:</strong> INA-BATT ISENSE− end: E1008
+ferrule, strip 10 mm; fuse out end: soldered, in 3.2</li>
+</ul></li>
+<li><strong>#8 BATT:</strong>
+<ul>
+<li><strong>red 18 AWG, 165 mm:</strong> INA-BATT ISENSE+ end: E1008
+ferrule, strip 10 mm; CH2 BAT+ end: soldered, in 3.2</li>
+</ul></li>
+<li><strong>#9 HV5:</strong>
+<ul>
+<li><strong>red 16 AWG, 150 mm:</strong> HL-PBB A1 end: E1508 ferrule,
+strip 10 mm; buck IN+ end: E1508 ferrule, strip 10 mm</li>
+<li><strong>black 16 AWG, 150 mm:</strong> HL-PBB B1 end: E1508 ferrule,
+strip 10 mm; buck IN− end: E1508 ferrule, strip 10 mm</li>
+</ul></li>
+<li><strong>#10 HV6:</strong>
+<ul>
+<li><strong>red 16 AWG, 360 mm:</strong> INA-SERVO ISENSE− end: E1508
+ferrule, strip 10 mm; STM32 power + end: E1508 ferrule, strip 10 mm</li>
+<li><strong>black 16 AWG, 315 mm:</strong> buck OUT− end: E1508 ferrule,
+strip 10 mm; STM32 power − end: E1508 ferrule, strip 10 mm</li>
+</ul></li>
+<li><strong>#11 HV6a:</strong>
+<ul>
+<li><strong>red 16 AWG, 60 mm:</strong> buck OUT+ end: E1508 ferrule,
+strip 10 mm; INA-SERVO ISENSE+ end: E1508 ferrule, strip 10 mm</li>
+</ul></li>
+<li><strong>#12 MUS-IN:</strong>
+<ul>
+<li><strong>red 22 AWG, 395 mm:</strong> HL-PBB A5 end: E0508 ferrule,
+strip 10 mm; Mus-14 IN+ end: soldered, in Part 2</li>
+<li><strong>black 22 AWG, 415 mm:</strong> HL-PBB B5 end: E0508 ferrule,
+strip 10 mm; Mus-14 IN− end: soldered, in Part 2</li>
+</ul></li>
+<li><strong>#13 FAN-P:</strong>
+<ul>
+<li><strong>red 22 AWG, 130 mm:</strong> HL-PBB A3 end: E0508 ferrule,
+strip 10 mm; fan1 V+ end: shared, in 3.1</li>
+<li><strong>black 22 AWG, 130 mm:</strong> HL-PBB B3 end: E0508 ferrule,
+strip 10 mm; fan1 GND end: shared, in 3.1</li>
+</ul></li>
+<li><strong>#15 PHONE-IN:</strong>
+<ul>
+<li><strong>red 22 AWG, 430 mm:</strong> HL-PBB A6 end: E0508 ferrule,
+strip 10 mm; IP6518 jack + end: soldered, in Part 2</li>
+</ul></li>
+<li><strong>#21 I2C:</strong>
+<ul>
+<li><strong>red 26 AWG, 160 mm:</strong> G469 1 end: E0208 ferrule,
+strip 10 mm; INA-MAIN hdr VCC end: shared, in 3.1</li>
+<li><strong>blue 26 AWG, 160 mm:</strong> G469 3 end: E0208 ferrule,
+strip 10 mm; INA-MAIN hdr SDA end: shared, in 3.1</li>
+<li><strong>yellow 26 AWG, 160 mm:</strong> G469 5 end: E0208 ferrule,
+strip 10 mm; INA-MAIN hdr SCL end: shared, in 3.1</li>
+<li><strong>black 26 AWG, 160 mm:</strong> G469 9 end: E0208 ferrule,
+strip 10 mm; INA-MAIN hdr GND end: shared, in 3.1</li>
+</ul></li>
+<li><strong>#24 I2C:</strong>
+<ul>
+<li><strong>black 26 AWG, 255 mm:</strong> INA-SERVO hdr GND end: Dupont
+contact, strip 2.5 mm; TMP102 GND end: shared, in 3.1</li>
+<li><strong>red 26 AWG, 255 mm:</strong> INA-SERVO hdr VCC end: Dupont
+contact, strip 2.5 mm; TMP102 3V3 end: shared, in 3.1</li>
+<li><strong>blue 26 AWG, 255 mm:</strong> INA-SERVO hdr SDA end: Dupont
+contact, strip 2.5 mm; TMP102 SDA end: shared, in 3.1</li>
+<li><strong>yellow 26 AWG, 255 mm:</strong> INA-SERVO hdr SCL end:
+Dupont contact, strip 2.5 mm; TMP102 SCL end: shared, in 3.1</li>
+</ul></li>
+<li><strong>#27 FAN-P:</strong>
+<ul>
+<li><strong>red 22 AWG, 200 mm:</strong> HL-PBB A4 end: E0508 ferrule,
+strip 10 mm; fan2 V+ end: shared, in 3.1</li>
+<li><strong>black 22 AWG, 200 mm:</strong> HL-PBB B4 end: E0508 ferrule,
+strip 10 mm; fan2 GND end: shared, in 3.1</li>
+</ul></li>
+<li><strong>#28 JMP1:</strong>
+<ul>
+<li><strong>brown 18 AWG mains, 135 mm:</strong> C14 L end: straight red
+Faston (ratchet crimper), strip 6 mm; AC rocker LINE end: straight red
 Faston (ratchet crimper), strip 6 mm</li>
-<li><strong>#29 JMP2:</strong> blue at AC rocker LAMP: straight red
-Faston (ratchet crimper), strip 6 mm</li>
-<li><strong>#31 COOLER:</strong> red at G469 4: E0208 ferrule, strip 10
-mm; black at G469 14: E0208 ferrule, strip 10 mm; blue at G469 12: E0208
-ferrule, strip 10 mm; yellow at G469 18: E0208 ferrule, strip 10 mm</li>
+</ul></li>
+<li><strong>#29 JMP2:</strong>
+<ul>
+<li><strong>blue 18 AWG mains, 150 mm:</strong> AC rocker LAMP end:
+straight red Faston (ratchet crimper), strip 6 mm; C14 N end: shared, in
+3.1</li>
+</ul></li>
+<li><strong>#31 COOLER:</strong>
+<ul>
+<li><strong>red 26 AWG, 150 mm:</strong> G469 4 end: E0208 ferrule,
+strip 10 mm; cooler red (off-map) end: soldered, in 3.2</li>
+<li><strong>black 26 AWG, 150 mm:</strong> G469 14 end: E0208 ferrule,
+strip 10 mm; cooler black (off-map) end: soldered, in 3.2</li>
+<li><strong>blue 26 AWG, 150 mm:</strong> G469 12 end: E0208 ferrule,
+strip 10 mm; cooler blue (off-map) end: soldered, in 3.2</li>
+<li><strong>yellow 26 AWG, 150 mm:</strong> G469 18 end: E0208 ferrule,
+strip 10 mm; cooler yellow (off-map) end: soldered, in 3.2</li>
+</ul></li>
 </ul>
 <h2 id="part-2-board-prep">Part 2: Board prep</h2>
 <p>In hand (the <a href="Bay_Wiring_Bench_Sheet_Ultra_desk.html">bench
