@@ -3714,9 +3714,13 @@ thickness behind it — <em>not</em> a pocket/recess)</td>
 </tr>
 <tr>
 <td>315°</td>
-<td><strong>Buck converter on a RAISED flat VHB pad</strong> (40 × 15 ×
-7 mm board this iteration; pad sized 40 × 20 to also fit the 30 × 20
-module). Free sector between the BMS and the rocker</td>
+<td><strong>Buck converter on 2 printed posts</strong>, one screw
+through each of the board's <strong>two half-round edge notches</strong>
+(mid-length, one on each long side;
+<code>buck_12v_to_5v_10a_pinout.png</code>). The 4 square corner holes
+are its VIN+ / OUT+ / GND terminals, not mounts. ⏳ Notch width and
+board size to caliper (sets the screw: M2.5 or M3 self-tap). Free sector
+between the BMS and the rocker</td>
 </tr>
 <tr>
 <td>225°</td>
@@ -6067,9 +6071,10 @@ with them): bare stranded or an <strong>XHF ferrule</strong>.
 and the joint backs out (<a
 href="Electronics_Assembly_Guide.html#122-driver-end--soldered-to-the-keshys-clipped-header-stubs">Assembly
 Guide §12.2</a>, cold-flow rule 2026-08-14).</li>
-<li><strong>Module mounting:</strong> buck on the raised VHB pad at
-<strong>315°</strong>, PD trigger on the raised pad at
-<strong>225°</strong>, BMS at <strong>0°</strong>, rocker at
+<li><strong>Module mounting:</strong> buck on <strong>2 printed posts
+through its edge notches</strong> at <strong>315°</strong>, PD trigger
+on the raised VHB pad at <strong>225°</strong> (no mounting holes on the
+trigger or the BMS), BMS at <strong>0°</strong>, rocker at
 <strong>270°</strong>, LCD at <strong>90°</strong>, USB panel at
 <strong>180°</strong> (<a
 href="#37-axial-section-layout-locked-2026-05-28">§3.7</a>).</li>
@@ -6671,7 +6676,7 @@ Canonical 5 V rail is the row 6 10 A buck below.)</p>
 <p><strong>Product 6 — 12V/24V → 5V 10A buck (canonical wand 5V rail,
 bench-verified):</strong></p>
 <p><img src="images/lumi_wand/flashlight/buck_12v_to_5v_10a_top.png"
-alt="12V/24V → 5V 10A DC-DC buck converter — top view. Compact 40 × 15 mm board, low-profile inductor with heat-sink fins, 4× corner mounting holes for VIN+ / OUT+ / GND / GND screw points." /></p>
+alt="12V/24V → 5V 10A DC-DC buck converter — top view. Compact board, low-profile inductor with heat-sink fins. The 4 corner holes are the VIN+ / OUT+ / GND / GND terminals; it mounts by the 2 half-round notches on its long edges." /></p>
 <p><img src="images/lumi_wand/flashlight/buck_12v_to_5v_10a_pinout.png"
 alt="12V/24V → 5V 10A buck — back view showing labeled pads: VIN+ / OUT+ / GND / GND at the four corners. Solder or screw-terminal both sides — no DIP switch, fixed 5V output." /></p>
 <h4
