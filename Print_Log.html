@@ -2555,5 +2555,32 @@ floating, void probe, brim weld, flat ledge, brim on blocks, support
 budget, gate_bed_fan C). Brim 2185 / 2374 mm (bottom / top), reach
 10.1.</td>
 </tr>
+<tr>
+<td>2026-12-06</td>
+<td>15:51:45</td>
+<td>H2S <code>lumiAi_Coupons_H2S.3mf</code></td>
+<td>Installed 51a540ad (129C0A69C2D6ED0F = the pushed LFS oid) on the
+CTO's own OK (CTO reviewed review_1206_coupons_h2s6_frame.png: supports
+touch only one hidden face, no visible contacts, brims unbroken). 1
+plate changed (book_diff): NEW plate 6 = "06 TEST LilyGO frame + half
+window - H2S S2 ASA black" (lumi_wand_lilygo_frame +
+lumi_wand_lilygo_frame_coupon, the one-piece screw-on frame that
+replaces the failed retainers, plus the new +Y half window end),
+released UNPROVEN as a test coupon; the book has 6 plates. It was the
+open Studio document, so the install waited (install_books.ps1 -Book
+CPH2S without -NoWait) and wrote once Studio freed the file. Disk was
+the recorded 4147EB5E before the overwrite (-ExpectDisk). Gates from a
+51a540ad staging: name_slot, gate_slots, verify (0 failures),
+gate_bed_fan A/B PASS. Plate 6 slice: 105.5 min, 17.4 g, 313 layers, 0
+warnings; brim 2079 / 3695 mm. gate_gcode_floating FAIL on exactly 1
+start: L285, z 68.36, 81.0 mm, Overhang wall, at (127.9, 145.8) = the
+window-end lintel. CTO WAIVER 12-06 for this plate: it is the lintel
+PROVEN on Coupons_H2S 1 (12-04) that printed fine on H2S 6. The
+flat-ledge gate WAIVes the same lintel through its in-code waiver
+(cantilever 13.59, bridge 27.4, limit 30). Every other per-plate gate
+PASS (brim-support-break, brimrisk, breakaway grid / audit, floating,
+void probe, brim weld, brim on blocks, support budget, gate_bed_fan
+C).</td>
+</tr>
 </tbody>
 </table></body></html>
