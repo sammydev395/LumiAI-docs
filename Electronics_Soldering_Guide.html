@@ -2249,10 +2249,12 @@ through a slot instead.</p>
 read continuous: they are the shell tabs, not a 7th / 8th signal
 pin.</li>
 <li><strong>Caliper the row length</strong> (tab outer edge to tab outer
-edge) and <strong>the tab length</strong> below the plastic block. The
-tabs need <strong>≥ 3 mm</strong> past the block to go through the 1.5
-mm board and bend over. Shorter: stop and tell Electronics +
-3dPrint/CAD; the jack is then held by the printed part alone.</li>
+edge), <strong>the tab length</strong> below the plastic block, and
+<strong>the block's overhang past the metal shell on each side</strong>
+(the shoulder the wall step bears on, §13.1.2). The tabs need <strong>≥
+3 mm</strong> past the block to go through the 1.5 mm board and bend
+over. Shorter: stop and tell Electronics + 3dPrint/CAD; the jack is then
+held by the printed part alone.</li>
 </ol>
 <h3 id="1311-cut-the-slots">13.1.1 Cut the slots</h3>
 <ul>
@@ -2288,12 +2290,18 @@ cable swinging.</li>
 the board or the jacks, not the M2 self-taps pulling out of their pilots
 (3dPrint/CAD designs the backstop).</li>
 <li><strong>Pull-out (USB-C extraction is roughly 8–20 N):</strong> a
-<strong>printed lip behind the jack's plastic block</strong>, so the
-block bears on the print even with no tabs at all (3dPrint/CAD; it is
-sized from the calipered block). The bent tabs are a backup. The 6
-signal pins carry nothing.</li>
+<strong>printed wall step on the jack's shoulder</strong>. Pulling the
+plug drives the jack TOWARD the wall, so the stop must bear on the
+wall-side face of the plastic block where it is wider than the shell,
+caught by a step round the shell-size aperture, with no help from the
+tabs (3dPrint/CAD). <strong>Gate:</strong> caliper the block against the
+shell on each side. ≥ 0.5 per side carries 20 N. <strong>No
+shoulder</strong> (block = shell outline): no print can take pull-out
+without covering the mouth, so stop and escalate to the CTO (different
+jack or a clamp). The bent tabs are a backup. The 6 signal pins carry
+nothing.</li>
 <li><strong>The soldered wing tabs:</strong> hold the jack square on the
-board through assembly and back up the lip. They are not the
+board through assembly and back up the wall step. They are not the
 anchor.</li>
 </ul>
 <p><strong>No glue on the jack.</strong> No epoxy, VHB or potting on the
@@ -2307,7 +2315,7 @@ flat.</strong> Wires last — they get in the way and act as heat
 sinks.</p>
 <ol type="1">
 <li><strong>Shell tabs first: through the slot, bent over, soldered
-flat.</strong> They locate the jack and back up the printed lip
+flat.</strong> They locate the jack and back up the printed wall step
 (§13.1.2); the 6 signal pins must never be the anchor.
 <ul>
 <li>Seat the jack in its slot from the outer face, block flat on the
@@ -2383,9 +2391,9 @@ goes in the shell</h3>
 PD brick at 15 V).</li>
 <li>On the bench, plug a USB-C cable into each jack and tug gently: the
 jack stays square and nothing moves on the signal pins. The hard test is
-in the shell: pull the plug straight out hard (the lip takes it) and
-rock it side to side (the wall takes it). The jack must not move on the
-board.</li>
+in the shell: pull the plug straight out hard (the wall step takes it)
+and rock it side to side (the wall takes it). The jack must not move on
+the board.</li>
 </ol>
 <hr />
 <h2
