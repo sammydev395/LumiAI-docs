@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1980" height="1060" viewBox="0 0 1980 1060" font-family="DejaVu Sans, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
-<text x="40" y="44" font-size="21" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">THE WAND'S JOINT STRIPBOARD — carries the 6-pin header (the extension plug has no board: it is wired direct)</text>
-<text x="40" y="44" font-size="21" text-anchor="start" font-weight="700"  fill="#111">THE WAND'S JOINT STRIPBOARD — carries the 6-pin header (the extension plug has no board: it is wired direct)</text>
-<text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">3 strips × 12 columns · 6.85 × 30.48 mm (inner edge trimmed) · strips run ACROSS the rows, so every COLUMN is one net · ZERO track cuts</text>
-<text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="#2d6a4f">3 strips × 12 columns · 6.85 × 30.48 mm (inner edge trimmed) · strips run ACROSS the rows, so every COLUMN is one net · ZERO track cuts</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1980" height="880" viewBox="0 0 1980 880" font-family="DejaVu Sans, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="44" font-size="21" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">THE WAND'S JOINT BOARD — TOP VIEW, looking down on the HEADER SIDE</text>
+<text x="40" y="44" font-size="21" text-anchor="start" font-weight="700"  fill="#111">THE WAND'S JOINT BOARD — TOP VIEW, looking down on the HEADER SIDE</text>
+<text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">3 rows × 12 columns · 6.85 × 30.48 mm · the copper strips (on the solder side, underneath) run ACROSS the rows, so each COLUMN is one connection · nothing to cut</text>
+<text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="#2d6a4f">3 rows × 12 columns · 6.85 × 30.48 mm · the copper strips (on the solder side, underneath) run ACROSS the rows, so each COLUMN is one connection · nothing to cut</text>
+<text x="40" y="94" font-size="14" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">HEADER SIDE = up, toward the end cap and the extension.   SOLDER SIDE = down, toward the lenses.</text>
+<text x="40" y="94" font-size="14" text-anchor="start" font-weight="700"  fill="#b03030">HEADER SIDE = up, toward the end cap and the extension.   SOLDER SIDE = down, toward the lenses.</text>
 <polygon points="257.0,207.0 332.8,207.0 1213.2,207.0 1289.0,207.0 1289.0,465.0 257.0,465.0" fill="#f3e4cf" stroke="#b08a5a" stroke-width="2"/>
 <rect x="290.0" y="222.0" width="20" height="228.0" rx="3" fill="#c98a45" opacity="0.45"/>
 <rect x="376.0" y="222.0" width="20" height="228.0" rx="3" fill="#c98a45" opacity="0.45"/>
@@ -21,106 +23,76 @@
 <circle cx="300" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="300" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">1</text>
 <text x="300" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">1</text>
-<text x="300" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">-13.97</text>
-<text x="300" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">-13.97</text>
 <circle cx="386" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="386" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="386" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="386" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">2</text>
 <text x="386" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">2</text>
-<text x="386" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">-11.43</text>
-<text x="386" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">-11.43</text>
 <circle cx="472" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="472" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="472" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="472" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">3</text>
 <text x="472" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">3</text>
-<text x="472" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">-8.89</text>
-<text x="472" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">-8.89</text>
 <circle cx="558" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="558" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="558" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="558" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">4</text>
 <text x="558" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">4</text>
-<text x="558" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">-6.35</text>
-<text x="558" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">-6.35</text>
 <circle cx="644" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="644" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="644" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="644" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">5</text>
 <text x="644" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">5</text>
-<text x="644" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">-3.81</text>
-<text x="644" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">-3.81</text>
 <circle cx="730" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="730" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="730" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="730" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6</text>
 <text x="730" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">6</text>
-<text x="730" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">-1.27</text>
-<text x="730" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">-1.27</text>
 <circle cx="816" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="816" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="816" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="816" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">7</text>
 <text x="816" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">7</text>
-<text x="816" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">+1.27</text>
-<text x="816" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">+1.27</text>
 <circle cx="902" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="902" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="902" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="902" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">8</text>
 <text x="902" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">8</text>
-<text x="902" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">+3.81</text>
-<text x="902" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">+3.81</text>
 <circle cx="988" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="988" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="988" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="988" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">9</text>
 <text x="988" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">9</text>
-<text x="988" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">+6.35</text>
-<text x="988" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">+6.35</text>
 <circle cx="1074" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="1074" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="1074" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="1074" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">10</text>
 <text x="1074" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">10</text>
-<text x="1074" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">+8.89</text>
-<text x="1074" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">+8.89</text>
 <circle cx="1160" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="1160" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="1160" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="1160" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">11</text>
 <text x="1160" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">11</text>
-<text x="1160" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">+11.43</text>
-<text x="1160" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">+11.43</text>
 <circle cx="1246" cy="250" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="1246" cy="336" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <circle cx="1246" cy="422" r="7" fill="#fdf7ec" stroke="#9a8878" stroke-width="1.2"/>
 <text x="1246" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">12</text>
 <text x="1246" y="499" font-size="13" text-anchor="middle" font-weight="400"  fill="#777">12</text>
-<text x="1246" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">+13.97</text>
-<text x="1246" y="521" font-size="10.5" text-anchor="middle" font-weight="400"  fill="#8a6a42">+13.97</text>
 <text x="231" y="256" font-size="13" text-anchor="end" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">OUTER</text>
 <text x="231" y="256" font-size="13" text-anchor="end" font-weight="700"  fill="#555">OUTER</text>
-<text x="231" y="274" font-size="11" text-anchor="end" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">r = 27.45</text>
-<text x="231" y="274" font-size="11" text-anchor="end" font-weight="400"  fill="#8a6a42">r = 27.45</text>
-<text x="1315" y="256" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">JST</text>
-<text x="1315" y="256" font-size="13" text-anchor="start" font-weight="700"  fill="#333">JST</text>
+<text x="1315" y="256" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">header pins, columns 4–9</text>
+<text x="1315" y="256" font-size="13" text-anchor="start" font-weight="700"  fill="#333">header pins, columns 4–9</text>
 <text x="231" y="342" font-size="13" text-anchor="end" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">MIDDLE</text>
 <text x="231" y="342" font-size="13" text-anchor="end" font-weight="700"  fill="#555">MIDDLE</text>
-<text x="231" y="360" font-size="11" text-anchor="end" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">r = 24.91</text>
-<text x="231" y="360" font-size="11" text-anchor="end" font-weight="400"  fill="#8a6a42">r = 24.91</text>
-<text x="1315" y="342" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PIGTAIL</text>
-<text x="1315" y="342" font-size="13" text-anchor="start" font-weight="700"  fill="#333">PIGTAIL</text>
+<text x="1315" y="342" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">six wires (solder side) · screws at 2 and 11</text>
+<text x="1315" y="342" font-size="13" text-anchor="start" font-weight="700"  fill="#333">six wires (solder side) · screws at 2 and 11</text>
 <text x="231" y="428" font-size="13" text-anchor="end" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">INNER</text>
 <text x="231" y="428" font-size="13" text-anchor="end" font-weight="700"  fill="#555">INNER</text>
-<text x="231" y="446" font-size="11" text-anchor="end" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">r = 22.37</text>
-<text x="231" y="446" font-size="11" text-anchor="end" font-weight="400"  fill="#8a6a42">r = 22.37</text>
-<text x="1315" y="428" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">stiffener</text>
-<text x="1315" y="428" font-size="13" text-anchor="start" font-weight="700"  fill="#333">stiffener</text>
-<rect x="536" y="216" width="474" height="68" rx="4" fill="none" stroke="#111" stroke-width="2.6"/>
-<text x="773" y="202" font-size="13" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6-pin JST-XH — 12.70 mm on this grid vs 12.50 on the XH (0.10 mm of splay per end pin)</text>
-<text x="773" y="202" font-size="13" text-anchor="middle" font-weight="700"  fill="#111">6-pin JST-XH — 12.70 mm on this grid vs 12.50 on the XH (0.10 mm of splay per end pin)</text>
+<text x="1315" y="428" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">empty: rests on the cradle</text>
+<text x="1315" y="428" font-size="13" text-anchor="start" font-weight="700"  fill="#333">empty: rests on the cradle</text>
+<rect x="536" y="200" width="474" height="156" rx="4" fill="#f2c98a" fill-opacity="0.35" stroke="#111" stroke-width="2.6"/>
+<text x="773" y="188" font-size="13" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6-pin HEADER (its plastic covers the middle row: clip wire ends flush first)</text>
+<text x="773" y="188" font-size="13" text-anchor="middle" font-weight="700"  fill="#111">6-pin HEADER (its plastic covers the middle row: clip wire ends flush first)</text>
 <text x="558" y="542" font-size="12" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">13.8 V</text>
 <text x="558" y="542" font-size="12" text-anchor="middle" font-weight="700"  fill="#d92b2b">13.8 V</text>
 <text x="558" y="560" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">pin 1</text>
@@ -155,36 +127,24 @@
 <text x="1160" y="342" font-size="12" text-anchor="middle" font-weight="700"  fill="#7a3fb0">M2</text>
 <text x="1160" y="210" font-size="11.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Ø2.2</text>
 <text x="1160" y="210" font-size="11.5" text-anchor="middle" font-weight="700"  fill="#7a3fb0">Ø2.2</text>
-<text x="1315" y="181" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6.85 × 30.48 mm (inner edge trimmed)</text>
-<text x="1315" y="181" font-size="12" text-anchor="start" font-weight="700"  fill="#8a6a42">6.85 × 30.48 mm (inner edge trimmed)</text>
-<text x="1315" y="199" font-size="11" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">square corners: 7.49 clear of the wand's Ø80 bore</text>
-<text x="1315" y="199" font-size="11" text-anchor="start" font-weight="400"  fill="#8a6a42">square corners: 7.49 clear of the wand's Ø80 bore</text>
-<text x="40" y="575" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">EVERY COLUMN IS ONE NET, THREE HOLES LONG. The strips run across the rows, so there are no track cuts: the board IS the junction.</text>
-<text x="40" y="575" font-size="12" text-anchor="start" font-weight="700"  fill="#2d6a4f">EVERY COLUMN IS ONE NET, THREE HOLES LONG. The strips run across the rows, so there are no track cuts: the board IS the junction.</text>
-<text x="40" y="613" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">WHAT LANDS ON IT: SIX WIRES, ONE PER MIDDLE-ROW HOLE, COLUMNS 4–9. Nothing is soldered flat on the copper.</text>
-<text x="40" y="613" font-size="12" text-anchor="start" font-weight="700"  fill="#111">WHAT LANDS ON IT: SIX WIRES, ONE PER MIDDLE-ROW HOLE, COLUMNS 4–9. Nothing is soldered flat on the copper.</text>
-<text x="40" y="632" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Columns 4 / 5: the RED and BLACK 22 AWG power bus wires (70 / 60 mm). Each ends OFF the board in a 1-into-3 in-line splice to P30, P150, P270 → each rail's PWR IN.</text>
-<text x="40" y="632" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">Columns 4 / 5: the RED and BLACK 22 AWG power bus wires (70 / 60 mm). Each ends OFF the board in a 1-into-3 in-line splice to P30, P150, P270 → each rail's PWR IN.</text>
-<text x="40" y="651" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">The two splices sit apart (red Z 34–49 beside the PCA, black Z 14–29), each under its own two layers of heat-shrink, never one sleeve over both; + to − metered OPEN before the halves close.</text>
-<text x="40" y="651" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">The two splices sit apart (red Z 34–49 beside the PCA, black Z 14–29), each under its own two layers of heat-shrink, never one sleeve over both; + to − metered OPEN before the halves close.</text>
-<text x="40" y="670" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Columns 6–9: S30, the logic pigtail (4 × 26 AWG) = SDA, SCL, 3V3, GND-logic → rail 30's SIG IN. The header pins keep their own (OUTER) holes.</text>
-<text x="40" y="670" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">Columns 6–9: S30, the logic pigtail (4 × 26 AWG) = SDA, SCL, 3V3, GND-logic → rail 30's SIG IN. The header pins keep their own (OUTER) holes.</text>
-<text x="40" y="689" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Order: the middle row FIRST, then the header, then the two splices. MANDATORY: column 4 to column 5 metered OPEN + a loupe look (13.8 V vs GND-power).</text>
-<text x="40" y="689" font-size="12" text-anchor="start" font-weight="700"  fill="#b03030">Order: the middle row FIRST, then the header, then the two splices. MANDATORY: column 4 to column 5 metered OPEN + a loupe look (13.8 V vs GND-power).</text>
-<text x="40" y="727" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">THE INNER ROW IS A STIFFENER: it lands on the cradle's inner wall, so NOTHING may be soldered on its underside.</text>
-<text x="40" y="727" font-size="12" text-anchor="start" font-weight="700"  fill="#b03030">THE INNER ROW IS A STIFFENER: it lands on the cradle's inner wall, so NOTHING may be soldered on its underside.</text>
-<text x="40" y="746" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">Its long edge is trimmed to 0.5 mm from the row (board 6.85 mm wide) for clearance to the fan.</text>
-<text x="40" y="746" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">Its long edge is trimmed to 0.5 mm from the row (board 6.85 mm wide) for clearance to the fan.</text>
-<text x="40" y="784" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">SCREWS: 2 × M2 × 6 self-tap through Ø2.2 holes at columns 2 and 11 of the middle row (±11.43 mm), down into the cradle's ears.</text>
-<text x="40" y="784" font-size="12" text-anchor="start" font-weight="700"  fill="#7a3fb0">SCREWS: 2 × M2 × 6 self-tap through Ø2.2 holes at columns 2 and 11 of the middle row (±11.43 mm), down into the cradle's ears.</text>
-<text x="40" y="822" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">ONE BOARD, IN THE WAND. THE EXTENSION PLUG IS WIRED DIRECT.</text>
-<text x="40" y="822" font-size="12" text-anchor="start" font-weight="700"  fill="#111">ONE BOARD, IN THE WAND. THE EXTENSION PLUG IS WIRED DIRECT.</text>
-<text x="40" y="841" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">WAND: the 6-pin HEADER, soldered into the OUTER row from ABOVE, body hanging DOWN into the cradle pocket. Its 3.4 mm pins leave 1.8 mm of tip on the TOP face. NO GLUE.</text>
-<text x="40" y="841" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">WAND: the 6-pin HEADER, soldered into the OUTER row from ABOVE, body hanging DOWN into the cradle pocket. Its 3.4 mm pins leave 1.8 mm of tip on the TOP face. NO GLUE.</text>
-<text x="40" y="860" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">EXTENSION: the 6-pin PLUG (XHP-6 + six SXH crimps) is epoxied into its rim pocket, and its six crimped wires (E8, E9) run straight to the ground-bus board and the LiLyGO. No board; a clamp bar on 2 x M2 x 6 holds the wires below the plug.</text>
-<text x="40" y="860" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">EXTENSION: the 6-pin PLUG (XHP-6 + six SXH crimps) is epoxied into its rim pocket, and its six crimped wires (E8, E9) run straight to the ground-bus board and the LiLyGO. No board; a clamp bar on 2 x M2 x 6 holds the wires below the plug.</text>
-<text x="40" y="898" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PIN 1 IS THE COLUMN NEAREST THE WAND'S 0° MERIDIAN, on the header and on the plug alike. Mark it on the copper side before soldering anything.</text>
-<text x="40" y="898" font-size="12" text-anchor="start" font-weight="700"  fill="#b03030">PIN 1 IS THE COLUMN NEAREST THE WAND'S 0° MERIDIAN, on the header and on the plug alike. Mark it on the copper side before soldering anything.</text>
-<text x="40" y="936" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">ALL TWELVE COLUMNS ARE THREE HOLES LONG: square corners, no chamfer.</text>
-<text x="40" y="936" font-size="12" text-anchor="start" font-weight="700"  fill="#111">ALL TWELVE COLUMNS ARE THREE HOLES LONG: square corners, no chamfer.</text>
+<text x="40" y="615" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">HOW IT GOES TOGETHER</text>
+<text x="40" y="615" font-size="12" text-anchor="start" font-weight="700"  fill="#111">HOW IT GOES TOGETHER</text>
+<text x="40" y="634" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">1. The header sits on the header side, pins through the OUTER row. Its pins are soldered on the solder side.</text>
+<text x="40" y="634" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">1. The header sits on the header side, pins through the OUTER row. Its pins are soldered on the solder side.</text>
+<text x="40" y="653" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">2. The six wires go in the MIDDLE row, soldered on the solder side: red bus 4, black bus 5, SDA 6, SCL 7, 3V3 8, GND-L 9.</text>
+<text x="40" y="653" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">2. The six wires go in the MIDDLE row, soldered on the solder side: red bus 4, black bus 5, SDA 6, SCL 7, 3V3 8, GND-L 9.</text>
+<text x="40" y="672" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">3. Nothing is soldered on the header side.</text>
+<text x="40" y="672" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">3. Nothing is soldered on the header side.</text>
+<text x="40" y="691" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">4. The board screws on UNDER the +Y cradle, header side against it, header up through the cradle slot.</text>
+<text x="40" y="691" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">4. The board screws on UNDER the +Y cradle, header side against it, header up through the cradle slot.</text>
+<text x="40" y="729" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">ORDER: wires first, clip their ends flush, then the header.</text>
+<text x="40" y="729" font-size="12" text-anchor="start" font-weight="700"  fill="#111">ORDER: wires first, clip their ends flush, then the header.</text>
+<text x="40" y="748" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">MUST: meter column 4 to column 5 OPEN (13.8 V to GND-power), plus a loupe look.</text>
+<text x="40" y="748" font-size="12" text-anchor="start" font-weight="700"  fill="#b03030">MUST: meter column 4 to column 5 OPEN (13.8 V to GND-power), plus a loupe look.</text>
+<text x="40" y="767" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">SCREWS: 2 × M2 × 6 through columns 2 and 11, from the solder side into the cradle. Never M2 × 8.</text>
+<text x="40" y="767" font-size="12" text-anchor="start" font-weight="700"  fill="#7a3fb0">SCREWS: 2 × M2 × 6 through columns 2 and 11, from the solder side into the cradle. Never M2 × 8.</text>
+<text x="40" y="786" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">PIN 1 = column 4, the end nearest the wand's 0° line. Mark it on the solder side first.</text>
+<text x="40" y="786" font-size="12" text-anchor="start" font-weight="700"  fill="#b03030">PIN 1 = column 4, the end nearest the wand's 0° line. Mark it on the solder side first.</text>
+<text x="40" y="824" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">The extension has no board: its plug is wired direct.</text>
+<text x="40" y="824" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">The extension has no board: its plug is wired direct.</text>
 </svg>

@@ -1389,30 +1389,31 @@ two halves are <strong>not</strong> built the same way. The
 <strong>wand</strong> half is a 6-pin <strong>header</strong> soldered
 to a <strong>3 rows × 12 columns STRIPBOARD, 6.85 × 30.48 mm (inner edge
 trimmed)</strong>, strips across the rows so every column is one
-isolated net, <strong>screwed down with 2 × M2 × 6 self-tap into the
-cradle's 3 mm ears, 22.86 mm apart</strong>, 5.0 mm pilots, no glue. The
-<strong>extension</strong> half is the 6-pin <strong>plug</strong>
-(<code>XHP-6</code> housing + 6 <code>SXH</code> contacts) sitting on
-the <strong>0.95 mm ledge of a pocket recessed 2.5 mm into the
-rim</strong>, epoxied there, and <strong>there is no extension
-board</strong>: its six crimped wires (E8 pins 1 / 2 / 6, E9 pins 3 / 4
-/ 5) go down through a window in the pocket's 2.5 mm floor and run
-straight to the ground-bus board and the LiLyGO (operator, 2026-12-06).
-Nothing stands proud of the rim. ✅ <em>Operator, 2026-10-03: "Wand side
-should have strip board mounted jst."</em> Full procedure: <a
+isolated net, <strong>screwed on under the +Y cradle with 2 × M2 × 6
+self-taps from the board's solder side, the header poking up through the
+cradle's slot</strong>, no glue. The board's two sides: the
+<strong>header side</strong> (up, toward the end cap and the extension)
+carries only the header; the <strong>solder side</strong> (down, toward
+the lenses) carries every joint. The <strong>extension</strong> half is
+the 6-pin <strong>plug</strong> (<code>XHP-6</code> housing + 6
+<code>SXH</code> contacts) sitting on the <strong>0.95 mm ledge of a
+pocket recessed 2.5 mm into the rim</strong>, epoxied there, and
+<strong>there is no extension board</strong>: its six crimped wires (E8
+pins 1 / 2 / 6, E9 pins 3 / 4 / 5) go down through a window in the
+pocket's 2.5 mm floor and run straight to the ground-bus board and the
+LiLyGO (operator, 2026-12-06). Nothing stands proud of the rim. ✅
+<em>Operator, 2026-10-03: "Wand side should have strip board mounted
+jst."</em> Full procedure: <a
 href="Electronics_Soldering_Guide.html#95-the-y-joint-the-wand-board-and-the-extension-plug">Soldering
 Guide §9.5</a>.</p>
 <p><img src="images/hardware/joint_seating.png"
-alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the 6-pin header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the 6-pin plug sits on the 0.95 ledge of a pocket recessed 2.5 into the rim (underside at Z −2.5), EPOXIED there, with its tip at Z 5.5; its six crimped wires go down through the 2.5 floor&#39;s window and run direct. There is no extension board. The red band between them is the 4.0 mm of engagement." /></p>
-<p><strong>The wand's SCREWS are its depth gauge.</strong> There is no
-seating flange: the wand board is 30.48 mm long, sits on
-<strong>top</strong> of a 28.4 mm cradle, and two M2 screws set its
-depth. The extension plug's depth is set by its ledge.</p>
+alt="Side cut through the +Y joint, drawn end cap up, lenses down: the extension on top, the wand below. Wand: the 6-pin header sits on the stripboard&#39;s header side and pokes up through the +Y cradle&#39;s slot; the board is screwed on under the cradle with two M2 × 6 screws from the solder side; the header&#39;s pins and the six middle-row wires are soldered on the solder side; no glue on this half. Extension: the 6-pin plug sits in a pocket recessed into the rim, epoxied, its six crimped wires going out through the pocket floor&#39;s window straight to where they land; no board. The red band is the 4.0 mm the two halves mate." /></p>
+<p><strong>The wand's screws set its depth.</strong> There is no seating
+flange: the board screws on under the cradle, header side against it.
+The extension plug's depth is set by its ledge.</p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries one wire per hole in columns 4 to 9 (the red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the six wires that land on it and the two off-board splices that feed the three power pigtails, the soldering order, the mandatory column 4 to 5 open check, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
-<p><strong>No corner chamfer:</strong> the wand board's far corner sits
-at r 32.51 against the wand's r 40 bore (7.49 clear) (CAD,
-16edfec4).</p>
+alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11; the INNER row is empty. The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
+<p><strong>No corner chamfer:</strong> square corners.</p>
 <p><strong>Bench order — this order is forced, not
 preferred:</strong></p>
 <table>
@@ -1429,11 +1430,11 @@ preferred:</strong></p>
 <td><strong>Wand:</strong> cut the board to 3 × 12 (scroll saw, just
 outside a hole row, file back — §1.1 tool row; no push-scoring). No
 chamfer. Drill Ø2.2 at columns 2 and 11, MIDDLE row</td>
-<td>It clears the bore by 7.49 (above)</td>
+<td>Square corners fit (above)</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Mark <strong>pin 1</strong>: on the wand board's copper side, and on
+<td>Mark <strong>pin 1</strong>: on the wand board's solder side, and on
 the extension plug housing (its moulded ▲ / "1")</td>
 <td>Pin 1 is the column nearest the wand's <strong>0° meridian</strong>,
 on BOTH halves — the one thing here that is easy to build backwards</td>
@@ -1441,29 +1442,27 @@ on BOTH halves — the one thing here that is easy to build backwards</td>
 <tr>
 <td>3</td>
 <td><strong>Wand:</strong> solder the <strong>MIDDLE row first</strong>,
-one wire per hole: the 22 AWG power bus wires (red 70 mm in column 4,
-black 60 mm in column 5) and <strong>S30</strong> (4 × 26 AWG) in
-columns 6–9</td>
-<td>The middle row and the header both land on the board's top face, and
-once the header body is seated the iron cannot reach the middle row
-cleanly past it</td>
+one wire per hole, each pushed in from the solder side and soldered
+there, then any end that pokes through clipped flush: the 22 AWG power
+bus wires (red 70 mm in column 4, black 60 mm in column 5) and
+<strong>S30</strong> (4 × 26 AWG) in columns 6–9</td>
+<td>The header's plastic sits over the middle row on the header side, so
+the wires go in, and get clipped flush, before the header</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>Wand:</strong> header pins up through the OUTER row from
-underneath, body on the far side, solder to the 1.8 mm pin tip + pad on
-the TOP face. <strong>Extension:</strong> crimp an <code>SXH</code> on
-the joint end of each E8 / E9 wire, click each into the
-<code>XHP-6</code> until it locks. <strong>Wand, last:</strong> splice
-P30 / P150 / P270 onto the bus wires off the board, the three reds onto
-the red, the three blacks onto the black: 1-into-3 in-line, each under
-its own two layers of heat-shrink (outer adhesive-lined, red on +),
-never one sleeve over both; the two sit apart: red beside the PCA at Z
-34–49, black low at Z 14–29, 5 mm of height between them; no tie or edge
-on either</td>
-<td>⚠️ Nothing threads through the hole beside a 0.64 mm pin in a 1.02
-mm hole — not even 26 AWG. Every wire sits in a MIDDLE-row hole; nothing
-is soldered flat on the copper</td>
+<td><strong>Wand:</strong> header pins through the OUTER row from the
+header side, soldered on the solder side. <strong>Extension:</strong>
+crimp an <code>SXH</code> on the joint end of each E8 / E9 wire, click
+each into the <code>XHP-6</code> until it locks. <strong>Wand,
+last:</strong> splice P30 / P150 / P270 onto the bus wires off the
+board, the three reds onto the red, the three blacks onto the black:
+1-into-3 in-line, each under its own two layers of heat-shrink (outer
+adhesive-lined, red on +), never one sleeve over both; the two sit
+apart: red beside the PCA at Z 34–49, black low at Z 14–29, 5 mm of
+height between them; no tie or edge on either</td>
+<td>⚠️ Never put a wire in a pin's hole: every wire has its own
+MIDDLE-row hole</td>
 </tr>
 <tr>
 <td>5</td>
@@ -1506,8 +1505,9 @@ wires first</td>
 </tr>
 <tr>
 <td>8</td>
-<td><strong>Wand:</strong> screw the board on, <strong>M2 × 6 DOWN into
-the ears from the board face</strong>, 5.0 mm pilots.
+<td><strong>Wand:</strong> screw the board on <strong>under the +Y
+cradle</strong>, header side against it, header up through the slot:
+<strong>2 × M2 × 6 from the solder side</strong> into the ears.
 <strong>Extension:</strong> cure fully, <strong>then</strong> mate</td>
 <td>A push-mate against a green bond lifts the plug straight back
 out</td>

@@ -4264,13 +4264,15 @@ reaches. Verified: <strong>0.0000 mm³ outside the OD</strong>, and
 <strong>123.85 mm³ rooted into the wall</strong> — a real fused
 footprint, not the tangent line that left the end-plate keys dangling in
 v9.11.</p>
-<p><strong>The board sits ON TOP of the cradle on BOTH halves, connector
-facing its mate.</strong> Operator, 2026-10-02: <em>"the stripboard will
-be on top of cradle … for wand facing endcap plate and for wand extn
-facing towards wand."</em> So on the <strong>wand</strong> the board
-caps the cradle at Z = 12 and the housing hangs below it in the pocket,
-mouth <strong>down toward the end plate</strong>. On the wand the screws
-go <strong>DOWN into the ears from the board face</strong> —</p>
+<p><strong>The board's two sides</strong> (operator, 2026-12-07). The
+<strong>header side</strong> faces up, toward the end cap and the
+extension, and carries only the header. The <strong>solder side</strong>
+faces down, toward the lenses, and carries every joint: the header's
+pins and the six middle-row wires. The board screws on under the +Y
+cradle, header side against it, the header through the cradle's slot. In
+CAD Z that is the cradle's head-side face, board Z 8.5–10.1, the
+header's mouth toward the end plate. The two M2 × 6 go in from the
+solder side into the ears.</p>
 <p><strong>The board is STRIPBOARD, 3 ROWS × 12 COLUMNS — 6.85 × 30.48
 mm.</strong> Cut 3 strips wide (7.62) and trim the INNER long edge back
 to 0.5 mm from the inner row. Operator, 2026-10-02: <em>"we are
@@ -4285,7 +4287,7 @@ are already separate from each other, and the board <em>is</em> the
 junction. <strong>Full layout and both populations: <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries one wire per hole in columns 4 to 9 (the red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the six wires that land on it and the two off-board splices that feed the three power pigtails, the soldering order, the mandatory column 4 to 5 open check, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11; the INNER row is empty. The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
 <p>⚠️ <strong>THREE rows, not the two sketched, and the screw is
 why.</strong> On a 2-row board every row sits half a pitch (<strong>1.27
 mm</strong>) from a long edge, and a <strong>Ø2.2</strong> clearance
@@ -4644,7 +4646,8 @@ bore + a 1.0 root); the cradle is recessed below the rim</td>
 </tr>
 <tr>
 <td>What sits on it</td>
-<td>the wand board caps the cradle at Z <strong>8.5–10.1</strong></td>
+<td>the wand board, screwed on under the cradle (board Z
+<strong>8.5–10.1</strong>), header up through the slot</td>
 <td>the plug sits on a <strong>0.95 ledge</strong> 2.5 mm below the rim,
 over a 2.5 mm floor with a window for its six wires</td>
 </tr>
@@ -6251,7 +6254,7 @@ your hand.</strong></p>
 <h5 id="10545-the-joint-seats-the-same-way-on-both-sides">10.5.4.5 The
 joint seats the same way on both sides</h5>
 <p><img src="images/hardware/joint_seating.png"
-alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell sits on the 0.95 ledge of a pocket recessed 2.5 into the rim (underside at Z −2.5), BONDED there, with its tip at Z 5.5; its tails pass through the 2.5 floor&#39;s window to the board underneath, whose two M2 go up into the floor. The red band between them is the 4.0 mm of engagement." /></p>
+alt="Side cut through the +Y joint, drawn end cap up, lenses down: the extension on top, the wand below. Wand: the 6-pin header sits on the stripboard&#39;s header side and pokes up through the +Y cradle&#39;s slot; the board is screwed on under the cradle with two M2 × 6 screws from the solder side; the header&#39;s pins and the six middle-row wires are soldered on the solder side; no glue on this half. Extension: the 6-pin plug sits in a pocket recessed into the rim, epoxied, its six crimped wires going out through the pocket floor&#39;s window straight to where they land; no board. The red band is the 4.0 mm the two halves mate." /></p>
 <p><strong>Two different halves.</strong> The <strong>wand</strong>
 carries the 6-pin <strong>header</strong> (the XH part with solder
 pins), soldered to a 3 × 12 stripboard that is screwed onto its cradle;
@@ -6280,7 +6283,7 @@ column is one net: header in the OUTER row, one wire per MIDDLE-row hole
 screws at columns 2 and 11. Full layout: <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries one wire per hole in columns 4 to 9 (the red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the six wires that land on it and the two off-board splices that feed the three power pigtails, the soldering order, the mandatory column 4 to 5 open check, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11; the INNER row is empty. The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
 <table>
 <thead>
 <tr>
@@ -6424,19 +6427,16 @@ extension-side bond first.</p>
 <ol type="1">
 <li><strong>Wand board:</strong> cut to <strong>3 × 12</strong> on the
 bench (no corner chamfer; it clears the r 40 bore by 7.49), the bus
-wires and S30 into the MIDDLE row first, then the header (pins up
-through the OUTER row from underneath, soldered on the
-<strong>top</strong> face — ⚠️ solder to the <strong>pad and pin
-tip</strong>, see <a
-href="#10544-the-y-cradle--what-lands-on-it">§10.5.4.4</a>). Then splice
-P30 / P150 / P270 onto the bus wires off the board (two splices, apart:
-each under its own two layers of heat-shrink, never one sleeve over
-both; + to − metered OPEN before the halves close). Tie to spare holes
-in two groups: S30 (pins 3, 4, 5, 6) and the bus wires (pins 1, 2). ⚠️
-Meter <strong>column 4 to column 5 OPEN</strong> and look along that gap
-with a loupe (mandatory), then continuity-check <strong>end to end AND
-column to column</strong>, then screw it down (2 × M2 × 6, down into the
-ears).</li>
+wires and S30 into the MIDDLE row first, then the header (pins through
+the OUTER row from the header side, soldered on the solder side). Then
+splice P30 / P150 / P270 onto the bus wires off the board (two splices,
+apart: each under its own two layers of heat-shrink, never one sleeve
+over both; + to − metered OPEN before the halves close). Tie to spare
+holes in two groups: S30 (pins 3, 4, 5, 6) and the bus wires (pins 1,
+2). ⚠️ Meter <strong>column 4 to column 5 OPEN</strong> and look along
+that gap with a loupe (mandatory), then continuity-check <strong>end to
+end AND column to column</strong>, then screw it down (2 × M2 × 6, down
+into the ears).</li>
 <li><strong>Extension plug:</strong> crimp an <code>SXH</code> onto the
 joint end of each E8 / E9 wire, click them into the <code>XHP-6</code>
 (pin 1 toward 0°), feed the free ends down through the floor window,

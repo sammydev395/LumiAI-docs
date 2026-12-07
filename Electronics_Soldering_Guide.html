@@ -776,7 +776,9 @@ table.</p>
 <li><strong>Solder gauge:</strong> 0.5 mm</li>
 <li><strong>Procedure:</strong> like through-hole headers (§4.1) but
 with the orientation decision per-connector. Insert connector, solder
-all pins through the 0.1″ pitch holes from the opposite face.</li>
+all pins through the 0.1″ pitch holes from the opposite face. The +Y
+joint board names its two faces the header side and the solder side
+(§9.5.1).</li>
 <li><strong>Inspect:</strong> smooth fillets, no solder bridges between
 adjacent pins.</li>
 </ul>
@@ -1533,224 +1535,144 @@ rail</td>
 </blockquote>
 <h3 id="95-the-y-joint-the-wand-board-and-the-extension-plug">9.5 The +Y
 joint: the wand board and the extension plug</h3>
-<p><strong>This is the only joint in the wand that is mated BLIND,
-inside a closed shell, at week-4 integration.</strong> Build and
-continuity-check each half on the bench before it goes into its
-cradle.</p>
+<p>The two halves meet blind, inside the closed shell. Build and beep
+each half on the bench first.</p>
 <h4 id="951-what-you-are-building">9.5.1 What you are building</h4>
-<p><strong>One small stripboard, in the wand, and one plug, in the
-extension.</strong> There is no extension board (operator, 2026-12-06):
-the plug's six crimped wires run straight to where they land.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th><strong>Wand half</strong></th>
-<th><strong>Extension half</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Connector</strong></td>
-<td>a 6-pin <strong>header</strong>: six metal pins held in a plastic
-shroud (XH 6-way pin header)</td>
-<td>a 6-pin <strong>plug</strong>: a plastic housing holding six crimped
-socket contacts (XHP-6 housing + 6 SXH contacts), one on the end of each
-wire</td>
-</tr>
-<tr>
-<td><strong>Where the connector sits</strong></td>
-<td><strong>soldered to the stripboard.</strong> The shroud hangs below
-the board into the wand cradle's pocket, open end facing the
-extension.</td>
-<td><strong>in a pocket in the extension's top rim</strong>, resting on
-a 0.95 mm ledge: 2.5 mm of it below the rim, 5.5 mm sticking up. Its six
-wires go down through a window in the pocket floor.</td>
-</tr>
-<tr>
-<td><strong>Wires</strong></td>
-<td>six, one per MIDDLE-row hole in columns 4–9: two 22 AWG
-<strong>power bus wires</strong> (red in column 4, black in column 5),
-each spliced off the board to P30 / P150 / P270, and
-<strong>S30</strong> (4 × 26 AWG) in columns 6–9</td>
-<td>six wires, each with an SXH contact crimped on its joint end:
-<strong>E8</strong> (3 × 22 AWG, pins 1 / 2 / 6) and <strong>E9</strong>
-(3 × 24 AWG, pins 3 / 4 / 5), running direct to the ground-bus board and
-the LiLyGO</td>
-</tr>
-<tr>
-<td><strong>Screws</strong></td>
-<td>2 × M2 × 6, <strong>down</strong> into the wand cradle</td>
-<td>2 × M2 × 6 holding the wire clamp bar on the pocket floor (none on
-the plug)</td>
-</tr>
-<tr>
-<td><strong>Glue</strong></td>
-<td>none</td>
-<td>one bead of two-part epoxy: plug housing to the pocket's two end
-walls (hard plastic to hard plastic)</td>
-</tr>
-</tbody>
-</table>
-<p>When the wand goes onto the extension, the 5.5 mm of plug above the
-rim slides into the header's shroud and the header's pins go into the
-plug's socket contacts: <strong>4.0 mm of engagement.</strong></p>
-<p><strong>The wand board:</strong> 3 rows × 12 columns of 0.1″
-stripboard, <strong>6.85 × 30.48 mm</strong>, square corners, inner long
-edge trimmed to 0.5 mm from the inner row. Lay it out so the copper
-strips run <strong>across</strong> the board: then every column is its
-own connection, three holes long, and there is nothing to cut in the
-copper.</p>
+<p><strong>Wand half:</strong> a 6-pin header on a small stripboard.
+<strong>Extension half:</strong> a 6-pin plug on six crimped wires, no
+board.</p>
+<p><strong>The wand board's two sides.</strong> Only these two names are
+used below:</p>
+<ul>
+<li><strong>Header side:</strong> up, toward the end cap and the
+extension.</li>
+<li><strong>Solder side:</strong> down, toward the lenses.</li>
+</ul>
+<p>The board in four sentences:</p>
+<ol type="1">
+<li>The header sits on the header side, its pins pushed through the
+OUTER row. Its pins are soldered on the solder side.</li>
+<li>The six wires are soldered in the MIDDLE row, also on the solder
+side.</li>
+<li>Nothing is soldered on the header side.</li>
+<li>The board screws on under the +Y cradle, header side against the
+cradle, with the header poking up through the slot in the cradle.</li>
+</ol>
+<p><strong>The board:</strong> 3 rows × 12 columns of 0.1″ stripboard,
+6.85 × 30.48 mm, square corners. The copper strips run ACROSS the board,
+so each column is one connection, three holes long. Nothing to cut in
+the copper.</p>
 <table>
 <thead>
 <tr>
 <th>Row</th>
-<th>Radius</th>
-<th>Job</th>
+<th>What goes in it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>OUTER</strong></td>
-<td>27.45</td>
-<td>the header's pins, columns 4–9</td>
+<td>the header's six pins, columns 4–9</td>
 </tr>
 <tr>
 <td><strong>MIDDLE</strong></td>
-<td>24.91</td>
-<td>one wire per hole in columns 4–9: the red power bus wire (4), the
-black power bus wire (5), and S30's four wires (6–9); plus the two screw
-holes at columns 2 and 11</td>
+<td>the six wires, one per hole, columns 4–9; the two screw holes,
+columns 2 and 11</td>
 </tr>
 <tr>
 <td><strong>INNER</strong></td>
-<td>22.37</td>
-<td><strong>nothing.</strong> It stiffens the board and lands on the
-cradle's inner wall, so nothing may be soldered under it.</td>
+<td>nothing. It rests on the cradle.</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Columns 4–9</strong> carry the six nets. The pins span 12.50
-mm against the board's 12.70: let the end pins find their holes, don't
-force them.</li>
-<li><strong>Columns 2 and 11:</strong> drill <strong>Ø2.2</strong>
-through the MIDDLE row for the screws (±11.43 mm from centre). Drilling
-removes the copper pad there; that is what you want.</li>
-<li><strong>Columns 1, 3, 10 and 12</strong> carry nothing. Use them to
-tie the pigtails down (<a
-href="#954-the-pigtails-wand-board">§9.5.4</a>).</li>
-<li><strong>Square corners:</strong> the far corner clears the wand's
-bore by 7.49 mm.</li>
-</ul>
+<p>Columns 1, 3, 10 and 12 stay empty: they are for the ties.</p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated connection three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries one wire per hole in columns 4 to 9 (the red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the six wires that land on it and the two off-board splices that feed the three power pigtails, the soldering order, the mandatory column 4 to 5 open check, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11; the INNER row is empty. The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
+<p><strong>The extension plug:</strong> a 6-way XH plug housing with a
+crimped contact on each of six wires. It is epoxied into a pocket in the
+extension's rim, and its wires go down through a window in the pocket
+floor straight to where they land. A printed clamp bar holds the wires
+below the plug.</p>
 <h4 id="952-building-each-half">9.5.2 Building each half</h4>
 <p><strong>Wand board</strong></p>
 <ol type="1">
-<li>Cut the board and drill the two Ø2.2 screw holes (columns 2 and 11,
-MIDDLE row).</li>
-<li><strong>Solder the MIDDLE row first, one wire per hole, on the top
-face:</strong> the red 22 AWG power bus wire (70 mm) in column 4, the
-black one (60 mm) in column 5, then S30's four 26 AWG wires, SDA in
-column 6, SCL in 7, 3V3 in 8, GND-logic in 9. Once the header is on, the
-iron can't reach them.</li>
-<li><strong>Push the header's pins up through the OUTER row from
-underneath</strong>, columns 4–9, so the plastic shroud is under the
-board and the pin tips come out on the copper side (1.8 mm of tip).
-Solder each pin on the top face (<a
-href="#48-jst-xh-pcb-mount-connector-soldering-orientation-matters">§4.8</a>).
-Never put a wire in a pin's hole.</li>
-<li><strong>Splice the three power pairs onto the bus wires, off the
-board.</strong> The three reds (P30, P150, P270) onto the red bus wire,
-the three blacks onto the black: each a 1-into-3 in-line splice (about
-Ø4 × 15) under its OWN two layers of heat-shrink, the outer one
-adhesive-lined (red on the + splice), never one sleeve over both. The
-two splices sit apart: the red (13.8 V) beside the PCA at Z 34–49 (r
-16.5, 77°), the black (GND-power) low at Z 14–29 (r 15, 56°), next to
-where the bus enters the ring; 5 mm of height between them. No tie or
-edge presses on either splice. Keep the three 26 AWG Lo-row PWM wires
-(DW 180-Lo / 120-Lo / 060-Lo) out in their lane, toward the wall, as
-they pass the red splice. Before the halves close, meter + to − OPEN at
-the splices. Nothing is soldered flat on the copper.</li>
-<li>⚠️ <strong>Mandatory: meter column 4 to column 5 OPEN</strong> (no
-beep: that gap is <code>13.8 V</code> to <code>GND-power</code>, a dead
-short on the pack), then each to its neighbours (column 3 is empty,
-column 6 is SDA). Look along the 4/5 gap with a loupe as well. On the
-first board, caliper one copper strip's width and the strip-to-strip gap
-and record both in the build log. Then the rest of the continuity check
-(below), then screw the board <strong>down</strong> onto the wand cradle
-with 2 × M2 × 6.</li>
+<li>Cut the board to 3 rows × 12 columns, strips running across. No
+corner chamfer.</li>
+<li>Trim the INNER row's long edge to 0.5 mm from its holes.</li>
+<li>Drill Ø2.2 through the MIDDLE row at columns 2 and 11.</li>
+<li>Mark pin 1: a dot on the solder side at the column 4 end (see
+§9.5.3).</li>
+<li>Strip and tin the six wire ends, 2.5 mm each.</li>
+<li>Push each wire end into its MIDDLE-row hole from the solder side and
+solder it on the solder side, one wire per hole:
+<ul>
+<li>column 4: red 22 AWG power bus wire, 70 mm</li>
+<li>column 5: black 22 AWG power bus wire, 60 mm</li>
+<li>column 6: SDA · column 7: SCL · column 8: 3V3 · column 9: GND-logic
+(S30, 4 × 26 AWG)</li>
+</ul></li>
+<li>Clip any wire end that pokes through to the header side flush with
+the board. The header's plastic sits over that row.</li>
+<li>Push the header's pins through the OUTER row, columns 4–9, from the
+header side.</li>
+<li>Solder the six pins on the solder side. Never put a wire in a pin's
+hole.</li>
+<li>⚠️ Meter column 4 to column 5: it must read OPEN (no beep). That gap
+is 13.8 V to GND-power, a dead short on the pack. Look along it with a
+loupe too.</li>
+<li>Meter each column to the next one: OPEN. Meter each wire to its own
+column's pin: beep.</li>
+<li>First board only: caliper one copper strip's width and the gap
+between strips. Write both in the build log.</li>
 </ol>
+<p>Then the pigtails (§9.5.4) and the screws (§9.5.5).</p>
 <p><strong>Extension plug (no board)</strong></p>
 <ol type="1">
-<li><strong>Cut the six wires</strong> (E8 and E9, <a
-href="Lumi_Wand_Flashlight_Variant.html#411-extension-harness--rocker-buck-and-pd-trigger-wiring">Flashlight
-§4.1.1 cut table</a>): pin 1 90, pin 2 100, pin 6 90 (22 AWG); pin 3
-110, pin 4 110, pin 5 90 (24 AWG). Label each by its pin. String-measure
-the first build.</li>
-<li><strong>Crimp an SXH contact onto the joint end of each
-wire</strong> with the PEBA crimper's XH die: 22 AWG on pins 1, 2 and 6,
-24 AWG on pins 3, 4 and 5. If the 22 AWG silicone insulation is too fat
-for the contact's insulation grip, crimp the wire grip only and slide
-heat-shrink over the contact's barrel and the insulation.</li>
-<li><strong>Click each contact into the plug housing</strong> until it
-locks, pin 1 per <a
-href="#953-pin-1-is-defined-by-the-plug-not-by-the-board">§9.5.3</a>.
-Tug each wire gently: it stays.</li>
-<li><strong>Feed the six free ends down through the window in the pocket
-floor</strong>, then seat the plug on its ledge. The wires bend round
-the window's inner bottom edge: deburr that edge first. Epoxy goes on
-the pocket's two end walls (<a
-href="Electronics_Assembly_Guide.html#154-the-extension-side-connector-plug-into-its-recessed-pocket--jst-xh-at-the-y-joint">Assembly
-§15.4</a>), only after the dry fit in <a
-href="#956-fit-first-then-solder">§9.5.6</a> has passed. Cure fully
-before the first mate.</li>
-<li><strong>Clamp and tie</strong> (clamp bar adopted by the CTO,
-3dPrint 386daaca). The six wires leave the window as one flat row (E8 =
-pins 1, 2, 6; E9 = pins 3, 4, 5). Slide a heat-shrink sleeve over that
-flat row where it leaves the window and shrink it. Lay the sleeved row
-in the printed ASA <strong>clamp bar</strong>'s channel and screw the
-bar down on the floor's two M2 pilots with <strong>2 × HanTof M2 ×
-6</strong>. The bar is C-shaped so the dev USB-C plug passes between its
-ends. Then zip-tie the wires with a 2.5 mm nylon tie (thickness not on
-record: measure at the bench, it must be ≤ 1.2 to pass the 1.4 × 2.7
-slots; the 3.6 mm house tie does not fit) through the slots in the tab's
-two side legs (the tab's middle is notched over the dev plug). Below the
-tie the row splits three each way round the LiLyGO's 90° dev plug, which
-runs under the middle of the bar: E8 (pins 1, 2, 6) to +X, toward the
-ground bus; E9 (pins 3, 4, 5) to −X, toward the LCD header. Pin 6
-crosses over to the +X group at the tie. Each wire goes out past the
-plug (at least 6 mm off the centre line) before it drops to its
-terminal; no wire crosses the plug's band below the tie. A pull now
-stops at the clamp and never reaches the crimps. The pinch is re-checked
-once the silicone ODs are measured at the fit.</li>
-<li><strong>Land the far ends:</strong> E8 on the ground-bus board (pin
-1 → V+ strip 4 h6, pin 2 → P−power strip 3 h2, pin 6 → P−logic strip 3
-h8); E9 on the LiLyGO (SDA 17, SCL 18, 3V3), per each wire's card.</li>
+<li>Cut the six wires and label each by its pin: pin 1 90 mm, pin 2 100,
+pin 6 90 (22 AWG); pin 3 110, pin 4 110, pin 5 90 (24 AWG).
+String-measure the first build.</li>
+<li>Crimp an XH contact onto the joint end of each wire, XH die: 22 AWG
+on pins 1, 2, 6; 24 AWG on pins 3, 4, 5. If the 22 AWG insulation is too
+fat for the insulation grip, crimp the wire grip only and heat-shrink
+over the barrel.</li>
+<li>Click each contact into the plug housing, pin 1 as in §9.5.3. Tug
+each wire: it stays.</li>
+<li>Deburr the inner bottom edge of the window in the pocket floor.</li>
+<li>Feed the six free ends down through the window.</li>
+<li>Seat the plug on its ledge in the pocket. Glue comes later, after
+the dry fit (§9.5.6).</li>
+<li>Slide one heat-shrink sleeve over the six wires as a flat row, where
+they leave the window. Shrink it.</li>
+<li>Lay the sleeved row in the clamp bar's channel. The dev USB-C plug
+passes between the bar's two ends.</li>
+<li>Screw the clamp bar down on the floor's two pilots: 2 × M2 × 6
+self-tap.</li>
+<li>Zip-tie the row through the slots in the clamp bar tab's two side
+legs. Use a 2.5 mm nylon tie; it must be no more than 1.2 mm thick
+(measure it). The 3.6 mm tie doesn't fit.</li>
+<li>Below the tie, split the row round the dev plug: pins 1, 2, 6 to +X
+(toward the ground bus); pins 3, 4, 5 to −X (toward the LCD header). Pin
+6 crosses over at the tie. Take each wire at least 6 mm out past the
+plug before it drops. No wire crosses the plug.</li>
+<li>Land pins 1, 2, 6 on the ground-bus board: pin 1 → V+ strip 4 h6,
+pin 2 → P−power strip 3 h2, pin 6 → P−logic strip 3 h8.</li>
+<li>Land pins 3, 4, 5 on the LiLyGO: SDA 17, SCL 18, 3V3.</li>
 </ol>
 <h4 id="953-pin-1-is-defined-by-the-plug-not-by-the-board">9.5.3 Pin 1
 is defined by the plug, not by the board</h4>
-<p>⚠️ <strong>This is the one thing on this joint that is easy to build
-backwards, and you cannot check it after the joint is
-closed.</strong></p>
-<p><strong>On BOTH halves, pin 1 is the column nearest the wand's 0°
-meridian.</strong> Mark the pin 1 end of the wand board with a sharpie
-dot on the copper side before you solder anything, and check it against
-the header. On the extension, find pin 1 on the plug housing (the
-moulded ▲ or the "1" by the end cavity) and set the plug in its pocket
-with pin 1 toward 0°.</p>
-<p>The six nets, in column order from pin 1 (<a
-href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">Integration
-§10.5.2</a>):</p>
+<p>⚠️ <strong>This is the easy one to build backwards, and it can't be
+checked once the joint is closed.</strong></p>
+<p><strong>On both halves, pin 1 is the column nearest the wand's 0°
+line.</strong> On the wand board, mark it with a dot on the solder side
+before you solder anything. On the plug, find the moulded ▲ or "1" and
+set the plug in its pocket with pin 1 toward 0°.</p>
 <table>
 <thead>
 <tr>
 <th>Column</th>
 <th>Pin</th>
 <th>Net</th>
-<th>Leg</th>
-<th>Extension wire</th>
+<th>Extension wire group</th>
 </tr>
 </thead>
 <tbody>
@@ -1758,138 +1680,111 @@ href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wan
 <td>4</td>
 <td>1</td>
 <td><code>13.8 V</code></td>
-<td>power</td>
 <td>E8</td>
 </tr>
 <tr>
 <td>5</td>
 <td>2</td>
 <td><code>GND-power</code></td>
-<td>power</td>
 <td>E8</td>
 </tr>
 <tr>
 <td>6</td>
 <td>3</td>
 <td><code>SDA</code></td>
-<td>signal</td>
 <td>E9</td>
 </tr>
 <tr>
 <td>7</td>
 <td>4</td>
 <td><code>SCL</code></td>
-<td>signal</td>
 <td>E9</td>
 </tr>
 <tr>
 <td>8</td>
 <td>5</td>
 <td><code>3V3</code></td>
-<td>signal</td>
 <td>E9</td>
 </tr>
 <tr>
 <td>9</td>
 <td>6</td>
 <td><code>GND-logic</code></td>
-<td>power leg's return</td>
 <td>E8</td>
 </tr>
 </tbody>
 </table>
-<p>⚠️ <strong>The legs interleave</strong> — power is pins 1, 2, 6 and
-signal is 3, 4, 5. They are <strong>not</strong> three-and-three, and
-the bundles are grouped by leg, not by position.</p>
+<p>⚠️ Power is pins 1, 2 and 6; signal is 3, 4 and 5. They are not
+three-and-three.</p>
 <h4 id="954-the-pigtails-wand-board">9.5.4 The pigtails (wand
 board)</h4>
-<p><strong>Six wires leave the wand board, one per MIDDLE-row
-hole:</strong> S30 (4 × 26 AWG, columns 6–9) runs to rail 30's
-<code>SIG IN</code>, and the two 22 AWG power bus wires (red from column
-4, black from column 5) each end in a 1-into-3 splice that feeds P30,
-P150 and P270 (a red + black pair each) to each rail's
-<code>PWR IN</code>, col 12. The two splices are the power star; the
-board carries no lap joints.</p>
-<ul>
-<li><strong>S30: strip 2.5 mm, tin, and feed from the board's connector
-side</strong> so the insulation stops at the laminate and the tinned end
-sits in the hole with the strip. One wire per hole; never two.</li>
-<li>⚠️ <strong>Order: the middle row (bus wires + S30), then the header,
-then the splices.</strong> The middle row and the header both land on
-the top face, and once the header body is seated the iron cannot reach
-the middle row cleanly past it.</li>
-<li><strong>The splices:</strong> slide both layers of heat-shrink onto
-the bus wire first (the outer adhesive-lined one red on the + splice),
-then join the three ends to it in-line and shrink, inner then outer.
-Each splice has its own sleeves, never one over both. The two splices
-sit apart: the red (13.8 V) beside the PCA at Z 34–49 (r 16.5, 77°), the
-black (GND-power) low at Z 14–29 (r 15, 56°), next to where the bus
-enters the ring; 5 mm of height between them. No tie or edge presses on
-either splice. Keep the three 26 AWG Lo-row PWM wires (DW 180-Lo /
-120-Lo / 060-Lo) out in their lane, toward the wall, as they pass the
-red splice. After the splices, twist each pigtail's red with its black.
-Before the halves close, meter + to − OPEN at the splices.</li>
-<li>⚠️ <strong>Strain relief is yours to add.</strong> Tie the wires
-through a spare hole at the free end (columns 1, 3, 10 or 12)
-<strong>before</strong> the joint is ever mated: S30 on one side, the
-two bus wires on the other, so a pull on a pigtail stops at the tie, not
-at a joint.</li>
-<li><strong>Label all four pigtails at their rail ends</strong> (S30,
-P30, P150, P270) before the wand half is closed up. After week-4
-integration you cannot see either half again without taking the joint
-apart.</li>
-</ul>
-<h4 id="955-screwing-it-down-wand-board">9.5.5 Screwing it down (wand
+<p>The two bus wires (columns 4 and 5) each end in a splice that feeds
+the three power pairs P30, P150 and P270. S30 (columns 6–9) runs
+straight to rail 30's <code>SIG IN</code>.</p>
+<ol type="1">
+<li>Slide two layers of heat-shrink onto the red bus wire: the outer one
+adhesive-lined and red.</li>
+<li>Join the three reds (P30, P150, P270) to the red bus wire,
+in-line.</li>
+<li>Shrink the inner sleeve, then the outer.</li>
+<li>Do the same on the black bus wire with the three blacks and their
+own two sleeves. Never one sleeve over both splices.</li>
+<li>Place the red splice beside the PCA. Place the black splice low,
+where the bus enters the ring. Keep at least 5 mm of height between
+them.</li>
+<li>Nothing presses on either splice: no tie, no edge.</li>
+<li>Where the Lo-row PWM wires (DW 180-Lo, 120-Lo, 060-Lo) pass the red
+splice, keep them toward the wall.</li>
+<li>Twist each pigtail's red with its black.</li>
+<li>Tie the wires through an empty hole at each free end of the board
+(column 1, 3, 10 or 12): S30 at one end, the two bus wires at the other.
+Do this before the joint is ever mated.</li>
+<li>Label all four pigtails at their rail ends: S30, P30, P150,
+P270.</li>
+<li>Before the halves close, meter + to − at the splices: OPEN.</li>
+</ol>
+<h4 id="955-screwing-it-on-wand-board">9.5.5 Screwing it on (wand
 board)</h4>
-<p>✅ <strong>Two M2 × 6 pan self-tap screws take the pull.</strong> The
-wand cradle's ears carry <strong>Ø1.5 pilots, 5.0 mm deep, 22.86 mm
-apart</strong> (9 × 2.54, on the stripboard's own grid), on the middle
-row's radius. The board caps the cradle and the screws go
-<strong>down</strong> from the board face: 4.4 mm into the 5.0 pilot (an
-M2 × 8 bottoms out).</p>
-<p>The extension's plug is held by the pocket, the ledge and the epoxy;
-the floor's two pilots carry the clamp bar (2 × M2 × 6), which holds the
-wires, not the plug.</p>
-<p>⬜ <strong>Pull-test the first assembled pair.</strong> Withdrawal
-force goes through the extension-side bond (the plug in its pocket), and
-<strong>4.0 mm of engagement is the operator's number, not a
-datasheet's</strong> — the XH's internal contact-engagement depth is not
-in hand.</p>
-<p><strong>Continuity-check both halves before either goes into a
+<ol type="1">
+<li>Hold the board under the +Y cradle, header side against the cradle,
+header up through the slot.</li>
+<li>Drive 2 × M2 × 6 pan self-tap screws through columns 2 and 11 from
+the solder side into the cradle's two ears. Snug. Never an M2 × 8: it
+bottoms out.</li>
+</ol>
+<p>The extension plug has no screws: the pocket, the ledge and the epoxy
+hold it. Its two screws hold the clamp bar, which holds the wires.</p>
+<p><strong>Beep both halves before either goes into its
 cradle.</strong></p>
 <ul>
-<li><strong>Wand board:</strong> end to end, and <strong>column to
-column</strong>: adjacent columns are 2.54 mm apart on bare copper, and
-a solder bridge between two of them shorts two nets. ⚠️ <strong>Columns
-4 to 5 is mandatory, plus a loupe look:</strong> that is
-<code>13.8 V</code> to <code>GND-power</code>.</li>
+<li><strong>Wand board:</strong> column 4 to 5 OPEN (mandatory, plus the
+loupe look), each column to the next OPEN, each wire to its pin.</li>
 <li><strong>Extension plug:</strong> push a spare XH header pin into
 each contact from the mating face and beep it to its wire's far end.
-Then beep each contact to its neighbours: open.</li>
+Each contact to its neighbours: OPEN.</li>
 </ul>
-<p>Full geometry and pin map: <a
+<p>⬜ <strong>Pull-test the first assembled pair.</strong> The 4.0 mm of
+engagement is the operator's number, not a datasheet's.</p>
+<p>Geometry (row radii, clearances, screw depth): <a
 href="Lumi_Wand_Integration.html#10545-the-joint-seats-the-same-way-on-both-sides">Integration
-§10.5.4.5</a> · <a href="images/hardware/joint_seating.png">seating
-section</a> · <a
-href="Lumi_Wand_Flashlight_Variant.html#39a-internal-y-board-to-board-jst-xh-at-the-joint-v96">Flashlight
-§3.9a</a>.</p>
+§10.5.4.5</a> and the <a
+href="images/hardware/joint_seating.png">seating section</a>.</p>
 <h4 id="956-fit-first-then-solder">9.5.6 Fit first, then solder</h4>
-<p>Dry-fit every part bare before anything is soldered or glued, so a
-bad fit costs no finished parts.</p>
+<p>Dry-fit every part bare before anything is soldered or glued.</p>
 <ol type="1">
-<li><strong>Wand:</strong> cut and drill the board, push the bare
-header's pins through the OUTER row and screw the bare board onto the
-cradle. The holes land on the pilots, the board sits flat, the edges
-clear the bore, and the header hangs in the pocket without touching the
-floor.</li>
-<li><strong>Extension:</strong> drop the <strong>empty</strong> plug
-housing (no contacts, no wires) into its pocket. It sits on the ledge
-and doesn't rock, and the rim is flat around it.</li>
-<li><strong>Mate the two bare halves by hand.</strong> They engage
-straight, with no side load on either cradle.</li>
-<li><strong>Only now solder and crimp.</strong> Wand board per <a
-href="#952-building-each-half">§9.5.2</a>; extension plug per the same
-section, epoxy last.</li>
+<li><strong>Wand:</strong> cut and drill the board. Push the bare
+header's pins through the OUTER row from the header side; don't solder.
+Screw the bare board on under the cradle. The holes land on the pilots,
+the board sits flat, and the header sits in the slot without touching
+anything.</li>
+<li><strong>Extension:</strong> drop the empty plug housing (no
+contacts, no wires) into its pocket. It sits on the ledge and doesn't
+rock.</li>
+<li><strong>Mate the two bare halves by hand.</strong> They go together
+straight, with no side load.</li>
+<li><strong>Only now solder and crimp</strong> (§9.5.2). On the
+extension, epoxy the plug to the pocket's two end walls last, and let it
+cure fully before the first mate.</li>
 </ol>
 <h3 id="96-the-p-ground-bus-board-flashlight-extension">9.6 The P−
 ground-bus board (flashlight extension)</h3>
