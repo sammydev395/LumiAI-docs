@@ -54,7 +54,7 @@ under it and needs a screw 2.0 mm longer.</li>
 <li>Caliper the GPIO FFC ribbon (the 40-way flat cable from the Pi's
 breakout to this bay's breakout): its width and thickness. Look at where
 it passes the servo-base window: does it go through flat, folded or
-twisted? (For CAD's window liner.)</li>
+twisted? (CAD checks its window clearances against it.)</li>
 <li><em>Only if convenient; nothing waits on it:</em> rear fence studs
 (rear posts 5 and 6, beside the battery's back corners), for CAD's
 battery clearance. On one rear stud: the plate standoff at battery
@@ -657,9 +657,9 @@ INA-SERVO's terminal screws and off its header end. It lies beside HV6's
 <li>HV6's black − wire (#10): from the buck's OUT− screw (E1508), about
 4 mm to the buck's front edge.</li>
 <li>There the + and − pair up (no splice, the same two wires) and run on
-as HV6 (#10) up the opening. Cut lengths: + 360 mm, − 315 mm (Assembly
-§16f.3). The + crosses over HV6a just in front of the buck: fine (both
-on the + side, silicone).</li>
+as HV6 (#10) to the window's −X arm (they part there, step 14). Cut
+lengths: + 360 mm, − 315 mm (Assembly §16f.3). The + crosses over HV6a
+just in front of the buck: fine (both on the + side, silicone).</li>
 </ul>
 <ol start="14" type="1">
 <li><strong>Up through the opening:</strong></li>
@@ -683,23 +683,30 @@ Electronics what holds the plug.</li>
 <li>Mus-14 USB-C cable (#14): its plug into the Mus-14's <strong>port
 nearer INA-SERVO, from above</strong>. Plug #14 into the port nearer
 INA-SERVO, cable leaving toward the G469; the other port stays empty.
-Bend the cable through the soft black boot, starting at its middle,
-toward the back of the robot, round the fence corner; never bend at the
-metal barrel. It runs back past the front of the G469, then bends up
-into the lid window. <strong>ONE tie in the groove on the window liner's
-front bar</strong> (the bar nearer the front fence), round the cable
-where it rises; snug, not crushing it. Push its slack up through the lid
-window and lay it as one flat loop over the STM32 board, under the lid,
-never over the Pi's cooler. Its HAT end stays unplugged until first
-power step 2.</li>
-<li>Then HV6 (#10) at the stretch post F3 (the USB-C cable takes no
-F-hold).</li>
-<li>HV6's STM32 end: up the riser, then feed the two wires through the
-back panel's oval one at a time, not as a twisted pair, to the STM32
-blue terminal's −X entry. Trim each to fit at the terminal, then an
-E1508 ferrule on each. <strong>Leave both ferrules OUT of the terminal,
-each capped (tape or a heat-shrink boot) and kept apart, until first
-power step 3</strong> (red goes on +, black on −, by its silk).</li>
+Bend the cable through the soft black boot, starting at its middle;
+never bend at the metal barrel. It runs over the G469's front corner,
+through the retain tower beside it, up through the lid window's −Y side,
+then on under the base servo and out past its −Y bracket. <strong>F32:
+ONE tie through the tunnel on top of the retain tower beside the G469's
+front corner (on stretch post 1's tie anchor), round the cable where it
+crosses the tower; snug, not crushing it.</strong> No slack in the bay:
+the run is set from the plug to F32, the window and under the base
+servo. Take up the slack on the e-bay side, after the cable comes out
+past the base servo's −Y bracket, on its way to the HAT. Its HAT end
+stays unplugged until first power step 2.</li>
+<li>Then HV6 (#10) at the stretch post F3 (the USB-C cable's only hold
+is F32).</li>
+<li>HV6 at the window: at the mouth of the lid window's −X arm the pair
+parts into two singles, each straight up its own riser in that arm:
+<strong>red + up the riser at Y −76.6, black − up the riser at Y
+−80.85.</strong> Same two wires, no splice.</li>
+<li>HV6's STM32 end: from the top of the risers, feed the two wires
+through the back panel's oval one at a time, not as a twisted pair, to
+the STM32 blue terminal's −X entry. Trim each to fit at the terminal,
+then an E1508 ferrule on each. <strong>Leave both ferrules OUT of the
+terminal, each capped (tape or a heat-shrink boot) and kept apart, until
+first power step 3</strong> (red goes on +, black on −, by its
+silk).</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
 end. From the breakout's connector it goes up the gap beside the buck's
