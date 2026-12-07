@@ -3268,8 +3268,8 @@ the buck), with its USB-C jumpered to the <strong>−X dual USB-C panel
 LilyGO = GLUE mount, Waveshare = SCREW mount — <a
 href="#32-lcd-side-wall-facet">§3.2</a>/<a
 href="#322-waveshare-esp32-s3-lcd-19-with-touch--full-spec-card">§3.2.2</a>).
-The LiLyGO board sits at <strong>Z 100.42–161.42</strong> with
-<strong>19.47 mm</strong> of USB-C plug room under the joint board
+The LiLyGO board sits at <strong>Z 100.42–161.42</strong> with at least
+<strong>19.47 mm</strong> of USB-C plug room under the joint cradle
 (Waveshare: 23.57); route the I²C and power legs around the board's
 ends, not under them.</td>
 </tr>
@@ -4805,14 +4805,15 @@ arithmetic; this project has been wrong twice this month reasoning
 geometry it had not measured.</p>
 </blockquote>
 <p>Both halves sit in <strong>4-walled printed cradles</strong>, but
-only the <strong>EXTENSION</strong> half is <strong>glued</strong> — one
-end of an XH pair is a crimp shell with nothing to solder to, and as of
-2026-10-03 that end is the extension's. The <strong>wand's</strong> half
-is a <strong>pin header soldered to its stripboard</strong> and bonded
-to nothing. ✅ <em>Operator: "Wand side should have strip board mounted
-jst."</em> ✅ <em>Operator: "We can use glue, not an issue" — the bond
-stays; what v9.11.2 changed is that it no longer holds the BOARD, only
-the housing.</em></p>
+they are built differently. The <strong>wand</strong> carries the 6-pin
+<strong>header</strong>, soldered to a 3 × 12 stripboard that is screwed
+onto its cradle; nothing is glued. The <strong>extension</strong>
+carries the 6-pin <strong>plug</strong> (XHP-6 housing + 6 SXH
+contacts), epoxied into a pocket recessed into its rim, and
+<strong>there is no extension board</strong>: the plug's six crimped
+wires run straight to their destinations (operator, 2026-12-06). ✅
+<em>Operator: "Wand side should have strip board mounted jst."</em> ✅
+<em>Operator: "We can use glue, not an issue."</em></p>
 <table>
 <thead>
 <tr>
@@ -4823,39 +4824,30 @@ the housing.</em></p>
 </thead>
 <tbody>
 <tr>
-<td><strong>Wand side = FEMALE</strong> (the PINNED part — vendor's
-"female" has the pins)</td>
-<td><code>make_*</code> cradle in <a
+<td><strong>Wand side: the header</strong></td>
+<td><code>make_jst_female</code> cradle in <a
 href="../cad/freecad/lumi_wand_cyl_v1.py"><code>lumi_wand_cyl_v1.py</code></a>
 at <code>JST_ANGLE = 90°</code> (+Y), in the fan-to-wall gap</td>
-<td>4-walled glue pocket — the cyl wall is the fused 4th side; the other
-3 walls are 2.5 mm (<code>JST_F_WALL</code>). Open top + bottom,
-<strong>8 mm deep</strong> (<code>JST_F_SLOT_DEEP</code>), opening DOWN
-<strong>flush with the wand bottom</strong>
-(<code>JST_F_Z_BOT = 0</code>). Holds the female housing
-(<strong>17.4</strong> L × 4.1 W × 8 H, 0.5 mm top lip → 5.7 W); slot
-width 5.9 mm (<code>JST_F_SLOT_W</code>). Housing fan-side face at r =
-<strong>26.1</strong>, backs against the cyl wall at r =
-<strong>32</strong>; ~7 mm bore available for the male to enter.
-<strong>The 1-row perfboard sits on the cradle's open top face at Z =
-8.0–9.5</strong> — see the resolved box above.</td>
+<td>4-walled pocket, 3 walls 2.5 mm (<code>JST_F_WALL</code>), the
+cylinder wall the fused 4th side; open top and bottom, <strong>8 mm
+deep</strong> (<code>JST_F_SLOT_DEEP</code>), opening down at
+<code>JST_F_Z_BOT</code> = 0.5. The header (17.4 L, 7.0 tall) hangs from
+its stripboard into the pocket; the board caps the cradle at Z 8.5–10.1,
+screwed <strong>down</strong> with 2 × M2 × 6 into 5.0 mm pilots.</td>
 </tr>
 <tr>
-<td><strong>Extension side = MALE</strong> (the CRIMP SHELL — vendor's
-"male" has none)</td>
-<td><code>make_*</code> cradle in <a
+<td><strong>Extension side: the plug</strong></td>
+<td><code>make_jst_male</code> cradle in <a
 href="../cad/freecad/lumi_wand_flashlight_extension.py"><code>lumi_wand_flashlight_extension.py</code></a>
-at <code>JST_M_ANGLE = 90°</code> (+Y), in the top-flange plane</td>
-<td>4-walled glue pocket — the Ø64 ID wall is the fused 4th side; 3
-walls 2.5 mm (<code>JST_M_WALL</code>). Open top + bottom, <strong>3 mm
-deep</strong> (<code>JST_M_SLOT_DEEP</code>), slot <strong>flush with
-the extension top</strong> (<code>JST_M_Z_TOP = EXT_H = 172</code>).
-Holds the male body (<strong>17.4</strong> L × 5.9 W × 7 H, 3.4 mm pins
-below); <strong>4.0 mm</strong> of the body sticks UP to push-mate, and
-the pins pass down through <strong>the same 1-row × 8-col perfboard the
-wand side uses</strong>, which seats UP against the boss underside at Z
-= 169. Body aligns with the female bore at r = <strong>26.1..32</strong>
-(<code>JST_M_R_BODY_OUT = BOTTOM_PEG_ID/2 = wand CYL_ID/2</code>).</td>
+at <code>JST_M_ANGLE = 90°</code> (+Y), below the rim</td>
+<td>A pocket recessed <strong>2.5 mm</strong> into the rim
+(<code>JST_M_RECESS</code>), 0.3 mm fit, with a <strong>0.95 mm
+ledge</strong> (<code>JST_M_SHOULDER</code>) the plug sits on and a
+<strong>2.5 mm floor</strong> under it. The plug's six crimped wires go
+down through the floor's window and run direct to their destinations.
+<strong>5.5 mm</strong> of the 8.0 mm plug stands above the rim to mate.
+Nothing else stands above the rim. The floor's two Ø1.5 pilots are
+unused.</td>
 </tr>
 </tbody>
 </table>
@@ -4863,23 +4855,20 @@ wand side uses</strong>, which seats UP against the boss underside at Z
 <h3
 id="wrench-how-each-piece-is-actually-retained-spelled-out-2026-09-18">🔧
 How each piece is actually retained (spelled out 2026-09-18)</h3>
-<p>The docs said "both glued in" for the housings and were silent on the
-board. Both halves of that were wrong — only one housing is glued, and
-the board is screwed:</p>
-<p><strong>The two halves are the same joint, mirrored</strong> — same
-4-walled pocket, same <strong>17.7 mm</strong> slot opening, same
-<strong>3 × 12 stripboard</strong>, same <strong>22.86 mm</strong> screw
-span. The real differences are <strong>which connector each half
-carries</strong> — a <code>B6B-XH-A</code> header, soldered to the
-board, on the wand; an <code>XHP-6</code> crimp shell, bonded into its
-spigot pocket, on the extension — and which face of the board the wires
-land on. Full section drawing, dimensions and glue spec: <a
+<p>One housing is glued (the extension's plug), one is soldered (the
+wand's header), and only the wand has a board.</p>
+<p><strong>The two halves are NOT mirrored.</strong> Same 17.4 mm
+connector body, same 4.0 mm engagement, but the wand's header is
+soldered to a 3 × 12 stripboard screwed onto its cradle, and the
+extension's plug is epoxied into its pocket with its six wires running
+direct. Full section drawing: <a
 href="Lumi_Wand_Integration.html#10545-the-joint-seats-the-same-way-on-both-sides">Integration
 §10.5.4.5</a> · <a
-href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</p>
+href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>
+(the wand board).</p>
 <p><img src="images/hardware/joint_seating.png"
 alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell sits on the 0.95 ledge of a pocket recessed 2.5 into the rim (underside at Z −2.5), BONDED there, with its tip at Z 5.5; its tails pass through the 2.5 floor&#39;s window to the board underneath, whose two M2 go up into the floor. The red band between them is the 4.0 mm of engagement." /></p>
-<p><strong>The board both halves are built on:</strong></p>
+<p><strong>The wand's board:</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
 alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The corners are square: the board clears the wand&#39;s Ø80 bore and the extension&#39;s Ø86 by at least 7.49 mm, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, why the corners need no cut, and the two different populations the one pattern carries." /></p>
 <table>
@@ -4891,20 +4880,20 @@ alt="The joint stripboard, drawn at its real proportions from the live CAD value
 </thead>
 <tbody>
 <tr>
-<td><strong>Wand pin header</strong></td>
+<td><strong>Wand header</strong></td>
 <td><strong>SOLDERED</strong> to its stripboard, body hanging
-<strong>DOWN</strong> into the pocket, shroud mouth toward the end
-plate; 3.4 mm posts up through the board, soldered on its TOP face.
+<strong>DOWN</strong> into the pocket, open end toward the end plate;
+3.4 mm pins up through the board, soldered on its TOP face.
 <strong>Nothing glues it.</strong></td>
 </tr>
 <tr>
-<td><strong>Extension <code>XHP-6</code> shell</strong></td>
+<td><strong>Extension plug</strong></td>
 <td>Sits on the <strong>0.95 mm ledge</strong> of a pocket recessed
 <strong>2.5 mm</strong> into the rim and is <strong>EPOXIED</strong>
 there, a bead on the two end walls. The pocket walls capture its lower
-<strong>2.5 mm</strong>. It is a <strong>crimp</strong> shell with no
-solder posts; its six tails pass <strong>down</strong> through the
-pocket floor's window and the board, and solder underneath.</td>
+<strong>2.5 mm</strong>. Its six crimped wires pass
+<strong>down</strong> through the floor window and run direct (E8 pins 1
+/ 2 / 6, E9 pins 3 / 4 / 5); there is no extension board.</td>
 </tr>
 <tr>
 <td><strong>The extension cradle</strong></td>
@@ -4913,16 +4902,12 @@ and its 2.5 mm floor are inside this half's Ø70 bore, fused to the wall
 over the boss's whole outer face.</td>
 </tr>
 <tr>
-<td><strong>Both stripboards</strong></td>
-<td>✅ <strong>SCREWED</strong> — 2× <strong>M2 self-tap</strong> into
-Ø1.5 pilots, <strong>22.86 mm apart</strong> (9 × 2.54, so both land on
-the board's own grid), on the <strong>wire row's</strong> radius
-<code>JST_F_SCREW_R</code> = <code>JST_M_SCREW_R</code> =
-<strong>24.91</strong>. <strong>Wand: M2 × 6 DOWN</strong> into the ears
-from the board face, 5.0 mm of pilot. <strong>Extension: M2 × 4
-UP</strong> into the cradle floor from underneath, only <strong>2.0
-mm</strong> of pilot — <strong>drive those gently</strong>; never an M2
-× 6 there.</td>
+<td><strong>Wand stripboard</strong></td>
+<td>✅ <strong>SCREWED</strong>: 2 × <strong>M2 × 6 self-tap</strong>
+<strong>down</strong> into Ø1.5 pilots in the cradle's ears, 5.0 mm
+deep, <strong>22.86 mm apart</strong> (9 × 2.54, on the board's own
+grid), on the middle row's radius <code>JST_F_SCREW_R</code> =
+<strong>24.91</strong>.</td>
 </tr>
 <tr>
 <td><em>(contrast)</em> <strong>USB-C panel board</strong></td>
@@ -4934,27 +4919,31 @@ force.</td>
 </tr>
 </tbody>
 </table>
-<p>⚠️ <strong>Assembly order matters, on BOTH sides.</strong> Build the
-board on the bench first — connector (or crimped tails) and pigtails
-soldered, continuity-checked (no corner chamfer: it clears both bores by
-≥ 7.49) — then screw it down. The reason: nothing inside a closed shell
+<p>⚠️ <strong>Assembly order.</strong> Wand: build the board on the
+bench (outgoing wires, then the header), continuity-check it, then screw
+it down. Extension: crimp the six wires, click them into the plug, feed
+the free ends down through the floor window, epoxy the plug onto its
+ledge, then route and land the far ends. Nothing inside a closed shell
 can be reworked.</p>
 <p>⚠️ <strong>Glue: two-part epoxy, not CA.</strong> JST-XH bodies are
 glass-filled <strong>PA66 nylon</strong>, which cyanoacrylate bonds to
-poorly. One bead, shell body to board face. This applies to the
-<strong>extension</strong> shell only; the wand's header is soldered,
+poorly. One bead, plug housing to the pocket's two end walls (hard
+plastic to hard plastic). Extension only; the wand's header is soldered,
 not glued.</p>
-<p>⚠️ <strong>Strain relief is still yours to add, on BOTH
-boards.</strong> Six solder joints and two M2 screws are the only thing
-resisting a pull on six wires — tie each bundle to a spare hole at the
-free end of its board (columns 1, 3, 10 or 12) before the joint is ever
-mated (<a
+<p>⚠️ <strong>Strain relief.</strong> Wand: tie each bundle through a
+spare hole at the free end of its board (columns 1, 3, 10 or 12) before
+the joint is ever mated (<a
 href="Lumi_Wand_Integration.html#10544-the-y-cradle--what-lands-on-it">Integration
-§10.5.4.4</a>).</p>
+§10.5.4.4</a>). Extension: tie the six wires within ~20 mm below the
+pocket, so a pull never reaches the crimps. ⏳ Proposed tie point
+(3dPrint review d35cba49, awaiting the CTO's OK): a printed C-shaped
+clamp bar on the floor's two unused M2 pilots (2 × M2 × 6), pinching the
+six wires flat in a row as they leave the window, with a zip-tie tab
+below it.</p>
 <p>⬜ <strong>Engagement is 4.0 mm</strong> (the operator's number,
 2026-10-03, not a datasheet's): the wand cradle opens at
 <code>JST_F_Z_BOT</code> = 0.5 (shroud mouth at wand Z 1.5) and the
-extension's 8.0 mm crimp shell, its underside recessed to
+extension's 8.0 mm plug, its underside recessed to
 <code>JST_M_BOARD_PROUD</code> = −2.5, reaches wand Z 5.5
 (<code>check_figures_match_docs.py</code> derives it from the macros).
 <strong>Pull-test the first assembled pair.</strong></p>
@@ -5191,12 +5180,13 @@ which defeated the wand's split. It must be on P−logic.</td>
 <td>E8</td>
 <td>Ground-bus board (<strong>V+ bus</strong> + <strong>P−power</strong>
 + <strong>P−logic</strong>)</td>
-<td>Joint <strong>6-pin</strong> JST-XH — <strong>V+ = pin 1</strong>,
-<strong>GND-power = pin 2</strong>, <strong>GND-logic = pin 6</strong> —
-⚡ <strong>pin 1 on the V+ bus (strip 4 hole 6), pin 2 on P−power (strip
-3 hole 2), pin 6 on P−logic (strip 3 hole 8); they are different buses
-on this board and meet only at E14</strong> <em>(the flashlight SKU's
-star ground)</em></td>
+<td>Joint <strong>6-pin plug</strong>, an SXH contact crimped on each
+wire and clicked into the XHP-6 (no extension board) — <strong>V+ = pin
+1</strong>, <strong>GND-power = pin 2</strong>, <strong>GND-logic = pin
+6</strong> — ⚡ <strong>pin 1 on the V+ bus (strip 4 hole 6), pin 2 on
+P−power (strip 3 hole 2), pin 6 on P−logic (strip 3 hole 8); they are
+different buses on this board and meet only at E14</strong> <em>(the
+flashlight SKU's star ground)</em></td>
 <td><strong>22 AWG</strong></td>
 <td>🔴 <strong>14 AWG will not crimp into a JST-XH contact at
 all</strong> — the XH range is <strong>28–22 AWG</strong>. 22 AWG
@@ -5208,7 +5198,8 @@ carries the measured 2.6 A with margin (~7 A).</td>
 6) / GPIO 18 SCL (right 5), 3V3 right 12</strong> (bench-proven,
 <code>config.h</code>) · <strong>Waveshare (alt): GPIO 15 SDA / GPIO 16
 SCL</strong> (header 14/15, §4.2.1; firmware not yet ported)</td>
-<td>Joint 6-pin <strong>SDA = pin 3 / SCL = pin 4 / 3.3 V = pin
+<td>Joint <strong>6-pin plug</strong>, SXH crimped on each wire (no
+extension board): <strong>SDA = pin 3 / SCL = pin 4 / 3.3 V = pin
 5</strong></td>
 <td><strong>24 AWG</strong></td>
 <td>🔴 <strong>GPIO 15 is <code>LCD_Power_On</code></strong>
@@ -5349,11 +5340,11 @@ terminal at the other
 <td><strong>USB-C end UP</strong> (toward the joint), board <strong>5.0
 above the cartridge cap</strong> (Z 100.42–161.42)</td>
 <td>Down, its USB-C end sat ~3 mm over the cartridge cap with no room
-for a plug. Up, the plug has <strong>19.47 mm</strong> to the joint
-board (gated ≥ 18, the whole 12.35 × 6.5 × 18 plug envelope ≥ 0.5 from
-every part and wire). <strong>Firmware:</strong> the image turns over
-with the board — <code>setRotation(0)</code> was portrait with the USB
-end at the bottom, so USB-up portrait is
+for a plug. Up, the plug has at least <strong>19.47 mm</strong> to the
+joint cradle (gated ≥ 18, the whole 12.35 × 6.5 × 18 plug envelope ≥ 0.5
+from every part and wire). <strong>Firmware:</strong> the image turns
+over with the board — <code>setRotation(0)</code> was portrait with the
+USB end at the bottom, so USB-up portrait is
 <strong><code>setRotation(2)</code></strong> (the TFT_eSPI portrait 180°
 from 0) ⏳ bench-check on the first boot.</td>
 </tr>
@@ -5361,10 +5352,10 @@ from 0) ⏳ bench-check on the first boot.</td>
 <td><strong>Waveshare</strong> (alt)</td>
 <td><strong>USB-C end UP</strong>, same rule: its lowest part (the
 straps' bottom legs) <strong>5.0 above the cartridge cap</strong></td>
-<td>Shorter board, so more plug room: <strong>23.57 mm</strong> to the
-joint board (same gates). <strong>Firmware:</strong> rotate the image
-<strong>180° from its USB-down setting</strong> in the §5.0a port ⏳
-bench-check.</td>
+<td>Shorter board, so more plug room: at least <strong>23.57 mm</strong>
+to the joint cradle (same gates). <strong>Firmware:</strong> rotate the
+image <strong>180° from its USB-down setting</strong> in the §5.0a port
+⏳ bench-check.</td>
 </tr>
 </tbody>
 </table>
@@ -5641,17 +5632,26 @@ string-measure the first build</td>
 <tr>
 <td>E8</td>
 <td>3 × 22</td>
-<td><strong>110</strong></td>
-<td>110</td>
-<td>V+ / P−power / P−logic → joint pins 1 / 2 / 6</td>
+<td><strong>90 / 100 / 90</strong></td>
+<td>same</td>
+<td>V+ (strip 4 h6) / P−power (strip 3 h2) / P−logic (strip 3 h8) →
+joint <strong>plug</strong> pins 1 / 2 / 6 (cuts in that order: pin 1
+90, pin 2 100, pin 6 90): an <code>SXH-001T-P0.6</code> crimped on each
+and clicked into the <code>XHP-6</code>, fed down through the pocket
+floor's window (no extension board). CAD model routes + 20 (3dPrint
+d35cba49); string-measure the first build. Waveshare not modelled</td>
 </tr>
 <tr>
 <td>E9</td>
 <td>3 × <strong>24</strong></td>
-<td><strong>120</strong></td>
-<td>120</td>
-<td>LiLyGO SDA 17 / SCL 18 / 3V3 · WS 15 / 16 / 3V3 → joint pins 3 / 4 /
-5</td>
+<td><strong>110 / 110 / 90</strong></td>
+<td>same</td>
+<td>LiLyGO SDA 17 / SCL 18 / 3V3 · WS 15 / 16 / 3V3 → joint
+<strong>plug</strong> pins 3 / 4 / 5 (cuts in that order: SDA 110, SCL
+110, 3V3 90): an <code>SXH-001T-P0.6</code> crimped on each and clicked
+into the <code>XHP-6</code>, fed down through the floor window. CAD
+model routes + 20 (3dPrint d35cba49); string-measure the first build.
+Waveshare not modelled</td>
 </tr>
 <tr>
 <td><strong>E10+</strong></td>
@@ -5699,18 +5699,6 @@ string-measure the first build</td>
 <td>90</td>
 <td>BMS <code>P−</code> → strip 3 ACROSS the hole-3 cut (the star)</td>
 </tr>
-<tr>
-<td><strong>E18</strong> joint tails ×6</td>
-<td>6: <strong>22</strong> on pins 1 / 2 / 6, <strong>24</strong> on
-pins 3 / 4 / 5</td>
-<td><strong>40</strong></td>
-<td>40</td>
-<td><code>SXH-001T-P0.6</code> crimps seated in the <code>XHP-6</code>
-shell → down through the extension joint board's OUTER row, soldered
-underneath (<a
-href="Electronics_Soldering_Guide.html#952-building-each-board">Soldering
-§9.5.2</a>); E8 / E9 then land on the board's MIDDLE row</td>
-</tr>
 </tbody>
 </table>
 <p><strong>The BMS has no P+ pad</strong> (common-port, B+
@@ -5718,7 +5706,7 @@ pass-through), so <code>VOUT+</code> lands on the <strong>rocker
 LINE</strong> terminal with E1, which is still the unswitched pack+
 node, so charging still bypasses the rocker.</p>
 <p><strong>Totals per extension (LiLyGO):</strong> 18 AWG 0.45 m (PK± +
-E1 + BMS B− 0.29 m, plus 0.16 m) · 22 AWG ≈ 1.0 m · <strong>24 AWG ≈ 0.6
+E1 + BMS B− 0.29 m, plus 0.16 m) · 22 AWG ≈ 1.1 m · <strong>24 AWG ≈ 0.7
 m</strong> (+0.14 m if B1 / B3 go 24 with drilled holes) · <strong>26
 AWG ≈ 1.0 m</strong> (the E11 / E12 USB signal legs; +0.14 m if B1 / B3
 stay 26). All in stock.</p>
@@ -5741,8 +5729,8 @@ plug): rated 28–22 AWG. ✅</li>
 RIGHT row, −X): PEBA DuPont pins take 22–28 AWG. ✅ Use
 <strong>silicone</strong> 24: its Ø ~1.5 closes in the insulation grip;
 the Ø1.6 PVC is marginal there.</li>
-<li><strong>Stripboard holes</strong> (ground-bus board Ø1.02, joint
-board middle row): a 24 AWG conductor is ~0.6 mm. ✅</li>
+<li><strong>Stripboard holes</strong> (ground-bus board Ø1.02): a 24 AWG
+conductor is ~0.6 mm. ✅</li>
 <li><strong>LiLyGO L11 / L12 soldered joints:</strong> E6 / E7 are
 <strong>22 AWG</strong> already, so unaffected.</li>
 <li><strong>Ferrules:</strong> one place only: E10's two 22 AWG ends at
@@ -5783,25 +5771,25 @@ href="Wand_Bench_Test_Phases.html">Wand_Bench_Test_Phases</a> Phases 0–1).
 <strong>New here:</strong> the pack → BMS → rocker → buck → PD chain,
 the split P− ground bus with its E14 star, the USB panel, and the
 extension's cut lengths.</p>
-<p>Words used below: <strong>E1 … E18</strong> = the extension's wire
+<p>Words used below: <strong>E1 … E17</strong> = the extension's wire
 numbers (the cut table above). <strong>BMS</strong> = the battery
 protection board. <strong>+X side</strong> = the BMS side of the
-extension (0°). <strong>XHP-6</strong> = the 6-way plastic crimp shell
-of the wand joint; <strong>SXH</strong> = the crimp contact that seats
-in it. <strong>XHF ferrule</strong> = a ferrule from the XHF kit, sized
-for the wire. <strong>VBAT_CAL</strong> = the firmware's battery-reading
-trim, set from a meter reading. <strong>Web UI</strong> = the LiLyGO's
-own control page, opened in the phone's browser over the wand's own
-Wi-Fi access point (there is no native phone app in v1). <strong>LiLyGO
-header rows:</strong> position 1 is the end AWAY from the USB-C; the
-LEFT row reads 3V · 1 · 2 · 3 · 10 · 11 · 12 · 13 · NC · NC · GND · 5V,
-the RIGHT row GND · GND · 43 · 44 · 18 · 17 · 21 · 16 · NC · GND · GND ·
-3V (seen from the component side). <strong>P−power / P−logic</strong> =
-the two halves of the ground-bus board's ground strip. <strong>PD
-trigger</strong> = the USB-C board that asks a charger for 15 V.
-<strong>LiLyGO</strong> = the LCD board. <strong>XT30 / XH-5</strong> =
-the battery plug / the balance plug. <strong>AWG</strong> = wire
-size.</p>
+extension (0°). <strong>plug (XHP-6)</strong> = the 6-way plastic
+housing of the joint plug; <strong>SXH</strong> = the crimp contact that
+clicks into it. <strong>XHF ferrule</strong> = a ferrule from the XHF
+kit, sized for the wire. <strong>VBAT_CAL</strong> = the firmware's
+battery-reading trim, set from a meter reading. <strong>Web UI</strong>
+= the LiLyGO's own control page, opened in the phone's browser over the
+wand's own Wi-Fi access point (there is no native phone app in v1).
+<strong>LiLyGO header rows:</strong> position 1 is the end AWAY from the
+USB-C; the LEFT row reads 3V · 1 · 2 · 3 · 10 · 11 · 12 · 13 · NC · NC ·
+GND · 5V, the RIGHT row GND · GND · 43 · 44 · 18 · 17 · 21 · 16 · NC ·
+GND · GND · 3V (seen from the component side). <strong>P−power /
+P−logic</strong> = the two halves of the ground-bus board's ground
+strip. <strong>PD trigger</strong> = the USB-C board that asks a charger
+for 15 V. <strong>LiLyGO</strong> = the LCD board. <strong>XT30 /
+XH-5</strong> = the battery plug / the balance plug.
+<strong>AWG</strong> = wire size.</p>
 <ol start="0" type="1">
 <li><strong>Cartridge connectors</strong> (§3.6.1.4a):
 <ul>
@@ -5866,9 +5854,12 @@ tinned).</li>
 <li>E10−: from the PD trigger's VOUT− terminal (XHF ferrule, or bare
 stranded) to the BMS's P− pad, soldered.</li>
 <li>The USB panel wires E11–E12.</li>
-<li>The joint board with its six E18 tails (Assembly §14a.2).</li>
-<li>E8's joint end, E9, and E13's LCD end (its card gives the pin and
-housing).</li>
+<li>The joint plug: crimp an SXH on the joint end of each E8 and E9
+wire, click them into the XHP-6 (pin 1 by the plug, Soldering §9.5.3),
+feed the six free ends down through the pocket floor's window, epoxy the
+plug onto its ledge (Assembly §15.4). No extension board.</li>
+<li>E8's ground-bus ends are already on (above); E9's LCD end and E13's
+LCD end (its card gives the pin and housing).</li>
 </ul></li>
 <li><strong>Before first power with the LCD in:</strong>
 <ul>
@@ -6922,21 +6913,21 @@ the dual-USB panel is a LAMPVPATH scrap (<a
 href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>).</td>
 </tr>
 <tr>
-<td>2</td>
-<td><strong>+Y joint-connector boards</strong> — <strong>3 rows × 12
-cols (6.85 × 30.48 mm, inner edge trimmed)</strong> each, cut from 0.1"
-stripboard, no corner chamfer</td>
+<td>1</td>
+<td><strong>+Y joint-connector board (wand only)</strong>: <strong>3
+rows × 12 cols (6.85 × 30.48 mm, inner edge trimmed)</strong>, cut from
+0.1" stripboard, no corner chamfer</td>
 <td><strong>In-house</strong> (same stock as the wand rails + the
 dual-USB panel)</td>
 <td>bundled</td>
-<td><strong>One per side.</strong> The extension half was once specified
-as a bare glued pigtail; it is not, and cannot be — the male is a
-<strong><code>B6B-XH-A</code> PCB header</strong> with 3.4 mm solder
-posts and no crimp barrel. Each board is <strong>SCREWED down</strong>
-with 2× M2 self-tap, 22.86 mm apart. <a
+<td><strong>Wand side only.</strong> It carries the soldered 6-pin
+header and is <strong>SCREWED down</strong> with 2 × M2 × 6 self-tap,
+22.86 mm apart. There is no extension board: the extension's plug is
+epoxied into its pocket and its six crimped wires (E8 / E9) run direct
+(operator, 2026-12-06). <a
 href="#39a-internal-y-board-to-board-jst-xh-at-the-joint-v96">§3.9a</a>
 · <a
-href="Electronics_Soldering_Guide.html#95-the-two-y-joint-boards--6-pin-one-on-each-side-of-the-seam">Soldering
+href="Electronics_Soldering_Guide.html#95-the-y-joint-the-wand-board-and-the-extension-plug">Soldering
 §9.5</a> · <a
 href="Electronics_Assembly_Guide.html#14a2-the-y-joint-connector--both-halves">Assembly
 Guide §14a.2</a></td>

@@ -4517,8 +4517,8 @@ bore.</p>
 computed from <code>JST_M_BOARD_PROUD</code>, the 7.0 mm body and
 <code>JST_F_Z_BOT</code>, so neither half can be moved again without the
 check saying so. Two companions: the female slot must be deep enough to
-swallow the engagement (8.0 vs 4.0), and the proud extension board must
-still clear the wand's own cradle (Z 0.5 vs 3.5).</p>
+swallow the engagement (8.0 vs 4.0), and the extension plug must still
+clear the wand's own cradle.</p>
 <p>⬜ <strong>Still unverified on the bench:</strong> I do not have the
 XH's internal contact-engagement depth, so 4.0 mm of the 8.0 mm shell is
 the operator's number, not a datasheet's. <strong>Pull-test the first
@@ -4616,13 +4616,10 @@ against the wand's 5.0, into a 2.5 mm slab. <strong>Drive them
 gently.</strong></p>
 <p>✅ <strong>The extension twin is mirrored</strong> (operator:
 <em>"yes — mirror it now"</em>), so the joint stays one design built
-twice: same <strong>±14.20 mm</strong> reach, same arc clip, same
-<strong>22.86 mm</strong> screw span on the same <strong>24.91</strong>
-wire-row radius, so <strong>one 3-row × 12-column stripboard pattern
-fits both halves</strong>. The extension's own bore is Ø70 and would
-have taken a hole at ±13.97 happily; it follows the wand because
-<strong>one board pattern has to serve both</strong>, and the wand is
-the tighter of the two. Three differences, all forced:</p>
+twice: same <strong>±14.20 mm</strong> reach and the same arc clip.
+Since 2026-12-06 only the <strong>wand</strong> carries a joint board;
+the extension's plug is epoxied into its pocket and wired direct, so the
+extension cradle's ear pilots are unused. The differences:</p>
 <table>
 <thead>
 <tr>
@@ -4634,23 +4631,21 @@ the tighter of the two. Three differences, all forced:</p>
 <tbody>
 <tr>
 <td>Clip radius</td>
-<td><strong>33.00</strong> = <code>CYL_ID/2</code> + 1.0 root</td>
-<td><strong>31.70</strong> = the WAND's bore − 0.3, because since
-v9.11.7 this half's cradle is a SPIGOT standing inside that bore</td>
+<td><code>JST_F_CLIP_R</code> = <strong>41.00</strong> (the Ø80 bore + a
+1.0 root)</td>
+<td><code>JST_M_CLIP_R</code> = <strong>44.00</strong> (the Ø86 socket
+bore + a 1.0 root); the cradle is recessed below the rim</td>
 </tr>
 <tr>
-<td>Pilot depth</td>
-<td><strong>5.0 mm</strong></td>
-<td><strong>2.5 mm</strong> — that boss is only
-<code>JST_M_SLOT_DEEP</code> (3 mm) tall and the slot runs clean through
-it, so there is nothing below to drill into.</td>
+<td>Pilots</td>
+<td><strong>5.0 mm</strong>, the wand board's 2 × M2 × 6</td>
+<td>unused: there is no extension board</td>
 </tr>
 <tr>
-<td>Board face</td>
-<td>caps the cradle at Z <strong>10.0</strong>, 3.4 mm under the driver
-row</td>
-<td><strong>1.0 mm BELOW</strong> the rim, at the web's underside — it
-is the pocket floor the shell bottoms on</td>
+<td>What sits on it</td>
+<td>the wand board caps the cradle at Z <strong>8.5–10.1</strong></td>
+<td>the plug sits on a <strong>0.95 ledge</strong> 2.5 mm below the rim,
+over a 2.5 mm floor with a window for its six wires</td>
 </tr>
 </tbody>
 </table>
@@ -4805,9 +4800,10 @@ href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a
 </tr>
 </tbody>
 </table>
-<p>The matching MALE cradle on the flashlight extension top is the
-<strong>exact mirror of this one — same 4-walled pocket, same 17.7 mm
-opening, same 3 × 12 stripboard</strong> — see <a
+<p>The matching cradle on the flashlight extension top has the
+<strong>same 17.7 mm opening</strong> but holds the 6-pin
+<strong>plug</strong>, epoxied into a pocket recessed into the rim, with
+its six crimped wires running direct (no extension board) — see <a
 href="Lumi_Wand_Flashlight_Variant.html"><code>Lumi_Wand_Flashlight_Variant.md</code>
 §3.9a</a> and <a
 href="#10545-the-joint-seats-the-same-way-on-both-sides">how both halves
@@ -6253,64 +6249,41 @@ your hand.</strong></p>
 joint seats the same way on both sides</h5>
 <p><img src="images/hardware/joint_seating.png"
 alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell sits on the 0.95 ledge of a pocket recessed 2.5 into the rim (underside at Z −2.5), BONDED there, with its tip at Z 5.5; its tails pass through the 2.5 floor&#39;s window to the board underneath, whose two M2 go up into the floor. The red band between them is the 4.0 mm of engagement." /></p>
-<blockquote>
-<h3
-id="warning-the-vendors-malefemale-are-the-opposite-of-this-repos--read-by-part-2026-10-03">⚠️
-The vendor's "MALE"/"FEMALE" are the OPPOSITE of this repo's — read by
-PART (2026-10-03)</h3>
-<p><strong>Operator:</strong> <em>"So the female has mounting pins, of
-course the male does not."</em></p>
-<p>On the XH2.54 assortment this build sources from, the part sold as
-<strong>"FEMALE" is the one with the solder PINS</strong> (the
-board-mount header) and the one sold as <strong>"MALE" is the plastic
-SHELL</strong> that takes crimp contacts. That is the
-<strong>reverse</strong> of this repo's cradle naming, where the wand
-half is <code>JST_F_*</code> and the extension half is
-<code>JST_M_*</code>.</p>
-<p><strong>Do not order or build from the words — the CAD identifiers
-are NOT being renamed.</strong> Full table, and why only one half is
-glued because of it: <a
-href="Electronics_Soldering_Guide.html#95-the-two-y-joint-boards--6-pin-one-on-each-side-of-the-seam">Soldering
-Guide §9.5.2</a>. Short version: the <strong>wand</strong> carries the
-part <strong>with pins</strong> — soldered to its stripboard, body
-hanging down into the pocket, <strong>no glue</strong>; the
-<strong>extension</strong> carries the <strong>shell</strong>
-(<code>XHP-6</code> + <code>SXH</code> crimps), which has nothing to
-solder to and is therefore <strong>bonded to its spigot pocket</strong>.
-✅ <em>Operator, 2026-10-03: "Wand side should have strip board mounted
-jst."</em></p>
-</blockquote>
-<p><strong>The two halves are the same joint, built twice.</strong> Both
-are a 4-walled printed cradle: three 2.5 mm printed walls plus the shell
-wall fused as the fourth side, with a through-slot 5.9 mm wide (radial)
-and <strong>17.7 mm long (tangential)</strong> —
-<code>JST_CONN_L + JST_FIT</code> on the wand,
-<code>JST_M_L + JST_M_FIT</code> on the extension, the same number. Both
-now carry <strong>3 mm screw ears per side</strong> and follow the shell
-contour — see <a
-href="#93a-internal-y-jst-xh-female-cradle--gripper-jaw-ear-v96">§9.3a</a>.</p>
-<p>✅ <strong>BOTH boards are SCREWED down.</strong> Two <strong>M2
-self-tap</strong> screws per half into Ø1.5 pilots in the cradle's ears,
-<strong>22.86 mm apart</strong> (9 × 2.54), on the <strong>wire
-row's</strong> radius, <code>JST_F_SCREW_R</code> =
-<code>JST_M_SCREW_R</code> = <strong>24.91</strong>. The board is
-<strong>3 rows × 12 columns of STRIPBOARD (7.62 × 30.48 mm)</strong>
-with the strips running across the rows, so every column is one net: JST
-in the OUTER row, outgoing pigtail in the MIDDLE row, INNER row a
-stiffener, screws in <strong>column 5 either side</strong>. Full layout:
-<a
+<p><strong>Two different halves.</strong> The <strong>wand</strong>
+carries the 6-pin <strong>header</strong> (the XH part with solder
+pins), soldered to a 3 × 12 stripboard that is screwed onto its cradle;
+nothing is glued. The <strong>extension</strong> carries the 6-pin
+<strong>plug</strong> (<code>XHP-6</code> housing + six <code>SXH</code>
+crimped contacts), epoxied into a pocket recessed into its rim, and
+<strong>has no board</strong>: its six crimped wires run straight to the
+ground-bus board and the LiLyGO (E8 pins 1 / 2 / 6, E9 pins 3 / 4 / 5;
+operator, 2026-12-06). The CAD names stay <code>JST_F_*</code> (wand)
+and <code>JST_M_*</code> (extension). Build steps: <a
+href="Electronics_Soldering_Guide.html#95-the-y-joint-the-wand-board-and-the-extension-plug">Soldering
+Guide §9.5</a>.</p>
+<p>Both cradles have a slot 5.9 mm wide (radial) and <strong>17.7 mm
+long (tangential)</strong> — <code>JST_CONN_L + JST_FIT</code> on the
+wand, <code>JST_M_L + JST_M_FIT</code> on the extension, the same number
+— and both follow the shell contour with 3 mm ears per side (<a
+href="#93a-internal-y-jst-xh-female-cradle--gripper-jaw-ear-v96">§9.3a</a>).</p>
+<p>✅ <strong>The wand board is SCREWED down.</strong> Two <strong>M2 ×
+6 self-tap</strong> screws into Ø1.5 pilots in the cradle's ears, 5.0 mm
+deep, <strong>22.86 mm apart</strong> (9 × 2.54), on the middle row's
+radius <code>JST_F_SCREW_R</code> = <strong>24.91</strong>. The board is
+<strong>3 rows × 12 columns of STRIPBOARD (6.85 × 30.48 mm, inner edge
+trimmed)</strong> with the strips running across the rows, so every
+column is one net: header in the OUTER row, outgoing pigtail in the
+MIDDLE row, INNER row a stiffener, screws at columns 2 and 11. Full
+layout: <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The corners are square: the board clears the wand&#39;s Ø80 bore and the extension&#39;s Ø86 by at least 7.49 mm, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, why the corners need no cut, and the two different populations the one pattern carries." /></p>
-<p><strong>Neither half has a seating flange.</strong> The board is
-30.48 mm long over a 28.4 mm cradle and the <strong>screws</strong> set
-its depth.</p>
+alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries the outgoing wires and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The extension has no board: its plug is wired direct." /></p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Wand side (FEMALE)</th>
-<th>Extension side (MALE)</th>
+<th>Wand side: the header</th>
+<th>Extension side: the plug</th>
 </tr>
 </thead>
 <tbody>
@@ -6321,68 +6294,49 @@ its depth.</p>
 <code>JST_M_Z_SLOT_BOT</code> = <strong>185.0</strong> to
 <code>JST_M_Z_TOP</code> = <strong>187.5</strong> (= the extension's
 flat top face, <code>EXT_H</code>); nothing stands above the rim but the
-connector</td>
+plug</td>
 </tr>
 <tr>
 <td>Slot depth</td>
 <td><strong>8.0 mm</strong> (<code>JST_F_SLOT_DEEP</code>) — the 7 mm
-pinned body hangs in it from the board, 1.0 mm clear below</td>
-<td><strong>2.5 mm</strong> (<code>JST_M_RECESS</code> =
-<code>JST_M_SLOT_DEEP</code>) — the <strong>capture height</strong>: the
-8 mm shell sits 2.5 down into the rim on a 0.95 shoulder and stands 5.5
-proud. Engagement with the wand half: <strong>4.0 mm</strong></td>
+header hangs in it from the board, 1.0 mm clear below</td>
+<td><strong>2.5 mm</strong> (<code>JST_M_RECESS</code>) — the 8 mm plug
+sits 2.5 down into the rim on a <strong>0.95 ledge</strong> and stands
+5.5 proud. Engagement with the wand half: <strong>4.0 mm</strong></td>
 </tr>
 <tr>
-<td>Board seats…</td>
-<td><strong>DOWN onto the cradle's top face</strong>, Z = 8.5 → 10.1,
-screwed <strong>down</strong> into the ears (2× M2, 22.86 mm apart,
-<strong>5.0 mm</strong> pilots)</td>
-<td><strong>UNDER the 2.5 mm floor slab</strong> (ext Z 182.5–185.0),
-board ext Z 180.9 → 182.5, screwed <strong>up</strong> into the slab
-(the same 22.86 mm apart, only <strong>2.0 mm</strong> pilots)</td>
+<td>Held by</td>
+<td>its solder joints in a board screwed <strong>down</strong> onto the
+cradle top, Z 8.5 → 10.1</td>
+<td>the pocket walls round its lower 2.5 mm, the ledge under it, and
+<strong>epoxy</strong> on the two end walls. The 2.5 mm floor (ext Z
+182.5–185.0) has a window for the six wires; its two pilots are
+unused</td>
 </tr>
 <tr>
 <td>Tangential half-width</td>
 <td><strong>14.2 mm</strong> — 11.2 of cradle + <strong>3.0 of screw ear
 per side</strong>, clipped to <code>JST_F_CLIP_R</code> =
-<strong>41.00</strong> (the Ø80 bore + a 1.0 root)</td>
+<strong>41.00</strong></td>
 <td><strong>14.2 mm</strong>, the same, clipped to
-<code>JST_M_CLIP_R</code> = <strong>44.00</strong> (the Ø86 socket bore
-+ a 1.0 root)</td>
+<code>JST_M_CLIP_R</code> = <strong>44.00</strong></td>
 </tr>
 <tr>
-<td>Outer face</td>
-<td>follows the <strong>shell contour</strong>. The slot stops at the
-body + fit (r <strong>30.70</strong>); the boss runs out to the bore (r
-40) and roots 1.0 into the 3.0 wall, leaving <strong>2.00 mm</strong> of
-shell skin</td>
-<td>follows the <strong>shell contour</strong> too. Its slot stops at r
-<strong>30.70</strong>, well inside the r 43 socket bore; the boss roots
-1.0 into the socket wall</td>
+<td>Wires</td>
+<td>six pigtails soldered into the board's MIDDLE row, on its
+<strong>UP</strong> face</td>
+<td>six wires crimped into the plug, down through the floor window,
+direct to their destinations</td>
 </tr>
 <tr>
-<td>Board goes in…</td>
-<td>from <strong>ABOVE</strong>, from inside the wand</td>
-<td>from <strong>ABOVE</strong> too, down into the ear seat</td>
-</tr>
-<tr>
-<td>The connector is…</td>
-<td>the <strong>PINNED part, SOLDERED</strong> to the board from
-underneath, body hanging <strong>down</strong> into the pocket, shroud
-mouth toward the end plate. 3.4 mm posts − 1.6 mm board = <strong>1.8
-mm</strong> of tail on the <strong>UP</strong> face. <strong>No
-glue.</strong></td>
-<td>the <strong><code>XHP-6</code> SHELL</strong>, 8.0 mm tall, standing
-on the board's <strong>top</strong> face and <strong>bonded</strong> to
-it. Six <code>SXH</code> crimps, no posts; the tails pass
-<strong>down</strong> through the board and solder underneath</td>
-</tr>
-<tr>
-<td>Pigtails solder…</td>
-<td>on the board's <strong>UP</strong> face, inward toward the wand's
-top — the same face as the header's tails</td>
-<td>on the board's <strong>DOWN</strong> face, into the extension cavity
-— the same face as the shell's tails</td>
+<td>Strain relief</td>
+<td>each bundle tied through a spare board hole (columns 1, 3, 10,
+12)</td>
+<td>the six wires tied within ~20 mm below the pocket. ⏳ Proposed tie
+point (3dPrint review d35cba49, awaiting the CTO's OK): a printed
+C-shaped clamp bar on the floor's two unused M2 pilots (2 × M2 × 6),
+pinching the six wires flat in a row as they leave the window, with a
+zip-tie tab below it.</td>
 </tr>
 </tbody>
 </table>
@@ -6409,11 +6363,11 @@ described at different resolutions — the XH housing does have a ridge
 that clicks into the shroud — but one of them implies a lever and the
 other does not.</p>
 <p>✅ <strong>Settle it in five seconds with the parts in hand:</strong>
-look at an <code>XHP-6</code> for a cantilever tab standing proud of one
-face, and pull a mated pair apart. XH is the connector on every R/C LiPo
-balance lead, and those are pulled straight off. If a lever turns out to
-be there, the fallback is already in this project's vocabulary — see
-below.</p>
+look at an <code>XHP-6</code> plug for a cantilever tab standing proud
+of one face, and pull a mated pair apart. XH is the connector on every
+R/C LiPo balance lead, and those are pulled straight off. If a lever
+turns out to be there, the fallback is already in this project's
+vocabulary — see below.</p>
 <p>✅ <strong>Fallback if it does latch: mate the <code>XHP-6</code>
 onto a BARE 0.1″ header</strong> (a JST-XH female on a bare 0.1″ pin is
 friction only, no latch). Replacing the <strong>wand's</strong> pin
@@ -6424,137 +6378,60 @@ positions (<a
 href="#44-v9-threaded-modular-revision-landed-in-cad-2026-05-28">§4.4</a>).</p>
 <p>⚠️ <strong>What DOES deserve attention is the withdrawal force, not a
 clip.</strong> Every separation pulls the connector apart through its
-two mountings: the <code>XHP-6</code> is <strong>bonded to the
-extension's board</strong>, and the wand's pinned header is soldered
-into a board <strong>screwed</strong> to the wand's ears. The
-extension's two M2 self-taps are only <strong>2.5 mm</strong> deep —
-they and the bond are the weakest links, and they see that load on every
-pack change. ⬜ <strong>Pull-test the first assembled pair</strong>,
-especially now that engagement is <strong>4.0 mm of the 8.0 mm
-shell</strong> by the operator's choice rather than a datasheet's.</p>
+two mountings: the extension's plug is <strong>epoxied into its rim
+pocket</strong>, and the wand's header is soldered into a board
+<strong>screwed</strong> to the wand's ears. The bond is the weakest
+link, and it sees that load on every pack change. ⬜ <strong>Pull-test
+the first assembled pair</strong>, especially now that engagement is
+<strong>4.0 mm of the 8.0 mm plug</strong> by the operator's choice
+rather than a datasheet's.</p>
 <p>⚠️ <strong>A friction fit gives no audible click, and this mate is
 blind.</strong> Seating cannot be confirmed by feel — confirm it by
 continuity across all six nets after the ring is tight, before
 power.</p>
 </blockquote>
-<blockquote>
-<h3 id="warning-the-extension-side-needs-a-board-too">⚠️ The extension
-side needs a board too</h3>
-<p>It has the identical cradle (<code>make_jst_male()</code> builds the
-same 4-walled pocket with the same 17.7 mm opening as
-<code>make_jst_female()</code>), and its half of the connector cannot
-take a wire except through a board. Both halves are therefore a
-connector on a 3 × 12 stripboard, screwed into the cradle.</p>
-</blockquote>
-<p><strong>Glue — what it does and where it is.</strong> Only the
-<strong>EXTENSION</strong> half is glued, and it is not a choice: one
-end of an XH pair is a crimp shell with nothing to solder to. ✅
-<em>Operator, 2026-10-03: "We can use glue, not an issue"</em> — and,
-the same day, <em>"Wand side should have strip board mounted jst"</em>,
-which put the shell on the extension and the soldered pin header on the
-wand.</p>
-<p>✅ <strong>The glue carries little load.</strong> Two M2 screws into
-the cradle ears hold the <strong>board</strong>, so the bond only has to
-resist axial pull-out of the housing itself, with the pocket capturing
-it on all four sides.</p>
-<p><strong>What the glue actually grabs — the operator's question,
-2026-10-03:</strong> <em>"Not sure how gluing will work, only way is
-that part of the connector is glued into cradle."</em> ✅ <strong>Part
-of the connector is indeed the only thing bonded anywhere in the
-joint</strong> — and as of the same day it is bonded to a BOARD, not
-into a cradle, and on the <strong>extension</strong> half, not the
-wand.</p>
-<p>The <code>XHP-6</code> <strong>shell body</strong> bottoms on its
-stripboard and is epoxied <strong>into the spigot pocket</strong> — a
-bead on the two printed <strong>end</strong> walls, which is the
-four-sided joint the design had all along. The walls capture its lower
-<strong>2.5 mm</strong>, so the bond is backed by a mechanical pocket
-rather than being the whole of the retention.</p>
-<p>✅ <strong>It does not work alone, and it is not asked to.</strong>
-Three things hold that shell, and the glue is only one:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>resists</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>the <strong>spigot pocket</strong>, four walls round its lower 2.5
-mm</td>
-<td>rotation and every lateral direction</td>
-</tr>
-<tr>
-<td><strong>epoxy on the two end walls</strong></td>
-<td>axial pull-out <strong>upward</strong>, when the joint is
-separated</td>
-</tr>
-<tr>
-<td>the <strong>six crimped tails passing through the board</strong> and
-soldered underneath</td>
-<td>the same direction — six joints in parallel with the bond</td>
-</tr>
-<tr>
-<td>the board itself, screwed <strong>up</strong> into the spigot with
-2× M2</td>
-<td>the floor the shell bottoms on</td>
-</tr>
-</tbody>
-</table>
-<p>⚠️ <strong>The load direction is worth being clear about:</strong>
-mating pushes the shell <strong>down</strong> onto its board, which
-carries it mechanically. It is <strong>un</strong>-mating that lifts it,
-and that is the only case the epoxy sees — in parallel with six solder
-joints and the pocket walls.</p>
-<p>⚠️ <strong>The WAND half has no bond at all.</strong> Its header is
-through-hole in a board held by two M2 screws, which is the same
-retention the rails use.</p>
-<p>⬜ <strong>This is the specific thing to pull-test first</strong> —
-the extension-side bond, not the screws.</p>
+<p><strong>Glue — where it is and what it does.</strong> Only the
+<strong>extension</strong> plug is glued: a crimp housing has nothing to
+solder to. ✅ <em>Operator, 2026-10-03: "We can use glue, not an
+issue."</em> The pocket captures the plug on all four sides and the
+ledge carries it when the joint is pushed together; the epoxy on the two
+end walls resists pull-out <strong>upward</strong> when the joint is
+separated, which is the only load it sees.</p>
 <ul>
 <li><strong>Adhesive: two-part epoxy, not CA.</strong> JST-XH bodies are
 <strong>PA66 nylon (glass-filled)</strong>, a low-surface-energy
 substrate that cyanoacrylate bonds to poorly and unpredictably.</li>
-<li><strong>A bead on the two END walls is enough.</strong> Those are
-the faces that resist the push-mate force. Do not butter the whole
-pocket.</li>
+<li><strong>A bead on the two END walls is enough.</strong> Do not
+butter the whole pocket.</li>
 <li>🔴 <strong>Keep glue off the mating face and out of the
 contacts.</strong> Epoxy wicked into a contact is an unrecoverable,
-unmeasurable open — and this joint is blind, so you will not find it
-until the wand does not come up.</li>
+unmeasurable open — and this joint is blind.</li>
 <li><strong>Let it cure fully before mating.</strong> A push-mate
-against a green bond will lift the housing straight back out of the
-cradle.</li>
+against a green bond lifts the plug straight back out.</li>
 </ul>
-<p><strong>Assembly order — both sides, non-negotiable:</strong></p>
+<p>⚠️ <strong>The WAND half has no bond at all.</strong> Its header is
+through-hole in a board held by two M2 screws, the same retention the
+rails use.</p>
+<p>⬜ <strong>Pull-test the first assembled pair</strong> — the
+extension-side bond first.</p>
+<p><strong>Assembly order:</strong></p>
 <ol type="1">
-<li>Cut the board to <strong>3 × 12</strong>, on the bench, outside any
-printed shell. No corner chamfer (it clears the r 40 / r 43 bores by ≥
-7.49).</li>
-<li>Build the board: the <strong>pin header</strong> (wand — posts up
-through the OUTER row from underneath, soldered on the board's
-<strong>top</strong> face, body hanging below) or the six crimped
-<strong><code>SXH</code> tails</strong> (extension — down through the
-OUTER row, soldered <strong>underneath</strong>); the pigtails into the
-MIDDLE row (⚠️ solder to the <strong>pad and pin tail</strong> — see the
-box in <a
-href="#10544-the-y-cradle--what-lands-on-it">§10.5.4.4</a>).</li>
-<li>Tie the pigtails off to spare holes (columns 1, 3, 10, 12), two
-groups per board: <strong>wand</strong> = S30 (pins 3, 4, 5, 6) and the
-P pigtails (pins 1, 2); <strong>extension</strong> = E8 (pins 1, 2, 6)
-and E9 (pins 3, 4, 5). <strong>This is the strain relief and it is the
-only one.</strong></li>
-<li>Continuity-check <strong>end to end AND column to
-column</strong>.</li>
-<li><strong>Extension only:</strong> epoxy the <code>XHP-6</code> shell
-into its spigot pocket (Assembly Guide §15.4), a bead on the two end
-walls, <strong>before</strong> the screws.</li>
-<li>Screw the board down: <strong>wand</strong> DOWN into the ears from
-the board face; <strong>extension</strong> UP into the spigot from
-underneath, 2.0 mm of thread (the pilot is drilled 2.5), gently: the
-screws are the depth stop for the wet bond. Extension: cure fully, only
-then mate the joint.</li>
+<li><strong>Wand board:</strong> cut to <strong>3 × 12</strong> on the
+bench (no corner chamfer; it clears the r 40 bore by 7.49), pigtails
+into the MIDDLE row first, then the header (pins up through the OUTER
+row from underneath, soldered on the <strong>top</strong> face — ⚠️
+solder to the <strong>pad and pin tip</strong>, see <a
+href="#10544-the-y-cradle--what-lands-on-it">§10.5.4.4</a>). Tie the
+pigtails to spare holes in two groups: S30 (pins 3, 4, 5, 6) and the P
+pigtails (pins 1, 2). Continuity-check <strong>end to end AND column to
+column</strong>, then screw it down (2 × M2 × 6, down into the
+ears).</li>
+<li><strong>Extension plug:</strong> crimp an <code>SXH</code> onto the
+joint end of each E8 / E9 wire, click them into the <code>XHP-6</code>
+(pin 1 toward 0°), feed the free ends down through the floor window,
+epoxy the plug onto its ledge (Assembly Guide §15.4), tie the two
+bundles, land the far ends. Beep each contact to its far end. Cure fully
+before the first mate.</li>
 </ol>
 <p><em>Build it on the bench:</em> nothing inside a closed shell can be
 reworked.</p>

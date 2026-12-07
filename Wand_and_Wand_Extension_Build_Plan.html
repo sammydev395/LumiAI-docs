@@ -772,25 +772,26 @@ week 4 costs the schedule, finding out in week 1 costs nothing.</li>
 href="Lumi_Wand_Flashlight_Variant.html#37-axial-section-layout-locked-2026-05-28">Flashlight
 §3.7</a>, <a
 href="Lumi_Wand_Flashlight_Variant.html#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a>).</li>
-<li><strong>Cut BOTH joint stripboards in week 1, not week 4.</strong>
-The internal +Y board-to-board JST-XH — <strong>6-pin, housing 17.4
+<li><strong>Build both joint halves in week 1, not week 4.</strong> The
+internal +Y board-to-board JST-XH — <strong>6-pin, housing 17.4
 mm</strong> (<a
 href="Lumi_Wand_Flashlight_Variant.html#39a-internal-y-board-to-board-jst-xh-at-the-joint-v96">Flashlight
 §3.9a</a>) — is <strong>not bench-testable</strong> (<a
 href="Wand_Bench_Test_Phases.html#after-phase-3--the-one-way-steps-in-order">Bench
 Phases</a>) and first happens at week-4 integration, inside a closed
-shell. Each half needs a <strong>3 × 12 stripboard, 6.85 × 30.48 mm,
-corners square</strong> (no chamfer: at the Ø80 bore its far corner sits
-at r 32.51, 7.49 mm inside the wall; in the extension's Ø86 socket,
-10.49); the <strong>wand</strong> carries a pin header soldered to it
-(no glue), the <strong>extension</strong> six <code>SXH</code> crimps
-into an <code>XHP-6</code> shell bonded to its board's top face. Full
-procedure: <a
-href="Electronics_Soldering_Guide.html#95-the-two-y-joint-boards--6-pin-one-on-each-side-of-the-seam">Soldering
-§9.5</a>. Cut, populate, continuity-check and bag both in week 1 —
-discovering a mis-cut board on integration day costs a cycle you will
-not have. <strong>Also print the proto-board mount fallback</strong> and
-put it in the same bag.</li>
+shell. The <strong>wand</strong> half is a <strong>3 × 12 stripboard,
+6.85 × 30.48 mm, corners square</strong> (no chamfer: at the Ø80 bore
+its far corner sits at r 32.51, 7.49 mm inside the wall) with the 6-pin
+header soldered to it (no glue). The <strong>extension</strong> half has
+no board: six wires (E8, E9) with <code>SXH</code> contacts crimped on,
+clicked into the <code>XHP-6</code> plug, which is epoxied into its rim
+pocket (operator, 2026-12-06). Full procedure: <a
+href="Electronics_Soldering_Guide.html#95-the-y-joint-the-wand-board-and-the-extension-plug">Soldering
+§9.5</a>. Cut, populate and continuity-check the wand board, crimp and
+beep the plug's six wires, and bag both in week 1 — discovering a
+mistake on integration day costs a cycle you will not have. <strong>Also
+print the proto-board mount fallback</strong> and put it in the same
+bag.</li>
 </ul>
 <h3 id="26-parallel-track--extension-electronics-bench-bring-up">2.6
 PARALLEL TRACK — extension electronics bench bring-up</h3>

@@ -91,8 +91,7 @@ long with a blank tail.</p>
 <li><strong>17</strong> × 6</li>
 <li><strong>18</strong> × 1</li>
 <li><strong>19</strong> × 1</li>
-<li><strong>20</strong> × 6</li>
-<li><strong>Total: 43 labels</strong></li>
+<li><strong>Total: 37 labels</strong></li>
 </ul>
 <p><strong>Print-ready sheets:</strong> <a
 href="labels/labels_wand_extension.pdf">labels_wand_extension.pdf</a>
@@ -108,13 +107,13 @@ end.</p>
 <ul>
 <li><strong>18 AWG red:</strong> 80 (#6); 70 (#1); 60 (#4)</li>
 <li><strong>18 AWG black:</strong> 90 × 2 (#5, #19); 80 (#2)</li>
-<li><strong>22 AWG red:</strong> 110 (#12); 100 (#8); 90 (#10); 80
-(#14); 40 (#20)</li>
-<li><strong>22 AWG black:</strong> 110 × 4 (#12, #16); 100 (#9); 80 × 2
-(#11, #15); 70 (#7); 40 × 2 (#20)</li>
-<li><strong>24 AWG red:</strong> 120 (#13); 40 (#20)</li>
-<li><strong>24 AWG blue:</strong> 120 (#13); 40 (#20)</li>
-<li><strong>24 AWG yellow:</strong> 120 (#13); 40 (#20)</li>
+<li><strong>22 AWG red:</strong> 100 (#8); 90 × 2 (#10, #12); 80
+(#14)</li>
+<li><strong>22 AWG black:</strong> 110 × 2 (#16); 100 × 2 (#9, #12); 90
+(#12); 80 × 2 (#11, #15); 70 (#7)</li>
+<li><strong>24 AWG red:</strong> 90 (#13)</li>
+<li><strong>24 AWG blue:</strong> 110 (#13)</li>
+<li><strong>24 AWG yellow:</strong> 110 (#13)</li>
 <li><strong>24 AWG white:</strong> 90 (#18)</li>
 <li><strong>24 AWG vendor lead (as supplied):</strong> 100 × 2 (#3); 80
 (#3); 70 × 2 (#3)</li>
@@ -124,7 +123,10 @@ end.</p>
 Single-wire ends (a crimp or terminal on one wire)</h3>
 <ul>
 <li><strong>#13 E9:</strong> LCD end, on the LiLyGO's RIGHT header row
-(position 1 is the end away from the USB-C): crimp Dupont contacts.</li>
+(position 1 is the end away from the USB-C): crimp Dupont contacts.
+Joint ends: crimp an SXH contact on each and click it into the joint
+plug at pins 3 (SDA), 4 (SCL), 5 (3V3), fed down through the floor
+window with E8. No extension board.</li>
 </ul>
 <h2 id="part-3-run-prep">Part 3: Run prep</h2>
 <h3 id="31-leads-soldered-onto-boards">3.1 Leads soldered onto
@@ -237,6 +239,13 @@ says 70 mm: string-measure the first build.</li>
 position 11 (printed GND; position 1 is the end away from the USB-C).
 Sleeve the joint. Waveshare build: GND, header pin 38.</li>
 </ul>
+<p><strong>#12 E8</strong></p>
+<ul>
+<li>Joint ends: crimp an SXH contact (part SXH-001T-P0.6) on each and
+click it into the joint plug (XHP-6) at pins 1, 2 and 6. Pin 1 is the
+cavity nearest the wand's 0° side. There is no extension board: these
+wires run direct.</li>
+</ul>
 <p><strong>#13 E9</strong></p>
 <ul>
 <li>SDA and SCL in ONE 2-way housing on positions 6 (printed 17, SDA)
@@ -286,16 +295,6 @@ board.</li>
 <li>Other end: surface-solder ACROSS the cut at strip 3 hole 3, joining
 both sides: this is the one point where P−power and P−logic meet.</li>
 </ul>
-<p><strong>#20 E18 joint tails ×6</strong></p>
-<ul>
-<li>Crimp an SXH contact (part SXH-001T-P0.6) on each and seat it in the
-XHP-6 shell: each clicks.</li>
-<li>Vendor naming trap: on this XH kit the part sold as 'MALE' is the
-plastic shell (this one) and 'FEMALE' is the board header with pins. Go
-by the part, not the word.</li>
-<li>Tails go down through the joint board's outer row and are soldered
-underneath.</li>
-</ul>
 <h2 id="part-4-runs">Part 4: Runs</h2>
 <ol type="1">
 <li><strong>#1 E16 (PK+).</strong> [map step 0] Start: cartridge side:
@@ -332,10 +331,15 @@ the housing / pin junction · doc position, not CAD.</li>
 <li>Tie: <strong>RTV over the LCD housings</strong> (the LiLyGO header
 rows): a bead of RTV 81158 across each seated LCD housing (E9, E13) at
 the housing / pin junction · doc position, not CAD.</li>
-<li>Tie: <strong>bundle anchor</strong> (below the joint board): zip-tie
-(or RTV) the harness bundle to an internal strap a few cm back from the
-joint, so a tug never reaches a connector · doc position, not CAD.</li>
-<li>Land: joint pins 3 / 4 / 5.</li>
+<li>Tie: <strong>bundle anchor</strong> (below the joint plug): tie the
+E8 and E9 bundles within ~20 mm below the joint plug's pocket, so a pull
+never reaches the crimps · doc position, not CAD (proposed: a printed
+C-shaped clamp bar on the floor's two M2 pilots, 3dPrint review
+d35cba49, awaiting the CTO's OK).</li>
+<li>Land: joint plug pins 3 / 4 / 5 (cuts in that order: SDA 110, SCL
+110, 3V3 90): an SXH-001T-P0.6 crimped on each and clicked into the
+XHP-6, fed down through the floor window. CAD model routes + 20 (3dPrint
+d35cba49); string-measure the first build. Waveshare not modelled.</li>
 </ul></li>
 <li><strong>#4 E1.</strong> [map step 4] Start: XT30 MALE +.
 <ul>
@@ -387,14 +391,20 @@ the housing / pin junction · doc position, not CAD.</li>
 70 (both); string-measure the first build.</li>
 </ul>
 <ol start="15" type="1">
-<li><strong>#12 E8.</strong> [map step 4] Start: V+ / P−power /
-P−logic.</li>
+<li><strong>#12 E8.</strong> [map step 4] Start: V+ (strip 4 h6) /
+P−power (strip 3 h2) / P−logic (strip 3 h8).</li>
 </ol>
 <ul>
-<li>Tie: <strong>bundle anchor</strong> (below the joint board): zip-tie
-(or RTV) the harness bundle to an internal strap a few cm back from the
-joint, so a tug never reaches a connector · doc position, not CAD.</li>
-<li>Land: joint pins 1 / 2 / 6.</li>
+<li>Tie: <strong>bundle anchor</strong> (below the joint plug): tie the
+E8 and E9 bundles within ~20 mm below the joint plug's pocket, so a pull
+never reaches the crimps · doc position, not CAD (proposed: a printed
+C-shaped clamp bar on the floor's two M2 pilots, 3dPrint review
+d35cba49, awaiting the CTO's OK).</li>
+<li>Land: joint plug pins 1 / 2 / 6 (cuts in that order: pin 1 90, pin 2
+100, pin 6 90): an SXH-001T-P0.6 crimped on each and clicked into the
+XHP-6, fed down through the pocket floor's window (no extension board).
+CAD model routes + 20 (3dPrint d35cba49); string-measure the first
+build. Waveshare not modelled.</li>
 </ul>
 <ol start="16" type="1">
 <li><strong>#14 E10+.</strong> [map step 4] Start: PD terminal
@@ -422,16 +432,6 @@ VOUT−.</li>
 </ol>
 <ul>
 <li>Land: lower panel jack.</li>
-</ul>
-<ol start="20" type="1">
-<li><strong>#20 E18 joint tails ×6.</strong> [map step 4] Start:
-SXH-001T-P0.6 crimps seated in the XHP-6 (each clicks).</li>
-</ol>
-<ul>
-<li>Tie: <strong>bundle anchor</strong> (below the joint board): zip-tie
-(or RTV) the harness bundle to an internal strap a few cm back from the
-joint, so a tug never reaches a connector · doc position, not CAD.</li>
-<li>Land: joint board OUTER row, soldered underneath.</li>
 </ul>
 <h2 id="close-up-the-build-steps-word-for-word">Close-up (the build
 steps, word for word)</h2>
