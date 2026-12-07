@@ -1567,7 +1567,7 @@ href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a
 <td><strong>MIDDLE</strong></td>
 <td>24.91</td>
 <td>the <strong>outgoing pigtail conductors</strong>, and the two M2
-screws at column 5</td>
+screws at columns 2 and 11</td>
 </tr>
 <tr>
 <td><strong>INNER</strong></td>
@@ -1639,8 +1639,11 @@ agree.</em></td>
 <td>Board-mount?</td>
 <td><strong>YES</strong> — soldered into the stripboard's OUTER row from
 ABOVE, body hanging DOWN below the board into the pocket</td>
-<td><strong>NO</strong> — a shell has nothing to solder to. It stands on
-the board's TOP face and its six tails pass down through it</td>
+<td><strong>NO</strong> — a shell has nothing to solder to. It sits in a
+pocket recessed <strong>2.5 mm</strong> into the extension's rim, on a
+<strong>0.95 mm ledge</strong>; its six tails pass down through a window
+in the pocket's <strong>2.5 mm floor</strong> to the board screwed up
+under that floor</td>
 </tr>
 <tr>
 <td>Which face you solder</td>
@@ -1650,15 +1653,15 @@ the board's TOP face and its six tails pass down through it</td>
 <tr>
 <td>Retained by</td>
 <td>its own solder joints + the 2 M2 screws holding the board</td>
-<td>the <strong>spigot pocket</strong> round its lower 2.5 mm, a bead of
-epoxy on that pocket's two end walls, and its six tails through the
-board</td>
+<td>the <strong>recessed pocket</strong> round its lower 2.5 mm (0.3 mm
+fit), the ledge under it, and a bead of epoxy on the pocket's two end
+walls</td>
 </tr>
 <tr>
 <td>Glue?</td>
 <td><strong>none</strong></td>
-<td><strong>yes</strong>, one bead — shell body to board face, ≈103
-mm²</td>
+<td><strong>yes</strong>, one bead of two-part epoxy — hard PA66 shell
+to the printed pocket's two end walls. No soft part is glued.</td>
 </tr>
 </tbody>
 </table>
@@ -1693,9 +1696,9 @@ populations are NOT the same</h4>
 <td>Mounted on the board?</td>
 <td><strong>YES</strong> — through-hole, body <strong>DOWN</strong>,
 posts up</td>
-<td><strong>NO.</strong> A shell has no posts. It <strong>bottoms
-on</strong> the board and is bonded into the <strong>spigot
-pocket</strong> above it</td>
+<td><strong>NO.</strong> A shell has no posts. It sits on the
+<strong>ledge</strong> of the recessed pocket and is bonded there; the
+board is <strong>2.5 mm below it</strong>, under the pocket floor</td>
 </tr>
 <tr>
 <td>Which face carries the solder</td>
@@ -1706,7 +1709,8 @@ pocket</strong> above it</td>
 <td>Body</td>
 <td><strong>7.0 mm</strong>, hanging into an 8.0 mm pocket — 1.0 mm
 clear below</td>
-<td><strong>8.0 mm</strong>, all of it proud of the board</td>
+<td><strong>8.0 mm</strong>: 2.5 captured below the rim, 5.5 above
+it</td>
 </tr>
 <tr>
 <td>Glue</td>
@@ -1731,9 +1735,12 @@ board.</strong> It is a crimp shell with no posts. On the
 <strong>extension</strong> half you crimp six <code>SXH</code> contacts
 onto the six <strong>E18</strong> tails (40 mm; 22 AWG on pins 1 / 2 /
 6, 24 AWG on 3 / 4 / 5), seat them in the shell until each clicks, pass
-the free ends <strong>down</strong> through the board's OUTER row and
-solder underneath. The shell then bottoms on the board inside the spigot
-pocket and is bonded to that pocket's two end walls.</li>
+the free ends <strong>down</strong> through the pocket floor's window
+and then the board's OUTER row, and solder underneath. The shell sits on
+the pocket's ledge and is bonded to its two end walls. ⚠️ The floor sits
+<strong>between</strong> the shell and the board and its window is
+smaller than the shell, so the order matters — <a
+href="#956-fit-first-then-solder">§9.5.6</a>.</li>
 </ul>
 <h4 id="953-pin-1-is-defined-by-the-shell-not-by-the-board">9.5.3 Pin 1
 is defined by the SHELL, not by the board</h4>
@@ -1839,14 +1846,18 @@ plank resting on two ledges.</p>
 <li><strong>The two halves are no longer the same here.</strong> The
 <strong>wand's</strong> board caps its cradle, so its screws go
 <strong>DOWN</strong> into the ears from the board face. The
-<strong>extension's</strong> board sits <strong>under</strong> a proud
-spigot, so its screws go <strong>UP</strong>.</li>
+<strong>extension's</strong> board sits <strong>under</strong> the
+cradle's 2.5 mm floor, so its screws go <strong>UP</strong>.</li>
 <li>⚠️ <strong>Extension side: the screws go UP, and they are
-shallow.</strong> The board sits <strong>under</strong> the spigot
-there, so you drive <strong>up</strong> into it — and only <strong>2.0
-mm</strong> of pilot against the wand's 5.0, because the spigot is 2.5
-mm tall and the pocket runs clean through it. <strong>Drive them
+shallow.</strong> The board sits <strong>under</strong> the cradle floor
+there, so you drive <strong>up</strong> into it — only <strong>2.0
+mm</strong> of pilot against the wand's 5.0. <strong>Drive them
 gently.</strong> This is the shallowest fastening in the wand.</li>
+<li><strong>Screw lengths</strong> (board 1.6): <strong>wand M2 ×
+6</strong> pan self-tap (4.4 into the 5.0 pilot; an M2 × 8 bottoms out).
+<strong>Extension M2 × 4</strong> (2.4 into the 2.0 pilot). ⛔ No M2 × 6
+on the extension: it would run 4.4 into a boss that is 5.0 tall and
+crack the rim face.</li>
 <li>⬜ <strong>Pull-test the first assembled pair.</strong> Withdrawal
 force goes through the extension-side bond (the shell in its spigot
 pocket) and these screws, and <strong>4.0 mm of engagement is the
@@ -1865,6 +1876,39 @@ href="Lumi_Wand_Integration.html#10545-the-joint-seats-the-same-way-on-both-side
 section</a> · <a
 href="Lumi_Wand_Flashlight_Variant.html#39a-internal-y-board-to-board-jst-xh-at-the-joint-v96">Flashlight
 §3.9a</a>.</p>
+<h4 id="956-fit-first-then-solder">9.5.6 Fit first, then solder</h4>
+<p>Dry-fit every part bare before anything is soldered, so a bad fit
+costs no soldered parts.</p>
+<ol type="1">
+<li><strong>Cut and drill both boards</strong> (3 × 12, inner edge
+trimmed, Ø2.2 at columns 2 and 11 of the MIDDLE row). Screw each
+<strong>bare</strong> board onto its cradle: the holes land on the
+pilots, the board sits flat, and the edges clear the bore.</li>
+<li><strong>Wand:</strong> push the bare header's posts through the
+OUTER row and seat the board on the cradle. The body hangs in the pocket
+without touching the floor.</li>
+<li><strong>Extension:</strong> drop the <strong>empty</strong> shell
+into its pocket. It sits on the ledge and doesn't rock, and the rim is
+flat around it.</li>
+<li><strong>Mate the two bare halves by hand.</strong> They engage
+straight, with no side load on either cradle.</li>
+<li><strong>Only now solder.</strong> Wand: MIDDLE-row pigtails first,
+then the header (<a
+href="#954-the-outgoing-wires-are-the-pigtails">§9.5.4</a>), then
+continuity. Extension: crimp the six E18 tails and click them into the
+shell <strong>off the cradle</strong> (pin 1 by the shell, <a
+href="#953-pin-1-is-defined-by-the-shell-not-by-the-board">§9.5.3</a>).
+Thread the free ends <strong>down through the floor window</strong>,
+epoxy the pocket's end walls and set the shell on the ledge. Then thread
+the tails through the board's OUTER row, screw the board up and solder
+underneath.</li>
+<li>⬜ <strong>Check at the fit (12-07): the iron can reach the
+extension board's underside</strong> through the open centre of the
+bore, about 6.6 mm below the rim. If it can't, the order changes: solder
+the board on the bench, push the crimps up through the window into the
+seated shell from below, then screw the board up. The bench check
+decides; don't glue the shell until it's settled.</li>
+</ol>
 <h3 id="96-the-p-ground-bus-board-flashlight-extension">9.6 The P−
 ground-bus board (flashlight extension)</h3>
 <p>ST1, 6 strips × 9 holes, 15.24 × 25.4 mm. <strong>One track cut,
