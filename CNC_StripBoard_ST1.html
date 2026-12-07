@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CNC_StripBoard_ST1</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="wand-stripboard-on-the-stepcraft-busboard-st1-fr-4-50--80--16">Wand
+stripboard on the Stepcraft: BusBoard ST1 (FR-4 50 × 80 × 1.6)</h1>
+<p><strong>Programs</strong> (cad/exports/cnc/, generator <a
+href="../cad/freecad/gen_stripboard_nc.py"><code>gen_stripboard_nc.py</code></a>):</p>
+<ul>
+<li><a
+href="../cad/exports/cnc/ST1_Board1_RailsAB.nc"><code>ST1_Board1_RailsAB.nc</code></a>:
+rail A (strips 1–6) + rail B (strips 8–13), holes 2–21 each, 4 ×
+Ø2.2.</li>
+<li><a
+href="../cad/exports/cnc/ST1_Board2_RailC_GBus_Joint.nc"><code>ST1_Board2_RailC_GBus_Joint.nc</code></a>:
+rail C + ground-bus board (strips 8–13 × holes 2–10, 4 × Ø2.2) + +Y
+joint board (strips 8–19 × holes 12–14, 2 × Ø2.2). <strong>One wand set
+takes both boards</strong> (Soldering §9.4 step 1).</li>
+<li>Plots (TOP view, copper face up, every cutter path numbered over the
+hole grid): <code>ST1_Board1_RailsAB_toolpath_TOP.png</code>,
+<code>ST1_Board2_RailC_GBus_Joint_toolpath_TOP.png</code>.</li>
+</ul>
+<p><strong>Tools</strong> (all 1/8" shank, one 1/8" OZ8 collet): T0
+cone-point rod (teach), T1 micro PCB drill Ø2.2, T2 Genmitsu nano-blue
+end mill Ø1.4 (backup Ø1.2).</p>
+<p><strong>Registration is on the hole grid.</strong> Board copper face
+up on double-sided tape, any position, roughly square; 31 holes along
++X, strips along +Y. Jog the cone into the corner hole (strip 1, hole
+1), set X0 Y0 there, then check the far holes on the DRO: hole 31/1 = X
+76.200, hole 1/19 = Y 45.720, hole 31/19 = both. More than 0.05 off in Y
+at X 76.2: re-seat the board. Span off by more than 0.10: stop, the
+pitch gets fitted per board. Never zero on the board edge: strip margins
+can be off-centre. Z0 is the top face (paper), touched off again at each
+tool change.</p>
+<p><strong>Edge rule</strong> (hole-centre distances; Electronics,
+Soldering §9.4): cutter line = edge + 0.70. | Piece | Edges | |---|---|
+| Rail | stock long edge uncut; milled long edge 1.84 (cutter centred on
+the scrap strip; band 0.97–2.15); ends 0.87 past hole 2 / hole 21 (50.0
+long) | | Ground bus | all four 1.27 → 15.24 × 22.86 | | Joint | outer
+row (hole 12) 1.27, inner row (hole 14) 0.50, strip ends 1.27 → 6.85 ×
+30.48 |</p>
+<p>Changing a number in <code>piece_map()</code> and re-running the
+generator regenerates NC and plot. The generator raster-checks that each
+piece separates, is the stated size, and that no kept hole sits closer
+than 0.97 to a milled edge (joint inner row 0.50, rail end columns
+0.87).</p>
+<p><strong>Order:</strong> M0 teach → M0 T1 drill all Ø2.2 (G83 Q0.8 F60
+S12000, to Z−1.9) → M0 T2 → cross-cuts (outside entry) → long slots →
+profile edges. Mill: S12000, lateral F200, plunge F40, 3 passes to Z−1.9
+(0.3 into the spoilboard). Entries only from outside the board or inside
+an earlier kerf. About 3 min of cutting on board 1, 5 min on board
+2.</p>
+<p><strong>Dust:</strong> FR-4 is a respiratory hazard. Dry, hand-held
+vacuum at the cut, P3 mask, wipe down after. Never cut it wet.</p>
+<p><strong>Before the first cut</strong> the operator measures on a
+spare board: thickness (NC assumes 1.6), pitch and strip gap, bit
+stick-out clearance. First run on a scrap board. Nothing is cut without
+the operator's go.</p>
+<p><strong>Known tight spots:</strong> the ground bus's Ø2.2 holes at
+holes 2 and 10 leave 0.17 mm of board between hole and edge (the design
+puts them on the outer row; edge 1.27 is Electronics' number). The
+joint's inner row edge sits 0.03 mm outside the hole wall (6.85 width,
+by design).</p>
+<p><strong>Larger sheets.</strong> The generator is grid-indexed (strip
+and hole numbers, pitch, stock size): a bigger sheet needs a tiling of
+piece maps with one scrap row between neighbouring pieces and one teach
+per sheet. Not written yet.</p></body></html>
