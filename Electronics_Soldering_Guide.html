@@ -1651,8 +1651,8 @@ alt="The wand&#39;s joint stripboard, drawn at its real proportions from the liv
 <li>Cut the board and drill the two Ø2.2 screw holes (columns 2 and 11,
 MIDDLE row).</li>
 <li><strong>Solder the MIDDLE row first, one wire per hole, on the top
-face:</strong> the red 22 AWG power bus wire (50 mm) in column 4, the
-black one (70 mm) in column 5, then S30's four 26 AWG wires, SDA in
+face:</strong> the red 22 AWG power bus wire (70 mm) in column 4, the
+black one (60 mm) in column 5, then S30's four 26 AWG wires, SDA in
 column 6, SCL in 7, 3V3 in 8, GND-logic in 9. Once the header is on, the
 iron can't reach them.</li>
 <li><strong>Push the header's pins up through the OUTER row from
@@ -1664,10 +1664,15 @@ Never put a wire in a pin's hole.</li>
 <li><strong>Splice the three power pairs onto the bus wires, off the
 board.</strong> The three reds (P30, P150, P270) onto the red bus wire,
 the three blacks onto the black: each a 1-into-3 in-line splice (about
-Ø4 × 15) under its own heat-shrink, the red splice 20–35 mm along its
-bus wire, the black 37–52 mm along its own, so the two are never side by
-side. Then one outer sleeve over both splices. Nothing is soldered flat
-on the copper.</li>
+Ø4 × 15) under its OWN two layers of heat-shrink, the outer one
+adhesive-lined (red on the + splice), never one sleeve over both. The
+two splices sit apart: the red (13.8 V) beside the PCA at Z 34–49 (r
+16.5, 77°), the black (GND-power) low at Z 14–29 (r 15, 56°), next to
+where the bus enters the ring; 5 mm of height between them. No tie or
+edge presses on either splice. Keep the three 26 AWG Lo-row PWM wires
+(DW 180-Lo / 120-Lo / 060-Lo) out in their lane, toward the wall, as
+they pass the red splice. Before the halves close, meter + to − OPEN at
+the splices. Nothing is soldered flat on the copper.</li>
 <li>⚠️ <strong>Mandatory: meter column 4 to column 5 OPEN</strong> (no
 beep: that gap is <code>13.8 V</code> to <code>GND-power</code>, a dead
 short on the pack), then each to its neighbours (column 3 is empty,
@@ -1804,11 +1809,17 @@ sits in the hole with the strip. One wire per hole; never two.</li>
 then the splices.</strong> The middle row and the header both land on
 the top face, and once the header body is seated the iron cannot reach
 the middle row cleanly past it.</li>
-<li><strong>The splices:</strong> slide the heat-shrink (and the outer
-sleeve) onto the bus wire first, then join the three ends to it in-line
-and shrink. Place them as cut: the red splice 20–35 mm along its bus
-wire, the black 37–52 mm along its own, so the two are never side by
-side. After the splices, twist each pigtail's red with its black.</li>
+<li><strong>The splices:</strong> slide both layers of heat-shrink onto
+the bus wire first (the outer adhesive-lined one red on the + splice),
+then join the three ends to it in-line and shrink, inner then outer.
+Each splice has its own sleeves, never one over both. The two splices
+sit apart: the red (13.8 V) beside the PCA at Z 34–49 (r 16.5, 77°), the
+black (GND-power) low at Z 14–29 (r 15, 56°), next to where the bus
+enters the ring; 5 mm of height between them. No tie or edge presses on
+either splice. Keep the three 26 AWG Lo-row PWM wires (DW 180-Lo /
+120-Lo / 060-Lo) out in their lane, toward the wall, as they pass the
+red splice. After the splices, twist each pigtail's red with its black.
+Before the halves close, meter + to − OPEN at the splices.</li>
 <li>⚠️ <strong>Strain relief is yours to add.</strong> Tie the wires
 through a spare hole at the free end (columns 1, 3, 10 or 12)
 <strong>before</strong> the joint is ever mated: S30 on one side, the

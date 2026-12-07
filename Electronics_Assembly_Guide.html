@@ -1441,8 +1441,8 @@ on BOTH halves — the one thing here that is easy to build backwards</td>
 <tr>
 <td>3</td>
 <td><strong>Wand:</strong> solder the <strong>MIDDLE row first</strong>,
-one wire per hole: the 22 AWG power bus wires (red 50 mm in column 4,
-black 70 mm in column 5) and <strong>S30</strong> (4 × 26 AWG) in
+one wire per hole: the 22 AWG power bus wires (red 70 mm in column 4,
+black 60 mm in column 5) and <strong>S30</strong> (4 × 26 AWG) in
 columns 6–9</td>
 <td>The middle row and the header both land on the board's top face, and
 once the header body is seated the iron cannot reach the middle row
@@ -1457,9 +1457,10 @@ the joint end of each E8 / E9 wire, click each into the
 <code>XHP-6</code> until it locks. <strong>Wand, last:</strong> splice
 P30 / P150 / P270 onto the bus wires off the board, the three reds onto
 the red, the three blacks onto the black: 1-into-3 in-line, each under
-its own heat-shrink, the red splice 20–35 mm along its bus wire, the
-black 37–52 mm along its own, so the two are never side by side, then
-one outer sleeve over both</td>
+its own two layers of heat-shrink (outer adhesive-lined, red on +),
+never one sleeve over both; the two sit apart: red beside the PCA at Z
+34–49, black low at Z 14–29, 5 mm of height between them; no tie or edge
+on either</td>
 <td>⚠️ Nothing threads through the hole beside a 0.64 mm pin in a 1.02
 mm hole — not even 26 AWG. Every wire sits in a MIDDLE-row hole; nothing
 is soldered flat on the copper</td>
@@ -1483,9 +1484,10 @@ reach a solder joint or a crimp</td>
 <td>6</td>
 <td>Continuity-check. <strong>Wand:</strong> ⚠️ <strong>mandatory:
 column 4 to column 5 OPEN, and a loupe look along that gap</strong>;
-then end to end AND column to column. <strong>Extension:</strong> a
-spare XH header pin into each plug contact, beeped to its wire's far
-end, and each contact OPEN to its neighbours</td>
+then end to end AND column to column; and before the halves close, + to
+− OPEN at the two splices. <strong>Extension:</strong> a spare XH header
+pin into each plug contact, beeped to its wire's far end, and each
+contact OPEN to its neighbours</td>
 <td>Adjacent wand columns are 2.54 mm of bare copper apart; a bridge
 between columns 4 and 5 shorts <code>13.8 V</code> to
 <code>GND-power</code></td>

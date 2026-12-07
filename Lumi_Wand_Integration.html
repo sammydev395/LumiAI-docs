@@ -6429,12 +6429,13 @@ through the OUTER row from underneath, soldered on the
 <strong>top</strong> face — ⚠️ solder to the <strong>pad and pin
 tip</strong>, see <a
 href="#10544-the-y-cradle--what-lands-on-it">§10.5.4.4</a>). Then splice
-P30 / P150 / P270 onto the bus wires off the board (staggered,
-heat-shrink each, outer sleeve). Tie to spare holes in two groups: S30
-(pins 3, 4, 5, 6) and the bus wires (pins 1, 2). ⚠️ Meter <strong>column
-4 to column 5 OPEN</strong> and look along that gap with a loupe
-(mandatory), then continuity-check <strong>end to end AND column to
-column</strong>, then screw it down (2 × M2 × 6, down into the
+P30 / P150 / P270 onto the bus wires off the board (two splices, apart:
+each under its own two layers of heat-shrink, never one sleeve over
+both; + to − metered OPEN before the halves close). Tie to spare holes
+in two groups: S30 (pins 3, 4, 5, 6) and the bus wires (pins 1, 2). ⚠️
+Meter <strong>column 4 to column 5 OPEN</strong> and look along that gap
+with a loupe (mandatory), then continuity-check <strong>end to end AND
+column to column</strong>, then screw it down (2 × M2 × 6, down into the
 ears).</li>
 <li><strong>Extension plug:</strong> crimp an <code>SXH</code> onto the
 joint end of each E8 / E9 wire, click them into the <code>XHP-6</code>
@@ -7054,20 +7055,27 @@ built on the bench in this order (Soldering Guide §9.5.3; <a
 href="Electronics_Assembly_Guide.html">Assembly Guide §14a.2</a>):
 <ul>
 <li>Solder the leads into the MIDDLE row first, one per hole: the two 22
-AWG power bus wires (red 50 mm in pin 1's column, black 70 mm in pin
-2's) and S30's four wires in the columns of socket pins 3, 4, 5, 6.</li>
+AWG power bus wires (PBUS: red 70 mm in pin 1's column, black 60 mm in
+pin 2's) and S30's four wires in the columns of socket pins 3, 4, 5,
+6.</li>
 <li>Then fit the B6B-XH-A socket: its body UNDER the board, its pins
 pushed UP through the OUTER row; solder them on the top face. Pin 1 is
 the column nearest the wand's 0° side.</li>
 <li>Then splice P30, P150 and P270 onto the bus wires, off the board:
 the three reds onto the red bus wire, the three blacks onto the black,
-each a 1-into-3 in-line splice (about Ø4 × 15) under its own
-heat-shrink, the red splice 20–35 mm along its bus wire, the black 37–52
-mm along its own, so the two are never side by side; then one outer
-sleeve over both. No lap joints on the board.</li>
+each a 1-into-3 in-line splice (about Ø4 × 15) under its OWN two layers
+of heat-shrink, the outer one adhesive-lined (red on the + splice),
+never one sleeve over both. The two splices sit apart: the red (13.8 V)
+beside the PCA at Z 34–49 (r 16.5, 77°), the black (GND-power) low at Z
+14–29 (r 15, 56°), next to where the bus enters the ring; 5 mm of height
+between them. No tie or edge presses on either splice. Keep the three 26
+AWG Lo-row PWM wires (DW 180-Lo / 120-Lo / 060-Lo) out in their lane,
+toward the wall, as they pass the red splice. No lap joints on the
+board.</li>
 <li>⚠️ Mandatory: meter pin 1's column to pin 2's column OPEN (13.8 V to
 GND-power) and look along that gap with a loupe. Then continuity-check
-end to end and column to column.</li>
+end to end and column to column. Before the halves close, meter + to −
+OPEN at the splices.</li>
 <li>Screw the board into the cradle's ears with <strong>2× M2</strong>
 self-tap.</li>
 <li>Plug <strong>P30</strong> and <strong>P150</strong> into
@@ -7244,32 +7252,38 @@ sideways under it to |X| 10.5 first.</p>
 <td>2 × <strong>22</strong>, red + black, single (palette: power)</td>
 <td>cradle board MIDDLE row, pin 1's column (red, 13.8 V) / pin 2's
 column (black, <code>GND-power</code>) → the two in-line splices</td>
-<td><strong>red 50 · black 70</strong></td>
+<td><strong>red 70 · black 60</strong></td>
 <td><strong>Soldered one per MIDDLE-row hole</strong> (columns 4 / 5),
 like S30; nothing lapped on the copper</td>
 <td><strong>1-into-3 in-line splice</strong> to P30 / P150 / P270, about
-Ø4 × 15 under its own heat-shrink, outer sleeve over both</td>
-<td>Out under the fan's +Y fork to x 10.5, up past it, then up the core
-trunk at 67° toward the inter-row gap (Z 51–56). Red splice 20–35 mm
-along its bus (Z ~20–35), black 37–52 mm (Z ~33–48): never side by side;
-≥ 2.68 to the shell, ≥ 3.46 to driver 060-Lo (3dPrint/CAD route).
-Carries all three rails: ≤ 2.6 A at 60 W.</td>
+Ø4 × 15, each under its own two layers of heat-shrink (outer
+adhesive-lined, red on +), never one sleeve over both</td>
+<td>Out under the fan's +Y fork to the two splices, apart: black
+(GND-power) low at r 15 / 56°, Z 14–29, next to where the bus enters the
+ring (2.39 off the +Y half); red (13.8 V) at r 16.5 / 77°, Z 34–49,
+inboard of the ring lanes beside the PCA (1.33 off it); 5 mm of height
+between them. Each modelled Ø6 sleeved; every wire clears both (3dPrint
+chain4). The Lo-row PWM wires DW 180-Lo / 120-Lo / 060-Lo pass the red
+splice 0.67–0.71 off, on its outboard side: keep them in their lane
+toward the wall. No tie or edge on either splice. Carries all three
+rails: ≤ 2.6 A at 60 W.</td>
 </tr>
 <tr>
 <td><strong>P30 / P150 / P270</strong></td>
 <td>2 × <strong>22</strong>, twisted (palette: power)</td>
 <td>the PBUS splices (red / black) → each rail's <code>PWR IN</code>,
 col 12, strips 6 / 5</td>
-<td><strong>red 80 · black 70 / red 100 · black 90 / red 120 · black
-110</strong></td>
+<td><strong>red 70 · black 90 / red 90 · black 110 / red 110 · black
+130</strong></td>
 <td><strong>Spliced in-line onto that net's bus wire</strong> (PBUS
 row): red onto the red bus wire, black onto the black. Cut each pair by
 colour.</td>
 <td><strong>P30 / P150: 2-pin Dupont F. P270: SOLDERED into rail
 270</strong> (CAD check 5)</td>
-<td>Runs up the 90° gap to the inter-row gap (Z 51–56), then around the
-wall to the rail. P270 goes 180° around, hence the length. ≤ ~0.9 A per
-rail.</td>
+<td>From its splice up to the lanes' arc (Z 53.5), then around the wall
+to the rail. The blacks start lower (the GND-power splice sits at Z
+14–29), so they run longer. P270 goes 180° around, hence the length. ≤
+~0.9 A per rail.</td>
 </tr>
 <tr>
 <td><strong>S30</strong></td>
