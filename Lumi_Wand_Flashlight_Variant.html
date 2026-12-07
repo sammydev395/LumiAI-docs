@@ -4878,7 +4878,7 @@ href="Lumi_Wand_Integration.html#10545-the-joint-seats-the-same-way-on-both-side
 §10.5.4.5</a> · <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</p>
 <p><img src="images/hardware/joint_seating.png"
-alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell, BONDED into its spigot pocket, stands on its board (underside at Z −2.5) with its tip at Z 5.5; the board&#39;s two M2 go up into the spigot. The red band between them is the 4.0 mm of engagement." /></p>
+alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell sits on the 0.95 ledge of a pocket recessed 2.5 into the rim (underside at Z −2.5), BONDED there, with its tip at Z 5.5; its tails pass through the 2.5 floor&#39;s window to the board underneath, whose two M2 go up into the floor. The red band between them is the 4.0 mm of engagement." /></p>
 <p><strong>The board both halves are built on:</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
 alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The corners are square: the board clears the wand&#39;s Ø80 bore and the extension&#39;s Ø86 by at least 7.49 mm, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, why the corners need no cut, and the two different populations the one pattern carries." /></p>
@@ -4899,33 +4899,30 @@ plate; 3.4 mm posts up through the board, soldered on its TOP face.
 </tr>
 <tr>
 <td><strong>Extension <code>XHP-6</code> shell</strong></td>
-<td>Bottoms on its stripboard and is <strong>EPOXIED into the spigot
-pocket</strong> — a four-sided bond on the two end walls, not a
-flat-face one. The spigot's walls capture its lower <strong>2.5
-mm</strong>. It is a <strong>crimp</strong> shell with no solder posts;
-its six tails pass <strong>down</strong> through the board and solder
-underneath.</td>
+<td>Sits on the <strong>0.95 mm ledge</strong> of a pocket recessed
+<strong>2.5 mm</strong> into the rim and is <strong>EPOXIED</strong>
+there, a bead on the two end walls. The pocket walls capture its lower
+<strong>2.5 mm</strong>. It is a <strong>crimp</strong> shell with no
+solder posts; its six tails pass <strong>down</strong> through the
+pocket floor's window and the board, and solder underneath.</td>
 </tr>
 <tr>
-<td><strong>The extension SPIGOT</strong></td>
-<td>Stands <strong>proud</strong> of the rim inside the
-<strong>wand's</strong> bore (clipped to r 31.70, not this half's Ø70).
-It cannot float there: a <strong>1.0 mm radial web</strong> under the
-rim carries it out to the Ø70 wall, and the board sits at that web's
-underside.</td>
+<td><strong>The extension cradle</strong></td>
+<td><strong>Recessed</strong>: nothing stands above the rim. The pocket
+and its 2.5 mm floor are inside this half's Ø70 bore, fused to the wall
+over the boss's whole outer face.</td>
 </tr>
 <tr>
 <td><strong>Both stripboards</strong></td>
 <td>✅ <strong>SCREWED</strong> — 2× <strong>M2 self-tap</strong> into
-Ø1.5 pilots in the cradle's <strong>3 mm</strong> screw ears,
-<strong>22.86 mm apart</strong> (9 × 2.54, so both land on the board's
-own grid), on the <strong>wire row's</strong> radius
+Ø1.5 pilots, <strong>22.86 mm apart</strong> (9 × 2.54, so both land on
+the board's own grid), on the <strong>wire row's</strong> radius
 <code>JST_F_SCREW_R</code> = <code>JST_M_SCREW_R</code> =
-<strong>26.51</strong>. Both sets go <strong>DOWN into the ears from the
-board face</strong>. The wand gets <strong>5.0 mm</strong> of pilot; the
-extension only <strong>2.5 mm</strong>, because its boss is 3 mm tall
-and the slot runs clean through it — <strong>drive those
-gently.</strong></td>
+<strong>24.91</strong>. <strong>Wand: M2 × 6 DOWN</strong> into the ears
+from the board face, 5.0 mm of pilot. <strong>Extension: M2 × 4
+UP</strong> into the cradle floor from underneath, only <strong>2.0
+mm</strong> of pilot — <strong>drive those gently</strong>; never an M2
+× 6 there.</td>
 </tr>
 <tr>
 <td><em>(contrast)</em> <strong>USB-C panel board</strong></td>

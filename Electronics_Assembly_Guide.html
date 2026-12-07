@@ -636,6 +636,15 @@ href="https://a.co/d/0451mCP1">Amazon</a></td>
 <td><strong>Stock.</strong></td>
 </tr>
 <tr>
+<td><strong>0.1″ stripboard — DigiKey</strong> (operator, 2026-12-06).
+The stock for the wand ST1 rails and the two +Y joint boards (3 rows ×
+12 columns each, <a
+href="Electronics_Soldering_Guide.html#95-the-two-y-joint-boards--6-pin-one-on-each-side-of-the-seam">Soldering
+§9.5</a>).</td>
+<td>sheets</td>
+<td><strong>In hand.</strong></td>
+</tr>
+<tr>
 <td><strong>DIN 46228-4 fine ferrules for the G469 — E0308 (24 AWG) +
 E0208 (26 AWG).</strong> From the manufacturer dimension chart (read
 carefully: <strong>Ød1 is the BORE, <code>S</code> = 0.15 mm is WALL, so
@@ -1361,20 +1370,22 @@ two halves are <strong>not</strong> built the same way. Both use the
 <strong>same board — 3 rows × 12 columns of STRIPBOARD, 6.85 × 30.48 mm
 (inner edge trimmed)</strong>, strips across the rows so every column is
 one isolated net, <strong>screwed down with 2× M2 self-tap into the
-cradle's 3 mm ears, 22.86 mm apart</strong>. The extension's screws get
-only <strong>2.0 mm</strong> of thread (in a 2.5 mm-tall spigot) against
-the wand's 5.0. Everything else differs: the <strong>wand</strong> half
-is a <strong>pin header soldered to the board</strong>, body hanging
-down into the pocket — <strong>no glue</strong>; the
-<strong>extension</strong> half is an <code>XHP-6</code> <strong>crimp
-shell bottoming on its board and bonded into the proud spigot
-pocket</strong> that captures its lower 2.5 mm, its six tails passing
-down through the board. ✅ <em>Operator, 2026-10-03: "Wand side should
-have strip board mounted jst."</em> Full procedure: <a
+cradle's 3 mm ears, 22.86 mm apart</strong>. The extension's screws go
+<strong>up</strong> into the cradle floor and get only <strong>2.0
+mm</strong> of thread against the wand's 5.0. Everything else differs:
+the <strong>wand</strong> half is a <strong>pin header soldered to the
+board</strong>, body hanging down into the pocket — <strong>no
+glue</strong>; the <strong>extension</strong> half is an
+<code>XHP-6</code> <strong>crimp shell sitting on the 0.95 mm ledge of a
+pocket recessed 2.5 mm into the rim</strong>, bonded there, its six
+tails passing down through a window in the pocket's 2.5 mm floor to the
+board screwed up underneath. Nothing stands proud of the rim. ✅
+<em>Operator, 2026-10-03: "Wand side should have strip board mounted
+jst."</em> Full procedure: <a
 href="Electronics_Soldering_Guide.html#95-the-two-y-joint-boards--6-pin-one-on-each-side-of-the-seam">Soldering
 Guide §9.5</a>.</p>
 <p><img src="images/hardware/joint_seating.png"
-alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell, BONDED into its spigot pocket, stands on its board (underside at Z −2.5) with its tip at Z 5.5; the board&#39;s two M2 go up into the spigot. The red band between them is the 4.0 mm of engagement." /></p>
+alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell sits on the 0.95 ledge of a pocket recessed 2.5 into the rim (underside at Z −2.5), BONDED there, with its tip at Z 5.5; its tails pass through the 2.5 floor&#39;s window to the board underneath, whose two M2 go up into the floor. The red band between them is the 4.0 mm of engagement." /></p>
 <p><strong>The SCREWS are the depth gauge.</strong> There is no seating
 flange: the board is 30.48 mm long, sits on <strong>top</strong> of a
 28.4 mm cradle on both halves, and two M2 screws set its depth.</p>
@@ -1423,8 +1434,11 @@ extension both land underneath, so the order is free</td>
 the OUTER row from underneath, body on the far side, solder to the 1.8
 mm pin tail + pad on the TOP face; <strong>extension</strong> = crimp
 six <code>SXH</code> tails, seat them in the <code>XHP-6</code> until
-each clicks, pass the free ends DOWN through the OUTER row and solder
-underneath</td>
+each clicks, thread the free ends DOWN through the cradle floor's window
+<strong>first</strong> (step 7), then through the OUTER row, and solder
+underneath (<a
+href="Electronics_Soldering_Guide.html#956-fit-first-then-solder">Soldering
+§9.5.6</a>)</td>
 <td>⚠️ Nothing threads through the hole beside a 0.64 mm pin in a 1.02
 mm hole — not even 26 AWG. The wire goes in the <strong>adjacent hole of
 the same column</strong></td>
@@ -1449,18 +1463,21 @@ columns 4 and 5 shorts <code>13.8 V</code> to
 </tr>
 <tr>
 <td>7</td>
-<td><strong>Extension only, BEFORE its screws:</strong> epoxy the
-<code>XHP-6</code> shell <strong>into its spigot pocket</strong>
-(§15.4), a bead on the two end walls</td>
-<td>The board's screws are the depth stop that seats the shell in the
-wet bond</td>
+<td><strong>Extension only, BEFORE its board:</strong> tails down
+through the floor window, then epoxy the <code>XHP-6</code> shell
+<strong>into its recessed pocket</strong> (§15.4), a bead on the two end
+walls, the shell sitting on the 0.95 ledge</td>
+<td>The pocket floor is between the shell and the board, and its window
+is smaller than the shell: the shell goes in from the top before the
+board is screwed up underneath</td>
 </tr>
 <tr>
 <td>8</td>
-<td>Screw the board on — <strong>wand: DOWN into the ears from the board
-face</strong>, 5.0 mm pilots. <strong>Extension: UP into the spigot from
-underneath</strong>, only 2.0 mm of thread — gently. Extension: cure
-fully, <strong>then</strong> mate</td>
+<td>Screw the board on — <strong>wand: M2 × 6 DOWN into the ears from
+the board face</strong>, 5.0 mm pilots. <strong>Extension: M2 × 4 UP
+into the cradle floor from underneath</strong>, only 2.0 mm of thread —
+gently; never an M2 × 6 there (it runs 4.4 into a 5.0 boss). Extension:
+cure fully, <strong>then</strong> mate</td>
 <td>A push-mate against a green bond lifts the shell straight back
 out</td>
 </tr>
@@ -1473,10 +1490,10 @@ a board; the extension's shell has no posts, so its tails have to land
 somewhere.</p>
 <p>🔴 <strong>The extension-side shell cannot be soldered to a
 board.</strong> An <code>XHP-6</code> is a crimp shell with no posts. It
-bottoms on the board, is bonded into the spigot pocket above it, and its
-six tails pass down through the board; the board is a wire-to-wire
-junction on that half. The <strong>wand</strong> half has no bond at all
-— its header is plain through-hole.</p>
+sits on the ledge of its recessed pocket, is bonded there, and its six
+tails pass down through the floor window and the board; the board is a
+wire-to-wire junction on that half. The <strong>wand</strong> half has
+no bond at all — its header is plain through-hole.</p>
 <p>⚠️ <strong>This mate is blind and is not bench-testable</strong> — it
 first happens at week-4 integration, inside a closed shell.
 Continuity-check both halves end-to-end before either one goes into a
@@ -1490,7 +1507,7 @@ and the M2 screws on both halves.</p>
 <h2 id="15-bonding-reference">15. Bonding Reference</h2>
 <p>Used in: TMP102 → heatsink (§7.3), LED MCPCB → heatsink (§12.4),
 VHB-mount LED drivers (wand doc §10.5), <strong>the EXTENSION-side
-JST-XH shell → its spigot pocket (§14a.2, §15.4)</strong> — the only
+JST-XH shell → its recessed pocket (§14a.2, §15.4)</strong> — the only
 connector bond.</p>
 <h3 id="151-thermal-epoxy--mg-chemicals-8329tcm">15.1 Thermal epoxy — MG
 Chemicals 8329TCM</h3>
@@ -1541,8 +1558,8 @@ continuous</strong> — the foam softens. The PT4115 modules dissipate
 &lt; 0.5 W each and stay well below this.</li>
 </ul>
 <h3
-id="154-the-extension-side-connector-shell-into-its-spigot-pocket--jst-xh-at-the-y-joint">15.4
-The extension-side connector shell into its spigot pocket — JST-XH at
+id="154-the-extension-side-connector-shell-into-its-recessed-pocket--jst-xh-at-the-y-joint">15.4
+The extension-side connector shell into its recessed pocket — JST-XH at
 the +Y joint</h3>
 <p><em>What glues a connector housing into a printed pocket. Used in: <a
 href="#14a2-the-y-joint-connector--both-halves">§14a.2</a>, the
@@ -1590,11 +1607,10 @@ the housing. Let it flash off.</li>
 the faces that take the push-mate force. Do not butter the whole pocket
 — squeeze-out has to go somewhere and the only places left are the
 contacts and the mating face.</li>
-<li>Bond the shell <strong>into the spigot pocket</strong>, a bead on
-the two end walls, then <strong>screw its board up</strong> into the
-spigot from underneath (§14a.2) — the two M2 screws are the depth stop.
-There is no bearing flange; the board is 30.48 mm over a 28.4 mm cradle
-and sits on top of it.</li>
+<li>Tails already threaded down through the floor window, set the shell
+<strong>into the recessed pocket</strong> on its 0.95 mm ledge — the
+ledge is the depth stop. Then <strong>screw its board up</strong> under
+the floor from underneath (2× M2 × 4, §14a.2).</li>
 <li><strong>Cure fully before mating</strong>: 7 h to handle, 24 h at 22
 °C for full strength (8329TCM figures, §15.1). Mating against a green
 bond lifts the housing out of the cradle.</li>
