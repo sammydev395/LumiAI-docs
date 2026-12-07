@@ -3871,25 +3871,20 @@ cartridge-clearance checks pass. −Y half 67.85 cm³. Docs:
 Flashlight_Variant −Y wall row, 3D guide §3.3 Notes.</td>
 </tr>
 <tr>
-<td>Wand ear STAND-MOUNT variant half (CAD 2026-10-18) — not the tripod
+<td>Wand ear STAND-MOUNT variant half — ARCHIVED, not the tripod
 mount</td>
 <td>The tripod mount is the block in the extension's −Y wall (row
-above); this ear variant stays exported.
-<code>lumi_wand_standmount.py</code> reads the SHIPPING
-<code>lumi_wand_cyl_half_plus</code> export and cuts one hole for the
-<strong>in-stock HELIFOUNER 1/4"-20 screw-in insert nut</strong>
-(B08CHJ87VB, 6 mm hex key; OD 10.5, root 8.0, flange Ø11.7, 10 mm long):
-Ø8.7 × 14.2 blind, radial, in the ear's outer face at Z 36, teardrop
-(52°) pointing print-up, <strong>Ø12.1 × 1.5 teardrop
-counterbore</strong> so the flange sits flush (flange thickness 1.5 ⏳
-caliper it); walls to the jaw slots <strong>3.45</strong>, 6.35 to the
-outer-face profile edge. Export
-<strong><code>lumi_wand_cyl_half_plus_standmount</code></strong> (same
-frame and print as the shipping half). Gate: one valid solid, only the
-hole removed (949 mm³), clamp faces/slots unchanged, no new ear
-overhang. The shipping half is unaffected. 3/8"-16 stands: stock 3/8→1/4
-reducer. Render
-<code>docs/images/hardware/wand_ear_standmount_2026-10-18.png</code>.</td>
+above): the in-stock HELIFOUNER 1/4"-20 screw-in insert (B08CHJ87VB)
+sits there. The ear variant is archived: the shipping
+<code>lumi_wand_cyl_half_plus</code> has no ear (the ear is its own
+dovetail part, <code>lumi_wand_cyl_ear</code>), so there is nothing to
+cut the socket into.
+<code>lumi_wand_cyl_half_plus_standmount.{step,stl}</code> are in
+<code>cad/exports/{step,stl}/archive/</code>; no book prints them.
+<code>lumi_wand_standmount.py</code> keeps its ear rows RETIRED, with
+the reason written in the gate: they read empty space (0.00) on this
+half. A bite proves all 4 hole rows fire un-retired, and the rows re-arm
+by themselves if a half with an ear comes back.</td>
 </tr>
 <tr>
 <td>Books: tripod 1/4"-20 block in the −Y extension half
