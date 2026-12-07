@@ -1538,212 +1538,155 @@ The two +Y joint boards — 6-pin, one on each side of the seam</h3>
 inside a closed shell, at week-4 integration.</strong> Build both boards
 on the bench, continuity-check them end to end, and only then screw them
 into their cradles.</p>
-<h4 id="951-the-board--one-pattern-cut-twice">9.5.1 The board — one
-pattern, cut twice</h4>
-<p><strong>3 rows × 12 columns of 0.1″ stripboard, 6.85 × 30.48
-mm</strong> — cut 3 strips wide, then the INNER long edge trimmed back
-to 0.5 mm from the inner row, with the strips running
-<strong>across</strong> the rows so <strong>every column is one isolated
-net, three holes long</strong>. There is nothing to cut: the strips are
-already separate from each other, and the board <em>is</em> the
-junction. Full layout, both populations and every dimension: <a
-href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</p>
+<h4 id="951-what-you-are-building">9.5.1 What you are building</h4>
+<p><strong>Two small stripboards: one in the wand, one in the
+extension.</strong> Both are the same size and cut the same way. They
+carry different parts.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Wand board</strong></th>
+<th><strong>Extension board</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Connector</strong></td>
+<td>a 6-pin <strong>header</strong>: six metal pins held in a plastic
+shroud (XH 6-way pin header)</td>
+<td>a 6-pin <strong>plug</strong>: a plastic housing holding six crimped
+socket contacts, each on its own short wire (XHP-6 housing + 6 SXH
+contacts; the wires are the six <strong>E18</strong> tails, 40 mm)</td>
+</tr>
+<tr>
+<td><strong>Where the connector sits</strong></td>
+<td><strong>soldered to the board.</strong> The shroud hangs below the
+board into the wand cradle's pocket, open end facing the extension.</td>
+<td><strong>not on the board.</strong> It sits in a pocket in the
+extension's top rim, resting on a 0.95 mm ledge: 2.5 mm of it below the
+rim, 5.5 mm sticking up. Its six wires go down through a window in the
+pocket floor to the board screwed up under that floor.</td>
+</tr>
+<tr>
+<td><strong>Which row</strong></td>
+<td>OUTER row, columns 4–9: the header's pins</td>
+<td>OUTER row, columns 4–9: the plug's six wires</td>
+</tr>
+<tr>
+<td><strong>Solder face (copper side)</strong></td>
+<td>the <strong>top</strong>, facing into the wand</td>
+<td>the <strong>underside</strong>, facing into the extension</td>
+</tr>
+<tr>
+<td><strong>Screws</strong></td>
+<td>2 × M2 × 6, <strong>down</strong> into the wand cradle</td>
+<td>2 × M2, <strong>up</strong> into the floor under the pocket (<a
+href="#955-screwing-it-down">§9.5.5</a>)</td>
+</tr>
+<tr>
+<td><strong>Glue</strong></td>
+<td>none</td>
+<td>one bead of two-part epoxy: plug housing to the pocket's two end
+walls (hard plastic to hard plastic)</td>
+</tr>
+</tbody>
+</table>
+<p>When the wand goes onto the extension, the 5.5 mm of plug above the
+rim slides into the header's shroud and the header's pins go into the
+plug's socket contacts: <strong>4.0 mm of engagement.</strong></p>
+<p><strong>The board, the same on both sides:</strong> 3 rows × 12
+columns of 0.1″ stripboard, <strong>6.85 × 30.48 mm</strong>, square
+corners, inner long edge trimmed to 0.5 mm from the inner row. Lay it
+out so the copper strips run <strong>across</strong> the board: then
+every column is its own connection, three holes long, and there is
+nothing to cut in the copper.</p>
 <table>
 <thead>
 <tr>
 <th>Row</th>
-<th>radius</th>
-<th>carries</th>
+<th>Radius</th>
+<th>Job</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>OUTER</strong></td>
 <td>27.45</td>
-<td>the JST — six <strong>header posts (wand)</strong> or six
-<strong>crimped tails (extension)</strong>.</td>
+<td>the connector: the header's pins (wand) or the plug's wires
+(extension), columns 4–9</td>
 </tr>
 <tr>
 <td><strong>MIDDLE</strong></td>
 <td>24.91</td>
-<td>the <strong>outgoing pigtail conductors</strong>, and the two M2
-screws at columns 2 and 11</td>
+<td>the outgoing wires, one per column 4–9, plus the two screw holes at
+columns 2 and 11</td>
 </tr>
 <tr>
 <td><strong>INNER</strong></td>
 <td>22.37</td>
-<td><strong>nothing.</strong> It is a stiffener — it lands over the
-cradle's inner wall on both halves, so <strong>nothing may be soldered
-on its underside.</strong> Top-side test point only.</td>
+<td><strong>nothing.</strong> It stiffens the board and lands on the
+cradle's inner wall, so nothing may be soldered under it.</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li><strong>Columns 4–9</strong> carry the six connections. The pins
+span 12.50 mm against the board's 12.70: let the end pins find their
+holes, don't force them.</li>
+<li><strong>Columns 2 and 11:</strong> drill <strong>Ø2.2</strong>
+through the MIDDLE row for the screws (±11.43 mm from centre). Drilling
+removes the copper pad there; that is what you want.</li>
+<li><strong>Columns 1, 3, 10 and 12</strong> carry nothing. Use them to
+tie the wire bundles down (<a
+href="#954-the-outgoing-wires-are-the-pigtails">§9.5.4</a>).</li>
+<li><strong>Square corners:</strong> the far corner clears the wand's
+bore by 7.49 mm and the extension's by more.</li>
+</ul>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The corners are square: the board clears the wand&#39;s Ø80 bore and the extension&#39;s Ø86 by at least 7.49 mm, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, why the corners need no cut, and the two different populations the one pattern carries." /></p>
-<ul>
-<li><strong>Columns 4–9</strong> take the connector. Six pins span
-<strong>12.70 mm</strong> on this grid against the XH's
-<strong>12.50</strong> — <strong>0.10 mm of splay at each end
-pin</strong>, which the 1.0 mm hole swallows. Do not force it; let the
-end pins find their holes before you solder any of them.</li>
-<li><strong>Columns 2 and 11</strong> take the screws, at <strong>±11.43
-mm</strong>. Drill those two <strong>Ø2.2</strong> through the MIDDLE
-row — it removes the pad, which is what you want.</li>
-<li><strong>Columns 1, 3, 10 and 12</strong> carry nothing. All twelve
-columns are three holes long.</li>
-<li><strong>No corner chamfer:</strong> the board's far corner sits at r
-32.51 against the wand's r 40 bore and the extension's r 43 (≥ 7.49
-clear, CAD 16edfec4).</li>
-</ul>
-<blockquote>
-<h3
-id="warning-male-and-female-mean-the-opposite-thing-on-the-vendors-listing--read-by-part-not-by-word-2026-10-03">⚠️
-"MALE" and "FEMALE" mean the OPPOSITE thing on the vendor's listing —
-read by PART, not by word (2026-10-03)</h3>
-<p><strong>Operator:</strong> <em>"So the female has mounting pins, of
-course the male does not."</em></p>
-<p>On the XH2.54 assortment this build sources from, the part
-photographed and sold as <strong>"FEMALE" is the one with the solder
-PINS</strong> — the board-mount header — and the one sold as
-<strong>"MALE" is the plastic SHELL</strong> that takes crimp contacts.
-That is the <strong>reverse</strong> of this repo's cradle naming, where
-the WAND half is <code>JST_F_*</code> / <code>make_jst_female()</code>
-and the EXTENSION half is <code>JST_M_*</code> /
-<code>make_jst_male()</code>.</p>
-<p><strong>Do not order or build from the words.</strong> The CAD
-identifiers are not being renamed — they are load-bearing across both
-macros, every fit check and a dozen documents — so the two halves are
-defined here by <strong>what the part physically is</strong>:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th><strong>WAND half</strong> (<code>JST_F_*</code>,
-<code>make_jst_female</code>)</th>
-<th><strong>EXTENSION half</strong> (<code>JST_M_*</code>,
-<code>make_jst_male</code>)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The part</td>
-<td>the one <strong>with solder pins</strong> — a 6-way XH pin header,
-3.4 mm posts, 7.0 mm body. <em>The vendor calls this
-<strong>FEMALE</strong>, and this is the female half — they
-agree.</em></td>
-<td>the <strong>shell</strong> with crimp contacts — <code>XHP-6</code>
-+ 6× <code>SXH-001T-P0.6</code>, 8.0 mm tall. <em>The vendor calls this
-<strong>MALE</strong>, and this is the male half.</em></td>
-</tr>
-<tr>
-<td>Board-mount?</td>
-<td><strong>YES</strong> — soldered into the stripboard's OUTER row from
-ABOVE, body hanging DOWN below the board into the pocket</td>
-<td><strong>NO</strong> — a shell has nothing to solder to. It sits in a
-pocket recessed <strong>2.5 mm</strong> into the extension's rim, on a
-<strong>0.95 mm ledge</strong>; its six tails pass down through a window
-in the pocket's <strong>2.5 mm floor</strong> to the board screwed up
-under that floor</td>
-</tr>
-<tr>
-<td>Which face you solder</td>
-<td>the board's <strong>TOP</strong> face</td>
-<td>the board's <strong>UNDERSIDE</strong></td>
-</tr>
-<tr>
-<td>Retained by</td>
-<td>its own solder joints + the 2 M2 screws holding the board</td>
-<td>the <strong>recessed pocket</strong> round its lower 2.5 mm (0.3 mm
-fit), the ledge under it, and a bead of epoxy on the pocket's two end
-walls</td>
-</tr>
-<tr>
-<td>Glue?</td>
-<td><strong>none</strong></td>
-<td><strong>yes</strong>, one bead of two-part epoxy — hard PA66 shell
-to the printed pocket's two end walls. No soft part is glued.</td>
-</tr>
-</tbody>
-</table>
-<p>✅ <strong>Operator: <em>"Wand side should have strip board mounted
-jst."</em></strong> The wand half is the board-mounted header.</p>
-<p>✅ <strong>It cost nothing geometrically.</strong> The shell is 8.0
-mm and the header 7.0, and that 1.0 mm is exactly the slack the header
-leaves at the bottom of the wand's 8 mm slot. The header body sits at Z
-4.5–11.5 with its shroud mouth at <strong>4.5</strong>; the extension's
-shell reaches wand Z <strong>8.5</strong>. Engagement is <strong>4.0
-mm</strong>, the same number as before the swap, and <strong>no constant
-in either macro moved.</strong></p>
-</blockquote>
-<h4 id="952-the-two-populations-are-not-the-same">9.5.2 The two
-populations are NOT the same</h4>
-<table>
-<thead>
-<tr>
-<th></th>
-<th><strong>WAND half (FEMALE)</strong></th>
-<th><strong>EXTENSION half (MALE)</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Part</td>
-<td>a 6-way XH <strong>pin header</strong> — 3.4 mm solder posts</td>
-<td><code>XHP-6</code> <strong>shell</strong> + 6×
-<code>SXH-001T-P0.6</code> crimps</td>
-</tr>
-<tr>
-<td>Mounted on the board?</td>
-<td><strong>YES</strong> — through-hole, body <strong>DOWN</strong>,
-posts up</td>
-<td><strong>NO.</strong> A shell has no posts. It sits on the
-<strong>ledge</strong> of the recessed pocket and is bonded there; the
-board is <strong>2.5 mm below it</strong>, under the pocket floor</td>
-</tr>
-<tr>
-<td>Which face carries the solder</td>
-<td><strong>TOP</strong> (toward the wand's drivers)</td>
-<td><strong>UNDERSIDE</strong> (into the extension cavity)</td>
-</tr>
-<tr>
-<td>Body</td>
-<td><strong>7.0 mm</strong>, hanging into an 8.0 mm pocket — 1.0 mm
-clear below</td>
-<td><strong>8.0 mm</strong>: 2.5 captured below the rim, 5.5 above
-it</td>
-</tr>
-<tr>
-<td>Glue</td>
-<td><strong>none</strong></td>
-<td>one bead, on the pocket's two <strong>end</strong> walls</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Wand half:</strong> drop the header's six posts through the
-OUTER row <strong>from underneath</strong>, so the body ends up on the
-board's far side, and solder on the <strong>top</strong> face. Its
-<strong>3.4 mm posts</strong> leave <strong>1.8 mm of tail</strong>
-proud of a 1.6 mm board — solder to the <strong>pin tail plus its
-pad</strong> (<a
+alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated connection three holes long. The OUTER row (r 27.45) carries the connector, the MIDDLE row (r 24.91) carries the outgoing wires and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic." /></p>
+<h4 id="952-building-each-board">9.5.2 Building each board</h4>
+<p><strong>Wand board</strong></p>
+<ol type="1">
+<li>Cut the board and drill the two Ø2.2 screw holes (columns 2 and 11,
+MIDDLE row).</li>
+<li><strong>Solder the six outgoing wires into the MIDDLE row
+first</strong> (columns 4–9, soldered on the top face). Once the header
+is on, the iron can't reach them.</li>
+<li><strong>Push the header's pins up through the OUTER row from
+underneath</strong>, columns 4–9, so the plastic shroud is under the
+board and the pin tips come out on the copper side (1.8 mm of tip).
+Solder each pin on the top face (<a
 href="#48-jst-xh-pcb-mount-connector-soldering-orientation-matters">§4.8</a>).
-⚠️ Nothing threads through the hole beside a 0.64 mm pin in a 1.02 mm
-hole — not even 26 AWG. The wire goes in the <strong>adjacent hole in
-the same column</strong>, never into the pin's own hole.</li>
-<li>⚠️ <strong>Do not try to solder an <code>XHP-6</code> to a
-board.</strong> It is a crimp shell with no posts. On the
-<strong>extension</strong> half you crimp six <code>SXH</code> contacts
-onto the six <strong>E18</strong> tails (40 mm; 22 AWG on pins 1 / 2 /
-6, 24 AWG on 3 / 4 / 5), seat them in the shell until each clicks, pass
-the free ends <strong>down</strong> through the pocket floor's window
-and then the board's OUTER row, and solder underneath. The shell sits on
-the pocket's ledge and is bonded to its two end walls. ⚠️ The floor sits
-<strong>between</strong> the shell and the board and its window is
-smaller than the shell, so the order matters — <a
+Never put a wire in a pin's hole: the wire for that column goes in the
+MIDDLE-row hole of the same column.</li>
+<li>Screw the board <strong>down</strong> onto the wand cradle with 2 ×
+M2 × 6.</li>
+</ol>
+<p><strong>Extension board</strong></p>
+<ol type="1">
+<li>Cut the board and drill the two Ø2.2 screw holes (columns 2 and 11,
+MIDDLE row).</li>
+<li><strong>Crimp a socket contact onto each of the six E18
+tails</strong> (22 AWG on pins 1, 2 and 6; 24 AWG on pins 3, 4 and 5)
+and click each one into the plug housing, pin 1 per <a
+href="#953-pin-1-is-defined-by-the-plug-not-by-the-board">§9.5.3</a>.</li>
+<li><strong>Feed the six wires down through the window in the pocket
+floor</strong>, then seat the plug on its ledge. Epoxy goes on the
+pocket's two end walls, but only after the fit in <a
+href="#956-fit-first-then-solder">§9.5.6</a> has passed.</li>
+<li><strong>Pass the six wires through the OUTER row from the
+top</strong>, columns 4–9. Screw the board <strong>up</strong> under the
+floor, then solder on the underside.</li>
+<li>⬜ <strong>Outgoing wires on the extension: open.</strong> The floor
+window covers only the OUTER row. Once the board is screwed up, the
+MIDDLE row sits against solid floor, so a wire cannot enter it from the
+top. Electronics settles how the outgoing wires attach at the 12-07 fit,
+together with the iron-reach check in <a
 href="#956-fit-first-then-solder">§9.5.6</a>.</li>
-</ul>
-<h4 id="953-pin-1-is-defined-by-the-shell-not-by-the-board">9.5.3 Pin 1
-is defined by the SHELL, not by the board</h4>
+</ol>
+<h4 id="953-pin-1-is-defined-by-the-plug-not-by-the-board">9.5.3 Pin 1
+is defined by the plug, not by the board</h4>
 <p>⚠️ <strong>This is the one thing on these boards that is easy to
 build backwards, and you cannot check it after the joint is
 closed.</strong></p>
@@ -1752,7 +1695,7 @@ meridian.</strong> The two boards face each other across the joint, so
 <strong>if you lay the two finished boards side by side copper-up, their
 pin 1 ends will be at opposite ends. That is correct.</strong> Mark the
 pin 1 end of each board with a sharpie dot on the copper side before you
-solder anything, and check it against the shell — not against the other
+solder anything, and check it against the plug — not against the other
 board.</p>
 <p>The six nets, in column order from pin 1 (<a
 href="Lumi_Wand_Integration.html#1052-tether-wire-schedule--one-6-pin-at-the-wand-end-1112-m-cut-halo-bay--wand">Integration
@@ -1820,8 +1763,8 @@ sits in the hole with the strip. One wire per hole; never two.</li>
 <li>⚠️ <strong>Solder the MIDDLE row before the connector on the WAND
 half.</strong> Both land on the board's top face there, and once the
 header body is seated the iron cannot reach the middle row cleanly past
-it. On the extension both land underneath, with the shell on the far
-side, so the order is free.</li>
+it. On the extension see <a href="#952-building-each-board">§9.5.2</a>
+step 5.</li>
 <li><strong>Bundle by LEG, not by position.</strong> Sleeve pins 1, 2
 and 6 as one bundle and pins 3, 4 and 5 as the other, from the board
 outward. The two legs must stay separated all the way to their
@@ -1833,7 +1776,7 @@ Tie each bundle through a spare hole at the free end (columns 1, 3, 10
 or 12) <strong>before</strong> the joint is ever mated. Six solder
 joints and two M2 screws are all that resists a pull on six wires.</li>
 <li><strong>Label both bundles at both ends</strong> before anything
-goes into a shell. After week-4 integration you cannot see either board
+goes into the plug. After week-4 integration you cannot see either board
 again without taking the joint apart.</li>
 </ul>
 <h4 id="955-screwing-it-down">9.5.5 Screwing it down</h4>
@@ -1855,14 +1798,16 @@ mm</strong> of pilot against the wand's 5.0. <strong>Drive them
 gently.</strong> This is the shallowest fastening in the wand.</li>
 <li><strong>Screw lengths</strong> (board 1.6): <strong>wand M2 ×
 6</strong> pan self-tap (4.4 into the 5.0 pilot; an M2 × 8 bottoms out).
-<strong>Extension M2 × 4</strong> (2.4 into the 2.0 pilot). ⛔ No M2 × 6
-on the extension: it would run 4.4 into a boss that is 5.0 tall and
-crack the rim face.</li>
+<strong>Extension, current print:</strong> the pilot is Ø1.5 and only
+2.0 deep, and no stocked screw seats fully in it. For a fit, drive an M2
+× 6 about 2 mm and stop. A seated M2 × 6 would leave 0.6 mm under the
+rim face and can crack it. The production fix (short bosses under the
+floor so an M2 × 6 seats) is in CAD review.</li>
 <li>⬜ <strong>Pull-test the first assembled pair.</strong> Withdrawal
-force goes through the extension-side bond (the shell in its spigot
-pocket) and these screws, and <strong>4.0 mm of engagement is the
-operator's number, not a datasheet's</strong> — the XH's internal
-contact-engagement depth is not in hand.</li>
+force goes through the extension-side bond (the plug in its pocket) and
+these screws, and <strong>4.0 mm of engagement is the operator's number,
+not a datasheet's</strong> — the XH's internal contact-engagement depth
+is not in hand.</li>
 </ul>
 <p><strong>Continuity-check both halves end to end before either goes
 into a cradle</strong>, and check <strong>column to column</strong> as
@@ -1887,27 +1832,27 @@ pilots, the board sits flat, and the edges clear the bore.</li>
 <li><strong>Wand:</strong> push the bare header's posts through the
 OUTER row and seat the board on the cradle. The body hangs in the pocket
 without touching the floor.</li>
-<li><strong>Extension:</strong> drop the <strong>empty</strong> shell
-into its pocket. It sits on the ledge and doesn't rock, and the rim is
-flat around it.</li>
+<li><strong>Extension:</strong> drop the <strong>empty</strong> plug
+housing (no contacts, no wires) into its pocket. It sits on the ledge
+and doesn't rock, and the rim is flat around it.</li>
 <li><strong>Mate the two bare halves by hand.</strong> They engage
 straight, with no side load on either cradle.</li>
 <li><strong>Only now solder.</strong> Wand: MIDDLE-row pigtails first,
 then the header (<a
 href="#954-the-outgoing-wires-are-the-pigtails">§9.5.4</a>), then
 continuity. Extension: crimp the six E18 tails and click them into the
-shell <strong>off the cradle</strong> (pin 1 by the shell, <a
-href="#953-pin-1-is-defined-by-the-shell-not-by-the-board">§9.5.3</a>).
+plug <strong>off the cradle</strong> (pin 1 by the plug, <a
+href="#953-pin-1-is-defined-by-the-plug-not-by-the-board">§9.5.3</a>).
 Thread the free ends <strong>down through the floor window</strong>,
-epoxy the pocket's end walls and set the shell on the ledge. Then thread
+epoxy the pocket's end walls and set the plug on the ledge. Then thread
 the tails through the board's OUTER row, screw the board up and solder
 underneath.</li>
 <li>⬜ <strong>Check at the fit (12-07): the iron can reach the
 extension board's underside</strong> through the open centre of the
 bore, about 6.6 mm below the rim. If it can't, the order changes: solder
 the board on the bench, push the crimps up through the window into the
-seated shell from below, then screw the board up. The bench check
-decides; don't glue the shell until it's settled.</li>
+seated plug from below, then screw the board up. The bench check
+decides; don't glue the plug until it's settled.</li>
 </ol>
 <h3 id="96-the-p-ground-bus-board-flashlight-extension">9.6 The P−
 ground-bus board (flashlight extension)</h3>
