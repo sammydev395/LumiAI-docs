@@ -4278,14 +4278,15 @@ soldering the connector to the stripboard … two rows of pins for each
 strip and with 6 columns aka two rows in each col. we mount jst-xh on
 one row top and solder outgoing wires to 2nd rows bottom."</em> The
 strips run <strong>across</strong> the rows, so <strong>every column is
-one isolated net</strong> — JST in the <strong>OUTER</strong> row,
-outgoing pigtail in the <strong>MIDDLE</strong> row. <strong>No track
+one isolated net</strong> — header in the <strong>OUTER</strong> row,
+S30 in the <strong>MIDDLE</strong> row (columns 6–9), the three power
+pairs lapped along the column 4 / 5 strips. <strong>No track
 cuts</strong>: the strips are already separate from each other, and the
 board <em>is</em> the junction. <strong>Full layout and both
 populations: <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The corners are square: the board clears the wand&#39;s Ø80 bore and the extension&#39;s Ø86 by at least 7.49 mm, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, why the corners need no cut, and the two different populations the one pattern carries." /></p>
+alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the four S30 logic wires in columns 6 to 9 and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the ten conductors that land on it (S30 in the middle row; the three red and black power pairs lapped along the column 4 and 5 strips), the soldering order, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
 <p>⚠️ <strong>THREE rows, not the two sketched, and the screw is
 why.</strong> On a 2-row board every row sits half a pitch (<strong>1.27
 mm</strong>) from a long edge, and a <strong>Ø2.2</strong> clearance
@@ -4619,7 +4620,8 @@ gently.</strong></p>
 twice: same <strong>±14.20 mm</strong> reach and the same arc clip.
 Since 2026-12-06 only the <strong>wand</strong> carries a joint board;
 the extension's plug is epoxied into its pocket and wired direct, so the
-extension cradle's ear pilots are unused. The differences:</p>
+extension cradle's two floor pilots carry the wire clamp bar (2 × M2 ×
+6). The differences:</p>
 <table>
 <thead>
 <tr>
@@ -4793,9 +4795,10 @@ at r = <strong>32</strong>.</td>
 <td>Wiring</td>
 <td><strong>Housing GLUED in, opening down; a 3-row × 12-column
 STRIPBOARD (7.62 × 30.48 mm) sits on the cradle's top face at Z =
-11.5–13.1 and is SCREWED to it</strong> (2× M2, ±11.43 mm). The
-housing's six crimped tails come up into the board's OUTER row; the
-three pigtails leave from its MIDDLE row, soldered on the UP face. <a
+11.5–13.1 and is SCREWED to it</strong> (2× M2, ±11.43 mm). The header's
+pins come up through the board's OUTER row; S30 leaves from its MIDDLE
+row (columns 6–9) and P30 / P150 / P270 are lapped along the column 4 /
+5 strips, all on the UP face. <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</td>
 </tr>
 </tbody>
@@ -6272,12 +6275,13 @@ deep, <strong>22.86 mm apart</strong> (9 × 2.54), on the middle row's
 radius <code>JST_F_SCREW_R</code> = <strong>24.91</strong>. The board is
 <strong>3 rows × 12 columns of STRIPBOARD (6.85 × 30.48 mm, inner edge
 trimmed)</strong> with the strips running across the rows, so every
-column is one net: header in the OUTER row, outgoing pigtail in the
-MIDDLE row, INNER row a stiffener, screws at columns 2 and 11. Full
-layout: <a
+column is one net: header in the OUTER row, S30 in the MIDDLE row
+(columns 6–9), the three power pairs lapped along the column 4 / 5
+strips, INNER row a stiffener, screws at columns 2 and 11. Full layout:
+<a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries the outgoing wires and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries the four S30 logic wires in columns 6 to 9 and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the ten conductors that land on it (S30 in the middle row; the three red and black power pairs lapped along the column 4 and 5 strips), the soldering order, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
 <table>
 <thead>
 <tr>
@@ -6323,8 +6327,9 @@ per side</strong>, clipped to <code>JST_F_CLIP_R</code> =
 </tr>
 <tr>
 <td>Wires</td>
-<td>six pigtails soldered into the board's MIDDLE row, on its
-<strong>UP</strong> face</td>
+<td>ten conductors, all on its <strong>UP</strong> face: S30 (4 × 26
+AWG) in the MIDDLE row, columns 6–9; P30 / P150 / P270 (red + black 22
+AWG each) lapped along the column 4 / 5 strips</td>
 <td>six wires crimped into the plug, down through the floor window,
 direct to their destinations</td>
 </tr>
@@ -6332,11 +6337,13 @@ direct to their destinations</td>
 <td>Strain relief</td>
 <td>each bundle tied through a spare board hole (columns 1, 3, 10,
 12)</td>
-<td>the six wires tied within ~20 mm below the pocket. ⏳ Proposed tie
-point (3dPrint review d35cba49, awaiting the CTO's OK): a printed
-C-shaped clamp bar on the floor's two unused M2 pilots (2 × M2 × 6),
-pinching the six wires flat in a row as they leave the window, with a
-zip-tie tab below it.</td>
+<td>the six wires clamped as they leave the floor window. Tie point
+(adopted by the CTO, 3dPrint 386daaca): a printed ASA <strong>clamp
+bar</strong> on the floor's two M2 pilots (2 × HanTof M2 × 6), pinching
+the six wires flat in a row as they leave the window, with a zip-tie tab
+below it. It is C-shaped so the dev USB-C plug passes between its ends.
+The pinch is re-checked once the silicone ODs are measured at the
+fit.</td>
 </tr>
 </tbody>
 </table>
@@ -6417,11 +6424,12 @@ extension-side bond first.</p>
 <p><strong>Assembly order:</strong></p>
 <ol type="1">
 <li><strong>Wand board:</strong> cut to <strong>3 × 12</strong> on the
-bench (no corner chamfer; it clears the r 40 bore by 7.49), pigtails
-into the MIDDLE row first, then the header (pins up through the OUTER
-row from underneath, soldered on the <strong>top</strong> face — ⚠️
-solder to the <strong>pad and pin tip</strong>, see <a
-href="#10544-the-y-cradle--what-lands-on-it">§10.5.4.4</a>). Tie the
+bench (no corner chamfer; it clears the r 40 bore by 7.49), S30 into the
+MIDDLE row first, then the header (pins up through the OUTER row from
+underneath, soldered on the <strong>top</strong> face — ⚠️ solder to the
+<strong>pad and pin tip</strong>, see <a
+href="#10544-the-y-cradle--what-lands-on-it">§10.5.4.4</a>). Then
+lap-solder the three power pairs along the column 4 / 5 strips. Tie the
 pigtails to spare holes in two groups: S30 (pins 3, 4, 5, 6) and the P
 pigtails (pins 1, 2). Continuity-check <strong>end to end AND column to
 column</strong>, then screw it down (2 × M2 × 6, down into the

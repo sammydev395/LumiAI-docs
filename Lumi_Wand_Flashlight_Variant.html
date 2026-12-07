@@ -4722,9 +4722,11 @@ Wand side is PERFBOARD-MOUNTED (2026-09-05) — the extension side is
 not</h3>
 <p>The wand-side pinned header (<code>B6B-XH-A</code>) sits on a
 <strong>3-row × 12-column stripboard</strong> that caps the cradle:
-header posts up through the OUTER row, soldered on the TOP face; the
-outgoing pigtails (S30, P30 / P150 / P270) land in the MIDDLE row
-(Integration §10.5.4.4, Assembly Guide §14a.2).</p>
+header posts up through the OUTER row, soldered on the TOP face; ten
+conductors leave it as four pigtails: S30 (4 × 26 AWG) in the MIDDLE
+row, columns 6–9, and P30 / P150 / P270 (a red + black 22 AWG pair each)
+lap-soldered along the column 4 / column 5 strips (Integration
+§10.5.4.4, Assembly Guide §14a.2).</p>
 <h3
 id="white_check_mark-resolved-2026-09-18--the-cradle-already-accepts-the-perfboard-no-cad-change">✅
 RESOLVED 2026-09-18 — the cradle ALREADY accepts the perfboard. No CAD
@@ -4846,8 +4848,8 @@ ledge</strong> (<code>JST_M_SHOULDER</code>) the plug sits on and a
 <strong>2.5 mm floor</strong> under it. The plug's six crimped wires go
 down through the floor's window and run direct to their destinations.
 <strong>5.5 mm</strong> of the 8.0 mm plug stands above the rim to mate.
-Nothing else stands above the rim. The floor's two Ø1.5 pilots are
-unused.</td>
+Nothing else stands above the rim. The floor's two Ø1.5 pilots carry the
+wire clamp bar (2 × M2 × 6, 2.0 mm bite).</td>
 </tr>
 </tbody>
 </table>
@@ -4870,7 +4872,7 @@ href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a
 alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell sits on the 0.95 ledge of a pocket recessed 2.5 into the rim (underside at Z −2.5), BONDED there, with its tip at Z 5.5; its tails pass through the 2.5 floor&#39;s window to the board underneath, whose two M2 go up into the floor. The red band between them is the 4.0 mm of engagement." /></p>
 <p><strong>The wand's board:</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the outgoing pigtails and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, carry the connector and are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. The corners are square: the board clears the wand&#39;s Ø80 bore and the extension&#39;s Ø86 by at least 7.49 mm, so all twelve columns are three holes long. Below the board, notes on why there are three rows and not two, why the screws sit at plus or minus 11.43 and not 13.97, why the corners need no cut, and the two different populations the one pattern carries." /></p>
+alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the four S30 logic wires in columns 6 to 9 and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the ten conductors that land on it (S30 in the middle row; the three red and black power pairs lapped along the column 4 and 5 strips), the soldering order, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
 <table>
 <thead>
 <tr>
@@ -4920,11 +4922,12 @@ force.</td>
 </tbody>
 </table>
 <p>⚠️ <strong>Assembly order.</strong> Wand: build the board on the
-bench (outgoing wires, then the header), continuity-check it, then screw
-it down. Extension: crimp the six wires, click them into the plug, feed
-the free ends down through the floor window, epoxy the plug onto its
-ledge, then route and land the far ends. Nothing inside a closed shell
-can be reworked.</p>
+bench (S30 into the middle row, then the header, then the three power
+pairs as lap joints), continuity-check it, then screw it down.
+Extension: crimp the six wires, click them into the plug, feed the free
+ends down through the floor window, epoxy the plug onto its ledge, then
+route and land the far ends. Nothing inside a closed shell can be
+reworked.</p>
 <p>⚠️ <strong>Glue: two-part epoxy, not CA.</strong> JST-XH bodies are
 glass-filled <strong>PA66 nylon</strong>, which cyanoacrylate bonds to
 poorly. One bead, plug housing to the pocket's two end walls (hard
@@ -4934,12 +4937,13 @@ not glued.</p>
 spare hole at the free end of its board (columns 1, 3, 10 or 12) before
 the joint is ever mated (<a
 href="Lumi_Wand_Integration.html#10544-the-y-cradle--what-lands-on-it">Integration
-§10.5.4.4</a>). Extension: tie the six wires within ~20 mm below the
-pocket, so a pull never reaches the crimps. ⏳ Proposed tie point
-(3dPrint review d35cba49, awaiting the CTO's OK): a printed C-shaped
-clamp bar on the floor's two unused M2 pilots (2 × M2 × 6), pinching the
-six wires flat in a row as they leave the window, with a zip-tie tab
-below it.</p>
+§10.5.4.4</a>). Extension: clamp the six wires as they leave the floor
+window, so a pull never reaches the crimps. Tie point (adopted by the
+CTO, 3dPrint 386daaca): a printed ASA <strong>clamp bar</strong> on the
+floor's two M2 pilots (2 × HanTof M2 × 6), pinching the six wires flat
+in a row as they leave the window, with a zip-tie tab below it. It is
+C-shaped so the dev USB-C plug passes between its ends. The pinch is
+re-checked once the silicone ODs are measured at the fit.</p>
 <p>⬜ <strong>Engagement is 4.0 mm</strong> (the operator's number,
 2026-10-03, not a datasheet's): the wand cradle opens at
 <code>JST_F_Z_BOT</code> = 0.5 (shroud mouth at wand Z 1.5) and the
@@ -5857,7 +5861,9 @@ stranded) to the BMS's P− pad, soldered.</li>
 <li>The joint plug: crimp an SXH on the joint end of each E8 and E9
 wire, click them into the XHP-6 (pin 1 by the plug, Soldering §9.5.3),
 feed the six free ends down through the pocket floor's window, epoxy the
-plug onto its ledge (Assembly §15.4). No extension board.</li>
+plug onto its ledge (Assembly §15.4), then heat-shrink the flat row,
+clamp it in the clamp bar (2 × M2 × 6) and zip-tie it to the tab. No
+extension board.</li>
 <li>E8's ground-bus ends are already on (above); E9's LCD end and E13's
 LCD end (its card gives the pin and housing).</li>
 </ul></li>
@@ -6933,6 +6939,19 @@ href="Electronics_Assembly_Guide.html#14a2-the-y-joint-connector--both-halves">A
 Guide §14a.2</a></td>
 </tr>
 <tr>
+<td>1 + 2</td>
+<td><strong>+Y joint wire clamp bar</strong> (printed, ASA) + <strong>2
+× HanTof M2 × 6</strong> pan self-tap</td>
+<td>In-house print · HanTof kit (stock)</td>
+<td>—</td>
+<td><strong>Extension side.</strong> C-shaped bar on the plug pocket
+floor's two M2 pilots (2.0 mm bite): pinches the plug's six wires flat
+as they leave the floor window, zip-tie tab below; the dev USB-C plug
+passes between its ends. Adopted by the CTO (3dPrint 386daaca). <a
+href="Electronics_Soldering_Guide.html#952-building-each-half">Soldering
+§9.5.2</a></td>
+</tr>
+<tr>
 <td>1</td>
 <td><strong>P− ground-bus board</strong> — <strong>BusBoard ST1
 stripboard</strong>, 6 strips × 9 holes = 15.24 × 25.4 mm</td>
@@ -6969,15 +6988,15 @@ trap 3), never before given a home.</td>
 <td>1 pair</td>
 <td><strong>JST-XH 6-pin joint connector</strong> — a 6-way <strong>pin
 header</strong> on the <strong>wand</strong> board + a mating
-<strong><code>XHP-6</code> shell</strong> with 6×
-<code>SXH-001T-P0.6</code> crimps on the <strong>extension</strong>
-board</td>
+<strong><code>XHP-6</code> plug</strong> with 6×
+<code>SXH-001T-P0.6</code> crimps on the <strong>extension</strong>'s E8
+/ E9 wires (no extension board)</td>
 <td><strong>In-house JTAREA XH2.54 600-pcs / 29-values kit</strong>
 (already stocked)</td>
 <td>bundled</td>
 <td>The wand's header is <strong>soldered, never glued</strong>; the
-extension's shell is epoxied to its board's top face — <a
-href="Electronics_Assembly_Guide.html#154-the-extension-side-connector-shell-into-its-spigot-pocket--jst-xh-at-the-y-joint">Assembly
+extension's plug is epoxied into its recessed rim pocket — <a
+href="Electronics_Assembly_Guide.html#154-the-extension-side-connector-plug-into-its-recessed-pocket--jst-xh-at-the-y-joint">Assembly
 Guide §15.4</a>. 🔴 Crimp range is <strong>28–22 AWG</strong>; the pack
 legs at this joint are 22 AWG.</td>
 </tr>
