@@ -1704,11 +1704,19 @@ stack height.</p></li>
 m):</strong> ~87 mm in the power bay (plug to the plate top), 110 mm
 from the plug to its end past the base servo's −Y bracket (over F32 /
 F34 (Ultra's F32 = an add-on tower still to be printed), the window's −Y
-side and under the base servo), leaving **~350 mm** for the e-bay side
-to the HAT. No slack in the power bay; the slack is taken up on the
-e-bay side. Where it lies there (and whether a flat loop over the STM32
-stack still fits) is not checked yet: CAD's next e-bay
-pre-flight.</p></li>
+side and under the base servo), leaving **~347 mm** (457.2 label length)
+for the e-bay side. The e-bay run to the HAT plug is <strong>237.5 at
+least</strong> (straight legs, CAD e-bay row "#14 SLACK"), so the slack
+is <strong>≤ 109.8 mm</strong>, an upper bound: the real detour round
+the Pi stack can eat all of it. No slack in the power bay. Bench steps:
+CHECK before the tie: lay the cable along its route from the Mus-14 to
+the HAT plug first. If it won't reach both plugs without pulling, stop
+and report: don't tie. Then Leave the slack (about 10 cm at most) as one
+small flat loop over the STM32 core board, under the lid; never pull
+either plug to make the loop. OPEN: 0.46 m (457.2) is the label length.
+Measure the real HOTNOW plug-to-plug length at the bench. If the cable
+walk comes up short, the fix is a longer cable from stock (Electronics
+checks stock), not a re-route.</p></li>
 <li><p><strong>Measured by the operator, 2026-11-25
 (Ultra):</strong></p>
 <ul>
