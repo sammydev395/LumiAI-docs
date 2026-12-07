@@ -11,7 +11,7 @@ rail A (strips 1–6) + rail B (strips 8–13), holes 2–21 each, 4 ×
 <li><a
 href="../cad/exports/cnc/ST1_Board2_RailC_GBus_Joint.nc"><code>ST1_Board2_RailC_GBus_Joint.nc</code></a>:
 rail C + ground-bus board (strips 8–13 × holes 2–10, 4 × Ø2.2) + +Y
-joint board (strips 8–19 × holes 12–14, 2 × Ø2.2). <strong>One wand set
+joint board (strips 8–19 × holes 13–15, 2 × Ø2.2). <strong>One wand set
 takes both boards</strong> (Soldering §9.4 step 1).</li>
 <li>Plots (TOP view, copper face up, every cutter path numbered over the
 hole grid): <code>ST1_Board1_RailsAB_toolpath_TOP.png</code>,
@@ -33,9 +33,11 @@ tool change.</p>
 Soldering §9.4): cutter line = edge + 0.70. | Piece | Edges | |---|---|
 | Rail | stock long edge uncut; milled long edge 1.84 (cutter centred on
 the scrap strip; band 0.97–2.15); ends 0.87 past hole 2 / hole 21 (50.0
-long) | | Ground bus | all four 1.27 → 15.24 × 22.86 | | Joint | outer
-row (hole 12) 1.27, inner row (hole 14) 0.50, strip ends 1.27 → 6.85 ×
-30.48 |</p>
+long) | | Ground bus | strip edges 1.27, ends 2.54 past hole 2 / hole 10
+→ 15.24 × 25.40 (Flashlight §3.8.4; its M2 holes at holes 1 and 9 keep
+1.44 to the end) | | Joint | outer row (hole 13) 1.27, inner row (hole
+15) 0.50, strip ends 1.27 → 6.85 × 30.48 (on holes 13–15 so the 25.40
+ground bus clears it) |</p>
 <p>Changing a number in <code>piece_map()</code> and re-running the
 generator regenerates NC and plot. The generator raster-checks that each
 piece separates, is the stated size, and that no kept hole sits closer
@@ -53,11 +55,9 @@ vacuum at the cut, P3 mask, wipe down after. Never cut it wet.</p>
 spare board: thickness (NC assumes 1.6), pitch and strip gap, bit
 stick-out clearance. First run on a scrap board. Nothing is cut without
 the operator's go.</p>
-<p><strong>Known tight spots:</strong> the ground bus's Ø2.2 holes at
-holes 2 and 10 leave 0.17 mm of board between hole and edge (the design
-puts them on the outer row; edge 1.27 is Electronics' number). The
-joint's inner row edge sits 0.03 mm outside the hole wall (6.85 width,
-by design).</p>
+<p><strong>Known tight spot:</strong> the joint's inner row edge sits
+0.03 mm outside the hole wall (6.85 width, the inner row is empty by
+design; Electronics accepted).</p>
 <p><strong>Larger sheets.</strong> The generator is grid-indexed (strip
 and hole numbers, pitch, stock size): a bigger sheet needs a tiling of
 piece maps with one scrap row between neighbouring pieces and one teach
