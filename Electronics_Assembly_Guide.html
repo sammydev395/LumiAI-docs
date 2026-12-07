@@ -1409,7 +1409,7 @@ seating flange: the wand board is 30.48 mm long, sits on
 <strong>top</strong> of a 28.4 mm cradle, and two M2 screws set its
 depth. The extension plug's depth is set by its ledge.</p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries the four S30 logic wires in columns 6 to 9 and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the ten conductors that land on it (S30 in the middle row; the three red and black power pairs lapped along the column 4 and 5 strips), the soldering order, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries one wire per hole in columns 4 to 9 (the red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the six wires that land on it and the two off-board splices that feed the three power pigtails, the soldering order, the mandatory column 4 to 5 open check, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
 <p><strong>No corner chamfer:</strong> the wand board's far corner sits
 at r 32.51 against the wand's r 40 bore (7.49 clear) (CAD,
 16edfec4).</p>
@@ -1440,12 +1440,13 @@ on BOTH halves — the one thing here that is easy to build backwards</td>
 </tr>
 <tr>
 <td>3</td>
-<td><strong>Wand:</strong> solder <strong>S30</strong> (4 × 26 AWG) into
-the <strong>MIDDLE row</strong>, columns 6–9,
-<strong>first</strong></td>
-<td>S30 and the header both land on the board's top face, and once the
-header body is seated the iron cannot reach the middle row cleanly past
-it</td>
+<td><strong>Wand:</strong> solder the <strong>MIDDLE row first</strong>,
+one wire per hole: the 22 AWG power bus wires (red 50 mm in column 4,
+black 70 mm in column 5) and <strong>S30</strong> (4 × 26 AWG) in
+columns 6–9</td>
+<td>The middle row and the header both land on the board's top face, and
+once the header body is seated the iron cannot reach the middle row
+cleanly past it</td>
 </tr>
 <tr>
 <td>4</td>
@@ -1453,35 +1454,38 @@ it</td>
 underneath, body on the far side, solder to the 1.8 mm pin tip + pad on
 the TOP face. <strong>Extension:</strong> crimp an <code>SXH</code> on
 the joint end of each E8 / E9 wire, click each into the
-<code>XHP-6</code> until it locks. <strong>Wand, last:</strong>
-lap-solder P30 / P150 / P270, the three reds along the top of column 4's
-strip (13.8 V) and the three blacks along column 5's (GND-power), on the
-copper, not in holes</td>
+<code>XHP-6</code> until it locks. <strong>Wand, last:</strong> splice
+P30 / P150 / P270 onto the bus wires off the board, the three reds onto
+the red, the three blacks onto the black: 1-into-3 in-line, each under
+its own heat-shrink, the red splice 20–35 mm along its bus wire, the
+black 37–52 mm along its own, so the two are never side by side, then
+one outer sleeve over both</td>
 <td>⚠️ Nothing threads through the hole beside a 0.64 mm pin in a 1.02
-mm hole — not even 26 AWG. S30's wires sit in the MIDDLE-row holes; the
-power pairs lap along the strip</td>
+mm hole — not even 26 AWG. Every wire sits in a MIDDLE-row hole; nothing
+is soldered flat on the copper</td>
 </tr>
 <tr>
 <td>5</td>
 <td><strong>Wand:</strong> tie each pigtail through a spare hole (column
-1, 3, 10 or 12): the S30 logic pigtail (pins 3, 4, 5, 6) and the P30 /
-P150 / P270 power pigtails (pins 1, 2), as two groups.
-<strong>Extension:</strong> bundle E8 (pins 1, 2, 6) and E9 (pins 3, 4,
-5) and clamp them as they leave the floor window: deburr the window's
-inner bottom edge, heat-shrink the flat row of six, lay it in the
-printed ASA <strong>clamp bar</strong>, screw the bar down on the
-floor's two pilots with 2 × HanTof M2 × 6, zip-tie to its tab (adopted
-by the CTO, 3dPrint 386daaca; the pinch is re-checked once the silicone
-ODs are measured at the fit)</td>
+1, 3, 10 or 12): the S30 logic pigtail (pins 3, 4, 5, 6) and the two
+power bus wires (pins 1, 2), as two groups. <strong>Extension:</strong>
+bundle E8 (pins 1, 2, 6) and E9 (pins 3, 4, 5) and clamp them as they
+leave the floor window: deburr the window's inner bottom edge,
+heat-shrink the flat row of six, lay it in the printed ASA <strong>clamp
+bar</strong>, screw the bar down on the floor's two pilots with 2 ×
+HanTof M2 × 6, zip-tie to its tab (adopted by the CTO, 3dPrint 386daaca;
+the pinch is re-checked once the silicone ODs are measured at the
+fit)</td>
 <td>This is the strain relief and it is the only one: a pull must never
 reach a solder joint or a crimp</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Continuity-check. <strong>Wand:</strong> end to end AND column to
-column. <strong>Extension:</strong> a spare XH header pin into each plug
-contact, beeped to its wire's far end, and each contact OPEN to its
-neighbours</td>
+<td>Continuity-check. <strong>Wand:</strong> ⚠️ <strong>mandatory:
+column 4 to column 5 OPEN, and a loupe look along that gap</strong>;
+then end to end AND column to column. <strong>Extension:</strong> a
+spare XH header pin into each plug contact, beeped to its wire's far
+end, and each contact OPEN to its neighbours</td>
 <td>Adjacent wand columns are 2.54 mm of bare copper apart; a bridge
 between columns 4 and 5 shorts <code>13.8 V</code> to
 <code>GND-power</code></td>

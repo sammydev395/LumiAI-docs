@@ -1569,10 +1569,10 @@ wires go down through a window in the pocket floor.</td>
 </tr>
 <tr>
 <td><strong>Wires</strong></td>
-<td>ten conductors in four pigtails: <strong>S30</strong> (4 × 26 AWG)
-in the MIDDLE row, columns 6–9; <strong>P30 / P150 / P270</strong> (a
-red + black 22 AWG pair each) lap-soldered along the column 4 and column
-5 strips</td>
+<td>six, one per MIDDLE-row hole in columns 4–9: two 22 AWG
+<strong>power bus wires</strong> (red in column 4, black in column 5),
+each spliced off the board to P30 / P150 / P270, and
+<strong>S30</strong> (4 × 26 AWG) in columns 6–9</td>
 <td>six wires, each with an SXH contact crimped on its joint end:
 <strong>E8</strong> (3 × 22 AWG, pins 1 / 2 / 6) and <strong>E9</strong>
 (3 × 24 AWG, pins 3 / 4 / 5), running direct to the ground-bus board and
@@ -1618,9 +1618,9 @@ copper.</p>
 <tr>
 <td><strong>MIDDLE</strong></td>
 <td>24.91</td>
-<td>S30's four wires, one per hole in columns 6–9, plus the two screw
-holes at columns 2 and 11. Columns 4 and 5 stay empty here: the power
-pairs lap onto those strips instead.</td>
+<td>one wire per hole in columns 4–9: the red power bus wire (4), the
+black power bus wire (5), and S30's four wires (6–9); plus the two screw
+holes at columns 2 and 11</td>
 </tr>
 <tr>
 <td><strong>INNER</strong></td>
@@ -1644,28 +1644,38 @@ href="#954-the-pigtails-wand-board">§9.5.4</a>).</li>
 bore by 7.49 mm.</li>
 </ul>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated connection three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries the four S30 logic wires in columns 6 to 9 and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the ten conductors that land on it (S30 in the middle row; the three red and black power pairs lapped along the column 4 and 5 strips), the soldering order, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated connection three holes long. The OUTER row (r 27.45) carries the header, the MIDDLE row (r 24.91) carries one wire per hole in columns 4 to 9 (the red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the six wires that land on it and the two off-board splices that feed the three power pigtails, the soldering order, the mandatory column 4 to 5 open check, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
 <h4 id="952-building-each-half">9.5.2 Building each half</h4>
 <p><strong>Wand board</strong></p>
 <ol type="1">
 <li>Cut the board and drill the two Ø2.2 screw holes (columns 2 and 11,
 MIDDLE row).</li>
-<li><strong>Solder S30 into the MIDDLE row first:</strong> its four 26
-AWG wires, one per hole, SDA in column 6, SCL in 7, 3V3 in 8, GND-logic
-in 9, soldered on the top face. Once the header is on, the iron can't
-reach them.</li>
+<li><strong>Solder the MIDDLE row first, one wire per hole, on the top
+face:</strong> the red 22 AWG power bus wire (50 mm) in column 4, the
+black one (70 mm) in column 5, then S30's four 26 AWG wires, SDA in
+column 6, SCL in 7, 3V3 in 8, GND-logic in 9. Once the header is on, the
+iron can't reach them.</li>
 <li><strong>Push the header's pins up through the OUTER row from
 underneath</strong>, columns 4–9, so the plastic shroud is under the
 board and the pin tips come out on the copper side (1.8 mm of tip).
 Solder each pin on the top face (<a
 href="#48-jst-xh-pcb-mount-connector-soldering-orientation-matters">§4.8</a>).
 Never put a wire in a pin's hole.</li>
-<li><strong>Lap-solder the three power pairs (P30, P150, P270)
-last:</strong> the three reds along the top face of column 4's strip
-(13.8 V), the three blacks along column 5's strip (GND-power). They lie
-on the copper, not in holes. Keep each joint low and neat.</li>
-<li>Continuity-check (below), then screw the board <strong>down</strong>
-onto the wand cradle with 2 × M2 × 6.</li>
+<li><strong>Splice the three power pairs onto the bus wires, off the
+board.</strong> The three reds (P30, P150, P270) onto the red bus wire,
+the three blacks onto the black: each a 1-into-3 in-line splice (about
+Ø4 × 15) under its own heat-shrink, the red splice 20–35 mm along its
+bus wire, the black 37–52 mm along its own, so the two are never side by
+side. Then one outer sleeve over both splices. Nothing is soldered flat
+on the copper.</li>
+<li>⚠️ <strong>Mandatory: meter column 4 to column 5 OPEN</strong> (no
+beep: that gap is <code>13.8 V</code> to <code>GND-power</code>, a dead
+short on the pack), then each to its neighbours (column 3 is empty,
+column 6 is SDA). Look along the 4/5 gap with a loupe as well. On the
+first board, caliper one copper strip's width and the strip-to-strip gap
+and record both in the build log. Then the rest of the continuity check
+(below), then screw the board <strong>down</strong> onto the wand cradle
+with 2 × M2 × 6.</li>
 </ol>
 <p><strong>Extension plug (no board)</strong></p>
 <ol type="1">
@@ -1779,32 +1789,35 @@ signal is 3, 4, 5. They are <strong>not</strong> three-and-three, and
 the bundles are grouped by leg, not by position.</p>
 <h4 id="954-the-pigtails-wand-board">9.5.4 The pigtails (wand
 board)</h4>
-<p><strong>Ten conductors leave the wand board as four
-pigtails:</strong> S30 (4 × 26 AWG, MIDDLE row, columns 6–9) to rail
-30's <code>SIG IN</code>, and P30, P150, P270 (a red + black 22 AWG pair
-each, lapped on the column 4 / column 5 strips) to each rail's
-<code>PWR IN</code>, col 12. There is no further splice anywhere in the
-joint: <strong>this board is the splice</strong>, and the column 4 and 5
-strips are the power star.</p>
+<p><strong>Six wires leave the wand board, one per MIDDLE-row
+hole:</strong> S30 (4 × 26 AWG, columns 6–9) runs to rail 30's
+<code>SIG IN</code>, and the two 22 AWG power bus wires (red from column
+4, black from column 5) each end in a 1-into-3 splice that feeds P30,
+P150 and P270 (a red + black pair each) to each rail's
+<code>PWR IN</code>, col 12. The two splices are the power star; the
+board carries no lap joints.</p>
 <ul>
 <li><strong>S30: strip 2.5 mm, tin, and feed from the board's connector
 side</strong> so the insulation stops at the laminate and the tinned end
 sits in the hole with the strip. One wire per hole; never two.</li>
-<li>⚠️ <strong>Order: S30, then the header, then the laps.</strong> S30
-and the header both land on the top face, and once the header body is
-seated the iron cannot reach the middle row cleanly past it. The laps go
-on last because they lie along the strips the header pins sit in.</li>
-<li><strong>Power pairs: strip ~5 mm, tin, and lay each end flat along
-its strip</strong> (reds on column 4, blacks on column 5), then flow
-solder over it. Twist each pair from the board outward.</li>
-<li>⚠️ <strong>Strain relief is yours to add.</strong> Tie the pigtails
+<li>⚠️ <strong>Order: the middle row (bus wires + S30), then the header,
+then the splices.</strong> The middle row and the header both land on
+the top face, and once the header body is seated the iron cannot reach
+the middle row cleanly past it.</li>
+<li><strong>The splices:</strong> slide the heat-shrink (and the outer
+sleeve) onto the bus wire first, then join the three ends to it in-line
+and shrink. Place them as cut: the red splice 20–35 mm along its bus
+wire, the black 37–52 mm along its own, so the two are never side by
+side. After the splices, twist each pigtail's red with its black.</li>
+<li>⚠️ <strong>Strain relief is yours to add.</strong> Tie the wires
 through a spare hole at the free end (columns 1, 3, 10 or 12)
 <strong>before</strong> the joint is ever mated: S30 on one side, the
-three power pairs on the other. A lap joint has no hole to hold it, so
-the tie is all that keeps a pull off it.</li>
-<li><strong>Label all four pigtails at both ends</strong> (S30, P30,
-P150, P270) before the wand half is closed up. After week-4 integration
-you cannot see either half again without taking the joint apart.</li>
+two bus wires on the other, so a pull on a pigtail stops at the tie, not
+at a joint.</li>
+<li><strong>Label all four pigtails at their rail ends</strong> (S30,
+P30, P150, P270) before the wand half is closed up. After week-4
+integration you cannot see either half again without taking the joint
+apart.</li>
 </ul>
 <h4 id="955-screwing-it-down-wand-board">9.5.5 Screwing it down (wand
 board)</h4>
@@ -1827,8 +1840,9 @@ cradle.</strong></p>
 <ul>
 <li><strong>Wand board:</strong> end to end, and <strong>column to
 column</strong>: adjacent columns are 2.54 mm apart on bare copper, and
-a solder bridge between two of them shorts two nets, including
-<code>13.8 V</code> to <code>GND-power</code> (columns 4 and 5).</li>
+a solder bridge between two of them shorts two nets. ⚠️ <strong>Columns
+4 to 5 is mandatory, plus a loupe look:</strong> that is
+<code>13.8 V</code> to <code>GND-power</code>.</li>
 <li><strong>Extension plug:</strong> push a spare XH header pin into
 each contact from the mating face and beep it to its wire's far end.
 Then beep each contact to its neighbours: open.</li>

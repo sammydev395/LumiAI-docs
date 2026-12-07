@@ -178,10 +178,12 @@ colour (label each)</h3>
 <p>Stick the label on as you cut each wire, ~25 mm back from its board
 end.</p>
 <ul>
-<li><strong>22 AWG red:</strong> 150 (#3); 130 (#2); 110 (#1); 90 × 9
-(#5, #8, #11, #17, #20, #23, #29, #32, #35); 80 × 3 (#14, #26, #38)</li>
-<li><strong>22 AWG black:</strong> 150 (#3); 130 (#2); 110 (#1); 90 × 9
-(#5, #8, #11, #17, #20, #23, #29, #32, #35); 80 × 3 (#14, #26, #38)</li>
+<li><strong>22 AWG red:</strong> 120 (#3); 100 (#2); 90 × 9 (#5, #8,
+#11, #17, #20, #23, #29, #32, #35); 80 × 4 (#1, #14, #26, #38)</li>
+<li><strong>22 AWG black:</strong> 110 (#3); 90 × 10 (#2, #5, #8, #11,
+#17, #20, #23, #29, #32, #35); 80 × 3 (#14, #26, #38); 70 (#1)</li>
+<li><strong>22 AWG red + black, the power bus wires (no map number; step
+8):</strong> red 50, black 70. Label them by colour, not number.</li>
 <li><strong>26 AWG red:</strong> 140 (#4); 130 (#42); 110 (#41); 70 × 3
 (#7, #19, #31)</li>
 <li><strong>26 AWG black:</strong> 140 (#4); 130 × 4 (#16, #28, #40,
@@ -260,49 +262,52 @@ href="Electronics_Soldering_Guide.html#953-pin-1-is-defined-by-the-plug-not-by-t
 href="Lumi_Wand_Integration.html#10544-the-y-cradle--what-lands-on-it">Integration
 §10.5.4.4, the +Y cradle</a>.</p>
 <ul>
-<li>Solder the leads into the MIDDLE row first: S30's four wires in the
-columns of socket pins 3, 4, 5, 6.</li>
+<li>Solder the leads into the MIDDLE row first, one per hole: the two 22
+AWG power bus wires (red 50 mm in pin 1's column, black 70 mm in pin
+2's) and S30's four wires in the columns of socket pins 3, 4, 5, 6.</li>
 <li>Then fit the B6B-XH-A socket: its body UNDER the board, its pins
 pushed UP through the OUTER row; solder them on the top face. Pin 1 is
 the column nearest the wand's 0° side.</li>
-<li>Then lap-solder P30, P150 and P270: red along the TOP face of the
-13.8 V strip (pin 1's column), black along the GND-power strip (pin 2's
-column). The socket's own pins keep their holes.</li>
-<li>Continuity-check end to end and column to column.</li>
+<li>Then splice P30, P150 and P270 onto the bus wires, off the board:
+the three reds onto the red bus wire, the three blacks onto the black,
+each a 1-into-3 in-line splice (about Ø4 × 15) under its own
+heat-shrink, the red splice 20–35 mm along its bus wire, the black 37–52
+mm along its own, so the two are never side by side; then one outer
+sleeve over both. No lap joints on the board.</li>
+<li>⚠️ Mandatory: meter pin 1's column to pin 2's column OPEN (13.8 V to
+GND-power) and look along that gap with a loupe. Then continuity-check
+end to end and column to column.</li>
+<li>Screw the board into the cradle's ears with 2× M2 self-tap.</li>
 </ul>
 <h3 id="32-per-wire-housings-twists-joins-from-each-wire-card">3.2 Per
 wire: housings, twists, joins (from each wire card)</h3>
 <p><strong>#1 P30</strong></p>
 <ul>
-<li>Cut TWO 22 AWG wires, red (13.8 V) and black (GND-power), 110 mm
-each. Twist them together.</li>
-<li>Cradle-board end: lap-solder red along the TOP face of the 13.8 V
-strip (the column of connector pin 1) and black along the GND-power
-strip (pin 2). The connector's own pins keep their holes.</li>
+<li>Board end: splice red onto the red power bus wire and black onto the
+black one, in-line, each splice under its own heat-shrink (red splice 20
+to 35 mm along its bus wire, black 37 to 52 mm along its own, never side
+by side; one outer sleeve over both). Nothing is soldered on the board's
+copper. Twist the pair after the splices.</li>
 <li>Rail end: crimp a Dupont contact on each into a 2-pin female
 housing; mark the red side '+'.</li>
 </ul>
 <p><strong>#2 P150</strong></p>
 <ul>
-<li>Cut TWO 22 AWG wires, red (13.8 V) and black (GND-power), 130 mm
-each. Twist them together.</li>
-<li>Cradle-board end: lap-solder red along the TOP face of the 13.8 V
-strip (pin 1's column) and black along the GND-power strip (pin 2's
-column).</li>
+<li>Board end: splice red onto the red power bus wire and black onto the
+black one, in the same two splices as P30. Twist the pair after the
+splices.</li>
 <li>Rail end: crimp into a 2-pin female housing; mark the red side '+'.
 Plug onto rail 150's PWR IN at column 12: red on strip 6, black on strip
 5. Meter first.</li>
 </ul>
 <p><strong>#3 P270</strong></p>
 <ul>
-<li>Cut TWO 22 AWG wires, red (13.8 V) and black (GND-power), 150 mm
-each. Twist them together.</li>
 <li>Rail end, on the bench before rail 270 is mounted: push the wires
 into rail 270's holes at column 12 from the bare face and solder them on
 the copper face: red into strip 6, black into strip 5.</li>
-<li>Cradle-board end: lap-solder red along the TOP face of the 13.8 V
-strip (pin 1's column) and black along the GND-power strip (pin 2's
-column).</li>
+<li>Board end: splice red onto the red power bus wire and black onto the
+black one, in the same two splices as P30. Twist the pair after the
+splices.</li>
 </ul>
 <p><strong>#4 S30</strong></p>
 <ul>
@@ -627,10 +632,9 @@ PCA's CH13 PWM pin.</li>
 </ul>
 <h2 id="part-4-runs">Part 4: Runs</h2>
 <ol type="1">
-<li><strong>#3 P270.</strong> [map steps 6, 8] Start: Soldered as LAP
-JOINTS on the TOP face of that net's strip (CAD fdda60c: ≥ 5.1 mm
-headroom there; no room for a 4th row, it would sit 1.44 mm into the
-fan). The strip is the star (W10); the XH pin keeps its own hole.
+<li><strong>#3 P270.</strong> [map steps 6, 8] Start: Spliced in-line
+onto that net's bus wire (PBUS row): red onto the red bus wire, black
+onto the black. Cut each pair by colour.
 <ul>
 <li>Tie: <strong>rail tie</strong> (rail 270°): tie the DW runs and the
 pigtails serving this rail to it, clear of the fan forks.</li>
@@ -892,10 +896,9 @@ the PCA goes on its forks.</li>
 <li>Land: 4-pin Dupont F.</li>
 </ul>
 <ol start="27" type="1">
-<li><strong>#1 P30.</strong> [map step 8] Start: Soldered as LAP JOINTS
-on the TOP face of that net's strip (CAD fdda60c: ≥ 5.1 mm headroom
-there; no room for a 4th row, it would sit 1.44 mm into the fan). The
-strip is the star (W10); the XH pin keeps its own hole.</li>
+<li><strong>#1 P30.</strong> [map step 8] Start: Spliced in-line onto
+that net's bus wire (PBUS row): red onto the red bus wire, black onto
+the black. Cut each pair by colour.</li>
 </ol>
 <ul>
 <li>Tie: <strong>rail tie</strong> (rail 30°): tie the DW runs and the
@@ -904,10 +907,9 @@ pigtails serving this rail to it, clear of the fan forks.</li>
 check 5).</li>
 </ul>
 <ol start="28" type="1">
-<li><strong>#2 P150.</strong> [map step 8] Start: Soldered as LAP JOINTS
-on the TOP face of that net's strip (CAD fdda60c: ≥ 5.1 mm headroom
-there; no room for a 4th row, it would sit 1.44 mm into the fan). The
-strip is the star (W10); the XH pin keeps its own hole.</li>
+<li><strong>#2 P150.</strong> [map step 8] Start: Spliced in-line onto
+that net's bus wire (PBUS row): red onto the red bus wire, black onto
+the black. Cut each pair by colour.</li>
 </ol>
 <ul>
 <li>Tie: <strong>rail tie</strong> (rail 150°): tie the DW runs and the

@@ -4722,11 +4722,11 @@ Wand side is PERFBOARD-MOUNTED (2026-09-05) — the extension side is
 not</h3>
 <p>The wand-side pinned header (<code>B6B-XH-A</code>) sits on a
 <strong>3-row × 12-column stripboard</strong> that caps the cradle:
-header posts up through the OUTER row, soldered on the TOP face; ten
-conductors leave it as four pigtails: S30 (4 × 26 AWG) in the MIDDLE
-row, columns 6–9, and P30 / P150 / P270 (a red + black 22 AWG pair each)
-lap-soldered along the column 4 / column 5 strips (Integration
-§10.5.4.4, Assembly Guide §14a.2).</p>
+header posts up through the OUTER row, soldered on the TOP face; six
+wires leave its MIDDLE row, one per hole: the red and black 22 AWG power
+bus wires (columns 4, 5), each spliced off the board to P30 / P150 /
+P270, and S30 (4 × 26 AWG, columns 6–9) (Integration §10.5.4.4, Assembly
+Guide §14a.2).</p>
 <h3
 id="white_check_mark-resolved-2026-09-18--the-cradle-already-accepts-the-perfboard-no-cad-change">✅
 RESOLVED 2026-09-18 — the cradle ALREADY accepts the perfboard. No CAD
@@ -4872,7 +4872,7 @@ href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a
 alt="Section of the +Y joint connector on the tangential–axial plane, drawn from the live CAD values with both halves on one Z scale (the assembled frame: the extension&#39;s top face is wand Z = 0). Left, the WAND side: the cradle opens down at Z = 0.5; the pinned B6B-XH-A header is SOLDERED to the 3 × 12 stripboard that caps the cradle at Z = 8.5 (board Z 8.5–10.1; two M2 screws down into the ears), its body hanging down to the shroud mouth at Z = 1.5; no glue on this half. Right, the EXTENSION side: the XHP-6 crimp shell sits on the 0.95 ledge of a pocket recessed 2.5 into the rim (underside at Z −2.5), BONDED there, with its tip at Z 5.5; its tails pass through the 2.5 floor&#39;s window to the board underneath, whose two M2 go up into the floor. The red band between them is the 4.0 mm of engagement." /></p>
 <p><strong>The wand's board:</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries the four S30 logic wires in columns 6 to 9 and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the ten conductors that land on it (S30 in the middle row; the three red and black power pairs lapped along the column 4 and 5 strips), the soldering order, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The joint stripboard, drawn at its real proportions from the live CAD values: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm with its inner long edge trimmed back, with the copper strips running ACROSS the rows so every column is one isolated net three holes long. The OUTER row (r 27.45) carries the JST, the MIDDLE row (r 24.91) carries one wire per hole in columns 4 to 9 (the red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11, and the INNER row (r 22.37) is an unwired stiffener that lands over the cradle&#39;s inner wall. The six middle columns, 4 to 9, are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Below the board, notes list the six wires that land on it and the two off-board splices that feed the three power pigtails, the soldering order, the mandatory column 4 to 5 open check, the stiffener row, the screws, and pin 1. The extension has no board: its plug is wired direct." /></p>
 <table>
 <thead>
 <tr>
@@ -4922,12 +4922,12 @@ force.</td>
 </tbody>
 </table>
 <p>⚠️ <strong>Assembly order.</strong> Wand: build the board on the
-bench (S30 into the middle row, then the header, then the three power
-pairs as lap joints), continuity-check it, then screw it down.
-Extension: crimp the six wires, click them into the plug, feed the free
-ends down through the floor window, epoxy the plug onto its ledge, then
-route and land the far ends. Nothing inside a closed shell can be
-reworked.</p>
+bench (the bus wires and S30 into the middle row, then the header, then
+the two off-board power splices; column 4 to 5 metered OPEN),
+continuity-check it, then screw it down. Extension: crimp the six wires,
+click them into the plug, feed the free ends down through the floor
+window, epoxy the plug onto its ledge, then route and land the far ends.
+Nothing inside a closed shell can be reworked.</p>
 <p>⚠️ <strong>Glue: two-part epoxy, not CA.</strong> JST-XH bodies are
 glass-filled <strong>PA66 nylon</strong>, which cyanoacrylate bonds to
 poorly. One bead, plug housing to the pocket's two end walls (hard
