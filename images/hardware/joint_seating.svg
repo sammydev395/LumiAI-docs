@@ -81,6 +81,10 @@
 <path d="M 1141.2 297.5 L 1141.2 205.0" stroke="#1f6fd0" stroke-width="2.2"/>
 <text x="1060.0" y="195.0" font-size="10.5" text-anchor="middle" font-weight="700" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">six crimped wires, straight to where they land</text>
 <text x="1060.0" y="195.0" font-size="10.5" text-anchor="middle" font-weight="700" fill="#1f6fd0">six crimped wires, straight to where they land</text>
+<defs><marker id="dn" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" fill="none" stroke="#c0392b" stroke-width="2"/></marker></defs>
+<path d="M 861.4 239.0 L 480.0 239.0 L 480.0 343.5" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#dn)"/>
+<text x="690.7" y="229.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">when mated, the plug drops straight down INTO the header (drawn side by side here)</text>
+<text x="690.7" y="229.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#c0392b">when mated, the plug drops straight down INTO the header (drawn side by side here)</text>
 <text x="36.0" y="640.0" font-size="13" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">Wand: header on the header side, everything soldered on the solder side. No glue.</text>
 <text x="36.0" y="640.0" font-size="13" text-anchor="start" font-weight="700" fill="#2d4b73">Wand: header on the header side, everything soldered on the solder side. No glue.</text>
 <text x="36.0" y="666.0" font-size="13" text-anchor="start" font-weight="700" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">Extension: the only glue in the joint — epoxy, plug to the pocket's two end walls.</text>
