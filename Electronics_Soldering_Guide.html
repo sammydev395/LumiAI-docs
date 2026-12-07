@@ -1414,13 +1414,38 @@ is 0.1″ pin header, body-IN. The only JST-XH left on the wand is the
 <p><strong>Order, per rail — and all three rails are the same
 board:</strong></p>
 <ol type="1">
-<li><p><strong>Cut the board</strong> to <strong>6 strips × 20 holes, 17
-× 50 mm as cut</strong>. One ST1 makes <strong>three</strong> (1 strip
-waste), so one board makes all three rails. <strong>Cut on the scroll
-saw, just outside a hole row, then file back to the holes</strong> (fine
-skip-tooth blade; tape the cut line; dust mask — Assembly Guide §1.1
-tool row). <strong>Never push-score a board to size with the
-X-Acto</strong> (operator safety call 2026-10-06).</p></li>
+<li><p><strong>Cut the board</strong> to <strong>6 strips × 20
+holes</strong>, milled on the CNC with a Ø1.5 mm router. All distances
+are from the <strong>hole centre</strong> of the nearest used row (the
+holes are Ø0.94):</p>
+<ul>
+<li><strong>Long edges:</strong> between <strong>0.97</strong> (keeps
+0.5 mm of board outside the hole wall) and <strong>2.15</strong> from
+the outer strip's hole centres. 2.15 is the CAD fit gate's 17 mm board,
+the widest a rail may be. A stock edge sits at 2.14: <strong>leave it
+uncut.</strong> A milled edge sits at <strong>1.79</strong>, with the
+cutter centred on the next strip out, which is scrap. A rail is about
+16.3 mm wide with two milled long edges, or 16.6 mm with one stock
+edge.</li>
+<li><strong>Ends:</strong> <strong>50.0 mm long</strong>, each end
+<strong>0.87</strong> past the hole centres of columns 1 and 20. Those
+two columns are empty. The cutter runs over the next hole row out, which
+is scrap.</li>
+<li><strong>Never centre the cutter between two rows you keep.</strong>
+That leaves 0.05 mm of board outside each hole wall. Every cut between
+two parts needs one scrap row under the cutter.</li>
+<li><strong>Yield: two rails per ST1.</strong> A set takes both boards
+in stock:
+<ul>
+<li><strong>Board 1:</strong> rails on strips 1–6 and 8–13.</li>
+<li><strong>Board 2:</strong> the third rail on strips 1–6, plus the
+extension's ground-bus board and the +Y joint board (§9.5) from the
+rest.</li>
+<li>Each rail uses holes 2–21. Holes 1 and 22 are scrap. <strong>Never
+push-score a board to size with the X-Acto</strong> (operator safety
+call 2026-10-06).</li>
+</ul></li>
+</ul></li>
 <li><p><strong>No track cuts.</strong> <strong>Do not make any cuts on
 this board.</strong> Each strip carries exactly one net end to end:</p>
 <table>

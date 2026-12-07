@@ -1033,10 +1033,13 @@ holes against the rail's <strong>20 columns</strong>, so the blank
 <p>The tracks already run along the rail's long axis, which is the
 direction every bus runs.</p>
 <p><strong>Yield:</strong> each rail is <strong>6 strips × 20 columns,
-17 × 50 mm as cut</strong>, so an ST1's 19 strips yield <strong>three
-rails per board</strong> (1 strip waste): <strong>one ST1 makes all
-three rails.</strong> The factory Ø0.125″ holes fall in cut-away
-material.</p>
+17 × 50 mm as cut</strong>, cut to the edge rule in <a
+href="Electronics_Soldering_Guide.html#94--the-st1-rail--what-you-actually-build-v911-three-of-them-and-nothing-to-cut">Soldering
+§9.4</a> step 1. Milled with a Ø1.5 router, every cut between two parts
+needs a scrap strip under the cutter, so an ST1's 19 strips yield
+<strong>two rails per board</strong>. A wand set takes <strong>two
+ST1s</strong>: the second board also gives the third rail, the
+ground-bus board and the +Y joint board.</p>
 <p><strong>ZERO cuts per rail.</strong> The only holes you make are the
 <strong>two M2 mounting holes, centred between strips 3 and 4</strong>
 at cols 4 and 17; drill them with a 2.2 mm bit, then meter
@@ -5923,8 +5926,11 @@ and the nearest driver (operator minimum ≥ 0.5; CAD fit gate)</td>
 </tr>
 <tr>
 <td>Yield</td>
-<td>ST1 is 19 strips → <strong>3 rails per board</strong>, 1 strip
-waste. <strong>One ST1 makes all three rails</strong></td>
+<td><strong>2 rails per ST1</strong> with a Ø1.5 router (a scrap strip
+under every cut). A wand set takes <strong>two ST1s</strong>; edge rule
+in <a
+href="Electronics_Soldering_Guide.html#94--the-st1-rail--what-you-actually-build-v911-three-of-them-and-nothing-to-cut">Soldering
+§9.4</a> step 1</td>
 </tr>
 </tbody>
 </table>
@@ -6872,9 +6878,10 @@ BOM — read this before ordering</h3>
 <tbody>
 <tr>
 <td><strong>BusBoard ST1 stripboard</strong>, 50 × 80 mm</td>
-<td><strong>1 per wand</strong></td>
-<td>Yields <strong>three</strong> 6-strip × 20-hole rails (17 × 50 mm as
-cut), 1 strip waste. Jameco / Abra / Circuit-Test / Amazon US (<a
+<td><strong>2 per wand</strong></td>
+<td>Two 6-strip × 20-hole rails per board. The second board also gives
+the third rail, the ground-bus board and the +Y joint board. Jameco /
+Abra / Circuit-Test / Amazon US (<a
 href="#541-stripboard--busboard-st1-usa-and-its-ampacity">§5.4.1</a>).</td>
 </tr>
 <tr>
@@ -6956,12 +6963,13 @@ and the wand wall, where the LED wires run up. <strong>VHB</strong> =
 double-sided foam tape. <strong>AWG</strong> = wire size.</li>
 </ul>
 <ol type="1">
-<li><strong>Cut three rails</strong> from <strong>one</strong> BusBoard
-ST1 board:
+<li><strong>Cut the three rails</strong> from <strong>two</strong>
+BusBoard ST1 boards:
 <ul>
-<li>Mark <strong>6 strips × 20 holes, 17 × 50 mm as cut</strong> for
-each rail (1 strip is waste).</li>
-<li>Score through the hole centres and snap; sand the edges square.</li>
+<li>Mill <strong>6 strips × 20 holes</strong> for each rail, two rails
+per ST1, to the edge rule in <a
+href="Electronics_Soldering_Guide.html#94--the-st1-rail--what-you-actually-build-v911-three-of-them-and-nothing-to-cut">Soldering
+§9.4</a> step 1.</li>
 </ul></li>
 <li><strong>Drill the two M2 holes</strong> in each rail:
 <ul>
