@@ -4941,8 +4941,15 @@ href="Lumi_Wand_Integration.html#10544-the-y-cradle--what-lands-on-it">Integrati
 window, so a pull never reaches the crimps. Tie point (adopted by the
 CTO, 3dPrint 386daaca): a printed ASA <strong>clamp bar</strong> on the
 floor's two M2 pilots (2 × HanTof M2 × 6), pinching the six wires flat
-in a row as they leave the window, with a zip-tie tab below it. It is
-C-shaped so the dev USB-C plug passes between its ends. The pinch is
+in a row as they leave the window, with a zip-tie tab below it (its
+middle notched over the dev plug, the tie slots in its two side legs).
+It is C-shaped so the dev USB-C plug passes between its ends. Below the
+tie the row splits three each way round the LiLyGO's 90° dev plug, which
+runs under the middle of the bar: E8 (pins 1, 2, 6) to +X, toward the
+ground bus; E9 (pins 3, 4, 5) to −X, toward the LCD header. Pin 6
+crosses over to the +X group at the tie. Each wire goes out past the
+plug (at least 6 mm off the centre line) before it drops to its
+terminal; no wire crosses the plug's band below the tie. The pinch is
 re-checked once the silicone ODs are measured at the fit.</p>
 <p>⬜ <strong>Engagement is 4.0 mm</strong> (the operator's number,
 2026-10-03, not a datasheet's): the wand cradle opens at
@@ -5862,8 +5869,11 @@ stranded) to the BMS's P− pad, soldered.</li>
 wire, click them into the XHP-6 (pin 1 by the plug, Soldering §9.5.3),
 feed the six free ends down through the pocket floor's window, epoxy the
 plug onto its ledge (Assembly §15.4), then heat-shrink the flat row,
-clamp it in the clamp bar (2 × M2 × 6) and zip-tie it to the tab. No
-extension board.</li>
+clamp it in the clamp bar (2 × M2 × 6) and zip-tie it through the tab's
+side-leg slots with a 2.5 mm nylon tie (thickness not on record: measure
+at the bench, it must be ≤ 1.2 to pass the 1.4 × 2.7 slots; the 3.6 mm
+house tie does not fit); below the tie E8 goes to +X, E9 to −X, round
+the dev plug, never across it. No extension board.</li>
 <li>E8's ground-bus ends are already on (above); E9's LCD end and E13's
 LCD end (its card gives the pin and housing).</li>
 </ul></li>
