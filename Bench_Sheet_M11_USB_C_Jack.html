@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bench_Sheet_M11_USB_C_Jack</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="bench-sheet-xiwai-m11-usb-c-panel-socket-wand-extension">Bench
+sheet: xiwai M11 USB-C panel socket (wand extension)</h1>
+<p>The 5 sockets arrived 2026-12-08. Two go in the extension's −Y half
+at 210°: CHARGE (to the PD trigger) is the lower one, DEV (to the
+LiLyGO) the upper one. Measure ONE socket. Write each number in the
+<strong>M</strong> column. Then send this page back to Electronics.</p>
+<p>The <strong>Planned</strong> column is what CAD uses today
+(<code>lumi_wand_flashlight_extension.py</code>, USB panel constants).
+Any M that differs from Planned changes the clamshell halves.</p>
+<h2 id="1-calipers">1. Calipers</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What</th>
+<th>How</th>
+<th>Planned</th>
+<th>M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Thread OD</td>
+<td>across the thread crests</td>
+<td>M11</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Thread pitch</td>
+<td>count the crests over 5 mm, or use a thread gauge</td>
+<td>1.0</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Thread length</td>
+<td>from the flange's back face to the end of the thread</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Panel thickness it clamps</td>
+<td>min: nut fully down on a bare flange. Max: nut still on 2 full
+threads.</td>
+<td>max 5.9</td>
+<td>min __ / max __</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Body length behind the panel</td>
+<td>from the flange's back face to the far end of the body, cable boot
+included</td>
+<td>16</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Flange OD</td>
+<td>across the flange</td>
+<td>Ø13.8</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Flange thickness</td>
+<td>front face to back face</td>
+<td>2.0</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Nut across flats</td>
+<td>spanner size</td>
+<td>14</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Nut thickness</td>
+<td>—</td>
+<td>2.5</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Nut across corners</td>
+<td>—</td>
+<td>16.2</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>D-D flats</td>
+<td>across the two flats on the thread</td>
+<td>9.6</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Flat clocking</td>
+<td>with the USB-C mouth's long side horizontal, are the flats
+top/bottom or left/right?</td>
+<td>top/bottom</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Back end</td>
+<td>solder cups, pads, or a fitted cable? How many conductors?</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Cable OD (if it has one)</td>
+<td>at the boot, and 20 mm out</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Cable bend radius (if it has one)</td>
+<td>the tightest loop it holds without kinking; also the straight length
+out of the boot before a bend can start</td>
+<td>—</td>
+<td>R __ / straight __</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Cable length (if it has one)</td>
+<td>boot to end</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Washer or O-ring</td>
+<td>included? Its OD and thickness</td>
+<td>—</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Take one photo of the socket beside a ruler from the side, and one
+photo of the back end.</p>
+<h2 id="2-the-15-v-pd-test-one-socket">2. The 15 V PD test (one
+socket)</h2>
+<p>This decides whether the CHARGE port can be this socket. DEV carries
+only 5 V, so the DEV socket is used whatever the result.</p>
+<ol type="1">
+<li>Meter, socket unplugged: VBUS to GND <strong>open</strong>. Each
+conductor end to end: beeps.</li>
+<li>Wire the socket's VBUS, GND, CC1 and CC2 to the PD trigger module.
+CC goes straight through: <strong>no 5.1 kΩ resistors</strong>.</li>
+<li>Set the trigger to <strong>15 V</strong>. Plug in the 45 W PD
+charger and its cable.</li>
+<li>Read the trigger output: <strong>15 V ± 0.5</strong> = pass.</li>
+<li>Load it at the charge current (up to 3 A) for 10 minutes.
+<ul>
+<li>M: VBUS at the socket __ V; at the trigger __ V (the drop must be ≤
+0.3 V).</li>
+<li>M: socket shell temperature __ °C (must be warm only, ≤ 45 °C).</li>
+</ul></li>
+<li>Unplug and replug 10 times. It must negotiate 15 V every time.</li>
+</ol>
+<p><strong>Fail at any step:</strong> the CHARGE port goes to the TC005
+screw-mount socket. The DEV port stays on the M11.</p></body></html>
