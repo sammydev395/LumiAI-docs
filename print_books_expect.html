@@ -2917,6 +2917,71 @@ only because the strip was the last feature. It is an ordinary layer
 seam on the pawl's inner wall: nothing to flick off, no blocker or paint
 needed (3dPrint/CAD, from the G-code).</em></p>
 <h3
+id="h2s-33-33-unproven---front-panels-halo--nova---h2s-s2-asa-black">H2S
+33: 33 UNPROVEN - Front panels Halo + Nova - H2S S2 ASA black</h3>
+<p><strong>Booked 2026-12-08 (operator "print it", via LumiAI CTO; CAD
+d9b0c749 Halo, ce049d3d Nova):</strong> the acoustics set's two OUTSIDE
+parts on one plate, both flipped as exported (the flat top face on the
+bed), brim outer 10, 4 walls, 25 % gyroid, 0.2 layers. The grille slots
+carry CAD's mid ribs (Halo 6 x 2 bridges of 19.25, Nova 8 x 3 of 25.67).
+Halo: no supports. Nova: the only supports are under its two HOOK LIPS
+(10 x 3.5 tongues off the tabs, a flat shelf at STL z 8.65 when
+flipped): an enforcer painted on those two faces, manual normal supports
+bed to lip, feet on the brim (first-layer gap 10.5).</p>
+<table>
+<tbody>
+<tr>
+<td>Material / slot</td>
+<td>slot 2 black ASA</td>
+</tr>
+<tr>
+<td>Time / mass</td>
+<td>3h 37m 25s; 76.87 g (3dPrint's prepush slice, Studio 2.9.1 CLI)</td>
+</tr>
+<tr>
+<td>Studio warnings</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>lumi_front_panel_halo.stl</code></td>
+<td>supports off; brim outer_only 10; source @ d9b0c749</td>
+</tr>
+<tr>
+<td><code>lumi_front_panel_nova.stl</code></td>
+<td>2 painted supports (hook lips); brim outer_only 10; source @
+ce049d3d</td>
+</tr>
+<tr>
+<td>Supports</td>
+<td>370 mm³, Nova only (0.8 % of it by the support budget); top z
+8.40</td>
+</tr>
+<tr>
+<td>EXPECTED</td>
+<td>the Nova's two support blocks come out of the tab pockets; deburr
+the lip face (it slides in the shroud slot with 0.25 play). The Nova's
+ear pads carry 3 crush ribs each, sized on the PRINTED tip (LumiAI CTO
+12-08): CAD 0.92 tall, the outer wall steps 55.88 -&gt; 55.28 on 3
+layers (z 1.0–1.4 and 5.8–6.2), printed tip 0.60 on all 6 = 0.2 crush
+into the 0.40 gap</td>
+</tr>
+<tr>
+<td>Strength (CAD, ASA)</td>
+<td>Halo tab root x5.4; Nova ear on the measured printed 0.60 rib
+(LUMI_RIB_TIP_PRINT): nominal 13.2 MPa (40.9 N screw), worst +0.2 growth
+18.3 (56.8 N), -0.2 growth gap 0.00 still in contact; &lt;= 20; 1.0-long
+bite 28.9 FAILS as required</td>
+</tr>
+<tr>
+<td>Picture</td>
+<td><img src="images/hardware/review/review_1208_h2s33_front_panels.png"
+alt="H2S 33 supports" /> <img
+src="images/hardware/review/review_1208_h2s33_nova_crush_ribs.png"
+alt="H2S 33 Nova ribs" /></td>
+</tr>
+</tbody>
+</table>
+<h3
 id="coupons_h2s-1-01-test-window-end-lilygo--waveshare---h2s-s2-asa-black">Coupons_H2S
 1: 01 TEST window end LilyGO + Waveshare - H2S S2 ASA black</h3>
 <table>
