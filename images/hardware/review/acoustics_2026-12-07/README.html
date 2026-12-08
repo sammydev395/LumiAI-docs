@@ -4,13 +4,6 @@ set: review files (2026-12-07, CTO reviewed OK)</h1>
 <p>These are review renders and review STEPs. They are not production
 exports. Every number carries a tag: (M) measured from the model, (T)
 typical / unmeasured part, (D) design parameter.</p>
-<blockquote>
-<p>The current Nova fixings are two hooks that locate the panel and two
-side M2.5 screws into shroud inserts that hold it (CTO 12-08). The HDMI
-board lies flat on both robots (operator 12-08). The parts are in
-<code>cad/exports/step/lumi_front_panel_*</code>. The Nova files below
-are the 12-07 review.</p>
-</blockquote>
 <ul>
 <li><strong>Front panel v5, sloped, Nova + Halo</strong>
 <ul>
@@ -31,10 +24,10 @@ each tagged M/T/D. Supporting numbers are in
 <code>front_panel_v5_novacap__*</code> (capped). Amber marks the cable
 plugs, which are not part of the panel.</li>
 </ul></li>
-<li><strong>EBC right cover: unchanged, no notch (operator
-12-08).</strong> The 90° RJ45 male has 27.5–32 mm in front of the Pi's
-jack inside the cover (M, cover STEP). The only touch is a corner sliver
-of the TYPICAL plug model, which the measured plug replaces.</li>
+<li><strong>EBC right cover notch for the 90° RJ45 male:</strong>
+<code>ebc_right_cover_notch_PROPOSAL_not_applied.step</code>, 5.76 x
+2.76 x 2.82 (M). It is modelled but NOT applied. It gets applied once
+the real plug is measured.</li>
 <li><strong>Halo iFLYTEK carrier v6b</strong>
 <ul>
 <li>The speaker posts are cut from 28.1 to 15.6 (D).</li>
