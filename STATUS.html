@@ -2584,8 +2584,8 @@ Towers keep 55.5 mm². Carrier + shroud PASS.</td>
 </tr>
 <tr>
 <td>🔶 <strong>ACOUSTICS SET — sloped e-bay front panel v5 (Nova + Halo)
-+ Halo iFLYTEK carrier v6b (CTO reviewed OK 2026-12-07; review files,
-not production exports)</strong></td>
++ Halo iFLYTEK carrier v6b (CTO reviewed OK 2026-12-07; operator "print
+it" 12-08)</strong></td>
 <td><strong>Generators</strong> (<code>cad/freecad/</code>, run through
 <code>lumi_fc_exec.py</code>; <code>LUMI_FP_OUT</code> = output dir,
 default <code>/data/lumi/scratch/front_panel</code>;
@@ -2598,34 +2598,39 @@ two side screws + ears + shroud insert bosses; Halo top tabs),
 <code>lumi_halo_carrier_v6_dongle_plate.py</code> (speaker posts 15.6,
 dongle hold-down plate),
 <code>lumi_halo_carrier_v6_speaker_mount.py</code> (the speaker on 4
-panel bosses, inline 2-pin lead plug + notch). <strong>Exports</strong>
-(<code>cad/exports/step/</code>, operator 12-08):
-<code>lumi_front_panel_nova.step</code>,
-<code>lumi_front_panel_nova_respeaker_shroud.step</code>,
-<code>lumi_front_panel_nova_respeaker_ASSY.step</code> (reSpeaker set,
-panel mounted), <code>lumi_front_panel_halo.step</code>,
-<code>lumi_halo_carrier_v6.step</code>,
-<code>lumi_halo_carrier_v6_dongle_hold.step</code>,
-<code>lumi_front_panel_halo_iflytek_ASSY.step</code> (iFLYTEK set, panel
-mounted). HDMI female board lies FLAT along the slope on both robots,
-socket out through the top (operator 12-08). Nova fixings: two HOOKS (X
-182, X 278) locate the panel; two SIDE M2.5 x 8 (one per end face, Y
-120.7 Z 154.3, through an ear into a heat-set insert boss Ø7.6 x 4.7
-inside the reSpeaker shroud corner) hold it (CTO 12-08); each ear pad
-sits 0.40 off the shroud (D, print growth) and carries 3 crush ribs (0.6
-tall x 0.8 wide x 1.0 long, triangular tips, 0.2 nominal crush) that
-take ±0.2 of print growth by crushing when the screw is tightened, no
-shims. <strong>reSpeaker production change (operator approved via CTO
+panel bosses, inline 2-pin lead plug + notch). <strong>Production
+exports</strong> (<code>cad/exports/{step,stl}/</code>, PRINT frames,
+operator "print it" 12-08 via CTO): <code>lumi_front_panel_nova</code>
+and <code>lumi_front_panel_halo</code> flipped (flat top on the bed;
+Halo needs no supports, Nova needs supports only under its inner floor,
+inside the cavity, none on a visible face);
+<code>lumi_halo_carrier_v6</code> and
+<code>lumi_halo_carrier_v6_dongle_hold</code> as mounted (no supports);
+the Nova reSpeaker shroud is <code>lumi_respeaker_carrier_shroud</code>.
+Review ASSYs (panel mounted, robot frame):
+<code>lumi_front_panel_nova_respeaker_ASSY</code>,
+<code>lumi_front_panel_halo_iflytek_ASSY</code>. Robot-frame shroud
+reference (the reSpeaker macro's match gate):
+<code>step/reference/lumi_front_panel_nova_respeaker_shroud_REFERENCE_not_printable</code>.
+HDMI female board lies FLAT along the slope on both robots, socket out
+through the top (operator 12-08). Nova fixings: two HOOKS (X 182, X 278)
+locate the panel; two SIDE M2.5 x 8 (one per end face, Y 120.7 Z 154.3,
+through an ear into a heat-set insert boss Ø7.6 x 4.7 inside the
+reSpeaker shroud corner) hold it (CTO 12-08); each ear pad sits 0.40 off
+the shroud (D, print growth) and carries 3 crush ribs (0.6 tall x 0.8
+wide x 1.0 long, triangular tips, 0.2 nominal crush) that take ±0.2 of
+print growth by crushing when the screw is tightened, no shims.
+<strong>reSpeaker production change (operator approved via CTO
 12-08):</strong> <code>lumi_respeaker_carrier.py</code> now carries the
 shroud's 2 hook slots + 2 insert bosses, and the top plate ends at Y
 125.5. The lip, the leg and the grille served the old front speaker only
 and are no longer exported. Canonical
 <code>lumi_respeaker_carrier_{plate,shroud}</code> +
-<code>_C_ASSY</code> re-exported, UNPROVEN, <strong>not in a print book
-until the operator says "print it"</strong>. The leg + grille retire
-with the panel set; book plates 10/11 change on the operator's "print
-it" (the committed leg / grille exports are deleted with that book
-change, not before). <strong>Review:</strong>
+<code>_C_ASSY</code> re-exported, UNPROVEN. The operator said "print it"
+(12-08, via CTO): 3dPrint/CAD books the set. The leg + grille retire
+with the panel set; book plates 10/11 change in that booking, and the
+committed leg / grille exports are deleted in the same commit, not
+before. <strong>Review:</strong>
 <code>docs/images/hardware/review/acoustics_2026-12-07/</code> (README +
 summary table, every number M/T/D). <strong>Open (operator):</strong>
 caliper the Halo speaker's ear step (<code>EAR_STEP_FROM_C</code>, T
