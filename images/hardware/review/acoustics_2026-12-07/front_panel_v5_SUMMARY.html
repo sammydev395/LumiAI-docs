@@ -1,0 +1,129 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>front_panel_v5_SUMMARY</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="front-panel-v5-summary-all-rows-2026-12-07">Front panel v5: summary,
+all rows (2026-12-07)</h1>
+<p>Tags: (M) measured from the model now, (T) typical / part family,
+unmeasured, (D) design parameter. Review STEP:
+S_nova_front_panel_v5_REVIEW.step, S_halo_front_panel_v5_REVIEW.step
+(panel + tabs, speaker, ports, carrier/shroud).</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Nova</th>
+<th>Halo</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speaker vs panel inside (&gt;= 1.0)</td>
+<td>1.000 (M)</td>
+<td>1.000 (M)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Speaker vs bay front + lid</td>
+<td>1.003 (M)</td>
+<td>1.003 (M)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>HDMI</td>
+<td>raised 1.25 (M); mould clear 1.246 (M)</td>
+<td>recessed 2.5 into the top (M); skin 0.86 (M); 4.2 to speaker
+(M)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>RJ45 female (snap-in, ONE part, cut 16.5 x 14 T)</td>
+<td>(168.0, 122.0) (M), clear 7.31 (M)</td>
+<td>(149.0, 122.0) (M), clear 1.38 (M)</td>
+<td>PASS, depth &lt;= 20 (D)</td>
+</tr>
+<tr>
+<td>RJ45 male vs EBC right cover</td>
+<td>10.25 mm3 (M)</td>
+<td>10.25 mm3 (M)</td>
+<td>HELD: notch 5.76 x 2.76 x 2.82 (M) modelled, not applied</td>
+</tr>
+<tr>
+<td>Airflow: bay openings &gt;= 50 mm2</td>
+<td>2237.6 total, 482.9 covered (M)</td>
+<td>same (M)</td>
+<td>Lid + fan 1105.9 open (M)</td>
+</tr>
+<tr>
+<td>Service: covered fixings</td>
+<td>4 x Ø4.3 (M)</td>
+<td>4 x Ø4.3 (M)</td>
+<td>Panel off first</td>
+</tr>
+<tr>
+<td>Fixing</td>
+<td>-X: tab 13.0 x 4.5 (D) + M2.5 into an insert (T) in a boss Ø7.6 x 5
+(D) at X 190.2 Z 149.0 (M); +X: hook tab, lip in a slot, X 278.0 (M);
+driver hole Ø6 (D)</td>
+<td>2 top tabs 16 x 2.8 (D) over the carrier's corner screws X 179.23 /
+280.77 (M), longer screws</td>
+<td>PASS (clearances below)</td>
+</tr>
+<tr>
+<td>Tab clearances (tabs &gt;= 0.8: print 2 x 0.2 T + hook float 0.25
+D)</td>
+<td>tab A 0.90 (M, width 13.0 D), tab B 0.90 (M), boss 1.31 (M), lip
+2.00 (M), driver line 2.37 (M)</td>
+<td>tab 1 4.55 (M), tab 2 11.74 (M)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Rim around insert / hole (&gt;= 2.0)</td>
+<td>2.0 (D)</td>
+<td>side 6.3 / back 4.3 (D)</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Mass hung inverted</td>
+<td>panel 70 g (M vol x T 1.27) + speaker 300 g (T)</td>
+<td>panel 37 g (M x T) + speaker 60 g (T)</td>
+<td>operator to weigh</td>
+</tr>
+<tr>
+<td>Load x3 (D)</td>
+<td>10.9 N</td>
+<td>2.86 N</td>
+<td></td>
+</tr>
+<tr>
+<td>Tab stress x3 vs ~25 MPa across layers (T)</td>
+<td>A 4.2 (13.0 wide) / B 4.2 MPa</td>
+<td>2.9 MPa</td>
+<td>PASS (SF &gt;= 6)</td>
+</tr>
+<tr>
+<td>Screw / insert pull x3</td>
+<td>25.6 N vs 300 N (T): SF 11.7</td>
+<td>9.5 N per screw</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Boss-to-wall shear x3</td>
+<td>0.54 MPa</td>
+<td>n/a</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Hook lip x3</td>
+<td>31.6 N: bend 8.4 MPa (SF 3.0), shank 1.6 MPa</td>
+<td>n/a</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Driver hole Ø6 (D)</td>
+<td>on the VISIBLE sloped face, Y 169.7..177.0 Z 146..152 (M), X
+190.2</td>
+<td>n/a</td>
+<td>press-in cap Ø6.1 (D), panel colour, flush:
+S_nova_driver_hole_CAP.step</td>
+</tr>
+</tbody>
+</table></body></html>

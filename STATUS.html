@@ -4,7 +4,7 @@ id="lumiai--live-status-board">LumiAI — live status board</h1>
 last.</strong> Keep it short: if it grows past two screens it stops
 being read. Detail lives in the design docs; this is the board.</p>
 <blockquote>
-<p>Updated <strong>2026-11-13</strong> · <strong>branch
+<p>Updated <strong>2026-12-07</strong> · <strong>branch
 <code>main</code></strong> — all work commits straight to main
 (operator, 2026-10-02; confirmed again 2026-10-03).
 <code>claude/*</code> branches are leftovers.
@@ -2573,6 +2573,36 @@ the board edge. The shroud's hook reach is DERIVED from the towers (0.9
 → 2.0). Fingers flex 1.5 past the board edge (~2.1 % strain) and drop
 into the groove. Hooks bite 2.46 mm³ (the old 0.9 reach FAILS: 0.00).
 Towers keep 55.5 mm². Carrier + shroud PASS.</td>
+<td></td>
+</tr>
+<tr>
+<td>🔶 <strong>ACOUSTICS SET — sloped e-bay front panel v5 (Nova + Halo)
++ Halo iFLYTEK carrier v6b (CTO reviewed OK 2026-12-07; review files,
+not production exports)</strong></td>
+<td><strong>Generators</strong> (<code>cad/freecad/</code>, run through
+<code>lumi_fc_exec.py</code>; <code>LUMI_FP_OUT</code> = output dir,
+default <code>/data/lumi/scratch/front_panel</code>;
+<code>LUMI_POSE_OUT</code> = the full-assembly work dir):
+<code>lumi_front_panel_context.py</code> (shared context),
+<code>lumi_front_panel_sloped.py</code> (panels + ports + checks),
+<code>lumi_front_panel_airflow.py</code>,
+<code>lumi_front_panel_fixings.py</code> (Nova tab + M2.5 insert boss +
+hook slot in the reSpeaker shroud, driver-hole cap; Halo top tabs),
+<code>lumi_halo_carrier_v6_dongle_plate.py</code> (speaker posts 15.6,
+dongle hold-down plate),
+<code>lumi_halo_carrier_v6_speaker_mount.py</code> (the speaker on 4
+panel bosses, inline 2-pin lead plug + notch). <strong>Review:</strong>
+<code>docs/images/hardware/review/acoustics_2026-12-07/</code> (README +
+summary table, every number M/T/D). <strong>Open (operator):</strong>
+caliper the Halo speaker's ear step (<code>EAR_STEP_FROM_C</code>, T
+28.0; boss clearance 0.25 hangs on it); weigh the 5090 (T 0.30 kg) and
+the Halo speaker (T 0.06 kg); buy the snap-in RJ45 female, ONE part both
+robots, body + cable bend ≤ 20 behind the panel (D); measure the 90°
+RJ45 male, then apply the EBC right cover notch (modelled, not applied);
+bench-measure the Halo speaker lead (route 214.6, D). Not yet folded
+into <code>lumi_respeaker_carrier.py</code>: the shroud boss + slot live
+in <code>lumi_front_panel_fixings.py</code> until the CTO calls the
+production change.</td>
 <td></td>
 </tr>
 <tr>

@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="acoustics-set-review-files-2026-12-07-cto-reviewed-ok">Acoustics
+set: review files (2026-12-07, CTO reviewed OK)</h1>
+<p>These are review renders and review STEPs. They are not production
+exports. Every number carries a tag: (M) measured from the model, (T)
+typical / unmeasured part, (D) design parameter.</p>
+<ul>
+<li><strong>Front panel v5, sloped, Nova + Halo</strong>
+<ul>
+<li><code>front_panel_v5_nova_REVIEW.step</code> contains the panel
+(with tabs and the driver hole), the cap, the speaker and ports, the
+reSpeaker shroud (with the insert boss and the hook slot), the plate and
+the array.</li>
+<li><code>front_panel_v5_halo_REVIEW.step</code> contains the panel
+(with its 2 top tabs), the speaker, the ports and the carrier.</li>
+<li><code>front_panel_v5_nova_driver_hole_CAP.step</code> is the
+press-in cap: Ø6.1 into the Ø6.0 hole (D), panel colour.</li>
+<li><code>front_panel_v5_SUMMARY.md</code> is the table of every row,
+each tagged M/T/D. Supporting numbers are in
+<code>front_panel_v5_fixings.json</code>,
+<code>front_panel_v5_strength.json</code> and
+<code>front_panel_v4_numbers.json</code>.</li>
+<li>Renders: <code>front_panel_v5_nova__*</code> (driver hole open) and
+<code>front_panel_v5_novacap__*</code> (capped). Amber marks the cable
+plugs, which are not part of the panel.</li>
+</ul></li>
+<li><strong>EBC right cover notch for the 90° RJ45 male:</strong>
+<code>ebc_right_cover_notch_PROPOSAL_not_applied.step</code>, 5.76 x
+2.76 x 2.82 (M). It is modelled but NOT applied. It gets applied once
+the real plug is measured.</li>
+<li><strong>Halo iFLYTEK carrier v6b</strong>
+<ul>
+<li>The speaker posts are cut from 28.1 to 15.6 (D).</li>
+<li>A 75 x 36 x 3 dongle hold-down plate goes on the posts (D).</li>
+<li>The speaker is held in the front panel on 4 bosses Ø6.5 (D, rim
+2.0).</li>
+<li>The speaker lead runs through an inline 2-pin plug (T) and a 5 x 7
+lead notch (D). The route is 214.6 (D); the bench measures the real
+lead.</li>
+<li>The boss-to-speaker-body clearance of 0.25 is T until the operator
+calipers the ear step. The value is parametric
+(<code>EAR_STEP_FROM_C</code>).</li>
+<li>Files: <code>halo_carrier_v6b_REVIEW.step</code>,
+<code>halo_carrier_v6b_rows.json</code>,
+<code>halo_carrier_v6b_*.png</code>.</li>
+</ul></li>
+<li><strong>Port parts (operator, 12-07):</strong>
+<code>cad/reference/photos/</code> holds the HDMI FFC kit and the RJ45
+90° Left photos, plus <code>front_panel_ports_parts.md</code>.</li>
+</ul></body></html>
