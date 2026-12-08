@@ -114,7 +114,8 @@ top/bottom or left/right?</td>
 <td>Back end</td>
 <td>solder cups, pads, or a fitted cable? How many conductors?</td>
 <td>—</td>
-<td>pads, 4 + 2</td>
+<td>pads, 4 + 2: G, D−, D+, V+ / A5 (CC1), B5 (CC2); RD1 + RD2 5.1 kΩ
+fitted (step 0)</td>
 </tr>
 <tr>
 <td>14</td>
@@ -161,36 +162,40 @@ socket)</h2>
 <p>This decides whether the CHARGE port can be this socket. DEV carries
 only 5 V, so the DEV socket is used whatever the result.</p>
 <ol start="0" type="1">
-<li><strong>Find which pad is which</strong> (5 V only, safe). First
-look for printing next to the pads; if it's there, write it down and
-only check VBUS and GND below.
+<li><strong>The pads and the two resistors</strong> (xiwai part
+<strong>CN-023-TC004</strong>, 6P; the listing's own pinout, <a
+href="https://c1.neweggimages.com/productimageoriginal/C5WSD26040202K4PX40.jpg">photo</a>,
+from <a
+href="https://www.newegg.com/p/181-01NB-004E3?Item=9SIAH9RM1X2859">the
+listing</a>). The pads are printed on the board:
 <ul>
-<li>Plug a USB-A → USB-C cable into the socket, charger NOT connected.
-Beep each pad to the metal shell of the cable's USB-A plug. The pads
-that beep are <strong>GND</strong>. (The socket's body is plastic, so it
-can't be used for this.)</li>
-<li>Now plug the cable's USB-A end into a USB-A phone charger. (A C-to-C
-charger gives nothing until a device asks for power, so use A-to-C.)
-Black probe on a GND pad, DC volts, red probe on each other pad in turn.
-Write down each reading.</li>
-<li>Pull the USB-C plug out, turn it over, plug it back in, and read
-every pad again.</li>
-<li><strong>VBUS:</strong> reads 5 V both ways round.</li>
-<li><strong>CC1 / CC2:</strong> one of them reads about 5 V and the
-other about 0. Turning the plug over swaps them.</li>
-<li><strong>D+ / D−</strong> (if fitted): read the same both ways round,
-0 to about 3 V.</li>
-<li>Write the map: pad → VBUS / GND / CC1 / CC2 / D+ / D−. Mark it
-M.</li>
+<li>4-pad row: <strong>G</strong> (GND, also the shell),
+<strong>D−</strong>, <strong>D+</strong>, <strong>V+</strong>
+(VBUS).</li>
+<li>2-pad row, other face: <strong>A5</strong> = CC1,
+<strong>B5</strong> = CC2.</li>
+<li>⚠️ The board carries <strong>RD1 and RD2, two 5.1 kΩ resistors from
+CC to GND</strong> (printed "5.1K ×2"). The PD trigger and the LiLyGO
+each have their own on their USB-C, so a second pair sits in parallel
+(2.55 kΩ) and can stop the charger negotiating 15 V. <strong>Lift RD1
+and RD2 on every socket that goes into the wand:</strong> fine tip,
+flux, one end at a time. Then meter A5 → G and B5 → G:
+<strong>open</strong>.</li>
+<li>With the resistors still fitted, any USB-C charger puts 5 V on V+ by
+itself. Use that once to confirm the print: socket on the charger, meter
+V+ to G = 5 V. Then lift them.</li>
 </ul></li>
 <li>Meter, socket unplugged: VBUS to GND <strong>open</strong>. Each
 conductor end to end: beeps.</li>
-<li>Wire the socket's VBUS, GND, CC1 and CC2 to the PD trigger module,
-soldered onto the matching pins of the trigger's own USB-C socket (the
-same joint the real charge lead E11 makes). D+ / D− are not needed. CC
-goes straight through: <strong>no 5.1 kΩ resistors</strong>.</li>
-<li>Set the trigger to <strong>15 V</strong>. Plug in the 45 W PD
-charger and its cable.</li>
+<li>Wire the socket's V+, G, A5 (CC1) and B5 (CC2) to the PD trigger
+module, soldered onto the matching pins of the trigger's own USB-C
+socket (the same joint the real charge lead E11 makes). D+ / D− are not
+needed. CC goes straight through: <strong>no 5.1 kΩ resistors anywhere
+between the socket and the trigger</strong> (RD1 / RD2 lifted in step
+0).</li>
+<li>Set the trigger to <strong>15 V</strong> (DIP 1-0-0). Plug a
+PD-rated USB-C to USB-C cable from one port of the 600 W GaN 8-port
+USB-C charger (PD 3.1, so it offers 15 V) into the socket.</li>
 <li>Read the trigger output: <strong>15 V ± 0.5</strong> = pass.</li>
 <li>Load it at the charge current (up to 3 A) for 10 minutes.
 <ul>
