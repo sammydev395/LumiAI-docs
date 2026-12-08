@@ -160,11 +160,33 @@ photo of the back end.</p>
 socket)</h2>
 <p>This decides whether the CHARGE port can be this socket. DEV carries
 only 5 V, so the DEV socket is used whatever the result.</p>
-<ol type="1">
+<ol start="0" type="1">
+<li><strong>Find which pad is which</strong> (5 V only, safe). First
+look for printing next to the pads; if it's there, write it down and
+only check VBUS and GND below.
+<ul>
+<li>Beep each pad to the socket's metal body. The pads that beep are
+<strong>GND</strong>.</li>
+<li>Plug a USB-A phone charger and a USB-A → USB-C cable into the
+socket. (A C-to-C charger gives nothing until a device asks for power,
+so use A-to-C.) Black probe on a GND pad, DC volts, red probe on each
+other pad in turn. Write down each reading.</li>
+<li>Pull the USB-C plug out, turn it over, plug it back in, and read
+every pad again.</li>
+<li><strong>VBUS:</strong> reads 5 V both ways round.</li>
+<li><strong>CC1 / CC2:</strong> one of them reads about 5 V and the
+other about 0. Turning the plug over swaps them.</li>
+<li><strong>D+ / D−</strong> (if fitted): read the same both ways round,
+0 to about 3 V.</li>
+<li>Write the map: pad → VBUS / GND / CC1 / CC2 / D+ / D−. Mark it
+M.</li>
+</ul></li>
 <li>Meter, socket unplugged: VBUS to GND <strong>open</strong>. Each
 conductor end to end: beeps.</li>
-<li>Wire the socket's VBUS, GND, CC1 and CC2 to the PD trigger module.
-CC goes straight through: <strong>no 5.1 kΩ resistors</strong>.</li>
+<li>Wire the socket's VBUS, GND, CC1 and CC2 to the PD trigger module,
+soldered onto the matching pins of the trigger's own USB-C socket (the
+same joint the real charge lead E11 makes). D+ / D− are not needed. CC
+goes straight through: <strong>no 5.1 kΩ resistors</strong>.</li>
 <li>Set the trigger to <strong>15 V</strong>. Plug in the 45 W PD
 charger and its cable.</li>
 <li>Read the trigger output: <strong>15 V ± 0.5</strong> = pass.</li>
