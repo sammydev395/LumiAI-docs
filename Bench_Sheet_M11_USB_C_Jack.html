@@ -2,12 +2,11 @@
 id="bench-sheet-xiwai-m11-usb-c-panel-socket-wand-extension">Bench
 sheet: xiwai M11 USB-C panel socket (wand extension)</h1>
 <p>The 5 sockets arrived 2026-12-08. The operator's numbers are in
-(2026-12-08). Still open: row 12 (where the flats sit vs the mouth) and
-the 15 V PD test. Rows 4 and 10 were not measured. Two go in the
-extension's −Y half at 210°: CHARGE (to the PD trigger) is the lower
-one, DEV (to the LiLyGO) the upper one. Measure ONE socket. Write each
-number in the <strong>M</strong> column. Then send this page back to
-Electronics.</p>
+(2026-12-08). Still open: the 15 V PD test. Rows 4 and 10 were not
+measured. Two go in the extension's −Y half at 210°: CHARGE (to the PD
+trigger) is the lower one, DEV (to the LiLyGO) the upper one. Measure
+ONE socket. Write each number in the <strong>M</strong> column. Then
+send this page back to Electronics.</p>
 <p>The <strong>Planned</strong> column is what CAD uses today
 (<code>lumi_wand_flashlight_extension.py</code>, USB panel constants).
 Any M that differs from Planned changes the clamshell halves.</p>
@@ -108,7 +107,7 @@ included</td>
 <td>with the USB-C mouth's long side horizontal, are the flats
 top/bottom or left/right?</td>
 <td>top/bottom</td>
-<td></td>
+<td>top/bottom, parallel to the mouth's long side</td>
 </tr>
 <tr>
 <td>13</td>
@@ -173,7 +172,11 @@ charger and its cable.</li>
 <ul>
 <li>M: VBUS at the socket __ V; at the trigger __ V (the drop must be ≤
 0.3 V).</li>
-<li>M: socket shell temperature __ °C (must be warm only, ≤ 45 °C).</li>
+<li>M: socket shell temperature __ °C (must be warm only, ≤ 45 °C). Use
+the IR hand scanner. Put a small piece of masking tape on the shell and
+aim at the tape: bare shiny metal reads far too low on IR. Hold the
+scanner about 2–3 cm away, so its spot lands on the tape and not on the
+bench behind it.</li>
 </ul></li>
 <li>Unplug and replug 10 times. It must negotiate 15 V every time.</li>
 </ol>
