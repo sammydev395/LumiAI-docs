@@ -2654,5 +2654,28 @@ xy_hole_compensation 0, brim outer_only 10 (gap 0), supports off,
 extruder 4; the slice shows layer-1 footprints 146 / 155 mm2 (expect 146
 / 159) with brim reach 9.3.</td>
 </tr>
+<tr>
+<td>2026-12-08</td>
+<td>12:41:42</td>
+<td>X1C <code>lumiAi_Complete.3mf</code></td>
+<td>Installed b70ae1b9 (3D378E9AEBA989DB = the pushed LFS oid) on the
+CTO's own OK (operator "print it" 12-08, acoustics set); the book was
+not open in Studio. 3 plates changed (book_diff, 16 -&gt; 17 plates):
+X1C 10 = "10 UNPROVEN - reSpeaker carrier A (plate) - X1C S4 clear PETG"
+(lumi_respeaker_carrier_plate, CAD ef2942c3, replaces the leg plate);
+X1C 11 = "11 UNPROVEN - reSpeaker carrier B (shroud) - X1C S4 clear
+PETG" (lumi_respeaker_carrier_shroud, ef2942c3, replaces the grille
+plate); NEW X1C 17 = "17 UNPROVEN - Halo carrier v6 + dongle hold - X1C
+S4 clear PETG" (lumi_halo_carrier_v6 + _dongle_hold, ae93d232). All
+released UNPROVEN. Gates from a b70ae1b9 staging: name_slot, gate_slots,
+verify (0 failures), gate_bed_fan A/B PASS. Slices, all 0 warnings, 0
+support, filament 4 (S4): X1C 10 1 h 45 min, 44.1 g, 101 layers, L1
+11098 mm2, brim reach 9.3; X1C 11 1 h 23 min, 35.1 g, 90 layers, L1 8077
+mm2, reach 9.3; X1C 17 2 h 08 min, 50.3 g, 111 layers, L1 9202 + 2462
+mm2, reach 9.3. Every per-plate gate PASS on all three
+(brim-support-break, brimrisk, gcode floating, breakaway grid / audit,
+floating, void probe, brim weld (REPORT), flat ledge, brim on blocks,
+support budget, gate_bed_fan C).</td>
+</tr>
 </tbody>
 </table></body></html>
