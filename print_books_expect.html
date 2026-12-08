@@ -521,34 +521,22 @@ clears the claw.</td>
 <p><img src="images/review/review_1204_x1c9_caps_slice.png"
 alt="X1C 9 layer 1" /></p>
 <h3
-id="x1c-10-10-unproven---respeaker-carrier-c-a-plate--leg---x1c-s4-clear-petg">X1C
-10: 10 UNPROVEN - reSpeaker carrier C A (plate + leg) - X1C S4 clear
-PETG</h3>
-<p><strong>READY (LumiAI CTO 2026-11-29), UNPROVEN until printed and
-fitted:</strong> CAD's bay re-run on the current carriers puts the ZE15
-and reSpeaker carrier C at least 60.20 mm apart with no overlap
-(tightest pair: the CO cell vs the shroud).</p>
-<p><strong>Rebooked 2026-11-28 night on CAD 59c33bae: ≥ 2.0 wall round
-every hole (the CTO's hole-wall audit; was plate 1.03, leg 1.12, grille
-1.80). UNPROVEN until printed and fitted.</strong> "NOT RELEASED" is
-gone from the titles. The 2d59d0b6 meshes (44d39d0f) are superseded;
-don't print an older copy. Order: X1C 19 first, then X1C 20. Bed
-temperature per S4's PETG profile.</p>
-<p><strong>Gated and installed (8a97007f):</strong> my gate slice 3h 31m
-model, 86.46 g, zero warnings, 120 layers, layer-1 brim on both objects,
-0 supports, 0 floating, ledge / break-away / mating faces PASS; void
-probe PASS (4 leg pilots open); name_slot / gate_slots / verify /
-brim-risk PASS. Installed X1C 1AB10371 at 21:54.</p>
+id="x1c-10-10-unproven---respeaker-carrier-a-plate---x1c-s4-clear-petg">X1C
+10: 10 UNPROVEN - reSpeaker carrier A (plate) - X1C S4 clear PETG</h3>
+<p><strong>REBOOKED 2026-12-08 (acoustics set; operator "print it" via
+LumiAI CTO): the plate alone on CAD ef2942c3 (plate trimmed at Y 125.5;
+print frame ae93d232). The leg RETIRES (its plate, export and void probe
+gone). UNPROVEN until printed and fitted.</strong></p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 4 PETG, the clear spool (PolyLite PETG @BBL X1C): every carrier
-prints in it (operator 11-28)</td>
+<td>slot 4 PETG, the clear spool: carrier class, an inside part (CTO
+12-08)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>3h 39m 1s; 86.46 g (3dPrint/CAD's prepush slice)</td>
+<td>1h 52m; 44.08 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -559,73 +547,54 @@ prints in it (operator 11-28)</td>
 <td>FlashForge glue stick (X1C house glue)</td>
 </tr>
 <tr>
-<td>Hole walls (lumi_hole_walls.py on the exports)</td>
-<td>plate thinnest 2.09 (18 holes), leg 2.08 (6 holes): all ≥ 2.0</td>
+<td>Supports</td>
+<td>none in the G-code</td>
 </tr>
 <tr>
 <td><code>lumi_respeaker_carrier_plate.stl</code></td>
 <td>supports off; brim outer_only 10; hole compensation 0 (the M3 pilots
-true size); 4 walls, 40 % gyroid, 0.2; source @ 59c33bae 2026-11-28
-1753; no Print_Log row (new)</td>
+true size); 4 walls, 40 % gyroid, 0.2; source @ ef2942c3 print frame; no
+Print_Log row (new rev)</td>
 </tr>
 <tr>
-<td><code>lumi_respeaker_carrier_leg.stl</code></td>
-<td>the same settings, turned 90° on the bed; source @ 59c33bae
-2026-11-28 1753; no Print_Log row (new)</td>
+<td>Strength (CAD lumi_respeaker_carrier.py, 52 / 52 PASS at
+ef2942c3)</td>
+<td>PLATE TRIM: the plate over the lid unchanged (0.000 mm3), the load
+path lid screws -&gt; plate -&gt; shroud unchanged</td>
 </tr>
 <tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Gates</td>
-<td>prepush PASS 46 / 46 on 19 + 20 (brim-risk reads a brim on all four
-objects from the G-code, break-away audit 0 interfaces, void probe: the
-leg's 4 post pilots open 100 % at their 59c33bae centres)</td>
-</tr>
-<tr>
-<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>two loose pieces, each in its own brim, nothing under them. The
-leg's 4 M3 post pilots (Ø2.5, the speaker ear pattern 75.0 × 40.0) are
-open, z 15.1 to the top.</td>
+<td>EXPECTED</td>
+<td>one piece in its brim, nothing under it</td>
 </tr>
 <tr>
 <td>Not printed (bench stock)</td>
-<td>plate: 4 × M3 × 8 pan into the cover's corner holes; leg joint: 2 ×
-M3 self-tap; core + array on their bosses: M3 self-tap</td>
+<td>4 x M3 x 8 pan into the cover's corner holes; core + array on their
+bosses: M3 self-tap</td>
 </tr>
 <tr>
 <td>Picture</td>
-<td><img src="images/print_expect/x1c_19.png"
-alt="X1C 19 layer 1" /></td>
+<td><img
+src="images/hardware/review/review_1208_x1c10_respeaker_plate.png"
+alt="X1C 10 layer 1 + supports" /></td>
 </tr>
 </tbody>
 </table>
 <h3
-id="x1c-11-11-unproven---respeaker-carrier-c-b-shroud--grille---x1c-s4-clear-petg">X1C
-11: 11 UNPROVEN - reSpeaker carrier C B (shroud + grille) - X1C S4 clear
-PETG</h3>
-<p><strong>READY (LumiAI CTO 2026-11-29), UNPROVEN until printed and
-fitted:</strong> CAD's bay re-run on the current carriers puts the ZE15
-and reSpeaker carrier C at least 60.20 mm apart with no overlap
-(tightest pair: the CO cell vs the shroud).</p>
-<p><strong>Rebooked 2026-11-28 night: the grille on CAD 59c33bae (≥ 2.0
-wall round its 4 ear-screw holes); the shroud unchanged (e50c7af0).
-UNPROVEN until printed and fitted.</strong></p>
-<p><strong>Gated and installed (8a97007f):</strong> my gate slice 1h 52m
-model, 44.31 g, zero warnings, 90 layers, layer-1 brim on both objects,
-0 supports, 0 floating, ledge / break-away / mating faces PASS; void
-probe PASS (4 grille ear-screw clearances open); name_slot / gate_slots
-/ verify / brim-risk PASS. Installed X1C 1AB10371 at 21:54.</p>
+id="x1c-11-11-unproven---respeaker-carrier-b-shroud---x1c-s4-clear-petg">X1C
+11: 11 UNPROVEN - reSpeaker carrier B (shroud) - X1C S4 clear PETG</h3>
+<p><strong>REBOOKED 2026-12-08 (acoustics set): the shroud alone on CAD
+ef2942c3 (hook slots + insert bosses for the Nova front panel; print
+frame ae93d232). The grille RETIRES. An inside part: the Nova panel
+covers it (CTO 12-08). UNPROVEN until printed and fitted.</strong></p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 4 PETG, the clear spool (as X1C 19)</td>
+<td>slot 4 PETG, the clear spool (carrier class)</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>2h 0m 13s; 44.31 g (3dPrint/CAD's prepush slice)</td>
+<td>1h 31m; 35.08 g (3dPrint/CAD's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -636,40 +605,100 @@ probe PASS (4 grille ear-screw clearances open); name_slot / gate_slots
 <td>FlashForge glue stick (X1C house glue)</td>
 </tr>
 <tr>
-<td>Hole walls</td>
-<td>shroud thinnest 7.38, grille 2.10: all ≥ 2.0</td>
+<td>Supports</td>
+<td>none in the G-code</td>
 </tr>
 <tr>
 <td><code>lumi_respeaker_carrier_shroud.stl</code></td>
 <td>supports off; brim outer_only 10; hole compensation 0; 4 walls, 40 %
-gyroid, 0.2; top face down; source @ e50c7af0 2026-11-28 0949; no
-Print_Log row (new)</td>
+gyroid, 0.2; source @ ef2942c3 print frame; no Print_Log row (new
+rev)</td>
 </tr>
 <tr>
-<td><code>lumi_respeaker_carrier_grille.stl</code></td>
-<td>the same settings, face down, turned 90°; the brim is needed (narrow
-first layer: gate_brimrisk); source @ 59c33bae 2026-11-28 1753; no
-Print_Log row (new)</td>
+<td>Strength (CAD lumi_respeaker_carrier.py, FRONT PANEL STRENGTH
+x3)</td>
+<td>M2.5 heat-set insert pull-out 300 N (T) vs the Nova panel's rib
+clamp 53.4 N (0.7 ribs): x5.6; vs the bump x55; the wall over each slot
+0.32 MPa vs 20: x62; boss rim 2.00</td>
+</tr>
+<tr>
+<td>EXPECTED</td>
+<td>one piece in its brim, nothing under or over air</td>
+</tr>
+<tr>
+<td>Not printed (bench stock)</td>
+<td>M2.5 heat-set inserts into the bosses (the Nova panel screws into
+them)</td>
+</tr>
+<tr>
+<td>Picture</td>
+<td><img
+src="images/hardware/review/review_1208_x1c11_respeaker_shroud.png"
+alt="X1C 11 layer 1 + supports" /></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="x1c-17-17-unproven---halo-carrier-v6--dongle-hold---x1c-s4-clear-petg">X1C
+17: 17 UNPROVEN - Halo carrier v6 + dongle hold - X1C S4 clear PETG</h3>
+<p><strong>NEW 2026-12-08 (acoustics set; operator "print it" via LumiAI
+CTO; CAD ae93d232): the Halo speaker mount, as mounted (flat on the
+bed). Appended last: no other plate number moves. UNPROVEN until printed
+and fitted.</strong></p>
+<table>
+<tbody>
+<tr>
+<td>Material / slot</td>
+<td>slot 4 PETG, the clear spool (carrier class, inside)</td>
+</tr>
+<tr>
+<td>Time / mass</td>
+<td>2h 16m; 50.31 g (3dPrint/CAD's prepush slice)</td>
+</tr>
+<tr>
+<td>Studio warnings</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Bed prep</td>
+<td>FlashForge glue stick (X1C house glue)</td>
 </tr>
 <tr>
 <td>Supports</td>
 <td>none in the G-code</td>
 </tr>
 <tr>
-<td>EXPECTED (3dPrint/CAD names, checked against the G-code)</td>
-<td>two loose pieces, each in its own brim, nothing under or over air.
-The grille's 4 Ø3.4 ear-screw holes (75.0 × 40.0) are clear in the
-slice. A few brim loops may sit inside the shroud's 12 V-slot notch;
-they peel out with the brim (CTO).</td>
+<td><code>lumi_halo_carrier_v6.stl</code></td>
+<td>supports off; brim outer_only 10; hole compensation 0; 4 walls, 40 %
+gyroid, 0.2; source @ ae93d232; new</td>
+</tr>
+<tr>
+<td><code>lumi_halo_carrier_v6_dongle_hold.stl</code></td>
+<td>the same settings, turned 90 deg on the bed; source @ ae93d232;
+new</td>
+</tr>
+<tr>
+<td>Strength (CAD hand calcs, PETG 40 / 2 across layers, x3 load)</td>
+<td>carrier hung inverted from the lid's 4 M3 pans, 138 g (T): 1.02 N
+per screw; head pull-through x1300+, head bearing x300, Ø8 posts rim
+2.75, self-tap pull-out ~450 N x1500. Dongle hold (30 g dongle + 9.5 g
+plate): 0.29 N per screw; plate bending 0.34 MPa x59; head pull-through
+x3000+. No tabs or clips. PASS</td>
+</tr>
+<tr>
+<td>EXPECTED</td>
+<td>two loose pieces, each in its own brim, nothing under them</td>
 </tr>
 <tr>
 <td>Not printed (bench stock)</td>
-<td>grille → posts: 4 × M3 × 16 through the speaker's ear slots</td>
+<td>carrier: 4 x M3 pans to the lid; dongle hold: 4 x M3 x 8 pan
+self-tap into the cut posts</td>
 </tr>
 <tr>
 <td>Picture</td>
-<td><img src="images/print_expect/x1c_20.png"
-alt="X1C 20 layer 1" /></td>
+<td><img
+src="images/hardware/review/review_1208_x1c17_halo_carrier_v6.png"
+alt="X1C 17 layer 1 + supports" /></td>
 </tr>
 </tbody>
 </table>
