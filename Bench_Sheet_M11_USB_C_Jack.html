@@ -193,14 +193,23 @@ socket (the same joint the real charge lead E11 makes). D+ / D− are not
 needed. CC goes straight through: <strong>no 5.1 kΩ resistors anywhere
 between the socket and the trigger</strong> (RD1 / RD2 lifted in step
 0).</li>
-<li>Set the trigger to <strong>15 V</strong> (DIP 1-0-0). Plug a
-PD-rated USB-C to USB-C cable from one port of the 600 W GaN 8-port
-USB-C charger (PD 3.1, so it offers 15 V) into the socket.</li>
-<li>Read the trigger output: <strong>15 V ± 0.5</strong> = pass.</li>
+<li>Set the trigger to <strong>15 V</strong> (DIP 1-0-0). Chain: 600 W
+GaN charger (PD 3.1, offers 15 V) → PD-rated USB-C to USB-C cable →
+<strong>KWS-X1 USB-C tester</strong> (cable into its USB-C socket) → the
+tester's USB-C plug into the M11 socket.
+<ul>
+<li>Leave the KWS-X1 on its plain meter screen. <strong>Don't use its
+trigger / fast-charge test menu</strong>: that makes the tester ask the
+charger for a voltage itself, and then the test no longer proves that
+the socket's CC lines carry the negotiation.</li>
+</ul></li>
+<li>Read the KWS-X1: <strong>15 V ± 0.5</strong>, and the protocol shown
+as PD. Read the trigger output with the meter: <strong>15 V ±
+0.5</strong>. Both = pass.</li>
 <li>Load it at the charge current (up to 3 A) for 10 minutes.
 <ul>
-<li>M: VBUS at the socket __ V; at the trigger __ V (the drop must be ≤
-0.3 V).</li>
+<li>M: KWS-X1 __ V and __ A; trigger output (meter) __ V. KWS-X1 volts
+minus trigger volts must be ≤ 0.3 V.</li>
 <li>M: socket temperature __ °C (must be warm only, ≤ 45 °C). Use the IR
 hand scanner. Aim at the back end of the socket's plastic body, next to
 the solder pads, where the contacts heat up. Plastic reads true on IR,
