@@ -2328,6 +2328,10 @@ ground-loop case here, and a floating shell just radiates.</li>
 the PD trigger module and to the ESP32 board, each of which does its own
 CC termination. Adding resistors here presents a second sink and breaks
 PD negotiation. Six wires, straight through, nothing else.</li>
+<li><strong>M11 sockets: remove the two tiny resistors marked "5.1K"
+from each socket's little board before wiring it into the wand.</strong>
+The PD trigger and the LilyGO already have their own, and a second pair
+can stop the charger giving 15 V.</li>
 </ul>
 <h3 id="134-warning-gauge-is-not-the-same-on-both-jacks">13.4 ⚠️ Gauge
 is not the same on both jacks</h3>

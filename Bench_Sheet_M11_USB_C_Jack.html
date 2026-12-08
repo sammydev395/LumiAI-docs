@@ -1,258 +1,165 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bench_Sheet_M11_USB_C_Jack</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
-id="bench-sheet-xiwai-m11-usb-c-panel-socket-wand-extension">Bench
-sheet: xiwai M11 USB-C panel socket (wand extension)</h1>
-<p>Five sockets arrived 2026-12-08. Two go in the wand extension's −Y
-half at 210°: the <strong>CHARGE</strong> socket (lower, to the PD
-trigger) and the <strong>DEV</strong> socket (upper, to the LiLyGO).</p>
+id="bench-sheet-the-m11-usb-c-sockets-wand-extension">Bench sheet: the
+M11 USB-C sockets (wand extension)</h1>
+<p>Two M11 sockets go in the wand extension's −Y half, at 210°:</p>
 <ul>
-<li><strong>§1 Calipers:</strong> done (operator, 2026-12-08). Rows 4
-and 10 were not measured.</li>
-<li><strong>§2 The 15 V test:</strong> still to do.</li>
+<li><strong>charge socket (lower hole)</strong>: power in, to the PD
+trigger.</li>
+<li><strong>programming socket (upper hole, to the
+LilyGO)</strong>.</li>
 </ul>
-<p>The <strong>Planned</strong> column is what CAD uses today
-(<code>lumi_wand_flashlight_extension.py</code>, USB panel constants).
-Any M that differs from Planned changes the clamshell halves.</p>
-<h2 id="1-calipers">1. Calipers</h2>
+<h2 id="part-1-measured-results">Part 1: Measured results</h2>
+<p>M = measured by the operator, 2026-12-08. D = derived in CAD from
+those numbers.</p>
+<ul>
+<li>Thread: Ø11 outside, 8 long (M). Pitch not read.</li>
+<li>Two flats on the thread: 9.0 across (M). They sit top and bottom,
+parallel to the long side of the USB-C opening (M).</li>
+<li>Flange: Ø13, 2 thick (M).</li>
+<li>Body behind the panel: 14.5 (M).</li>
+<li>Nut: 14 across flats, 2.25 thick (M). No washer (M).</li>
+<li>Back end: solder pads, 4 on one face and 2 on the other (M).</li>
+<li>USB-C opening: 9 × 3.6 (M).</li>
+<li>Wall the nut can clamp: up to about 3.75 (D).</li>
+</ul>
+<h2 id="part-2-the-15-v-test-charge-socket">Part 2: The 15 V test
+(charge socket)</h2>
+<p><strong>What it proves:</strong> the charge socket carries 15 V at 3
+A for 10 minutes without getting hot, and loses almost nothing on the
+way. It runs on a socket straight out of the bag.</p>
+<h3 id="the-pads">The pads</h3>
+<p><img src="images/hardware/m11_socket_pads.png"
+alt="The M11 socket&#39;s back board. Face 1 has four pads printed G, D−, D+, V+ (ground, not used, not used, power). Face 2 has two pads printed A5 and B5, not used. For the 15 V test a red 22 AWG wire runs from V+ to the electronic load&#39;s +, and a black 22 AWG wire from G to the load&#39;s −." /></p>
+<p>The test uses only <strong>V+</strong> (power) and <strong>G</strong>
+(ground). Leave the other four pads empty.</p>
+<h3 id="what-you-need">What you need</h3>
+<ul>
+<li>One M11 socket. This is the charge socket.</li>
+<li>The 600 W GaN charger.</li>
+<li>The KWS-X1 USB-C tester.</li>
+<li>A USB-C to USB-C cable: the HOTNOW 65 W one.</li>
+<li>The electronic load.</li>
+<li>Multimeter and IR scanner.</li>
+<li>Red and black 22 AWG wire, about 15 cm each, plus small
+heat-shrink.</li>
+</ul>
+<h3 id="the-kws-x1s-controls">The KWS-X1's controls</h3>
+<p>Hold it with the screen facing you. The four buttons on the side are,
+from left to right:</p>
 <table>
 <thead>
 <tr>
-<th>#</th>
-<th>What</th>
-<th>How</th>
-<th>Planned</th>
-<th>M</th>
+<th>Button</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>Thread OD</td>
-<td>across the thread crests</td>
-<td>M11</td>
-<td>11</td>
+<td><strong>Back</strong></td>
+<td>Goes back one screen. <strong>Hold it 2 seconds</strong> on the main
+screen to open the menu.</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Thread pitch</td>
-<td>count the crests over 5 mm, or use a thread gauge</td>
-<td>1.0</td>
-<td>n/a (not read)</td>
+<td><strong>Confirm</strong></td>
+<td>Opens the highlighted item. In the PD list, it confirms the voltage
+you picked.</td>
 </tr>
 <tr>
-<td>3</td>
-<td>Thread length</td>
-<td>from the flange's back face to the end of the thread</td>
-<td>—</td>
-<td>8</td>
+<td><strong>−</strong></td>
+<td>Moves the highlight down.</td>
 </tr>
 <tr>
-<td>4</td>
-<td>Panel thickness it clamps</td>
-<td>min: nut fully down on a bare flange. Max: nut still on 2 full
-threads.</td>
-<td>max 5.9</td>
-<td>min __ / max __</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Body length behind the panel</td>
-<td>from the flange's back face to the far end of the body, cable boot
-included</td>
-<td>16</td>
-<td>14.5</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Flange OD</td>
-<td>across the flange</td>
-<td>Ø13.8</td>
-<td>Ø13</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Flange thickness</td>
-<td>front face to back face</td>
-<td>2.0</td>
-<td>2</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Nut across flats</td>
-<td>spanner size</td>
-<td>14</td>
-<td>14</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Nut thickness</td>
-<td>—</td>
-<td>2.5</td>
-<td>2.25</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Nut across corners</td>
-<td>—</td>
-<td>16.2</td>
-<td></td>
-</tr>
-<tr>
-<td>11</td>
-<td>D-D flats</td>
-<td>across the two flats on the thread</td>
-<td>9.6</td>
-<td>9.0</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Flat clocking</td>
-<td>with the USB-C mouth's long side horizontal, are the flats
-top/bottom or left/right?</td>
-<td>top/bottom</td>
-<td>top/bottom, parallel to the mouth's long side</td>
-</tr>
-<tr>
-<td>13</td>
-<td>Back end</td>
-<td>solder cups, pads, or a fitted cable? How many conductors?</td>
-<td>—</td>
-<td>pads, 4 + 2: G, D−, D+, V+ / A5 (CC1), B5 (CC2); RD1 + RD2 5.1 kΩ
-fitted (§2.2)</td>
-</tr>
-<tr>
-<td>14</td>
-<td>Cable OD (if it has one)</td>
-<td>at the boot, and 20 mm out</td>
-<td>—</td>
-<td>no cable</td>
-</tr>
-<tr>
-<td>15</td>
-<td>Cable bend radius (if it has one)</td>
-<td>the tightest loop it holds without kinking; also the straight length
-out of the boot before a bend can start</td>
-<td>—</td>
-<td>no cable</td>
-</tr>
-<tr>
-<td>16</td>
-<td>Cable length (if it has one)</td>
-<td>boot to end</td>
-<td>—</td>
-<td>no cable</td>
-</tr>
-<tr>
-<td>17</td>
-<td>Washer or O-ring</td>
-<td>included? Its OD and thickness</td>
-<td>—</td>
-<td>none</td>
-</tr>
-<tr>
-<td>18</td>
-<td>USB-C mouth</td>
-<td>outside of the opening</td>
-<td>—</td>
-<td>9 × 3.6</td>
+<td><strong>+</strong></td>
+<td>Moves the highlight up.</td>
 </tr>
 </tbody>
 </table>
-<p>Take one photo of the socket beside a ruler from the side, and one
-photo of the back end.</p>
-<h2 id="2-the-15-v-test">2. The 15 V test</h2>
-<p><strong>What it proves:</strong> the M11 socket carries <strong>15 V
-at 3 A for 10 minutes</strong> without getting hot, and loses no more
-than 0.3 V. If it passes, the M11 is the CHARGE socket. The DEV socket
-only ever carries 5 V, so it is an M11 whatever happens here.</p>
-<p><strong>The setup, end to end:</strong></p>
-<pre><code>600 W charger ── USB-C cable ── KWS-X1 tester ── M11 socket ── 2 wires ── electronic load
-                                (asks for 15 V,   (under test)   V+ and G      (set to 3 A)
-                                 reads V and A)</code></pre>
-<p>The KWS-X1 asks the charger for 15 V itself (its trigger function)
-and passes it out through its USB-C plug into the socket. Nothing else
-is needed between the charger and the socket.</p>
-<h3 id="21-what-you-need">2.1 What you need</h3>
-<ul>
-<li><strong>One M11 socket</strong> (from the 5 that arrived
-12-08).</li>
-<li><strong>600 W GaN charger</strong> and a <strong>USB-C to USB-C
-cable</strong> (the HOTNOW 65 W one).</li>
-<li><strong>KWS-X1 USB-C tester.</strong></li>
-<li><strong>Electronic load</strong>, or any load that takes 15 V at 3 A
-(45 W).</li>
-<li><strong>Multimeter</strong> and <strong>IR scanner.</strong></li>
-<li><strong>Red and black 22 AWG wire</strong>, about 15 cm each, and
-small heat-shrink.</li>
-</ul>
-<h3
-id="22-the-sockets-pads-from-the-sellers-listing-part-cn-023-tc004">2.2
-The socket's pads (from the seller's listing, part CN-023-TC004)</h3>
-<p>The pad names are printed on the socket's little board (<a
-href="https://c1.neweggimages.com/productimageoriginal/C5WSD26040202K4PX40.jpg">pinout
-photo</a>, <a
-href="https://www.newegg.com/p/181-01NB-004E3?Item=9SIAH9RM1X2859">listing</a>):</p>
-<ul>
-<li><strong>Row of 4 pads:</strong> <strong>G</strong> (ground),
-<strong>D−</strong>, <strong>D+</strong>, <strong>V+</strong>
-(power).</li>
-<li><strong>Row of 2 pads, on the other face:</strong>
-<strong>A5</strong> and <strong>B5</strong>: the two CC lines a charger
-uses to agree on a voltage.</li>
-<li>This test uses <strong>V+ and G only</strong>.</li>
-</ul>
-<p>The board also carries two small 5.1 kΩ resistors,
-<strong>RD1</strong> and <strong>RD2</strong> (printed "5.1K ×2"), one
-from each CC pad to ground. <strong>Remove both before this
-test</strong>, and on every socket that goes into the wand: the PD
-trigger and the LiLyGO have their own pair, and two pairs together can
-stop the charger giving 15 V. Use a fine tip and flux, lift one end then
-the other, and keep the iron off the plastic body. Then meter <strong>A5
-to G</strong> and <strong>B5 to G</strong>: both
-<strong>open</strong>.</p>
-<h3 id="23-wire-the-socket-to-the-load">2.3 Wire the socket to the
-load</h3>
+<p>The highlighted menu item shows as a light-coloured block. The slide
+switch on the side must be at <strong>ON</strong>.</p>
+<h3 id="steps">Steps</h3>
+<p><strong>Wire the socket</strong></p>
 <ol type="1">
-<li>Slide heat-shrink onto the red and black wires.</li>
-<li>Solder <strong>red to V+</strong> and <strong>black to G</strong>:
-tin the pad, tin the wire, join, ~2 s. Shrink the sleeves.</li>
-<li>Meter <strong>V+ to G: open</strong> (no short).</li>
-<li>Load <strong>input OFF</strong>, constant-current (CC) mode, set to
-<strong>0.5 A</strong>. Connect <strong>red to the load's +</strong>,
-<strong>black to its −</strong>.</li>
+<li>Slide a piece of heat-shrink onto the red wire and one onto the
+black wire.</li>
+<li>Solder the red wire to the <strong>V+</strong> pad.</li>
+<li>Solder the black wire to the <strong>G</strong> pad.</li>
+<li>Shrink both sleeves.</li>
+<li>Meter on beep: V+ to G. <strong>Pass: no beep (open).</strong></li>
+<li>Electronic load: set it to constant current (CC), <strong>0.5
+A</strong>, input <strong>OFF</strong>.</li>
+<li>Connect the red wire to the load's <strong>+</strong> and the black
+wire to its <strong>−</strong>.</li>
 </ol>
-<h3 id="24-run-it">2.4 Run it</h3>
-<ol type="1">
-<li><strong>Charger → cable → the KWS-X1's USB-C socket.</strong> Don't
-plug the KWS-X1 into the M11 yet.</li>
-<li>On the KWS-X1, open its <strong>trigger / fast-charge menu</strong>,
-choose <strong>PD</strong>, then <strong>15 V</strong>. Its screen must
-show <strong>15 V</strong> (the manual covers the menu buttons).</li>
-<li><strong>Plug the KWS-X1's USB-C plug into the M11 socket.</strong>
-Meter V+ to G at the socket pads: <strong>15 V ± 0.5</strong>.</li>
-<li><strong>Load input ON at 0.5 A.</strong> The KWS-X1 and the meter
-both stay at <strong>15 V ± 0.5</strong>.</li>
-<li><strong>Raise the load to 3 A</strong> and leave it for <strong>10
-minutes</strong>. At the end write down:
-<ul>
-<li>M: KWS-X1 __ V, __ A</li>
-<li>M: meter at the socket's V+ and G pads __ V. KWS-X1 volts minus pad
-volts must be <strong>≤ 0.3 V</strong>.</li>
-<li>M: socket temperature __ °C, <strong>≤ 45 °C</strong> (only warm).
-Aim the IR scanner at the back end of the socket's plastic body, next to
-the pads, from about 2–3 cm away so the spot stays on the socket.</li>
-</ul></li>
-<li><strong>Load OFF.</strong> Unplug and replug the KWS-X1 in the M11
-<strong>10 times</strong>, turning the plug over each time. Each time
-the meter must read <strong>15 V</strong> again at the pads.</li>
-<li><strong>Shut down:</strong> load OFF, then unplug the charger.</li>
+<p><strong>Set the KWS-X1 to 15 V</strong> (nothing plugged into its
+socket yet)</p>
+<ol start="8" type="1">
+<li>Plug the charger into the wall.</li>
+<li>Push the KWS-X1's USB-C plug straight into one USB-C port on the
+charger. Its screen lights up and shows about 5 V.</li>
+<li>If the menus are in Chinese: hold <strong>Back</strong> 2 s, press
+<strong>−</strong> / <strong>+</strong> to highlight
+<strong>Settings</strong>, press <strong>Confirm</strong>, then
+highlight <strong>Language</strong>, set it to <strong>English</strong>
+with <strong>−</strong> / <strong>+</strong>, and press
+<strong>Back</strong> twice to return.</li>
+<li>Hold <strong>Back</strong> for 2 seconds. The menu opens.</li>
+<li>Press <strong>−</strong> or <strong>+</strong> until
+<strong>Protocol Test</strong> is highlighted.</li>
+<li>Press <strong>Confirm</strong>. A warning appears: the test will
+apply high voltage, disconnect phones. Nothing is plugged into the
+tester, so that's fine.</li>
+<li>Press <strong>Confirm</strong> again. A list appears: Auto Test,
+Auto-PD, PD, MI-PD, QC2.0.</li>
+<li>Press <strong>−</strong> or <strong>+</strong> until
+<strong>PD</strong> is highlighted. In Chinese it is
+<strong>公版PD</strong>; don't pick Auto-PD.</li>
+<li>Press <strong>Confirm</strong>. The charger's voltage steps appear,
+for example 5.00V 3.00A, 9.00V 3.00A, 15.00V 3.00A.</li>
+<li>Press <strong>−</strong> or <strong>+</strong> until the
+<strong>15.00V</strong> line is highlighted.</li>
+<li>Press <strong>Confirm</strong>.</li>
+<li>Press <strong>Confirm</strong> a second time. Nothing switches until
+this second press.</li>
+<li>Read the KWS-X1's main voltage. <strong>Pass: 15 V ±
+0.5.</strong></li>
 </ol>
-<h3 id="25-result">2.5 Result</h3>
+<p><strong>Run the test</strong></p>
+<ol start="21" type="1">
+<li>Plug one end of the USB-C cable into the KWS-X1's USB-C socket.</li>
+<li>Plug the other end into the charge socket.</li>
+<li>Meter on DC volts, red probe on <strong>V+</strong>, black on
+<strong>G</strong>. <strong>Write down: __ V. Pass: 15 V ±
+0.5.</strong></li>
+<li>Switch the load input <strong>ON</strong> at 0.5 A. The meter must
+still read 15 V ± 0.5.</li>
+<li>Raise the load to <strong>3.0 A</strong>.</li>
+<li>Wait <strong>10 minutes</strong>.</li>
+<li><strong>Write down</strong> the KWS-X1 reading: __ V and __ A.
+<strong>Pass: about 3.0 A.</strong></li>
+<li><strong>Write down</strong> the meter reading at V+ and G: __
+V.</li>
+<li>Subtract step 28 from step 27's volts. <strong>Write down: __ V.
+Pass: 0.3 V or less.</strong> The cable is part of this number.</li>
+<li>Aim the IR scanner at the back of the socket's plastic body, next to
+the pads, from 2–3 cm away. <strong>Write down: __ °C. Pass: 45 °C or
+less</strong> (only warm).</li>
+<li>Switch the load input <strong>OFF</strong>.</li>
+<li>Pull the cable out of the charge socket, turn the plug over and push
+it back in. The meter must read <strong>15 V</strong> again.</li>
+<li>Do step 32 nine more times (10 in all). <strong>Write down: 15 V
+every time? yes / no.</strong></li>
+</ol>
+<p><strong>Finish</strong></p>
+<ol start="34" type="1">
+<li>Unplug the KWS-X1 from the charger. The charger drops back to 5 V by
+itself.</li>
+<li>Unplug the charger from the wall.</li>
+</ol>
+<h3 id="result">Result</h3>
 <ul>
-<li><strong>Pass</strong> (15 V every time, drop ≤ 0.3 V, ≤ 45 °C): the
-CHARGE socket is the M11. Send the M numbers to Electronics.</li>
-<li><strong>Fail at any step:</strong> the CHARGE socket becomes the
-TC005 screw-mount socket, and the DEV socket stays on the M11. Send the
-readings anyway.</li>
-</ul>
-<p>The PD trigger is not in this test. It gets checked through the
-socket when the real charge lead is built.</p></body></html>
+<li><strong>Pass:</strong> every reading is within its pass number. The
+charge socket is the M11. Send the numbers to Electronics.</li>
+<li><strong>Fail:</strong> any reading is outside its pass number. The
+charge socket becomes the TC005 screw-mount socket, and the programming
+socket stays an M11. Send the numbers to Electronics anyway.</li>
+</ul></body></html>
