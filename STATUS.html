@@ -2619,16 +2619,18 @@ through the top (operator 12-08). Nova fixings: two HOOKS (X 182, X 278)
 locate the panel; two SIDE M2.5 x 8 (one per end face, Y 120.7 Z 154.3,
 through an ear into a heat-set insert boss Ø7.6 x 4.7 inside the
 reSpeaker shroud corner) hold it (CTO 12-08); each ear pad sits 0.40 off
-the shroud (D, print growth) and carries 3 crush ribs (0.6 tall x 0.8
-wide x 0.7 long, triangular tips, 0.2 nominal crush; 0.7 for the ASA
-print, CTO 12-08: worst +0.2 growth 17.8 MPa vs 20 across layers) that
-take ±0.2 of print growth by crushing when the screw is tightened, no
-shims. <strong>reSpeaker production change (operator approved via CTO
-12-08):</strong> <code>lumi_respeaker_carrier.py</code> now carries the
-shroud's 2 hook slots + 2 insert bosses, and the top plate ends at Y
-125.5. The lip, the leg and the grille served the old front speaker only
-and are no longer exported. Canonical
-<code>lumi_respeaker_carrier_{plate,shroud}</code> +
+the shroud (D, print growth) and carries 3 crush ribs (CAD 0.92 tall x
+0.8 wide x 0.7 long, triangular tips, sized on the PRINTED tip, CTO
+12-08 (A): the H2S outer wall prints them ~0.60 tall x 3 layers = 0.2
+nominal crush; ASA worst +0.2 growth 18.4 MPa, tip +0.05 19.6 MPa vs 20
+across layers; 3dPrint measures the printed tips from the G-code and the
+row re-runs on that height) that take ±0.2 of print growth by crushing
+when the screw is tightened, no shims. <strong>reSpeaker production
+change (operator approved via CTO 12-08):</strong>
+<code>lumi_respeaker_carrier.py</code> now carries the shroud's 2 hook
+slots + 2 insert bosses, and the top plate ends at Y 125.5. The lip, the
+leg and the grille served the old front speaker only and are no longer
+exported. Canonical <code>lumi_respeaker_carrier_{plate,shroud}</code> +
 <code>_C_ASSY</code> re-exported, UNPROVEN. The operator said "print it"
 (12-08, via CTO): 3dPrint/CAD books the set. The leg + grille retire
 with the panel set; book plates 10/11 change in that booking, and the
