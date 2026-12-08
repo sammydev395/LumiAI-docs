@@ -7,8 +7,7 @@ trigger) and the <strong>DEV</strong> socket (upper, to the LiLyGO).</p>
 <ul>
 <li><strong>§1 Calipers:</strong> done (operator, 2026-12-08). Rows 4
 and 10 were not measured.</li>
-<li><strong>§2 The 15 V PD test:</strong> still to do. It needs one
-socket to test and a second one as a guide.</li>
+<li><strong>§2 The 15 V test:</strong> still to do.</li>
 </ul>
 <p>The <strong>Planned</strong> column is what CAD uses today
 (<code>lumi_wand_flashlight_extension.py</code>, USB panel constants).
@@ -118,7 +117,7 @@ top/bottom or left/right?</td>
 <td>solder cups, pads, or a fitted cable? How many conductors?</td>
 <td>—</td>
 <td>pads, 4 + 2: G, D−, D+, V+ / A5 (CC1), B5 (CC2); RD1 + RD2 5.1 kΩ
-fitted (step 0)</td>
+fitted (§2.2)</td>
 </tr>
 <tr>
 <td>14</td>
@@ -160,74 +159,31 @@ out of the boot before a bend can start</td>
 </table>
 <p>Take one photo of the socket beside a ruler from the side, and one
 photo of the back end.</p>
-<h2 id="2-the-15-v-pd-test">2. The 15 V PD test</h2>
-<p><strong>What it proves:</strong> a USB-C charger can talk to the PD
-trigger <em>through</em> the M11 socket and get 15 V. Then 3 A flows
-through the socket for 10 minutes without the socket getting hot. If it
-passes, the M11 is the CHARGE socket. The DEV socket only ever carries 5
-V, so it is an M11 whatever happens here.</p>
-<p><strong>The finished setup, end to end:</strong></p>
-<pre><code>600 W charger ─ USB-C cable ─ KWS-X1 tester ─ M11 socket #1 ─ 4 wires ─ USB-C plug ─ PD trigger ─ 2 wires ─ electronic load
-                                (reads V, A)    (under test)               (kit plug)   (set to 15 V)            (set to 3 A)</code></pre>
+<h2 id="2-the-15-v-test">2. The 15 V test</h2>
+<p><strong>What it proves:</strong> the M11 socket carries <strong>15 V
+at 3 A for 10 minutes</strong> without getting hot, and loses no more
+than 0.3 V. If it passes, the M11 is the CHARGE socket. The DEV socket
+only ever carries 5 V, so it is an M11 whatever happens here.</p>
+<p><strong>The setup, end to end:</strong></p>
+<pre><code>600 W charger ── USB-C cable ── KWS-X1 tester ── M11 socket ── 2 wires ── electronic load
+                                (asks for 15 V,   (under test)   V+ and G      (set to 3 A)
+                                 reads V and A)</code></pre>
+<p>The KWS-X1 asks the charger for 15 V itself (its trigger function)
+and passes it out through its USB-C plug into the socket. Nothing else
+is needed between the charger and the socket.</p>
 <h3 id="21-what-you-need">2.1 What you need</h3>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Where it is</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>M11 socket #1</strong>: the one under test</td>
-<td>the 5 that arrived 12-08</td>
-</tr>
-<tr>
-<td><strong>M11 socket #2</strong>: used only as a labelled test
-fixture, never soldered</td>
-<td>same bag</td>
-</tr>
-<tr>
-<td><strong>USB-C plug for soldering</strong>: the "Type C 24-pin male"
-plugs</td>
-<td>USB connector assortment kit (Assembly §1), 10 pcs</td>
-</tr>
-<tr>
-<td><strong>PD trigger module</strong>: red DIP switch, green screw
-terminal, USB-C on one end</td>
-<td>Flashlight §3.8, received 2026-06-20</td>
-</tr>
-<tr>
-<td><strong>600 W GaN charger</strong>, 8 USB-C ports</td>
-<td>yours</td>
-</tr>
-<tr>
-<td><strong>USB-C to USB-C cable</strong>: the HOTNOW 65 W one</td>
-<td>Assembly §1</td>
-</tr>
-<tr>
-<td><strong>KWS-X1 USB-C tester</strong></td>
-<td>yours</td>
-</tr>
-<tr>
-<td><strong>Electronic load</strong></td>
-<td>yours (the bay bench sheet uses it)</td>
-</tr>
-<tr>
-<td><strong>Multimeter</strong> and <strong>IR scanner</strong></td>
-<td>yours</td>
-</tr>
-<tr>
-<td><strong>Wire:</strong> red + black 22 AWG, about 10 cm each; two
-colours of 26 AWG, about 10 cm each</td>
-<td>fleet palette</td>
-</tr>
-<tr>
-<td><strong>Heat-shrink</strong>, small</td>
-<td>bench</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>One M11 socket</strong> (from the 5 that arrived
+12-08).</li>
+<li><strong>600 W GaN charger</strong> and a <strong>USB-C to USB-C
+cable</strong> (the HOTNOW 65 W one).</li>
+<li><strong>KWS-X1 USB-C tester.</strong></li>
+<li><strong>Electronic load</strong>, or any load that takes 15 V at 3 A
+(45 W).</li>
+<li><strong>Multimeter</strong> and <strong>IR scanner.</strong></li>
+<li><strong>Red and black 22 AWG wire</strong>, about 15 cm each, and
+small heat-shrink.</li>
+</ul>
 <h3
 id="22-the-sockets-pads-from-the-sellers-listing-part-cn-023-tc004">2.2
 The socket's pads (from the seller's listing, part CN-023-TC004)</h3>
@@ -237,178 +193,66 @@ photo</a>, <a
 href="https://www.newegg.com/p/181-01NB-004E3?Item=9SIAH9RM1X2859">listing</a>):</p>
 <ul>
 <li><strong>Row of 4 pads:</strong> <strong>G</strong> (ground),
-<strong>D−</strong>, <strong>D+</strong>, <strong>V+</strong> (the power
-line: 5 V, then 15 V once the charger agrees).</li>
+<strong>D−</strong>, <strong>D+</strong>, <strong>V+</strong>
+(power).</li>
 <li><strong>Row of 2 pads, on the other face:</strong>
-<strong>A5</strong> and <strong>B5</strong>. These are the two CC lines,
-the wires the charger and the trigger use to agree on 15 V. A USB-C plug
-can go in either way up, which is why there are two.</li>
-<li><strong>D− and D+ stay empty</strong> in this test.</li>
+<strong>A5</strong> and <strong>B5</strong>: the two CC lines a charger
+uses to agree on a voltage.</li>
+<li>This test uses <strong>V+ and G only</strong>.</li>
 </ul>
-<h3 id="23-prepare-socket-1-remove-its-two-resistors">2.3 Prepare socket
-#1: remove its two resistors</h3>
-<p>The socket's board carries two small 5.1 kΩ resistors,
-<strong>RD1</strong> and <strong>RD2</strong> (printed "5.1K ×2"). Each
-runs from one CC pad to ground. The PD trigger already has its own pair,
-so with both pairs fitted the charger sees the wrong value and may
-refuse to give 15 V.</p>
+<p>The board also carries two small 5.1 kΩ resistors,
+<strong>RD1</strong> and <strong>RD2</strong> (printed "5.1K ×2"), one
+from each CC pad to ground. <strong>Remove both before this
+test</strong>, and on every socket that goes into the wand: the PD
+trigger and the LiLyGO have their own pair, and two pairs together can
+stop the charger giving 15 V. Use a fine tip and flux, lift one end then
+the other, and keep the iron off the plastic body. Then meter <strong>A5
+to G</strong> and <strong>B5 to G</strong>: both
+<strong>open</strong>.</p>
+<h3 id="23-wire-the-socket-to-the-load">2.3 Wire the socket to the
+load</h3>
 <ol type="1">
-<li><strong>Optional print check, before removing them:</strong> plug
-the KWS-X1's USB-C plug into socket #1, and the charger cable into the
-KWS-X1. Meter V+ to G: <strong>5 V</strong>. That proves the printed pad
-names. Unplug.</li>
-<li>Remove RD1 and RD2: fine tip, flux, heat one end and lift it, then
-the other end. Keep the iron off the plastic body.</li>
-<li>Meter <strong>A5 to G</strong> and <strong>B5 to G</strong>: both
-<strong>open</strong>.</li>
-<li>Meter <strong>V+ to G</strong>: <strong>open</strong> (no
-short).</li>
+<li>Slide heat-shrink onto the red and black wires.</li>
+<li>Solder <strong>red to V+</strong> and <strong>black to G</strong>:
+tin the pad, tin the wire, join, ~2 s. Shrink the sleeves.</li>
+<li>Meter <strong>V+ to G: open</strong> (no short).</li>
+<li>Load <strong>input OFF</strong>, constant-current (CC) mode, set to
+<strong>0.5 A</strong>. Connect <strong>red to the load's +</strong>,
+<strong>black to its −</strong>.</li>
 </ol>
-<h3 id="24-make-the-plug-lead-socket-1--the-trigger">2.4 Make the plug
-lead (socket #1 → the trigger)</h3>
-<p>The trigger takes its power only through its own USB-C socket. So
-socket #1 connects to it through a <strong>USB-C plug</strong> with four
-wires soldered on: socket #1 → wires → plug → into the trigger.</p>
-<p><strong>Step 1: find which solder tags on the plug are
-which.</strong> The kit plug has many small tags. Use <strong>socket
-#2</strong> as a labelled guide:</p>
+<h3 id="24-run-it">2.4 Run it</h3>
 <ol type="1">
-<li>Push the kit plug into socket #2 (either way up). Mark the plug's
-top face with a pen dot so you know which way it went in.</li>
-<li>Meter on beep. Touch one probe to each of socket #2's printed pads
-in turn, and find every plug tag that beeps to it:
-<ul>
-<li>beeps to <strong>V+</strong> → the plug's <strong>power</strong>
-tags (there are usually 4: one or two in each row)</li>
-<li>beeps to <strong>G</strong> → the plug's <strong>ground</strong>
-tags (usually 4, plus the metal shell)</li>
-<li>beeps to <strong>A5</strong> → write it down as <strong>tag
-"A5"</strong></li>
-<li>beeps to <strong>B5</strong> → write it down as <strong>tag
-"B5"</strong> (some plugs have no tag here; then it shows nothing, see
-the note below)</li>
-</ul></li>
-<li>Mark the A5 and B5 tags with the pen. Take the plug out of socket
-#2.</li>
-</ol>
-<p><strong>Step 2: solder the lead.</strong> Socket #1 is on the left,
-the plug on the right:</p>
-<table>
-<thead>
-<tr>
-<th>Socket #1 pad</th>
-<th>Wire</th>
-<th>Kit plug tag(s)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>V+</strong></td>
-<td>red 22 AWG, ~10 cm</td>
-<td>every <strong>power</strong> tag, bridged together with solder</td>
-</tr>
-<tr>
-<td><strong>G</strong></td>
-<td>black 22 AWG, ~10 cm</td>
-<td>every <strong>ground</strong> tag, bridged together</td>
-</tr>
-<tr>
-<td><strong>A5</strong></td>
-<td>26 AWG, colour 1, ~10 cm</td>
-<td>tag <strong>"A5"</strong></td>
-</tr>
-<tr>
-<td><strong>B5</strong></td>
-<td>26 AWG, colour 2, ~10 cm</td>
-<td>tag <strong>"B5"</strong></td>
-</tr>
-</tbody>
-</table>
-<ol type="1">
-<li>Slide heat-shrink onto each wire first.</li>
-<li>Tin each pad and tag, then the wire end, then join them: ~2 s per
-joint.</li>
-<li>Shrink the sleeves. Twist the four wires loosely together.</li>
-<li><strong>Check:</strong> each socket #1 pad to its plug tag:
-<strong>beep</strong>. V+ to G: <strong>open</strong>. A5 to B5:
-<strong>open</strong>. A5 or B5 to V+ or G: <strong>open</strong>.</li>
-</ol>
-<blockquote>
-<p><strong>If the plug has no B5 tag</strong> (it then only carries one
-CC line, like a normal cable): wire A5 only. The test still works, but
-only with the charger cable one way up at socket #1. If you get 5 V
-instead of 15 V in §2.6, turn the KWS-X1's plug over in socket #1 before
-calling it a fail.</p>
-</blockquote>
-<h3
-id="25-set-up-the-trigger-and-the-load-nothing-plugged-into-a-charger-yet">2.5
-Set up the trigger and the load (nothing plugged into a charger
-yet)</h3>
-<ol type="1">
-<li><strong>Trigger DIP switch → 15 V:</strong> switch <strong>1 ON, 2
-OFF, 3 OFF</strong> ("ON" is printed on the switch body). Set it now,
-before any power: never change it with power on.</li>
-<li>Plug the <strong>lead's plug into the trigger's USB-C
-socket</strong>.</li>
-<li><strong>Load wires:</strong> red and black 22 AWG (or heavier), from
-the trigger's <strong>green screw terminal</strong> to the
-<strong>electronic load's input</strong>. Bare wire ends in the screw
-terminal: don't tin them, solder creeps under the screw. Which screw is
-+ is checked in §2.6 step 2, before the load is switched on.</li>
-<li><strong>Load settings:</strong> constant-current (CC) mode,
-<strong>0.5 A</strong> to start, input <strong>OFF</strong>.</li>
-</ol>
-<h3 id="26-run-it">2.6 Run it</h3>
-<ol type="1">
-<li><strong>Connect the charger side:</strong> charger port → USB-C
-cable → <strong>KWS-X1's USB-C socket</strong>. Then the
-<strong>KWS-X1's USB-C plug → socket #1</strong>.
-<ul>
-<li>Leave the KWS-X1 on its <strong>plain meter screen</strong>. Don't
-open its trigger / fast-charge test menu: that makes the tester ask the
-charger for a voltage itself, and then the test no longer proves the
-socket.</li>
-</ul></li>
-<li><strong>No load yet.</strong> Meter red probe on one screw of the
-trigger's terminal, black on the other.
-<ul>
-<li><strong>+15 V</strong> = pass. The screw under the red probe is
-<strong>+</strong>.</li>
-<li><strong>−15 V</strong>: swap your probes. The load's + wire goes to
-the screw now under the red probe.</li>
-<li><strong>5 V or 0 V</strong>: see the note at the end of §2.4, then
-re-check the DIP switch and the four wire joints.</li>
-<li>Also read the KWS-X1: <strong>15 V ± 0.5</strong>, protocol shown as
-<strong>PD</strong>.</li>
-</ul></li>
-<li><strong>Switch the load input ON at 0.5 A.</strong> Both readings
-stay at <strong>15 V ± 0.5</strong>.</li>
+<li><strong>Charger → cable → the KWS-X1's USB-C socket.</strong> Don't
+plug the KWS-X1 into the M11 yet.</li>
+<li>On the KWS-X1, open its <strong>trigger / fast-charge menu</strong>,
+choose <strong>PD</strong>, then <strong>15 V</strong>. Its screen must
+show <strong>15 V</strong> (the manual covers the menu buttons).</li>
+<li><strong>Plug the KWS-X1's USB-C plug into the M11 socket.</strong>
+Meter V+ to G at the socket pads: <strong>15 V ± 0.5</strong>.</li>
+<li><strong>Load input ON at 0.5 A.</strong> The KWS-X1 and the meter
+both stay at <strong>15 V ± 0.5</strong>.</li>
 <li><strong>Raise the load to 3 A</strong> and leave it for <strong>10
 minutes</strong>. At the end write down:
 <ul>
 <li>M: KWS-X1 __ V, __ A</li>
-<li>M: trigger terminal (meter) __ V. The KWS-X1 reading minus this must
-be <strong>≤ 0.3 V</strong>.</li>
-<li>M: socket #1 temperature __ °C, <strong>≤ 45 °C</strong> (only
-warm). Aim the IR scanner at the back end of the socket's plastic body,
-next to the pads, from about 2–3 cm away so the spot stays on the
-socket. No tape needed on plastic.</li>
+<li>M: meter at the socket's V+ and G pads __ V. KWS-X1 volts minus pad
+volts must be <strong>≤ 0.3 V</strong>.</li>
+<li>M: socket temperature __ °C, <strong>≤ 45 °C</strong> (only warm).
+Aim the IR scanner at the back end of the socket's plastic body, next to
+the pads, from about 2–3 cm away so the spot stays on the socket.</li>
 </ul></li>
-<li><strong>Load OFF.</strong> Then <strong>unplug and replug the
-KWS-X1's plug in socket #1 ten times</strong>, turning it over each
-time. After each replug the KWS-X1 must show <strong>15 V</strong>
-again.</li>
-<li><strong>Shut down:</strong> load OFF, unplug the charger, then take
-the rest apart.</li>
+<li><strong>Load OFF.</strong> Unplug and replug the KWS-X1 in the M11
+<strong>10 times</strong>, turning the plug over each time. Each time
+the meter must read <strong>15 V</strong> again at the pads.</li>
+<li><strong>Shut down:</strong> load OFF, then unplug the charger.</li>
 </ol>
-<h3 id="27-result">2.7 Result</h3>
+<h3 id="25-result">2.5 Result</h3>
 <ul>
 <li><strong>Pass</strong> (15 V every time, drop ≤ 0.3 V, ≤ 45 °C): the
 CHARGE socket is the M11. Send the M numbers to Electronics.</li>
 <li><strong>Fail at any step:</strong> the CHARGE socket becomes the
-TC005 screw-mount socket. The DEV socket stays on the M11. Send the
+TC005 screw-mount socket, and the DEV socket stays on the M11. Send the
 readings anyway.</li>
 </ul>
-<p>Every socket that goes into the wand has RD1 and RD2 removed (§2.3),
-including the DEV socket, because the LiLyGO has its own pair
-too.</p></body></html>
+<p>The PD trigger is not in this test. It gets checked through the
+socket when the real charge lead is built.</p></body></html>
