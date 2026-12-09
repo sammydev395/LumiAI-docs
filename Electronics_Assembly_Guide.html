@@ -1665,37 +1665,34 @@ href="Lumi_Wand_Flashlight_Variant.html#39a-internal-y-board-to-board-jst-xh-at-
 Variant §3.9a</a>.</p>
 <hr />
 <h2
-id="16-halo-mic-carrier--iflytek-r818--ring--speaker--sound-card-dongle-assembly--cables">16.
-Halo Mic Carrier — iFLYTEK R818 + ring + speaker + sound-card dongle
-(assembly + cables)</h2>
-<p>One printed plate carries the whole mic stack on Halo's
-electronics-bay top cover: the ring 6-mic array, the R818 under its
-clear shroud, the kit speaker, and the sound-card dongle.
-<strong>Division of labour:</strong> print settings + design files live
-in <a
-href="3D_Printing_Guide.html#34-halo-mic-carrier--r818-shroud-iflytek-mic-array">3D
-Printing Guide §3.4</a>; the electrical spec, cover lanes, grounding and
-the DOA calibration rule live in <a
+id="16-halo-mic-top--iflytek-r818--ring--sound-card-dongle-on-the-common-mic-top-assembly--cables">16.
+Halo Mic Top — iFLYTEK R818 + ring + sound-card dongle on the common mic
+top (assembly + cables)</h2>
+<p>Halo's mic stack sits on the <strong>common mic top</strong> (Nova +
+Halo, CAD da759bc9, operator approved 2026-12-09 via the CTO): a printed
+plate on the electronics-bay lid plus a shroud. On Halo it carries the
+R818 board, the ring 6-mic array and the sound-card dongle; the speaker
+is on the front panel. Two screwdriver guides in the plate sit over the
+STM32 core board's BOOT and RST buttons. <strong>Division of
+labour:</strong> design files, gates and print settings live in <a
+href="3D_Printing_Guide.html#34-common-mic-top-nova--halo-with-stm32-boot--rst-screwdriver-guides">3D
+Printing Guide §3.4</a>; the electrical spec, grounding and the DOA
+calibration rule live in <a
 href="Electronics_Bay_Design.html#34-iflytek-far-field-microphone-array-hiwonder-r818--ring-6-mic--two-usb-cables-bus-powered-eb-cover-mount">Electronics_Bay_Design
-§3.4</a>; bring-up is BringUp Phase 7.5. This section owns
+§3.4</a>; bring-up is BringUp Phase 7.5 / 7.6. This section owns
 <strong>hardware + build order + the cable schedule</strong>.</p>
-<p>⚠️ <strong>Halo hangs inverted.</strong> Build the carrier COMPLETE
-on the bench and bolt the finished unit to the cover — never fit parts
+<p>⚠️ <strong>Halo hangs inverted.</strong> Build the mic top COMPLETE
+on the bench and fit the finished unit to the lid. Never fit parts
 overhead, and dress every run against gravity (anchors loaded, loops out
-of the arm's swept volume — EBD §3.4 orientation note).</p>
+of the arm's swept volume, EBD §3.4 orientation note).</p>
+<p><strong>Service: STM32 BOOT / RST: a Ø3 to 3.4 STRAIGHT precision
+driver down each guide</strong> (the Ø3.4 tip bore caps the tool). No
+angled or offset tool fits. The guides sit over BOOT (221.85, 51.94) and
+RST (237.85, 51.94), both typical until calipered on the core board.</p>
 <h3
-id="161-hardware-carrier-v5-cad-2026-10-23--r818-shroud-v11-no-inserts-no-captive-nuts-no-nylon">16.1
-Hardware (carrier <strong>v5</strong>, CAD 2026-10-23 + R818 shroud
-V1.1; no inserts, no captive nuts, NO nylon)</h3>
-<p>✅ <strong>v5 (operator, 2026-10-23): the carrier lies FLAT on the
-electronics-bay metal cover and bolts through the cover's own 4 corner
-holes</strong> (Ø3.2, 101.5 × 101.9) with <strong>4 × M3 × 8 Torx pan
-machine screws</strong> (304 SS, GB2672 kit, §1.2) into the
-<strong>threaded M3 top flanges of the bay's front and back
-plates</strong>. 4 carrier + 1.5 cover + 1.5 flange = 7 clamped, 1
-protruding into empty bay space. Ø3.4 clearance holes in the carrier; no
-standoffs, no bosses. The hanging stack: R818 side ~31, speaker ~37
-below the cover. The cover's central Ø4.2 holes are unused.</p>
+id="161-hardware-common-mic-top-halo-variant-macro-cadfreecadlumi_halo_mic_toppy">16.1
+Hardware (common mic top, Halo variant; macro
+<code>cad/freecad/lumi_halo_mic_top.py</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -1706,52 +1703,61 @@ below the cover. The cover's central Ø4.2 holes are unused.</p>
 </thead>
 <tbody>
 <tr>
+<td>1 + 1 + 4</td>
+<td>Printed plate, shroud, ring clips
+(<code>lumi_halo_mic_top_{plate,shroud,clip}</code>)</td>
+<td>plate on the lid; shroud on the plate; clips under the ring's outer
+edge</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>M3 × 8 Torx pan MACHINE screw</strong> (304 SS, GB2672
+kit)</td>
+<td>plate → lid corner holes → the bay plates' threaded M3 flanges</td>
+</tr>
+<tr>
+<td>4</td>
+<td>M3 × 8 pan self-tap</td>
+<td>R818 → its 4 posts on the plate</td>
+</tr>
+<tr>
 <td>3</td>
 <td>M3 × 8 pan self-tap</td>
-<td>ring → its 3 posts</td>
+<td>shroud → 3 plate columns</td>
 </tr>
 <tr>
 <td>4</td>
-<td>M3 × 8 pan self-tap + rubber washer under each ear</td>
-<td>speaker → its 4 posts</td>
-</tr>
-<tr>
-<td>4</td>
-<td><strong>M3 × 16</strong> pan self-tap</td>
-<td><strong>shroud face → hollow column → R818 mounting hole →
-tower</strong> — one screw clamps board + shroud</td>
-</tr>
-<tr>
-<td>4</td>
-<td><strong>M3 × 8 Torx pan MACHINE screw</strong> (304 SS, GB2672 kit)
-— <strong>v5</strong></td>
-<td>carrier → cover corner holes → <strong>threaded front/back plate
-flanges</strong></td>
+<td>M3 pan self-tap, length per CAD (2 mm clip into a 4.5 mm pilot)</td>
+<td>ring clips → shroud bosses / front channels</td>
 </tr>
 <tr>
 <td>1</td>
-<td>1 mm foam strip</td>
-<td>between the dongle and the speaker back</td>
+<td>1 mm foam pad</td>
+<td>on the dongle, under the shroud top</td>
 </tr>
 </tbody>
 </table>
-<h3 id="162-build-order-bench--from-the-macro-header">16.2 Build order
-(bench — from the macro header)</h3>
+<p>The ring is <strong>clamped, not screwed</strong>: it lies on 4 lip
+pads in the shroud window and 4 clips at 60 / 120 / 225 / 315° hold it
+from under its outer edge. Its own 3 holes are not used (no clocking
+clears the board under them).</p>
+<h3 id="162-build-order-bench">16.2 Build order (bench)</h3>
 <ol type="1">
-<li><strong>Dongle, then speaker:</strong> sound-card dongle into the
-walled bay; 1 mm foam strip on it; speaker onto its 4 posts (M3 × 8
-self-taps, rubber washers under the ears). The dongle sits UNDER the
-speaker.</li>
-<li><strong>Ring</strong> onto its 3 posts (3× M3 × 8 self-tap).</li>
-<li><strong>R818 + shroud:</strong> board onto its 4 towers, shroud over
-it, 4× M3 × 16 down through the shroud's hollow columns and the board
-into the towers. <em>(Snap fingers are gone — V1's rattled and wouldn't
-stay clicked.)</em></li>
-<li><strong>Carrier onto the cover (v5):</strong> lay it flat on the
-cover, corner holes aligned. <strong>4 × M3 × 8 Torx pan machine
-screws</strong> through carrier + cover into the threaded front/back
-plate flanges. Snug.</li>
-<li><strong>Cables</strong> per §16.3, dressed against gravity.</li>
+<li><strong>Plate:</strong> R818 onto its 4 posts (4 × M3 × 8 self-tap).
+Plug the UAC and CH340 JST ends into the R818 first if the plug side is
+hard to reach after the shroud goes on.</li>
+<li><strong>Dongle</strong> on its ribs on the plate, the 1 mm foam pad
+on top, its USB cable out toward +Y and down the lid opening between the
+two guides.</li>
+<li><strong>Ring into the shroud</strong> (bench, shroud upside down):
+ring onto the 4 lip pads, mics facing the window; 4 clips under its edge
+(front two slide into their channels), screwed up into the shroud.</li>
+<li><strong>Shroud onto the plate:</strong> ring-to-R818 FFC connected
+first; 3 × M3 × 8 self-tap into the plate columns.</li>
+<li><strong>Mic top onto the lid:</strong> the 4 corner M3 × 8 Torx
+machine screws into the bay plates' flanges. Snug.</li>
+<li><strong>Cables</strong> per §16.3, dressed against gravity. Check a
+straight Ø3 driver reaches both STM32 buttons down the guides.</li>
 </ol>
 <h3 id="163-cable-schedule--kit-lengths-vs-what-the-carrier-needs">16.3
 Cable schedule — kit lengths vs what the carrier needs</h3>
@@ -1799,14 +1805,15 @@ route on the robot + ~3 cm</strong></td>
 <td>UAC audio: R818 → <strong>HAT USB-A 4</strong> (no extension)</td>
 <td>as shipped (2 ft), coiled</td>
 <td>cut + re-crimp the XH end: <strong>cut ~15 cm</strong> (CAD-model
-route ~12 cm from the R818 UAC jack down the data lane to HAT USB-A 4, +
-3 cm); the string-measure on Halo + 3 cm governs</td>
+route ~12 cm from the R818 UAC jack down the lid opening to HAT USB-A 4,
++ 3 cm); the string-measure on Halo + 3 cm governs</td>
 <td>colour → pin map first; <strong>keep the USB D+/D− pair
 twisted</strong> through the re-crimp</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Dongle USB → <strong>HAT USB-A 2</strong>, down the data lane</td>
+<td>Dongle USB → <strong>HAT USB-A 2</strong>, down the lid opening
+between the guides</td>
 <td>kit 12″ straight extension</td>
 <td><strong>one-piece flat cable, 30 cm</strong> (CAD)</td>
 <td>pick a right-angle part with a ferrite (or add a clip-on) — a USB
@@ -1829,9 +1836,8 @@ device beside the analog ring</td>
 </tbody>
 </table>
 <p>All TBD lengths close at the Phase 7.5 bench session (string-measure
-with the carrier mounted). Lane rule from EBD §3.4: the three USB runs
-(2/3/4) cross the cover through the <strong>data lane</strong>; nothing
-crosses the speaker lane.</p>
+with the carrier mounted). The three USB runs (2/3/4) go down through
+the lid's opening; no analog pair crosses the lid.</p>
 <h2
 id="16b-power-bay-carrier-build--where-it-lives-pointer-2026-10-23">16b.
 Power-bay carrier build — where it lives (pointer, 2026-10-23)</h2>
@@ -5593,8 +5599,8 @@ end (string-measure + 3 cm)</td>
 <td>straight</td>
 <td>🔴 <strong>TO MAKE</strong> from the kit: cut and re-crimp the XH
 end, <strong>cut ~15 cm</strong> (CAD-model route ~12 cm from the R818
-UAC jack down the data lane to HAT USB-A 4, + 3 cm); the string-measure
-on Halo + 3 cm governs (keep D+/D− twisted)</td>
+UAC jack down the lid opening to HAT USB-A 4, + 3 cm); the
+string-measure on Halo + 3 cm governs (keep D+/D− twisted)</td>
 </tr>
 <tr>
 <td>U6</td>
@@ -5610,8 +5616,8 @@ extension</td>
 <td><strong>One-piece flat USB cable, 30 cm</strong> (CAD), + a clip-on
 ferrite (the dongle sits beside the analog mic ring)</td>
 <td>1</td>
-<td>Sound-card dongle (on the carrier, under the speaker) → down the
-data lane → <strong>HAT USB-A 2</strong></td>
+<td>Sound-card dongle (mic top, under the shroud top) → down the lid
+opening → <strong>HAT USB-A 2</strong></td>
 <td>per CAD</td>
 <td>⏳ CAD's cable; clip-on ferrite <strong>COUNT</strong></td>
 </tr>

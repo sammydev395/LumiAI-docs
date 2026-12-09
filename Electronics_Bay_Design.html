@@ -646,14 +646,14 @@ the R818 then stops drawing VBUS (vendor silent; the data pairs stay
 connected regardless).</p>
 <p><strong>Pass-through (EB aluminum top cover → Pi5 below):</strong>
 the ring and the R818 both mount <strong>on the cover top</strong> (on
-the carrier below), so the ring↔︎R818 FFC never crosses the cover. Only
-the USB runs penetrate, through the <strong>data lane</strong> of the
-cover opening (below): the <strong>small JST ends go UP</strong> (the
-XH-class JST plug is ~12.4 × 8 mm, one plug at a time); the **USB-A
-overmoulds (~16 × 8 mm) and the serial cable's CH340 dongle stay BELOW
-deck** (keeps the CH340 hash under the metal plane, away from the analog
-ring). Grommet/edge protection <strong>mandatory</strong> in aluminum.
-Dress the mic runs away from the OAK-D USB3 cable.</p>
+the common mic top below), so the ring↔︎R818 FFC never crosses the cover.
+Only the USB runs penetrate, through the cover opening (below): the
+<strong>small JST ends go UP</strong> (the XH-class JST plug is ~12.4 ×
+8 mm, one plug at a time); the **USB-A overmoulds (~16 × 8 mm) and the
+serial cable's CH340 dongle stay BELOW deck** (keeps the CH340 hash
+under the metal plane, away from the analog ring). Grommet/edge
+protection <strong>mandatory</strong> in aluminum. Dress the mic runs
+away from the OAK-D USB3 cable.</p>
 <p><strong>Cover grounding + vibration isolation:</strong> bond the
 anodized cover to the star ground (distribution-block common point) at
 <strong>one point with a star washer through the anodize</strong> —
@@ -662,46 +662,28 @@ unbonded it is floating metal under an analog mic ring; do
 (single-point only). Mount the casing on elastomer (silicone
 grommets/O-rings or VHB/foam): the cover sits over the Pi5 active-cooler
 fan and the chassis carries power-bay-fan + servo vibration.</p>
-<p><strong>Carrier integration (carrier v5 + R818 shroud V1.1, CAD
-2026-10-23, part <code>lumi_halo_mic_carrier</code>):</strong> one PETG+
-plate <strong>110.5 × 110.9 × 4</strong> lying flat on the
-electronics-bay metal cover, bolted through the cover's own 4 corner
-holes with <strong>4 × M3 × 8 Torx pan machine screws</strong> (304 SS,
-GB2672 kit) into the bay plates' threaded M3 top flanges (no standoffs,
-no nylon). Ring at (231.44, 88.0) on 3 posts (self-tapping screws);
-<strong>R818 above it</strong>, clamped by the clear printed shroud (4×
-M3 × 16 through its hollow columns). <strong>Speaker</strong> 70 × 31
-along the −Y edge on 4 posts with rubber washers, lead-tab notches both
-ends — sealed-back, cone-up, bench-confirmed. <strong>The sound-card
-dongle lives ON the carrier</strong>, in a walled bay UNDER the speaker,
-a 1 mm foam strip between them (operator, 2026-10-16). Hardware + build
-order: <a
-href="Electronics_Assembly_Guide.html#16-halo-mic-carrier--iflytek-r818--ring--speaker--sound-card-dongle-assembly--cables">Assembly
-Guide §16</a>; print settings: <a
-href="3D_Printing_Guide.html#34-halo-mic-carrier--r818-shroud-iflytek-mic-array">3D
+<p><strong>Mount: the common mic top (Nova + Halo, CAD da759bc9,
+operator approved 2026-12-09 via the CTO; macro
+<code>lumi_halo_mic_top</code>):</strong> a printed plate on the
+electronics-bay lid (4 corner M3 × 8 Torx machine screws into the bay
+plates' threaded flanges) plus a shroud. The <strong>R818 sits low on 4
+posts</strong> on the plate; the <strong>ring lies on 4 lip pads in the
+shroud window</strong>, held by 4 screwed clips under its outer edge (60
+/ 120 / 225 / 315°), mics facing the room; the <strong>sound-card
+dongle</strong> sits on the plate under the shroud top on a 1 mm foam
+pad. The speaker is on the front panel. Two <strong>screwdriver
+guides</strong> in the plate line up over the STM32 core board's BOOT
+and RST buttons. <strong>Service: STM32 BOOT / RST: a Ø3 to 3.4 STRAIGHT
+precision driver down each guide</strong> (the Ø3.4 tip bore caps the
+tool). Hardware + build order: <a
+href="Electronics_Assembly_Guide.html#16-halo-mic-top--iflytek-r818--ring--sound-card-dongle-on-the-common-mic-top-assembly--cables">Assembly
+Guide §16</a>; design files + print: <a
+href="3D_Printing_Guide.html#34-common-mic-top-nova--halo-with-stm32-boot--rst-screwdriver-guides">3D
 Printing Guide §3.4</a>.</p>
-<p><strong>The cover's 25.8 × 48.4 opening is DIVIDED by a 2 mm web at Y
-56 (moulded into the carrier lip):</strong></p>
-<ul>
-<li><strong>Speaker-pair lane (8.5 × 25.8):</strong> NOTHING crosses
-here — SPK± and RLN/RLP are carrier-local; the lane stays as airflow +
-spare.</li>
-<li><strong>Data lane (38 deep, under the ring centre):</strong> CH340
-serial + UAC + the dongle's USB go DOWN to the Pi.</li>
-<li>The lanes are <strong>deliberately unequal = unmirrorable</strong>.
-Assembly order (in the part header): <strong>data cables first, JST ends
-up, then edge-trim.</strong></li>
-</ul>
-<p><strong>Sound-card dongle: ON THE CARRIER, in the walled bay UNDER
-the speaker</strong> (operator, 2026-10-16), a 1 mm foam strip between
-the dongle and the speaker back. Its USB run goes DOWN the data lane to
-the Pi5 (HAT at 7.6) on a <strong>right-angle USB-A M → F
-extension</strong> (to order; angle must point the cable toward the data
-lane — the kit's straight 12" is the V1 stopgap; pick a right-angle part
-with a ferrite or add a clip-on, since this is a USB device living
-beside the analog ring). SPK± and RLN/RLP are
-<strong>carrier-local</strong> — NO analog pair crosses the cover; the
-three USB runs (CH340, UAC, dongle) are what cross.</p>
+<p><strong>Lid crossing:</strong> the three USB runs (CH340, UAC,
+dongle) go DOWN through the lid's 25.8 × 48.4 opening; the dongle's
+cable runs between the two guides. SPK± and RLN/RLP stay above the lid:
+no analog pair crosses it.</p>
 <p><strong>Orientation in service (operator, 2026-10-13): Halo hangs
 UPSIDE-DOWN from the ceiling — the EB cover and this carrier face DOWN
 into the room.</strong> Two consequences:</p>
@@ -724,7 +706,7 @@ below the cover.</li>
 </ul>
 <p>Acoustics are otherwise <em>improved</em> by the inversion (ring +
 speaker cone face the room). The mechanical side is unaffected —
-everything on the carrier is positively fastened, nothing gravity-seated
+everything on the mic top is positively fastened, nothing gravity-seated
 (same note in the CAD part header, 3322f10).</p>
 <p><strong>Mic-stack run table (phase column is load-bearing — M1/M2
 move at Phase 7.6):</strong></p>
@@ -740,37 +722,37 @@ move at Phase 7.6):</strong></p>
 <tbody>
 <tr>
 <td><strong>M1</strong> serial (CH340)</td>
-<td>R818 → data lane ↓ → Pi native <strong>black #2</strong>
+<td>R818 → lid opening ↓ → Pi native <strong>black #2</strong>
 (<code>/dev/iflytek_halo</code>, udev-pinned)</td>
-<td>with M2, data lane only</td>
+<td>with M2, lid opening</td>
 <td><strong>7.5 on</strong>: stays on Pi native black #2 (no HAT port
 free for it)</td>
 </tr>
 <tr>
 <td><strong>M2</strong> UAC</td>
-<td>R818 → data lane ↓ → <strong>HAT USB-A 4</strong>, kit cable cut to
-length (EAG §16.3 run 3)</td>
+<td>R818 → lid opening ↓ → <strong>HAT USB-A 4</strong>, kit cable cut
+to length (EAG §16.3 run 3)</td>
 <td>with M1</td>
 <td><strong>7.5</strong> Pi blue #2 via the CableCreation extension;
 <strong>7.6 on: HAT USB-A 4</strong>, extension retired</td>
 </tr>
 <tr>
 <td><strong>M3</strong> dongle USB</td>
-<td>dongle (carrier, under the speaker) → <strong>data lane ↓</strong> →
-<strong>HAT USB-A 2</strong>, one-piece flat cable 30 cm (CAD)</td>
-<td>data lane, with M1/M2</td>
+<td>dongle (mic top, under the shroud top) → <strong>lid opening ↓,
+between the guides</strong> → <strong>HAT USB-A 2</strong>, one-piece
+flat cable 30 cm (CAD)</td>
+<td>lid opening, with M1/M2</td>
 <td><strong>7.6</strong> (HAT-gated — full voice I/O)</td>
 </tr>
 <tr>
 <td><strong>M4</strong> SPK±</td>
-<td>dongle → speaker lead tabs — <strong>carrier-local</strong> (both on
-the carrier)</td>
+<td>dongle → speaker on the front panel, above the lid</td>
 <td>twisted pair, never crosses the cover</td>
 <td>with M3 (<strong>7.6</strong>)</td>
 </tr>
 <tr>
 <td><strong>M5</strong> RLN/RLP (AEC ref)</td>
-<td>dongle → R818 reference input — <strong>carrier-local</strong></td>
+<td>dongle → R818 reference input, both on the mic top</td>
 <td>its OWN twisted pair, no shared tie points with data</td>
 <td>with M3 (<strong>7.6</strong>)</td>
 </tr>
