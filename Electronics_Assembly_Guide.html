@@ -1771,8 +1771,16 @@ nothing is bought (operator, 2026-12-09): every run is
 USB-A ends. Routes are CAD's (D, robot frame, mm).</p>
 <p><strong>Method (operator, 2026-12-09):</strong> take the kit cables,
 keep their R818-end JST plugs as they are, cut off the USB ends, and
-solder new USB-A ends from the operator's kit. No JST crimping.</p>
+solder new USB-A ends. No JST crimping.</p>
 <ul>
+<li><strong>The USB-A ends:</strong> from the Teansic USB connector kit
+(<a
+href="images/lumi_wand/flashlight/usbc_kit_dimensions_all_16.png">dimensions</a>).
+Plug = the <strong>USB 2.0 A male, 12.03 × 18.8, 4 rear pins</strong>.
+Socket (row 1, only if the moulded one fails its limit) = the
+<strong>USB 2.0 A female, 13.12 × 13.7</strong>. Bare: heat-shrink only,
+no shell (operator). CAD re-gates the ends with these bodies; the limits
+in the rows follow CAD's numbers.</li>
 <li><strong>The CH340 is on the R818</strong> (kit photo <a
 href="images/electronics_bay/iflytek_mic_array_product_6.jpg">iflytek_mic_array_product_6.jpg</a>:
 both cables are a plain USB-A plug → cable → small JST, no inline
@@ -1807,10 +1815,9 @@ it goes in.</li>
 <td>Dongle USB → <strong>HAT USB-A 2</strong>; kit cable: the
 <strong>ferrite USB-A M → F extension</strong></td>
 <td>socket end (the dongle plugs in): the kit's moulded socket if it is
-≤ 25.7 out with its bend, else cut off and a socket from the operator's
-kit soldered on. Male end: cut off; new <strong>sideways USB-A plug,
-NO.11 hand</strong> (HAT USB-A 2's mouth faces −X, the cable leaves
-+Y)</td>
+≤ 25.7 out with its bend, else cut off and the Teansic A female soldered
+on. Male end: cut off; new <strong>sideways USB-A plug, NO.11
+hand</strong> (HAT USB-A 2's mouth faces −X, the cable leaves +Y)</td>
 <td><strong>wire ~22 cm</strong> between the two ends (route ≈ 205
 between the bodies); no stow room: #14's D18 loop fills y ≤ 43 over the
 STM32 core. Keep the ferrite on the remaining length</td>
@@ -1867,13 +1874,13 @@ bundled with USB</td>
 <tr>
 <td>6</td>
 <td>Ring ↔︎ R818 FFC (U10)</td>
-<td>0.5 mm FFC, ~34–36 pins (T, from the R818's 23.6 mm connector
-length); A / B contacts as the kit FFC</td>
-<td><strong>60 mm</strong>: the ring's connector is on its mic face (kit
-photo), so the top-face rule applies (the ring sits 5.5 above the
-board's top)</td>
-<td>No purchase now (operator 12-09): the kit 12″ FFC, Z-folded flat,
-until a 60 mm is bought</td>
+<td>the <strong>kit 12″ FFC</strong> (0.5 mm, ~34–36 pins, T, from the
+R818's 23.6 mm connector)</td>
+<td>the kit length, <strong>Z-folded flat</strong>: the final part
+(operator 12-09: the iFLYTEK is Halo-only, nothing is bought for
+it)</td>
+<td>no crease at the connector ends; slack dressed flat off the mic
+ports</td>
 </tr>
 </tbody>
 </table>
@@ -5684,14 +5691,13 @@ A cable: buy only if the HOTNOW fails</td>
 </tr>
 <tr>
 <td>U10</td>
-<td>Mic ring ↔︎ R818 FFC, <strong>60 mm</strong> (the ring's connector is
-on its mic face, kit photo). 0.5 mm pitch, ~34–36 pins (T, from the
-R818's 23.6 mm connector); A / B contacts as the kit FFC</td>
+<td>Mic ring ↔︎ R818 FFC: the <strong>kit 12″ FFC, Z-folded
+flat</strong>, the final part (operator 12-09: nothing is bought for the
+Halo-only iFLYTEK). 0.5 mm, ~34–36 pins (T)</td>
 <td>1</td>
 <td>Ring → R818</td>
 <td>n/a</td>
-<td>No purchase now (operator 12-09): the kit 12″ FFC, Z-folded
-flat</td>
+<td>🟢 in the kit</td>
 </tr>
 <tr>
 <td>U11</td>
