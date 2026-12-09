@@ -78,10 +78,60 @@ A rail is 50.00 along X × 16.70 along Y; the ground bus 25.40 along X ×
 internal u/v are Y/X.)</p>
 <p><strong>Dust:</strong> FR-4 is a respiratory hazard. Dry, hand-held
 vacuum at the cut, P3 mask, wipe down after. Never cut it wet.</p>
-<p><strong>Before the first cut</strong> the operator measures on a
-spare board: thickness (NC assumes 1.6), pitch and strip gap, bit
-stick-out clearance. First run on a scrap board. Nothing is cut without
-the operator's go.</p>
+<p><strong>Before the first cut: OPEN (Machining 2026-12-09, none
+recorded yet).</strong> These come first and go on the bench sheet.
+Nothing is cut without the operator's go.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pre-cut item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Spare-board <strong>thickness</strong> with calipers (the NC assumes
+1.6; if different, set <code>THK</code> and re-run the generator)</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Pitch</strong> over 30 holes = 76.20 mm, and the
+<strong>strip gap</strong></td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Stick-out</strong>: Ø1.4 mill needs ≥ 1.6 + 0.3 + 2 ≈ 4 mm
+of clean cutter below the OZ8 nut; Ø2.2 drill short, just clear of the
+nut</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>T0 cone-point teach rod</strong> (1/8" shank) on hand. It is
+not in the CNC guide's tool inventory</td>
+<td>OPEN</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>First run on a scrap board</strong></td>
+<td>OPEN</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lift after every M0 (fixed 2026-12-09, Machining on CTO's
+order).</strong> After each Z-touch M0 the tool sits at Z0 on board 2.
+The program now does <code>G53 G0 Z-5.000</code> before each
+<code>S12000 M3</code>, so the spindle starts in the air and the first
+XY move happens at park height, then <code>G0 Z3</code>. The operator
+does <strong>not</strong> need to jog up before Cycle Start. The
+generator's audit FAILs any spindle start, XY move or drill cycle that
+follows an M0 without a G53 Z lift first. Checked: the old 822a59cc NC
+fails it (lines 86 and 171), and the new NC passes. Toolpath and plot
+are unchanged.</p>
 <p><strong>Known tight spot:</strong> the joint's inner row edge sits
 0.03 mm outside the hole wall (6.85 width, the inner row is empty by
 design; Electronics accepted).</p>

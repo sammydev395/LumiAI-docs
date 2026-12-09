@@ -1518,6 +1518,21 @@ OK? A visual sweep check of the camera against the turning claw.</td>
 <td></td>
 </tr>
 <tr>
+<td>🔶 <strong>WAND STRIPBOARD ST1: NC fixed 2026-12-09, PRE-CUT ITEMS
+OPEN</strong></td>
+<td><code>ST1_Set_OneJob.nc</code> (2 ST1 boards end to end, G54/G55
+grid teach, Ø2.2 drill then Ø1.4 mill). Machining verified it against
+the doc and fixed a crash hazard: the spindle started and rapided
+sideways at Z0 after the Z-touch M0. There is now a G53 Z-5 lift before
+each spindle start, plus an audit row that fails without it (old NC
+fails, new passes). <strong>OPEN before any cut:</strong> spare-board
+thickness (1.6?), pitch 76.20 over 30 holes and the strip gap, bit
+stick-out (mill ≥ 4 mm clean), T0 cone-point teach rod on hand?, first
+run on scrap. See CNC_StripBoard_ST1.md. Nothing cuts without the
+operator's go.</td>
+<td></td>
+</tr>
+<tr>
 <td>✅ <strong>HEATSINK PUCKS ×3 — CUT 2026-12-09 (operator: "parts came
 out perfect"); task CLOSED (CTO)</strong></td>
 <td><code>lumi_wand_heatsink_x3_Y.nc</code> @44c55357 (bar along machine
