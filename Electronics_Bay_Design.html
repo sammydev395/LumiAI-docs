@@ -247,13 +247,13 @@ board's 5 V 5 A external power port (§3.2 cable).</li>
 <li><strong>HDMI out:</strong> unused in the production config — Pi5
 runs headless (SSH / VNC over Wi-Fi for bench debug).</li>
 <li><strong>USB-A ports:</strong> ✅ <strong>OAK-D S2 and the audio core
-board (reSpeaker, §3.7) are on the HAT's USB ports</strong>; until the
-reSpeaker is fitted, the owned iFLYTEK set sits there (§3.6, operator
-ruling 2026-10-27: "The OAK-D plugs into the HAT … as does the
-iflytek"). The Pi's native ports carry the <strong>STM32 control/serial
-link (§3.3, a BLUE USB 3 port, operator 2026-11-27)</strong> and the
-gamepad dongle; <strong>the other blue port is free</strong>. Blue vs
-black selection notes in each section.</li>
+board (reSpeaker, §3.7) are on the HAT's USB ports</strong>; on Halo the
+owned iFLYTEK set takes HAT USB-A 2 (sound-card dongle) and USB-A 4
+(UAC), and its CH340 serial stays on Pi native black #2 (§3.4, CTO
+2026-12-09). The Pi's native ports carry the <strong>STM32
+control/serial link (§3.3, a BLUE USB 3 port, operator
+2026-11-27)</strong> and the gamepad dongle; <strong>the other blue port
+is free</strong>. Blue vs black selection notes in each section.</li>
 <li><strong>Ethernet:</strong> unused — Wi-Fi only.</li>
 <li><strong>GPIO 40-pin header:</strong> extended via HAT pass-through +
 FFC chain to the G469 screw terminal block in the bay for wand-tether
@@ -592,8 +592,10 @@ path), not the UAC link; the mic's UAC link is the plain JST→USB-A
 cable.</p>
 <p>🚩 <strong>USB count (vendor wiring diagram):</strong> mic-only POC =
 <strong>2 ports</strong> (serial + UAC — on Pi native ports at Phase
-7.5). Full voice I/O adds the sound-card stick = <strong>3 ports → all
-three on the HAT from Phase 7.6 (<a
+7.5). Full voice I/O adds the sound-card stick = <strong>3 ports; the
+HAT has only 2 free (USB-A 1 covered, USB-A 3 = camera), so: dongle →
+HAT USB-A 2, UAC → HAT USB-A 4, CH340 serial → Pi native black #2 (CTO
+2026-12-09; <a
 href="#36-waveshare-pcie-to-m2-usb-hat--nvme--usb-hub--ina219-bay-fed-5-v">§3.6</a>).</strong>
 The speaker + AEC loop (stick RLN/RLP → R818 reference port) is all
 in-kit; no parts to buy.</p>
@@ -611,10 +613,13 @@ traffic is USB 2-class, so blue is not <em>required</em> — it is the
 reserved port); <strong>serial CH340 cable → black USB2 #2</strong>.
 Pre-HAT, Halo's Pi5 USB is fully allocated (blue #1 OAK-D S2 §3.1, blue
 #2 mic UAC, black #1 STM32 §3.3, black #2 mic serial).</p></li>
-<li><p><strong>End state (Phase 7.6 on):</strong> ✅ <strong>OAK-D +
-iFLYTEK (+ sound-card stick) on HAT ports</strong> (§3.6, operator
-2026-10-27); any further USB device needs a hub. HAT spec, bay-fed 5 V
-and INA219: <a
+<li><p><strong>End state (Phase 7.6 on, new common mic top; CTO
+2026-12-09):</strong> OAK-D → HAT USB-A 3; <strong>sound-card dongle →
+HAT USB-A 2</strong> (30 cm one-piece flat cable); <strong>UAC → HAT
+USB-A 4</strong>; <strong>CH340 serial stays on Pi native black
+#2</strong> (<code>/dev/iflytek_halo</code> keeps its devpath, no
+re-pin). The CableCreation extension is retired. Any further USB device
+needs a hub. HAT spec, bay-fed 5 V and INA219: <a
 href="#36-waveshare-pcie-to-m2-usb-hat--nvme--usb-hub--ina219-bay-fed-5-v">§3.6</a>.</p></li>
 <li><p><strong>udev:</strong> the mic serial is a <strong>second
 permanent CH340</strong> beside the STM32's — devpath-pinned
@@ -735,24 +740,24 @@ move at Phase 7.6):</strong></p>
 <tbody>
 <tr>
 <td><strong>M1</strong> serial (CH340)</td>
-<td>R818 → data lane ↓ → Pi <strong>black #2</strong>
+<td>R818 → data lane ↓ → Pi native <strong>black #2</strong>
 (<code>/dev/iflytek_halo</code>, udev-pinned)</td>
 <td>with M2, data lane only</td>
-<td><strong>7.5</strong> on Pi native; <strong>→ HAT port at
-7.6</strong></td>
+<td><strong>7.5 on</strong>: stays on Pi native black #2 (no HAT port
+free for it)</td>
 </tr>
 <tr>
 <td><strong>M2</strong> UAC</td>
-<td>R818 → data lane ↓ → Pi <strong>blue #2</strong> via the
-CableCreation extension</td>
+<td>R818 → data lane ↓ → <strong>HAT USB-A 4</strong>, kit cable cut to
+length (EAG §16.3 run 3)</td>
 <td>with M1</td>
-<td><strong>7.5</strong> on Pi native; <strong>→ HAT at
-7.6</strong></td>
+<td><strong>7.5</strong> Pi blue #2 via the CableCreation extension;
+<strong>7.6 on: HAT USB-A 4</strong>, extension retired</td>
 </tr>
 <tr>
 <td><strong>M3</strong> dongle USB</td>
 <td>dongle (carrier, under the speaker) → <strong>data lane ↓</strong> →
-right-angle USB-A M-F extension → <strong>HAT port</strong></td>
+<strong>HAT USB-A 2</strong>, one-piece flat cable 30 cm (CAD)</td>
 <td>data lane, with M1/M2</td>
 <td><strong>7.6</strong> (HAT-gated — full voice I/O)</td>
 </tr>
@@ -1198,13 +1203,13 @@ measurements in <a href="Electronics_BringUp_Plan.html">BringUp 7.6 step
 5</a>). Direction (b) — Pi ON, MusRock OFF: HAT loads must NOT ride the
 Pi rail, no voltage on the unpowered MusRock output — <strong>⏳ still
 runs at Halo's swap</strong> (2 min, same step).</li>
-<li><strong>When the mic serial moves to a HAT port: re-pin
-<code>/dev/iflytek_halo</code></strong> (devpath changes). End state:
-<strong>OAK-D S2 + iFLYTEK (serial + UAC) + sound-card stick on HAT
-ports</strong>; on the Pi's native ports only <strong>black #1
-STM32</strong> (+ the gamepad dongle); <strong>blue #1 + blue #2
-free</strong> (operator ruling 2026-10-27: "The OAK-D plugs into the HAT
-… as does the iflytek").</li>
+<li><strong>Halo end state (CTO 2026-12-09):</strong> HAT USB-A 3 =
+OAK-D S2, USB-A 2 = iFLYTEK sound-card dongle, USB-A 4 = iFLYTEK UAC,
+USB-A 1 covered. Pi native: the STM32 link, the gamepad dongle and the
+<strong>iFLYTEK CH340 serial on black #2</strong>
+(<code>/dev/iflytek_halo</code> keeps its devpath, no re-pin). The HAT
+has only 2 free ports, so the serial stays native, as the §3.6 relief
+valve allows.</li>
 </ol>
 <h4
 id="364-ina219-power-monitor--stays-at-factory-0x40-flipped-2026-10-17">3.6.4

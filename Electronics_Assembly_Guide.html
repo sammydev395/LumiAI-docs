@@ -1788,29 +1788,27 @@ band</td>
 </tr>
 <tr>
 <td>2</td>
-<td>CH340 serial: R818 → Pi5 black #2 (→ HAT at 7.6)</td>
+<td>CH340 serial: R818 → Pi 5 native black #2 (stays there)</td>
 <td>as shipped (2 ft), coiled</td>
 <td>cut + re-crimp the XH end — <strong>length TBD: string-measure the
-route on the robot + ~3 cm</strong> (the Pi5 isn't modelled)</td>
+route on the robot + ~3 cm</strong></td>
 <td>⚠️ <strong>record the colour → pin map BEFORE cutting</strong></td>
 </tr>
 <tr>
 <td>3</td>
-<td>UAC audio: R818 → Pi5 blue #2 via the CableCreation extension (→ HAT
-at 7.6)</td>
+<td>UAC audio: R818 → <strong>HAT USB-A 4</strong> (no extension)</td>
 <td>as shipped (2 ft), coiled</td>
-<td>same treatment, <strong>length TBD</strong> by the same
-string-measure</td>
+<td>cut + re-crimp the XH end: <strong>cut ~15 cm</strong> (CAD-model
+route ~12 cm from the R818 UAC jack down the data lane to HAT USB-A 4, +
+3 cm); the string-measure on Halo + 3 cm governs</td>
 <td>colour → pin map first; <strong>keep the USB D+/D− pair
 twisted</strong> through the re-crimp</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Dongle USB → Pi5 (→ HAT at 7.6), down the data lane</td>
+<td>Dongle USB → <strong>HAT USB-A 2</strong>, down the data lane</td>
 <td>kit 12″ straight extension</td>
-<td><strong>right-angle USB-A M → F</strong> (operator) — to order;
-<strong>check the angle points the cable toward the data
-lane</strong></td>
+<td><strong>one-piece flat cable, 30 cm</strong> (CAD)</td>
 <td>pick a right-angle part with a ferrite (or add a clip-on) — a USB
 device beside the analog ring</td>
 </tr>
@@ -5511,9 +5509,12 @@ data cables (every cable, with its angle)</h3>
 <li>STM32 → Pi 5 <strong>native black #1</strong>.</li>
 <li>OAK-D → <strong>HAT USB 3 port</strong> (operator ruling 2026-10-27:
 "The OAK-D plugs into the HAT … as does the iflytek").</li>
-<li>Mic CH340, mic UAC and the sound-card dongle → <strong>HAT
-ports</strong>.</li>
-<li>Pi 5 native blue #1 / #2: <strong>free</strong>.</li>
+<li>Halo iFLYTEK (CTO 2026-12-09): sound-card dongle → <strong>HAT USB-A
+2</strong>, UAC → <strong>HAT USB-A 4</strong>, CH340 serial → Pi 5
+<strong>native black #2</strong> (HAT USB-A 1 is covered, USB-A 3 is the
+camera: only 2 HAT ports free).</li>
+<li>Pi 5 native blue ports: the STM32 link takes one; the other is
+<strong>free</strong>.</li>
 </ul>
 <p>All bay cables are right-angle; no straight-out plugs.</p>
 <blockquote>
@@ -5579,7 +5580,7 @@ link; ETA ~Dec 6–11; on arrival check the bend hand fits the port)</td>
 <td>U4</td>
 <td>CH340 serial cable, JST-XH 6-pin → USB-A (in the mic kit)</td>
 <td>1</td>
-<td>R818 serial → HAT port</td>
+<td>R818 serial → Pi 5 native black #2</td>
 <td>straight</td>
 <td>🔴 <strong>TO MAKE</strong> from the kit: cut and re-crimp the XH
 end (string-measure + 3 cm)</td>
@@ -5588,37 +5589,31 @@ end (string-measure + 3 cm)</td>
 <td>U5</td>
 <td>UAC cable, JST-XH → USB-A (in the mic kit)</td>
 <td>1</td>
-<td>R818 UAC → HAT port</td>
+<td>R818 UAC → <strong>HAT USB-A 4</strong></td>
 <td>straight</td>
-<td>🔴 <strong>TO MAKE</strong> from the kit (keep D+/D− twisted)</td>
+<td>🔴 <strong>TO MAKE</strong> from the kit: cut and re-crimp the XH
+end, <strong>cut ~15 cm</strong> (CAD-model route ~12 cm from the R818
+UAC jack down the data lane to HAT USB-A 4, + 3 cm); the string-measure
+on Halo + 3 cm governs (keep D+/D− twisted)</td>
 </tr>
 <tr>
 <td>U6</td>
-<td><strong>USB 3.0 extension, 6″ (~0.15 m), Left Angle, M→F</strong>:
-the 6″ length of the CableCreation left-angle line (braided, 5 Gbps; the
-listing warns to check the USB-A male angle direction), in place of the
-<strong>CableCreation 1 ft</strong> (<a
-href="https://a.co/d/08DHvVpR">Amazon</a>, B01M1JZZV7) in use on Halo
-for the iFLYTEK, which is too long (operator 2026-10-20: "its too long,
-for nova we will get a 6" one"). ⏳ Confirm 6″ reaches on Halo before
-buying</td>
-<td>1 per build (Halo, Nova)</td>
-<td>iFLYTEK UAC → HAT port</td>
-<td><strong>LEFT</strong></td>
-<td>🔴 <strong>TO BUY</strong> (6″); the 1 ft spares (2 of the 3-pack)
-are the fallback</td>
+<td>Not used: the UAC cable (U5) plugs straight into HAT USB-A 4, no
+extension</td>
+<td>0</td>
+<td>—</td>
+<td>—</td>
+<td>nothing to buy</td>
 </tr>
 <tr>
 <td>U7</td>
-<td><strong>Left-angle USB extension, M→F</strong>, length
-string-measured at the speaker phase, + a clip-on ferrite (the dongle
-sits beside the analog mic ring)</td>
+<td><strong>One-piece flat USB cable, 30 cm</strong> (CAD), + a clip-on
+ferrite (the dongle sits beside the analog mic ring)</td>
 <td>1</td>
 <td>Sound-card dongle (on the carrier, under the speaker) → down the
-data lane → HAT port</td>
-<td><strong>LEFT</strong></td>
-<td>⏳ length at the speaker phase (a 1 ft CableCreation spare may
-serve); clip-on ferrite <strong>COUNT</strong></td>
+data lane → <strong>HAT USB-A 2</strong></td>
+<td>per CAD</td>
+<td>⏳ CAD's cable; clip-on ferrite <strong>COUNT</strong></td>
 </tr>
 <tr>
 <td>U8</td>

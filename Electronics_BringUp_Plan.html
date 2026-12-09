@@ -1601,16 +1601,16 @@ runs those two).</li>
 <li><strong>BC-4 — path confirmation:</strong> <code>fio</code> SSD
 stress with USB-C connected vs disconnected while watching the GPIO-5
 V-path current — confirms the M.2 actually rides the bay feed.</li>
-<li>Move the <strong>OAK-D S2</strong>, the mic serial + UAC (and, at
-the speaker phase, the sound-card stick) to HAT ports (operator ruling
-2026-10-27: "The OAK-D plugs into the HAT … as does the iflytek");
-confirm the OAK enumerates at <strong>5000M on the HAT's VL805
-bus</strong> (<code>lsusb -t</code>); <strong>re-pin
-<code>/dev/iflytek_halo</code></strong> (devpath changes; verify
-<code>/dev/stm32_halo</code> untouched — the STM32 stays on its native
-Pi port precisely so its pin never moves); re-run the inline-USB-meter
-audit; confirm Pi <strong>blue #1 + blue #2 + black #2</strong> are
-freed.</li>
+<li>Move the <strong>OAK-D S2</strong> to HAT USB-A 3, the mic
+<strong>UAC to HAT USB-A 4</strong> (CableCreation extension out) and,
+at the speaker phase, the <strong>sound-card stick to HAT USB-A
+2</strong>; the <strong>mic CH340 serial stays on Pi native black
+#2</strong> (CTO 2026-12-09: only 2 HAT ports are free), so
+<code>/dev/iflytek_halo</code> keeps its pin; confirm the OAK enumerates
+at <strong>5000M on the HAT's VL805 bus</strong>
+(<code>lsusb -t</code>); verify <code>/dev/iflytek_halo</code> and
+<code>/dev/stm32_halo</code> both unchanged; re-run the inline-USB-meter
+audit.</li>
 </ol>
 <p><strong>Gate:</strong> 20/20 boot soak, backfeed question answered,
 mic events still arriving on the re-pinned port.</p>
