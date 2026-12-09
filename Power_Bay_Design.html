@@ -4116,43 +4116,38 @@ outer-row pin beside 1").</li>
 <li>The as-built photo shows the same layout rotated 180°: a rotation,
 not a mirror. ✓</li>
 </ul></li>
-<li><strong>In CAD's frame</strong> (plan +Z top view; breakout header
-along its <strong>+Y</strong> edge, FFC socket along
-<strong>−Y</strong>, toward the servo-base opening) the drawing turns
-90° clockwise, so its top end goes to <strong>+X</strong>:
-<ul>
-<li><strong>Header pin 1 (and 2) at the +X end. Pins 39/40 at the −X
-end.</strong></li>
-<li><strong>EVEN row = +Y</strong> (outer, facing the block).
-<strong>ODD row = −Y</strong> (inner, toward the FFC socket). This
-matches CAD's existing "odd −Y / even +Y" note.</li>
-</ul></li>
+<li><strong>In CAD's frame</strong> (plan +Z top view, the current
+stack: breakout header toward −X, CAD 2026-11-30; the wiring maps draw
+the same): <strong>header pin 1 (and 2) at the +Y (riser) end, pins
+39/40 at the −Y end; ODD header row on +X, EVEN on −X.</strong></li>
 <li><strong>The G469 is seated TURNED 180° on this header</strong>
 (operator + CTO 2026-12-08), because the elec-bay breakout is turned
 (FPC end away from the STM32, §4 step 1) and header pin n carries Pi pin
 41−n. The G469's socket k sits on header pin 41−k, so <strong>G469 label
 k = Pi pin k</strong>, and:
 <ul>
-<li>its <strong>3V3 (1) / 5V (2) corner is at −X</strong> (over header
-pins 39/40), its <strong>odd labels on the +Y long edge</strong>, its
-<strong>even labels on the −Y long edge</strong>, wire entries facing
+<li>its <strong>3V3 (1) / 5V (2) corner is at the −Y end</strong> (over
+header pins 39/40), its <strong>odd labels on the −X row</strong>, its
+<strong>even labels on the +X row</strong>, wire entries facing
 outward;</li>
-<li>its labels <strong>39 / 40 are at +X</strong>, over the breakout's
-silk-"1" end. Go by the G469 labels, never the breakout silk.</li>
+<li>its labels <strong>39 / 40 are at the +Y (riser) end</strong>, over
+the breakout's silk-"1" end. Go by the G469 labels, never the breakout
+silk.</li>
 <li>Check before first power: the §4 step 5a unpowered beep test.</li>
 </ul></li>
 <li><strong>What it means for landings:</strong>
 <ul>
-<li><strong>The −X end holds labels 1–6:</strong> 3V3 1, 5V 2, SDA 3, 5V
+<li><strong>The −Y end holds labels 1–6:</strong> 3V3 1, 5V 2, SDA 3, 5V
 4, SCL 5, GND 6. So the <strong>I²C chain + TETHER-S (1/3/5/9), the PIR
-5 V/GND (2/6) and the SPS30/ZE15 5 V (4)</strong> land at the −X
-end.</li>
-<li><strong>The +X (riser) end holds labels 33–40:</strong> PIR-FR's OUT
+5 V/GND (2/6) and the SPS30/ZE15 5 V (4)</strong> land at the −Y end,
+the far end from the riser.</li>
+<li><strong>The +Y (riser) end holds labels 33–40:</strong> PIR-FR's OUT
 (40) + PIR-FL (38) + PIR-BL (36), fan PWM 32.</li>
 <li>Every landing sits at the mirror of its CAD-routed position, up to
 ~48 mm along the row (the terminals span 48.3 mm, pin pair 1/2 to
 39/40). The bench cut lengths cover it (§16c, D); the CAD routes are not
-re-run (bench wiring decides).</li>
+re-run (bench wiring decides). The wiring maps draw each run's final leg
+from its CAD lane end to the turned G469's label.</li>
 </ul></li>
 </ul>
 <p><strong>PIRs and the TMP102 on the carrier:</strong></p>

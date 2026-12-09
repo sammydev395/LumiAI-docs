@@ -5333,14 +5333,14 @@ wiring 24 IDs; G469 36 conductors).</li>
 2026-12-08): <strong>G469 on the carrier: the G469 is seated TURNED 180°
 on the breakout header (the e-bay breakout is turned so its FPC end
 points away from the STM32, for top access to the STM32's BOOT / RST
-buttons; operator + CTO 2026-12-08). G469 label 1 (3V3) at the −X end,
-labels 39/40 at +X; ODD labels +Y (outer), EVEN labels −Y (inner, toward
-the FFC socket).</strong> Breakout header pin n carries Pi pin 41−n, so
-every G469 label k = Pi pin k; the breakout's silk "1" end (+X) is under
-the G469's 39/40 end, so go by the G469 labels. The −X end holds labels
-1–6 (chain, TETHER-S, PIR + sensor power); PIR-BR (label 40) lands at
-+X. Cut lengths: Power_Bay §16c (D). Unpowered beep test before first
-power: Power_Bay §4 step 5a. §11.3.9.</li>
+buttons; operator + CTO 2026-12-08). In CAD's current frame: G469 label
+1 (3V3) at the −Y end, labels 39/40 at the +Y (riser) end; ODD labels on
+the −X row, EVEN labels on +X.</strong> Breakout header pin n carries Pi
+pin 41−n, so every G469 label k = Pi pin k; the breakout's silk "1" end
+(+Y) is under the G469's 39/40 end, so go by the G469 labels. The −Y end
+holds labels 1–6 (chain, TETHER-S, PIR + sensor power); label 40 is at
+the riser end. Cut lengths: Power_Bay §16c (D). Unpowered beep test
+before first power: Power_Bay §4 step 5a. §11.3.9.</li>
 <li>2026-10-23 (operator ruling, Electronics implements): <strong>NO Y
 harnesses on the carrier.</strong> All 4 PIR leads run individually to
 the G469; their 5 V join IN the pin-2 ferrule and their GND IN the pin-6
@@ -5351,11 +5351,11 @@ once and tug-test each wire, nothing else joins pins 2/6. Landing map,
 master map, §11.3.9, §16c row 16 and the schematic updated (36
 conductors / 21 terminals, tripwire PASS). The fa4bc71 back-Y junction
 text is superseded. Halo as-built keeps its Ys.</li>
-<li>2026-10-23 (Electronics OKs CAD option B): <strong>PIR-BR lands at
-the G469 even row's right (riser) end.</strong> No terminal swap: OUT
-stays GPIO21 = pin 40, run along the even-row edge. Back Y junction (BL
-+ BR) at the G469's pin-2/6 end, so pins 2/6 stay 2 conductors and the
-landing map is unchanged. §16c row 16.</li>
+<li>2026-10-23 (Electronics OKs CAD option B; G469 turned 2026-12-08):
+<strong>PIR-BR's OUT lands on G469 label 40 (GPIO21), which with the
+G469 turned is at the riser (+Y) end, on the even-label (+X)
+row.</strong> Its 5 V and GND join the other PIRs' in the label-2 and
+label-6 ferrules at the far (−Y) end. §16c row 16.</li>
 <li>2026-10-23 (Electronics → CAD v18): <strong>TMP102 on carrier builds
 = STRAIGHT 0.1" header on the component side, pointing UP, Dupont
 plugged from above</strong> (6 mm plan keep-out holds). The as-built
