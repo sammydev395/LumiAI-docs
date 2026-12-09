@@ -2354,27 +2354,12 @@ ring. Operator: <em>"render looks good"</em>.</td>
 <td></td>
 </tr>
 <tr>
-<td>✅ <strong>R818 SHROUD V1.1 — PRODUCTION READY
-(2026-10-20)</strong></td>
-<td>Operator: <em>"shroud is a perfect fit so prod ready"</em> — V1.1
-(CAD 9f9ded4) printed in clear PETG+ on the X1C, plate 17/20 (textured
-PEI + glue). Design: 4 hollow Ø7.5 columns (2.05 wall) from the shroud
-face onto the R818 at its 4 holes; <strong>4× M3 × 16 pan
-self-tap</strong> through column → board → tower pilots (one screw
-clamps board + cover; stack 8.9, 7.1 engaged); carrier R818 pilots 7.6.
-No snap fingers, slits or tower grooves. Carrier BOM 7× M3×8 + 4× M3×16.
-Shroud 11.9 tall. Operator: V1.1 <em>"looks good in plasticity"</em>.
-<strong>Documented:</strong> <a
-href="3D_Printing_Guide.html">3D_Printing_Guide §3.4</a> — files, print
-settings, fasteners, kit-vs-production cable table (FFC ~4"; USB +
-speaker lead lengths TBD); <a
-href="Electronics_Assembly_Guide.html#16-halo-mic-carrier--iflytek-r818--ring--speaker--sound-card-dongle-assembly--cables">Electronics_Assembly_Guide
-§16</a> (Electronics) — hardware table, bench build order (standoffs →
-dongle+speaker → ring → R818+shroud → cover; never overhead), cable
-schedule with every TBD length flagged for the Phase 7.5 string-measure.
-EBD §3.4 + Power_Bay card M match the on-carrier dongle: M4/M5
-carrier-local, dongle USB down the data lane on a right-angle USB-A ext
-(to order, with ferrite), speaker lane crossing-free.</td>
+<td>⛔ <strong>R818 SHROUD V1.1 — RETIRED (2026-12-09, operator approved
+the common mic top via CTO)</strong></td>
+<td>Replaced by the Halo variant of the COMMON MIC TOP (row below the
+acoustics set). <code>lumi_halo_mic_shroud</code> stays in
+<code>cad/exports/</code> only as context for
+<code>lumi_front_panel_context.py</code>; do not print it.</td>
 <td></td>
 </tr>
 <tr>
@@ -2584,8 +2569,9 @@ Towers keep 55.5 mm². Carrier + shroud PASS.</td>
 </tr>
 <tr>
 <td>🔶 <strong>ACOUSTICS SET — sloped e-bay front panel v5 (Nova + Halo)
-+ Halo iFLYTEK carrier v6b (CTO reviewed OK 2026-12-07; operator "print
-it" 12-08)</strong></td>
+(panels: draft v1 approved 12-08, connector cut-outs T until parts
+measured; the Halo iFLYTEK carrier v6 + dongle hold RETIRED 12-09 →
+COMMON MIC TOP)</strong></td>
 <td><strong>Generators</strong> (<code>cad/freecad/</code>, run through
 <code>lumi_fc_exec.py</code>; <code>LUMI_FP_OUT</code> = output dir,
 default <code>/data/lumi/scratch/front_panel</code>;
@@ -2595,22 +2581,22 @@ default <code>/data/lumi/scratch/front_panel</code>;
 <code>lumi_front_panel_airflow.py</code>,
 <code>lumi_front_panel_fixings.py</code> (Nova: two hook tabs + slots,
 two side screws + ears + shroud insert bosses; Halo top tabs),
-<code>lumi_halo_carrier_v6_dongle_plate.py</code> (speaker posts 15.6,
-dongle hold-down plate),
 <code>lumi_halo_carrier_v6_speaker_mount.py</code> (the speaker on 4
-panel bosses, inline 2-pin lead plug + notch). <strong>Production
-exports</strong> (<code>cad/exports/{step,stl}/</code>, PRINT frames,
-operator "print it" 12-08 via CTO): <code>lumi_front_panel_nova</code>
-and <code>lumi_front_panel_halo</code> flipped (flat top on the bed, no
+panel bosses, inline 2-pin lead plug + notch; its carrier v6 + dongle
+hold exports are RETIRED). <strong>Production exports</strong>
+(<code>cad/exports/{step,stl}/</code>, PRINT frames, operator "print it"
+12-08 via CTO): <code>lumi_front_panel_nova</code> and
+<code>lumi_front_panel_halo</code> flipped (flat top on the bed, no
 supports; printability changes CTO 12-08: grille slots split by 1.5 mid
 ribs into segments &lt;= 26 (open area -3.75 %), Nova ear + hook-tab
 tops flush with the top, Nova inner floor removed: the bottom is open
 over the fence rear cap, 0.5 gap, 100 % covered);
-<code>lumi_halo_carrier_v6</code> and
-<code>lumi_halo_carrier_v6_dongle_hold</code> as mounted (no supports);
-the Nova reSpeaker shroud is <code>lumi_respeaker_carrier_shroud</code>.
-Review ASSYs (panel mounted, robot frame):
-<code>lumi_front_panel_nova_respeaker_ASSY</code>,
+<code>lumi_halo_carrier_v6</code> +
+<code>lumi_halo_carrier_v6_dongle_hold</code> RETIRED 12-09 (their
+exports stay until 3dPrint rebooks X1C 17, then move to
+<code>archive/</code>; do not print); the Nova reSpeaker shroud is
+<code>lumi_respeaker_carrier_shroud</code>. Review ASSYs (panel mounted,
+robot frame): <code>lumi_front_panel_nova_respeaker_ASSY</code>,
 <code>lumi_front_panel_halo_iflytek_ASSY</code>. Robot-frame shroud
 reference (the reSpeaker macro's match gate):
 <code>step/reference/lumi_front_panel_nova_respeaker_shroud_REFERENCE_not_printable</code>.
@@ -2644,6 +2630,42 @@ the Halo speaker (T 0.06 kg); buy the snap-in RJ45 female, ONE part both
 robots, body + cable bend ≤ 20 behind the panel (D); measure the 90°
 RJ45 male (the EBC right cover stays as is, no notch, operator 12-08);
 bench-measure the Halo speaker lead (route 214.6, D).</td>
+<td></td>
+</tr>
+<tr>
+<td>🔶 <strong>COMMON MIC TOP (Nova + Halo) + STM32 BOOT / RST
+screwdriver guides — operator APPROVED 2026-12-09 (via CTO); exports
+UNPROVEN; audio plates HOLD</strong></td>
+<td>One top for both robots: a plate on the e-bay lid + a shroud, with
+two screwdriver guides over the STM32 core's BOOT and RST buttons.
+<strong>Nova:</strong>
+<code>cad/freecad/lumi_respeaker_carrier.py</code> (reSpeaker XVF3800;
+plate trimmed at Y 125.5), 81 / 81 gates PASS. <strong>Halo:</strong>
+<code>cad/freecad/lumi_halo_mic_top.py</code> (iFLYTEK R818 low on 4
+posts; ring on 4 lip pads, 4 screwed clips at 60 / 120 / 225 / 315°;
+sound-card dongle flat at the rear, 0.5 off the rear wall), 76 / 76
+PASS. <strong>Guides:</strong>
+<code>cad/freecad/lumi_stm32_access.py</code>: 9.1 OD tube, Ø3.4 × 6 tip
+bore (wall 2.05), Ø5 clear above with a lead-in, half tube open to +Y
+above the bore. Gates: the guides as built = the guides alone; max tool
+Ø3.4 vs the ring inner edge ≥ 1.0 (Halo BOOT 1.14, RST 1.23; bite: ring
++0.4 Y → 0.76 / 0.84 FAILs as it must). Nova E6 = option A (90° down C
+plug); option A' (straight C) dropped: conflicts with the BOOT guide
+(CTO 12-08). <strong>Service:</strong> STM32 BOOT / RST: a Ø3 to 3.4
+STRAIGHT precision driver down each guide. <strong>Exports</strong>
+(print frames): <code>lumi_respeaker_carrier_{plate,shroud}</code> (+
+<code>_C_ASSY</code>, robot frame),
+<code>lumi_halo_mic_top_{plate,shroud,clip}</code>; <a
+href="3D_Printing_Guide.html">3D_Printing_Guide §3.4</a>. Replaces the
+Halo carrier v6, the dongle hold and the R818 shroud V1.1 (all retired
+12-09). Ring inner edge: plain annulus, nothing on it (operator
+confirmed 12-09). <strong>Open (T):</strong> the STM32 button positions
+(bench caliper); the Halo dongle's sideways USB cable (Purchasing
+picking; CAD re-gates on its real size); Halo needs 3 USB ports for R818
+serial + UAC + dongle, the HAT has 2 free (Electronics).
+<strong>Print:</strong> audio plates HOLD (operator: not printing yet);
+3dPrint may rebook; no install until the CTO OKs it directly to
+3DPrinter.</td>
 <td></td>
 </tr>
 <tr>

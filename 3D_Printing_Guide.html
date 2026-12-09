@@ -2619,18 +2619,14 @@ up, <strong>no supports</strong>. Full settings + hardware:
 </tr>
 <tr>
 <td>11a</td>
-<td><strong>R818 shroud V1.1</strong> (CAD <code>1c11ead</code>) — ✅
-<strong>graduated to <code>cad/exports/</code> as
-<code>lumi_halo_mic_shroud</code></strong> — clear cap over the R818; 4
-hollow columns clamp it to the board with the R818's own 4 screws.
-<strong>X1C book</strong>, <strong>plate 17</strong>, <strong>50
-m</strong>. The <strong>export is pre-flipped face down, so it places at
-<code>R_ID</code></strong> — do not re-flip it. No supports. §3.4.</td>
-<td><strong>PETG+ Clear</strong></td>
-<td>94.2 × 54.2 × 11.9</td>
+<td>⛔ <strong>R818 shroud V1.1 — RETIRED 2026-12-09</strong>: replaced
+by the common mic top (§3.4). Do not print
+<code>lumi_halo_mic_shroud</code>.</td>
 <td>—</td>
-<td>not sliced</td>
-<td>not sliced</td>
+<td>—</td>
+<td>—</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>12</td>
@@ -6278,190 +6274,78 @@ against four cell wrappers).</li>
 <strong>outboard face down</strong> ().</li>
 </ul>
 <hr />
-<h2 id="34-halo-mic-carrier--r818-shroud-iflytek-mic-array">3.4 Halo Mic
-Carrier + R818 Shroud (iFLYTEK mic array)</h2>
-<p>Added 2026-10-16 (operator). Electrical side, cable routing and the
-DOA calibration: <a
-href="Electronics_Bay_Design.html">Electronics_Bay_Design §3.4</a> and
-BringUp Phase 7.5. Hardware + build order:
-Electronics_Assembly_Guide.</p>
+<h2
+id="34-common-mic-top-nova--halo-with-stm32-boot--rst-screwdriver-guides">3.4
+Common Mic Top (Nova + Halo) with STM32 BOOT / RST screwdriver
+guides</h2>
+<p>One mic-top design for both robots (operator approved 2026-12-09, via
+CTO). It is a plate on the e-bay lid plus a shroud: Nova carries the
+reSpeaker XVF3800, Halo the iFLYTEK set. Two screwdriver guides in the
+plate line up over the STM32 core board's BOOT and RST buttons. It
+replaces the Halo carrier v6, the dongle hold and the R818 shroud V1.1
+(all retired 12-09). Electrical side: <a
+href="Electronics_Bay_Design.html">Electronics_Bay_Design §3.4 /
+§3.7</a>.</p>
 <h3 id="design-files">Design files</h3>
 <table>
 <thead>
 <tr>
 <th>Part</th>
 <th>Macro</th>
-<th>Export (plate book source)</th>
+<th>Export (print frame, UNPROVEN)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Carrier v4.3</td>
-<td><code>cad/freecad/lumi_halo_mic_carrier.py</code></td>
-<td><code>cad/exports/{stl,step}/lumi_halo_mic_carrier</code> (print as
-exported)`*</td>
+<td>Nova plate (trimmed at Y 125.5) + shroud</td>
+<td><code>cad/freecad/lumi_respeaker_carrier.py</code>
+(<code>LUMI_RESPEAKER_EXPORT=1</code>)</td>
+<td><code>cad/exports/{stl,step}/lumi_respeaker_carrier_{plate,shroud}</code>;
+review ASSY <code>lumi_respeaker_carrier_C_ASSY</code> (robot
+frame)</td>
 </tr>
 <tr>
-<td>R818 shroud V1.1</td>
-<td><code>cad/freecad/lumi_halo_mic_shroud.py</code></td>
-<td><code>cad/exports/{stl,step}/lumi_halo_mic_shroud</code> (exported
-face-down = print orientation)`, face-up*</td>
+<td>Halo plate + shroud + ring clip (×4)</td>
+<td><code>cad/freecad/lumi_halo_mic_top.py</code>
+(<code>LUMI_MT_EXPORT=1</code>)</td>
+<td><code>cad/exports/{stl,step}/lumi_halo_mic_top_{plate,shroud,clip}</code></td>
+</tr>
+<tr>
+<td>STM32 guides (both plates)</td>
+<td><code>cad/freecad/lumi_stm32_access.py</code></td>
+<td>built into the plates</td>
 </tr>
 </tbody>
 </table>
-<p>⚠️ These live in <code>cad/freecad/output/</code>,
-<strong>not</strong> <code>cad/exports/</code>. The <code>_DRAFT</code>
-suffix is historical; both parts are bench-proven (carrier: "look good";
-shroud V1 fit pass, V1.1 approved in Plasticity 2026-10-16).</p>
-<h3 id="print-settings-2">Print settings</h3>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Carrier (X1C plate 16)</th>
-<th>Shroud (X1C plate 17)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Material</td>
-<td>Inland PETG+ Grey</td>
-<td><strong>Inland PETG+ Clear</strong> (never a different colour — the
-R818 LEDs glow through it)</td>
-</tr>
-<tr>
-<td>Orientation</td>
-<td>flat, posts up (design orientation)</td>
-<td><strong>face down</strong> (R_X180) — the visible face is the first
-layer</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>OFF</td>
-<td>OFF</td>
-</tr>
-<tr>
-<td>Layer height</td>
-<td><strong>0.16</strong></td>
-<td>0.2</td>
-</tr>
-<tr>
-<td>Speeds</td>
-<td>outer wall <strong>30</strong> (operator, at the X1C 2026-10-16 — it
-had printed at the PLA preset's 200)</td>
-<td>outer wall + top surface <strong>40</strong>, outer wall line width
-<strong>0.5</strong> (clarity)</td>
-</tr>
-<tr>
-<td>Plate</td>
-<td>textured PEI <strong>+ glue stick</strong>, or the Engineering
-plate</td>
-<td>same</td>
-</tr>
-<tr>
-<td>Size</td>
-<td>110.5 × 110.9 × 32.1</td>
-<td>94.2 × 54.2 × 11.9</td>
-</tr>
-</tbody>
-</table>
-<p>All values are carried per object in the plate book
-(<code>cad/print/build_lumiai_complete_3mf.py</code>) — slice from the
-book, do not re-enter them by hand.</p>
-<h3 id="before-printing">Before printing</h3>
+<p>Halo: the R818 board sits low on 4 posts. The ring lies on 4 lip pads
+in the shroud window and is located by 4 screwed clips under its outer
+edge at 60 / 120 / 225 / 315°, clear of the board and the dongle. The
+front clips sit in channels in flush lugs on the shroud's bulge. The
+rear clips sit on bosses. The ring carries no load in the clips: it lies
+on the pads.</p>
+<p>Guides: each is a 9.1 OD tube with a Ø3.4 × 6 tip bore (wall 2.05)
+and Ø5 clearance above it with a lead-in. Above the bore the tube is a
+half tube, open to +Y, which is toward Nova's core USB-C plug (option A,
+the 90° down plug). Gate rows include:</p>
 <ul>
-<li><strong>Shroud V1.1:</strong> look at the real R818's top face — the
-4 columns (Ø7.5) land on the board around each mounting hole, and that
-area was never measured. A part inside that circle → CAD steps the
-column foot down.</li>
-<li><strong>Carrier:</strong> the speaker's back must fit between its 4
-posts (≤ 55 in X or ≤ 16 in Y).</li>
+<li>the shaft and the Ø5 clearance vs every part;</li>
+<li>the max tool, Ø3.4 (= the tip bore), vs the ring inner edge ≥
+1.0;</li>
+<li>a proven bite: move the ring +0.4 Y and that row FAILs;</li>
+<li>the guides as built vs the guides alone (no lost wall, no filled
+bore).</li>
 </ul>
-<h3 id="fasteners-no-inserts-no-captive-nuts">Fasteners (no inserts, no
-captive nuts)</h3>
-<table>
-<thead>
-<tr>
-<th>Qty</th>
-<th>Part</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>7</td>
-<td>M3 × 8 pan self-tap</td>
-<td>3 ring posts + 4 speaker posts</td>
-</tr>
-<tr>
-<td>4</td>
-<td><strong>M3 × 16</strong> pan self-tap</td>
-<td>shroud face → column → R818 → tower (one screw clamps board +
-cover)</td>
-</tr>
-<tr>
-<td>4</td>
-<td>M4 × 6 nylon M-F hex standoff</td>
-<td>plate → cover (vibration isolation)</td>
-</tr>
-<tr>
-<td>4 + 4</td>
-<td><strong>M4 × 8 pan</strong> screw + M4 nylon hex nut (snug, don't
-crank)</td>
-<td>screw from the plate top into the standoff's female end; the
-standoff's male stud goes through the cover, nut on it in the bay</td>
-</tr>
-</tbody>
-</table>
-<p>A carrier printed before v4.3 (R818 pilots 7.3) still takes the M3 ×
-16; the screw stops 0.2 short of the pilot bottom.</p>
-<h3 id="cables-kit-lengths-vs-what-the-carrier-needs">Cables (kit
-lengths vs what the carrier needs)</h3>
-<table>
-<thead>
-<tr>
-<th>Run</th>
-<th>Kit cable</th>
-<th>Production</th>
-<th>V1</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mic ring ↔︎ R818</td>
-<td>12" FFC</td>
-<td><strong>60 mm FFC if the ring's connector is on its top/front face
-(~5–20 mm slack), 80 mm FFC if it is on its BACK face (~25 mm
-slack)</strong> (operator, 2026-11-02; the operator checks the face on
-the kit), no Z-fold: dress the slack flat against the shroud wall on the
-−Y side, outside the R818 footprint, off mics 3/4's ports and out of the
-open band; plug the R818 end through the shroud notch after mounting,
-not with the board lifted off</td>
-<td>Z-fold the 12" flat, Kapton, no crease at the connector ends</td>
-</tr>
-<tr>
-<td>R818 → Pi5 ×2 (CH340 serial, UAC audio)</td>
-<td>2 × 2' 6-pin JST-XH → USB-A</td>
-<td>cut to length, re-crimp the XH end (XH crimps in stock);
-<strong>length TBD</strong> — string-measure the route on the robot (the
-Pi5 is not modelled) + ~3 cm</td>
-<td>as shipped, coiled</td>
-</tr>
-<tr>
-<td>Sound-card dongle → Pi5</td>
-<td>12" straight USB-A ext</td>
-<td><strong>right-angle USB-A M → USB-A F</strong> (operator; check the
-angle points the cable toward the data lane)</td>
-<td>12" straight</td>
-</tr>
-<tr>
-<td>Speaker → dongle</td>
-<td>kit lead</td>
-<td><strong>length TBD</strong></td>
-<td>as shipped</td>
-</tr>
-</tbody>
-</table>
+<p>The ring's inner edge is a plain annulus (operator confirmed 12-09).
+T: the STM32 button positions (bench caliper).</p>
+<h3 id="service">Service</h3>
+<p><strong>STM32 BOOT / RST: a Ø3 to 3.4 STRAIGHT precision driver down
+each guide</strong> (the Ø3.4 tip bore caps the tool). No angled or
+offset tool fits.</p>
+<h3 id="print">Print</h3>
+<p>Books: the audio plates (X1C 10 / 11 / 17) are on
+<strong>HOLD</strong>, operator: not printing yet. 3dPrint may rebook.
+No install until the CTO OKs it directly to 3DPrinter. Supports ≤ 10 %,
+none on visible faces: confirm in the slicer at booking.</p>
 <hr />
 <h2 id="35-bigclaw-phone-cradle-a-back">3.5 BigClaw Phone Cradle
 (A-back)</h2>
@@ -6988,7 +6872,7 @@ label text is rounded; the bands are the real ones)</td>
 press fits</strong> — <strong>thumb them in and they stay with no phone,
 no nut and no tongue.</strong> If one falls out the fit is wrong; do not
 glue it.</p>
-<h3 id="print-settings-3">Print settings</h3>
+<h3 id="print-settings-2">Print settings</h3>
 <p>Per-part settings live in the book builders under
 <code>cad/print/</code> (CTO's). <strong>Edit the script, not the
 3MF</strong>, because a rebuild overwrites per-object settings. The last
@@ -7477,7 +7361,7 @@ stiffness)</li>
 <li>Rail spacing parsed from the carriage plate's Ø3.4 holes at
 generation time</li>
 </ul>
-<h3 id="print-settings-4">Print Settings</h3>
+<h3 id="print-settings-3">Print Settings</h3>
 <table>
 <thead>
 <tr>
@@ -7674,7 +7558,7 @@ path)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="print-settings-5">Print Settings</h3>
+<h3 id="print-settings-4">Print Settings</h3>
 <table>
 <thead>
 <tr>
@@ -8227,7 +8111,7 @@ indoor-only, so IP rating not needed.</p>
 <p>Side vents (front + back faces) remain manually added in the FreeCAD
 GUI after macro import — rotation booleans were unreliable in v1/v2 of
 the macro and were dropped.</p>
-<h3 id="print-settings-6">Print Settings</h3>
+<h3 id="print-settings-5">Print Settings</h3>
 <table>
 <thead>
 <tr>
@@ -8583,7 +8467,7 @@ href="../cad/freecad/output/lumi_ebc_cover_right_mounted.step"><code>cad/freecad
 </ul>
 <h3 id="dimensions-5">Dimensions</h3>
 <p><strong>24 × 152 × 46 mm</strong> each (L + R), ~17 cm³.</p>
-<h3 id="print-settings-7">Print Settings</h3>
+<h3 id="print-settings-6">Print Settings</h3>
 <p><strong>Production: ASA black, H2S slot 2, chamber door
 closed</strong> — 0.16 mm layers, 4 walls, 30 % infill, 10 mm outer +
 inner brim (the book's values).</p>
@@ -8667,7 +8551,7 @@ one piece, <strong>no split needed</strong> (the 277 mm figure in the
 assembly STEP is the base-plate context sheet, not the cover). Single
 piece. <em>(An earlier "168 × 168" figure was a STEP bounding-box
 artifact — the STL measures 156.9 × 146.3.)</em></p>
-<h3 id="print-settings-8">Print Settings</h3>
+<h3 id="print-settings-7">Print Settings</h3>
 <p><strong>Production: PETG or ASA</strong> — 25–30 % infill, 0.2 mm
 layers (PETG 240 °C / bed 80 °C; ASA per Bambu preset, closed chamber).
 Largest of these parts (~45–55 g, ~4–5 hr).</p>
@@ -8764,7 +8648,7 @@ href="../cad/freecad/output/lumi_battery_strap_right.step"><code>cad/freecad/out
 <h3 id="dimensions-7">Dimensions</h3>
 <p><strong>~13 × 97 × 44 mm</strong> each (L slightly larger than R), ~7
 cm³.</p>
-<h3 id="print-settings-9">Print Settings</h3>
+<h3 id="print-settings-8">Print Settings</h3>
 <p><strong>Production: PETG or ASA</strong> (structural clamp) —
 <strong>40 % infill</strong> (or 3–4 walls solid), 0.2 mm layers, PETG
 240 °C / bed 80 °C.</p>
@@ -8906,7 +8790,7 @@ shell wall — <strong>not</strong> screws into raised studs. See §6
 SUPERSEDED notice for the historical context.</p>
 <hr />
 <h2 id="8-print-checklist">8. Print Checklist</h2>
-<h3 id="before-printing-1">Before Printing</h3>
+<h3 id="before-printing">Before Printing</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" />Level bed / run
 auto-calibration</label></li>
@@ -9435,11 +9319,20 @@ href="../cad/freecad/output/lumi_baseplate_fence_back_half.step"><code>cad/freec
 <td></td>
 </tr>
 <tr>
-<td><strong>R818 mic shroud V1.1</strong> (graduated; export
-pre-flipped, places <code>R_ID</code>)</td>
-<td><code>cad/exports/step/lumi_halo_mic_shroud.step</code></td>
-<td></td>
-<td></td>
+<td><strong>Common mic top, Nova</strong> (plate + shroud, print frames,
+UNPROVEN)</td>
+<td><a
+href="../cad/freecad/lumi_respeaker_carrier.py"><code>lumi_respeaker_carrier.py</code></a></td>
+<td><code>cad/exports/stl/lumi_respeaker_carrier_{plate,shroud}.stl</code></td>
+<td><code>cad/exports/step/lumi_respeaker_carrier_{plate,shroud}.step</code></td>
+</tr>
+<tr>
+<td><strong>Common mic top, Halo</strong> (plate + shroud + clip ×4,
+print frames, UNPROVEN)</td>
+<td><a
+href="../cad/freecad/lumi_halo_mic_top.py"><code>lumi_halo_mic_top.py</code></a></td>
+<td><code>cad/exports/stl/lumi_halo_mic_top_{plate,shroud,clip}.stl</code></td>
+<td><code>cad/exports/step/lumi_halo_mic_top_{plate,shroud,clip}.step</code></td>
 </tr>
 <tr>
 <td><strong>Power-bay carrier</strong> (CAD v16 <code>0b793d6</code>;
