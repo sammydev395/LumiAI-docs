@@ -1816,38 +1816,43 @@ it goes in.</li>
 <strong>ferrite USB-A M → F extension</strong></td>
 <td>socket end (the dongle plugs in): the kit's moulded socket if it is
 ≤ 25.7 out with its bend, else cut off and the Teansic A female soldered
-on. Male end: cut off; new <strong>sideways USB-A plug, NO.11
-hand</strong> (HAT USB-A 2's mouth faces −X, the cable leaves +Y)</td>
+on. Male end: cut off; the Teansic A male, wires bent sideways at its
+rear within ~1 of the body, cable leaving +Y (HAT USB-A 2's mouth faces
+−X)</td>
 <td><strong>wire ~22 cm</strong> between the two ends (route ≈ 205
 between the bodies); no stow room: #14's D18 loop fills y ≤ 43 over the
 STM32 core. Keep the ferrite on the remaining length</td>
-<td>socket + its wire bend <strong>≤ 25.7 out</strong>: wires bunched
-round in heat-shrink right behind the socket, inner R ≤ 4. Plug as NO.11
-(6 off the face)</td>
+<td>socket ≤ 25.7 out (the Teansic female sits 16.7 out); wires leave
+its rear and turn +Y. Male: 10.3 out of the port face, 1.04 from the EBC
+right cover, 3.4 from Pi USB stack 1; no straight tail past 10.3</td>
 </tr>
 <tr>
 <td>2</td>
 <td>R818 UAC → <strong>HAT USB-A 4</strong> (U5); kit cable: the
 <strong>UAC cable</strong></td>
-<td>its own R818 plug kept → <strong>sideways USB-A plug, cable leaving
-−X</strong> (the mirror of row 1)</td>
-<td><strong>cut 15 cm from the JST end</strong> (route ~90–100: −X ~7 in
-front of the HAT, up ~15 to z ~134, −Y over the HAT under the lid to the
-opening at y ~93, up onto the R818); tie it to row 1 under the lid</td>
-<td>plug <strong>≤ 14 off the port face, ≤ 9 thick</strong> (z 115–124);
-the speaker is 15.4 in front of the port</td>
+<td>its own R818 plug kept → the Teansic A male, <strong>wires leaving
+its rear toward −X</strong></td>
+<td><strong>cut 24 cm from the JST end</strong> (CAD route ~201 between
+the ends, draft ±10 until CAD's re-run, + 3 cm; −X in front of the HAT,
+up to z ~134, −Y over the HAT under the lid to the opening, up onto the
+R818); tie it to row 1 under the lid</td>
+<td>male 10.3 out of the port face (+Y), 2.93 from the e-bay front
+panel</td>
 </tr>
 <tr>
 <td>3</td>
 <td>R818 CH340 serial → <strong>Pi 5 native black #2</strong> = the
 upper port of USB stack 2 (the stack farther from the Ethernet, mouth
 facing −X, z ~110.4); kit cable: the <strong>serial cable</strong></td>
-<td>its own R818 plug kept → sideways USB-A plug, <strong>hand
-TBD</strong> (CAD's e-bay gate; first guess: exit −Y, with E2)</td>
-<td><strong>~25–30 cm from the JST end</strong> (CAD rough route; CAD
-gates the final length and hand)</td>
-<td>plug ≤ 13.7 out (the room to the EBC cover); CAD gives the final
-limit. Made like row 2</td>
+<td>its own R818 plug kept → the Teansic A male, <strong>wires turning
++Y at its rear</strong> (between the camera plug, y ≤ 81.2, and the HAT
+USB-A 2 male, y ≥ 86.6)</td>
+<td><strong>cut 24 cm from the JST end</strong> (CAD route ~205, draft
+±10 until CAD's re-run, + 3 cm)</td>
+<td>male 10.3 out (−X); heat-shrink kept to the 3 mm rear allowance.
+0.77 from the E2 right-angle plug in the blue port's lower socket
+(accepted: both are fixed in their ports); dress the E2 cable down and
+away there. Made like row 2</td>
 </tr>
 <tr>
 <td>4</td>
@@ -1863,11 +1868,13 @@ the notch, over the panel top, down behind the panel)</td>
 <tr>
 <td>5</td>
 <td>Dongle RLN/RLP → R818 reference port (AEC)</td>
-<td>the dongle's VORP / VORN terminals → the R818 reference housing (XH
-class, T; 2 wires)</td>
-<td><strong>cut 150, trim at fit</strong> (route ~40 if the reference
-jack is on the board edge facing the dongle, ~110 if on the far edge;
-the board's −Y edge is 18 from the dongle's front face)</td>
+<td>the dongle's VORP / VORN terminals → the R818 <strong>reference
+port: the 12-wide side-entry JST beside the FFC connector, at the
+serial-port end</strong> (vendor port map, <a
+href="images/electronics_bay/iflytek_mic_array_product_3.jpg">iflytek_mic_array_product_3.jpg</a>;
+the 15-wide one at the UAC end is the unused power port)</td>
+<td><strong>cut 150, trim at fit</strong> (CAD gates the route to the
+reference port)</td>
 <td><strong>Make from stock:</strong> its OWN twisted pair, never
 bundled with USB</td>
 </tr>
@@ -5641,8 +5648,8 @@ link; ETA ~Dec 6–11; on arrival check the bend hand fits the port)</td>
 </tr>
 <tr>
 <td>U5</td>
-<td>UAC cable, made from the kit UAC cable: §16.3 row 2, sideways USB-A
-plug, cable −X, cut 15 cm</td>
+<td>UAC cable, made from the kit UAC cable: §16.3 row 2, Teansic A male,
+wires leaving −X, cut 24 cm</td>
 <td>1</td>
 <td>R818 UAC → <strong>HAT USB-A 4</strong></td>
 <td>sideways, cable −X</td>
