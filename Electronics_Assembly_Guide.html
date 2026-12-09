@@ -1767,53 +1767,29 @@ Cable schedule — every run made at the bench from the kit cables (no
 purchase)</h3>
 <p>None of the kit cables fit the common mic top as they come, and
 nothing is bought (operator, 2026-12-09): every run is
-<strong>made</strong> from the kit cables' wire and housings, and the
-operator solders the USB-A ends. Routes are CAD's (D, robot frame,
-mm).</p>
-<p><strong>Bench reads first:</strong> (a) the CH340 chip's place: plug
-ONLY the kit serial cable into a PC / Pi, R818 end loose; "USB-SERIAL
-CH340" appearing means the chip is in the cable's USB plug; (b) the
-R818-end housings (serial, UAC, reference): pin count, pitch (2.5 = XH,
-2.0 = PH, 1.5 = ZH), and each kit cable's colour → pin map, recorded
-before anything is cut; (c) the kit FFC: pin count, pitch, A / B
-contacts, and which face of the ring its connector is on; (d) the
-dongle's speaker and reference plug type.</p>
-<p><strong>Every USB end (rows 1–3):</strong></p>
+<strong>made</strong> from the kit cables, and the operator solders the
+USB-A ends. Routes are CAD's (D, robot frame, mm).</p>
+<p><strong>Method (operator, 2026-12-09):</strong> take the kit cables,
+keep their R818-end JST plugs as they are, cut off the USB ends, and
+solder new USB-A ends from the operator's kit. No JST crimping.</p>
 <ul>
-<li><strong>Pin order</strong> VBUS · D− · D+ · GND, the same at both
-ends (USB-A plug pins 1–4, read on the plug's contact face). D+ and D−
-stay side by side the whole length, never split apart.</li>
+<li><strong>The CH340 is on the R818</strong> (kit photo <a
+href="images/electronics_bay/iflytek_mic_array_product_6.jpg">iflytek_mic_array_product_6.jpg</a>:
+both cables are a plain USB-A plug → cable → small JST, no inline
+module). The serial and UAC cables are both plain 4-wire USB.</li>
+<li><strong>Pin order</strong> at every USB-A end: VBUS · D− · D+ · GND
+(pins 1–4), matched by wire colour (USB standard red · white · green ·
+black). Meter each wire from the R818 plug first: the R818 silk marks
+VBUS and GND at the UAC housing's ends. D+ and D− stay side by side,
+never split apart.</li>
 <li><strong>Wires leave the solder cups sideways</strong>, bent 90°
-right behind the cups in the hand the row gives, inner bend R ≥ 2.</li>
+right behind the cups in the row's hand, inner bend R ≥ 2.</li>
 <li><strong>Strain relief:</strong> heat-shrink over the cups and the
-first ~10 mm of the bend (a bare plug's own shell covers if it has one),
-then a tie round the cable ≤ 20 behind the plug to the nearest
-anchor.</li>
-<li><strong>Body size limits (CAD):</strong> see each row. Meter each
+first ~10 mm of the bend, then a tie round the cable ≤ 20 behind the
+plug to the nearest anchor.</li>
+<li><strong>Body limits (CAD):</strong> per row below. Meter each
 finished cable end to end (4 lines, no shorts between neighbours) before
 it goes in.</li>
-</ul>
-<p><strong>USB-A ends in stock:</strong> no bare solder-type USB-A plugs
-or sockets are on the bench stock list. The kit's moulded USB-A ends are
-all <strong>straight</strong> and fit none of these ports: a straight
-plug needs ~35–40 in front of the port; the room is 11.3 at HAT USB-A 2,
-15.4 at USB-A 4 and 13.7 at the Pi's stack 2. On-hand angled ends that
-may serve, if they meet the limits:</p>
-<ul>
-<li><strong>Row 1, male end:</strong> the spare <strong>NO.11</strong>
-(2 in hand, one goes to Nova's E6): its sideways "right" USB-A is the
-hand CAD already accepted at HAT USB-A 2 (overmould 6 off the face). Cut
-its USB-C end off.</li>
-<li><strong>Row 2, male end:</strong> a spare <strong>CableCreation 1 ft
-left-angle</strong> (3-pack remainder; USB 3, use only VBUS · D− · D+ ·
-GND): fits only if its bend sends the cable −X at HAT USB-A 4 and the
-overmould is ≤ 14 off the face, ≤ 9 thick. Caliper and hold it to the
-port.</li>
-<li><strong>Row 1, female socket:</strong> the kit extensions' moulded
-sockets are long; one fits only if the socket + the cable's bend is ≤
-25.7 out. Caliper it.</li>
-<li>Any end that fails its limit needs a bare solder-type USB-A plug or
-socket.</li>
 </ul>
 <table>
 <thead>
@@ -1828,25 +1804,29 @@ socket.</li>
 <tbody>
 <tr>
 <td>1</td>
-<td>Dongle USB → <strong>HAT USB-A 2</strong></td>
-<td>USB-A <strong>socket</strong> (the dongle plugs in) →
-<strong>sideways USB-A plug, NO.11 hand</strong>: HAT USB-A 2's mouth
-faces −X, the cable leaves +Y</td>
+<td>Dongle USB → <strong>HAT USB-A 2</strong>; kit cable: the
+<strong>ferrite USB-A M → F extension</strong></td>
+<td>socket end (the dongle plugs in): the kit's moulded socket if it is
+≤ 25.7 out with its bend, else cut off and a socket from the operator's
+kit soldered on. Male end: cut off; new <strong>sideways USB-A plug,
+NO.11 hand</strong> (HAT USB-A 2's mouth faces −X, the cable leaves
++Y)</td>
 <td><strong>wire ~22 cm</strong> between the two ends (route ≈ 205
 between the bodies); no stow room: #14's D18 loop fills y ≤ 43 over the
-STM32 core</td>
+STM32 core. Keep the ferrite on the remaining length</td>
 <td>socket + its wire bend <strong>≤ 25.7 out</strong>: wires bunched
 round in heat-shrink right behind the socket, inner R ≤ 4. Plug as NO.11
-(6 off the face). Clip-on ferrite on the cable</td>
+(6 off the face)</td>
 </tr>
 <tr>
 <td>2</td>
-<td>R818 UAC → <strong>HAT USB-A 4</strong> (U5)</td>
-<td>the kit UAC cable's R818 housing (bench read b) → <strong>sideways
-USB-A plug, cable leaving −X</strong> (the mirror of row 1)</td>
-<td><strong>cut 15 cm</strong> (route ~90–100: −X ~7 in front of the
-HAT, up ~15 to z ~134, −Y over the HAT under the lid to the opening at y
-~93, up onto the R818); tie it to row 1 under the lid</td>
+<td>R818 UAC → <strong>HAT USB-A 4</strong> (U5); kit cable: the
+<strong>UAC cable</strong></td>
+<td>its own R818 plug kept → <strong>sideways USB-A plug, cable leaving
+−X</strong> (the mirror of row 1)</td>
+<td><strong>cut 15 cm from the JST end</strong> (route ~90–100: −X ~7 in
+front of the HAT, up ~15 to z ~134, −Y over the HAT under the lid to the
+opening at y ~93, up onto the R818); tie it to row 1 under the lid</td>
 <td>plug <strong>≤ 14 off the port face, ≤ 9 thick</strong> (z 115–124);
 the speaker is 15.4 in front of the port</td>
 </tr>
@@ -1854,23 +1834,20 @@ the speaker is 15.4 in front of the port</td>
 <td>3</td>
 <td>R818 CH340 serial → <strong>Pi 5 native black #2</strong> = the
 upper port of USB stack 2 (the stack farther from the Ethernet, mouth
-facing −X, z ~110.4)</td>
-<td>the kit serial cable's R818 housing → sideways USB-A plug,
-<strong>hand TBD</strong> (CAD's e-bay gate; first guess: exit −Y, with
-E2)</td>
-<td><strong>~25–30 cm</strong> (CAD rough route; CAD gates it after
-bench read a)</td>
+facing −X, z ~110.4); kit cable: the <strong>serial cable</strong></td>
+<td>its own R818 plug kept → sideways USB-A plug, <strong>hand
+TBD</strong> (CAD's e-bay gate; first guess: exit −Y, with E2)</td>
+<td><strong>~25–30 cm from the JST end</strong> (CAD rough route; CAD
+gates the final length and hand)</td>
 <td>plug ≤ 13.7 out (the room to the EBC cover); CAD gives the final
-limit. <strong>If read (a) puts the CH340 in the cable's USB plug, that
-plug cannot be swapped</strong>: the cable keeps it and is lengthened at
-the R818 end, and its straight body does not fit here, so the CTO
-decides the route</td>
+limit. Made like row 2</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Dongle SPK± → speaker lugs (on the front panel)</td>
-<td>the dongle's speaker plug (read off the kit lead) → solder to the
-speaker lugs at (283.5, 128, 141)</td>
+<td>the dongle's VOLP / VOLN terminals (EBD §3.4 kit photo; the kit
+speaker lead's own dongle end) → solder to the speaker lugs at (283.5,
+128, 141)</td>
 <td><strong>cut 225</strong> (route 195: the +X lane at x 280.3, +Y to
 the notch, over the panel top, down behind the panel)</td>
 <td><strong>Make from stock:</strong> 26 AWG twisted pair, ~1 turn per
@@ -1879,8 +1856,8 @@ the notch, over the panel top, down behind the panel)</td>
 <tr>
 <td>5</td>
 <td>Dongle RLN/RLP → R818 reference port (AEC)</td>
-<td>the dongle's reference plug → the R818 reference housing (2-pin,
-bench read b)</td>
+<td>the dongle's VORP / VORN terminals → the R818 reference housing (XH
+class, T; 2 wires)</td>
 <td><strong>cut 150, trim at fit</strong> (route ~40 if the reference
 jack is on the board edge facing the dongle, ~110 if on the far edge;
 the board's −Y edge is 18 from the dongle's front face)</td>
@@ -1890,12 +1867,13 @@ bundled with USB</td>
 <tr>
 <td>6</td>
 <td>Ring ↔︎ R818 FFC (U10)</td>
-<td>FFC both ends; pin count, pitch and contact type (A / B) read off
-the kit FFC</td>
-<td><strong>60 mm</strong> if the ring's connector is on its top/front
-face, <strong>80 mm</strong> if on its back (the ring sits 5.5 above the
+<td>0.5 mm FFC, ~34–36 pins (T, from the R818's 23.6 mm connector
+length); A / B contacts as the kit FFC</td>
+<td><strong>60 mm</strong>: the ring's connector is on its mic face (kit
+photo), so the top-face rule applies (the ring sits 5.5 above the
 board's top)</td>
-<td><strong>Buy</strong> after the kit FFC is read</td>
+<td>No purchase now (operator 12-09): the kit 12″ FFC, Z-folded flat,
+until a 60 mm is bought</td>
 </tr>
 </tbody>
 </table>
@@ -5674,14 +5652,13 @@ extension</td>
 </tr>
 <tr>
 <td>U7</td>
-<td>Dongle cable, made: §16.3 row 1, USB-A socket → sideways USB-A plug
-(NO.11 hand), wire ~22 cm, + a clip-on ferrite</td>
+<td>Dongle cable, made from the kit ferrite USB-A M → F extension: §16.3
+row 1, sideways USB-A plug (NO.11 hand), wire ~22 cm</td>
 <td>1</td>
 <td>Sound-card dongle → down the lid opening → <strong>HAT USB-A
 2</strong></td>
 <td>sideways, NO.11 hand</td>
-<td>🔴 <strong>TO MAKE</strong> at the bench; clip-on ferrite
-<strong>COUNT</strong></td>
+<td>🔴 <strong>TO MAKE</strong> at the bench</td>
 </tr>
 <tr>
 <td>U8</td>
@@ -5707,15 +5684,14 @@ A cable: buy only if the HOTNOW fails</td>
 </tr>
 <tr>
 <td>U10</td>
-<td>Mic ring ↔︎ R818 FFC, <strong>60 mm if the ring connector is on its
-top/front face, 80 mm if on its BACK face</strong> (operator 2026-11-02;
-operator checks the face on the kit). Pin count, pitch and contact type
-(A same-side / B opposite): read off the kit FFC first</td>
+<td>Mic ring ↔︎ R818 FFC, <strong>60 mm</strong> (the ring's connector is
+on its mic face, kit photo). 0.5 mm pitch, ~34–36 pins (T, from the
+R818's 23.6 mm connector); A / B contacts as the kit FFC</td>
 <td>1</td>
 <td>Ring → R818</td>
 <td>n/a</td>
-<td>🔴 <strong>TO BUY</strong> after the kit FFC is read (the kit's 12″
-Z-folded is the V1 fallback)</td>
+<td>No purchase now (operator 12-09): the kit 12″ FFC, Z-folded
+flat</td>
 </tr>
 <tr>
 <td>U11</td>
