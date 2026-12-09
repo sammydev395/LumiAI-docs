@@ -1703,9 +1703,11 @@ Hardware (common mic top, Halo variant; macro
 </thead>
 <tbody>
 <tr>
-<td>1 + 1 + 4</td>
-<td>Printed plate, shroud, ring clips
-(<code>lumi_halo_mic_top_{plate,shroud,clip}</code>)</td>
+<td>1 + 1 + 2 + 2</td>
+<td>Printed plate, shroud, ring clips: 2 ×
+<code>lumi_halo_mic_top_clip</code> (front, at 75° / 120°, in the bulge
+channels) + 2 × <code>lumi_halo_mic_top_clip_rear</code> (rear, at 225°
+/ 315°, into the bosses; 4.5 longer)</td>
 <td>plate on the lid; shroud on the plate; clips under the ring's outer
 edge</td>
 </tr>
@@ -1832,10 +1834,10 @@ right cover, 3.4 from Pi USB stack 1; no straight tail past 10.3</td>
 <strong>UAC cable</strong></td>
 <td>its own R818 plug kept → the Teansic A male, <strong>wires leaving
 its rear toward −X</strong></td>
-<td><strong>cut 24 cm from the JST end</strong> (CAD route ~201 between
-the ends, draft ±10 until CAD's re-run, + 3 cm; −X in front of the HAT,
-up to z ~134, −Y over the HAT under the lid to the opening, up onto the
-R818); tie it to row 1 under the lid</td>
+<td><strong>cut 24 cm from the JST end</strong> (CAD route ~200 between
+the ends, 008aa637, + 3 cm; −X in front of the HAT, up to z ~134, −Y
+over the HAT under the lid to the opening, up onto the R818); tie it to
+row 1 under the lid</td>
 <td>male 10.3 out of the port face (+Y), 2.93 from the e-bay front
 panel</td>
 </tr>
@@ -1847,12 +1849,13 @@ facing −X, z ~110.4); kit cable: the <strong>serial cable</strong></td>
 <td>its own R818 plug kept → the Teansic A male, <strong>wires turning
 +Y at its rear</strong> (between the camera plug, y ≤ 81.2, and the HAT
 USB-A 2 male, y ≥ 86.6)</td>
-<td><strong>cut 24 cm from the JST end</strong> (CAD route ~205, draft
-±10 until CAD's re-run, + 3 cm)</td>
+<td><strong>cut 26 cm from the JST end</strong> (CAD route ~225,
+008aa637: on the plate under the rear clip, up only past it; + 3
+cm)</td>
 <td>male 10.3 out (−X); heat-shrink kept to the 3 mm rear allowance.
-0.77 from the E2 right-angle plug in the blue port's lower socket
-(accepted: both are fixed in their ports); dress the E2 cable down and
-away there. Made like row 2</td>
+0.75 from the E2 right-angle plug in the blue port's lower socket (CTO +
+Electronics waiver: both are fixed in their ports); dress the E2 cable
+down and away there. Made like row 2</td>
 </tr>
 <tr>
 <td>4</td>
@@ -5643,8 +5646,8 @@ link; ETA ~Dec 6–11; on arrival check the bend hand fits the port)</td>
 <td>CH340 serial cable, made from the kit serial cable: §16.3 row 3</td>
 <td>1</td>
 <td>R818 serial → Pi 5 native black #2 (stack 2, upper port)</td>
-<td>sideways, hand from CAD's gate</td>
-<td>⏳ TO MAKE after the CH340-location bench read (§16.3)</td>
+<td>wires turn +Y at the rear</td>
+<td>🔴 TO MAKE, cut 26 cm (§16.3 row 3)</td>
 </tr>
 <tr>
 <td>U5</td>
