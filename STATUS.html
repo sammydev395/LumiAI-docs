@@ -2657,15 +2657,16 @@ STRAIGHT precision driver down each guide. <strong>Exports</strong>
 <code>_C_ASSY</code>, robot frame),
 <code>lumi_halo_mic_top_{plate,shroud,clip}</code>; <a
 href="3D_Printing_Guide.html">3D_Printing_Guide §3.4</a>. Replaces the
-Halo carrier v6, the dongle hold and the R818 shroud V1.1 (all retired
-12-09). Ring inner edge: plain annulus, nothing on it (operator
-confirmed 12-09). <strong>Open (T):</strong> the STM32 button positions
-(bench caliper); the Halo dongle's sideways USB cable (Purchasing
-picking; CAD re-gates on its real size); Halo needs 3 USB ports for R818
-serial + UAC + dongle, the HAT has 2 free (Electronics).
-<strong>Print:</strong> audio plates HOLD (operator: not printing yet);
-3dPrint may rebook; no install until the CTO OKs it directly to
-3DPrinter.</td>
+Halo carrier v6, the dongle hold, the R818 shroud V1.1 and the v5
+carrier (all retired 12-09). Ring inner edge: plain annulus, nothing on
+it (operator confirmed 12-09). <strong>Open (T):</strong> the STM32
+button positions (bench caliper); the Halo dongle's USB cable
+(Purchasing picking; a straight female fits if body + fold ≤ 22 out,
+ribbon leaving on edge; CAD re-gates on its real size); Halo USB per
+Electronics 56b84bb5: dongle → HAT USB-A 2, UAC → HAT USB-A 4, CH340 on
+Pi black #2. <strong>Print:</strong> audio plates HOLD (operator: not
+printing yet); 3dPrint may rebook; no install until the CTO OKs it
+directly to 3DPrinter.</td>
 <td></td>
 </tr>
 <tr>
@@ -3829,37 +3830,13 @@ Bed contact 261 / 301 mm² + brim. Render
 <code>docs/images/electronics_bay/ebc_cover_v6_2026-10-18.png</code>.</td>
 </tr>
 <tr>
-<td>🔶 <strong>Halo MIC CARRIER v5: mounted on the cover's corner holes
-(CAD 2026-10-23)</strong></td>
-<td>Operator: the carrier sits ON TOP of the electronics-bay metal cover
-and uses the cover's own 4 mounting holes. The screws are THREADED
-machine screws through the carrier and cover into the bay's front/back
-plates; plain through-holes, no bosses or inserts.
-<strong>Measured:</strong> the cover (solid 004, 111.5 × 111.9 × 1.5)
-has 4 corner holes Ø3.2 at file (180.67, 19.90) / (282.21, 19.90) /
-(180.67, 121.78) / (282.21, 121.78), 101.5 × 101.9. The operator's
-Base_Plate.stp Circle.001–.004 (Ø3.20–3.35) agree within 0.2 after the
-frame offset. Under them sit the 1.5 mm top flanges of the FRONT (080)
-and BACK (013) plates, threaded M3 (operator). <strong>Design:</strong>
-the carrier lies FLAT on the cover (STANDOFF_H 0) with Ø3.4 clearance
-holes at the 4 corners. <strong>4 × M3 × 8 pan machine screws (ISO
-7045):</strong> 4 carrier + 1.5 cover + 1.5 flange = 7 clamped, 1
-protruding into empty bay space (nothing within 3 mm below the flanges,
-checked on the assembly STEP). Ring / R818 / speaker / dongle positions
-and the shroud V1.1 interface are plate-relative (shroud geometry
-identical). Hanging: R818 side ~31, speaker ~37 below the cover. The
-cover's central Ø4.2 holes are unused. <strong>No nylon hardware in the
-mic carrier</strong>; across the CAD only the base-cover studs say
-"nylon/metal" (metal works); every other "nylon" is a filament (PA-CF,
-NylonX). Gate PASS (carrier + shroud). Print: clear PETG+, flat,
-support-free. Render: docs/images/halo/mic_carrier_v5_on_bay.png. ⏳ the
-cover's current screw size/length, asked of the operator as a thread
-cross-check. <strong>GRADUATED 2026-10-23</strong> (operator approved v5
-+ shroud V1.1): final stems
-<code>cad/exports/{step,stl}/lumi_halo_mic_carrier</code> (print as
-exported, place R_ID) and <code>lumi_halo_mic_shroud</code> (exported
-FACE DOWN = print orientation, place R_ID). Both are in BUILD_STAMP /
-check_exports_fresh WATCHED.</td>
+<td>⛔ <strong>Halo MIC CARRIER v5 — RETIRED (2026-12-09,
+CTO)</strong></td>
+<td>Replaced by the Halo variant of the COMMON MIC TOP.
+<code>lumi_halo_mic_carrier</code> stays in <code>cad/exports/</code>
+only until 3dPrint's rebook moves it to <code>archive/</code>
+(<code>lumi_front_panel_context.py</code> reads it as context); do not
+print it.</td>
 </tr>
 <tr>
 <td>✅ <strong>Fence: PSU-strap PADS on posts #1/#4 — service
