@@ -1762,18 +1762,59 @@ machine screws into the bay plates' flanges. Snug.</li>
 straight Ø3 driver reaches both STM32 buttons down the guides.</li>
 </ol>
 <h3
-id="163-cable-schedule--every-run-on-the-common-mic-top-no-kit-cable-is-used">16.3
-Cable schedule — every run on the common mic top (no kit cable is
-used)</h3>
-<p>None of the kit cables fit the common mic top (operator, 2026-12-09);
-every run is new. Routes are CAD's, on the mic-top + e-bay models (D,
-robot frame, mm). <strong>Two bench reads close this table:</strong> (a)
-whether the CH340 chip is on the R818 or in the kit serial cable's USB
-plug: plug ONLY the kit serial cable into a PC / Pi, R818 end loose;
-"USB-SERIAL CH340" appearing means the chip is in the cable; (b) the
-R818-end housings (serial, UAC, reference): pin count and pitch (2.5 =
-XH, 2.0 = PH, 1.5 = ZH), and the colour → pin map of each kit cable,
-recorded before anything is cut.</p>
+id="163-cable-schedule--every-run-made-at-the-bench-from-the-kit-cables-no-purchase">16.3
+Cable schedule — every run made at the bench from the kit cables (no
+purchase)</h3>
+<p>None of the kit cables fit the common mic top as they come, and
+nothing is bought (operator, 2026-12-09): every run is
+<strong>made</strong> from the kit cables' wire and housings, and the
+operator solders the USB-A ends. Routes are CAD's (D, robot frame,
+mm).</p>
+<p><strong>Bench reads first:</strong> (a) the CH340 chip's place: plug
+ONLY the kit serial cable into a PC / Pi, R818 end loose; "USB-SERIAL
+CH340" appearing means the chip is in the cable's USB plug; (b) the
+R818-end housings (serial, UAC, reference): pin count, pitch (2.5 = XH,
+2.0 = PH, 1.5 = ZH), and each kit cable's colour → pin map, recorded
+before anything is cut; (c) the kit FFC: pin count, pitch, A / B
+contacts, and which face of the ring its connector is on; (d) the
+dongle's speaker and reference plug type.</p>
+<p><strong>Every USB end (rows 1–3):</strong></p>
+<ul>
+<li><strong>Pin order</strong> VBUS · D− · D+ · GND, the same at both
+ends (USB-A plug pins 1–4, read on the plug's contact face). D+ and D−
+stay side by side the whole length, never split apart.</li>
+<li><strong>Wires leave the solder cups sideways</strong>, bent 90°
+right behind the cups in the hand the row gives, inner bend R ≥ 2.</li>
+<li><strong>Strain relief:</strong> heat-shrink over the cups and the
+first ~10 mm of the bend (a bare plug's own shell covers if it has one),
+then a tie round the cable ≤ 20 behind the plug to the nearest
+anchor.</li>
+<li><strong>Body size limits (CAD):</strong> see each row. Meter each
+finished cable end to end (4 lines, no shorts between neighbours) before
+it goes in.</li>
+</ul>
+<p><strong>USB-A ends in stock:</strong> no bare solder-type USB-A plugs
+or sockets are on the bench stock list. The kit's moulded USB-A ends are
+all <strong>straight</strong> and fit none of these ports: a straight
+plug needs ~35–40 in front of the port; the room is 11.3 at HAT USB-A 2,
+15.4 at USB-A 4 and 13.7 at the Pi's stack 2. On-hand angled ends that
+may serve, if they meet the limits:</p>
+<ul>
+<li><strong>Row 1, male end:</strong> the spare <strong>NO.11</strong>
+(2 in hand, one goes to Nova's E6): its sideways "right" USB-A is the
+hand CAD already accepted at HAT USB-A 2 (overmould 6 off the face). Cut
+its USB-C end off.</li>
+<li><strong>Row 2, male end:</strong> a spare <strong>CableCreation 1 ft
+left-angle</strong> (3-pack remainder; USB 3, use only VBUS · D− · D+ ·
+GND): fits only if its bend sends the cable −X at HAT USB-A 4 and the
+overmould is ≤ 14 off the face, ≤ 9 thick. Caliper and hold it to the
+port.</li>
+<li><strong>Row 1, female socket:</strong> the kit extensions' moulded
+sockets are long; one fits only if the socket + the cable's bend is ≤
+25.7 out. Caliper it.</li>
+<li>Any end that fails its limit needs a bare solder-type USB-A plug or
+socket.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -1781,52 +1822,49 @@ recorded before anything is cut.</p>
 <th>Run</th>
 <th>Ends</th>
 <th>Length</th>
-<th>Buy / make</th>
+<th>Body limits (CAD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
 <td>Dongle USB → <strong>HAT USB-A 2</strong></td>
-<td>USB-A female (dongle in) → <strong>sideways right-angle USB-A
-male</strong>, the same hand as E6's NO.11 ("right"): HAT USB-A 2's
-mouth faces −X, cable leaves +Y. Flat ribbon, 4 wires</td>
-<td><strong>0.3 m</strong> (route ≈ 205 between the bodies, ≈ 237
-overall with the bodies; ~6 cm slack). No room to stow more: #14's D18
-loop fills y ≤ 43 over the STM32 core to 4.3 under the lid. If only the
-0.5 m comes: cut the ribbon and splice it to ~25 cm overall (solder +
-heat-shrink, joints staggered, D+ / D− kept side by side); keep the
-female end and its first ~5 cm uncut, so the bend behind the shell is
-the factory one. Female end: the 4 wires bunched round in heat-shrink
-right behind the shell, inner R ≤ 4</td>
-<td><strong>Buy as-is</strong> (Purchasing's #2, "right", 0.3 m; else
-the 0.5 m shortened as said); clip-on ferrite on it</td>
+<td>USB-A <strong>socket</strong> (the dongle plugs in) →
+<strong>sideways USB-A plug, NO.11 hand</strong>: HAT USB-A 2's mouth
+faces −X, the cable leaves +Y</td>
+<td><strong>wire ~22 cm</strong> between the two ends (route ≈ 205
+between the bodies); no stow room: #14's D18 loop fills y ≤ 43 over the
+STM32 core</td>
+<td>socket + its wire bend <strong>≤ 25.7 out</strong>: wires bunched
+round in heat-shrink right behind the socket, inner R ≤ 4. Plug as NO.11
+(6 off the face). Clip-on ferrite on the cable</td>
 </tr>
 <tr>
 <td>2</td>
 <td>R818 UAC → <strong>HAT USB-A 4</strong> (U5)</td>
-<td><strong>sideways right-angle USB-A male, cable leaving −X</strong>
-(the mirror of NO.11, "left"), overmould ≤ 14 off the port face, ≤ 9
-thick, 4 loose wires → the R818 UAC housing (bench read b)</td>
+<td>the kit UAC cable's R818 housing (bench read b) → <strong>sideways
+USB-A plug, cable leaving −X</strong> (the mirror of row 1)</td>
 <td><strong>cut 15 cm</strong> (route ~90–100: −X ~7 in front of the
 HAT, up ~15 to z ~134, −Y over the HAT under the lid to the opening at y
-~93, up onto the R818); tie it to run 1 under the lid</td>
-<td><strong>Make:</strong> buy the cable, crimp the housing; D+ / D−
-side by side, never split</td>
+~93, up onto the R818); tie it to row 1 under the lid</td>
+<td>plug <strong>≤ 14 off the port face, ≤ 9 thick</strong> (z 115–124);
+the speaker is 15.4 in front of the port</td>
 </tr>
 <tr>
 <td>3</td>
 <td>R818 CH340 serial → <strong>Pi 5 native black #2</strong> = the
 upper port of USB stack 2 (the stack farther from the Ethernet, mouth
 facing −X, z ~110.4)</td>
-<td>right-angle USB-A male, hand from CAD's e-bay gate (first guess:
-exit −Y, with E2) → the R818 serial housing (bench read b)</td>
-<td><strong>~25–30 cm</strong> (CAD rough route; CAD models and gates it
-before the buy)</td>
-<td><strong>Chip on the R818:</strong> make, like run 2. <strong>Chip in
-the cable:</strong> keep the kit serial cable's USB end and lengthen it
-at the board end, or a CH340 USB-TTL lead at 3.3 V. Bench read (a)
-decides</td>
+<td>the kit serial cable's R818 housing → sideways USB-A plug,
+<strong>hand TBD</strong> (CAD's e-bay gate; first guess: exit −Y, with
+E2)</td>
+<td><strong>~25–30 cm</strong> (CAD rough route; CAD gates it after
+bench read a)</td>
+<td>plug ≤ 13.7 out (the room to the EBC cover); CAD gives the final
+limit. <strong>If read (a) puts the CH340 in the cable's USB plug, that
+plug cannot be swapped</strong>: the cable keeps it and is lengthened at
+the R818 end, and its straight body does not fit here, so the CTO
+decides the route</td>
 </tr>
 <tr>
 <td>4</td>
@@ -5610,32 +5648,20 @@ link; ETA ~Dec 6–11; on arrival check the bend hand fits the port)</td>
 </tr>
 <tr>
 <td>U4</td>
-<td>CH340 serial cable: §16.3 run 3</td>
+<td>CH340 serial cable, made from the kit serial cable: §16.3 row 3</td>
 <td>1</td>
 <td>R818 serial → Pi 5 native black #2 (stack 2, upper port)</td>
-<td>right-angle, hand from CAD's gate</td>
-<td>⏳ buy / make decided by the CH340-location bench read (§16.3)</td>
+<td>sideways, hand from CAD's gate</td>
+<td>⏳ TO MAKE after the CH340-location bench read (§16.3)</td>
 </tr>
 <tr>
 <td>U5</td>
-<td>UAC cable, made: <strong>sideways right-angle USB-A male, USB 2.0, 4
-loose wires</strong> (Purchasing's dongle-pick #2 family, the mirror of
-E6's NO.11 "right"): plugged into HAT USB-A 4 (opening facing +Y, the
-front), the <strong>cable leaves toward −X</strong> = to the RIGHT seen
-looking into the port from the front; overmould ≤ 14 off the port face,
-≤ 9 thick (CAD). A straight plug does not fit: the speaker body is 15.4
-in front of the port (CAD ray-cast). Crimp a JST-XH on the loose end per
-the kit cable's colour → pin map (record it first); keep D+ and D− side
-by side in the flat, never split apart. <strong>Cut ~15 cm</strong> (CAD
-route ~90–100: −X ~7 in front of the HAT, climb ~15 to z ~134, −Y over
-the HAT under the lid to the opening at y ~93, up to the R818; + 3 cm);
-the string-measure on Halo + 3 cm governs. Tie it to the dongle ribbon
-under the lid</td>
+<td>UAC cable, made from the kit UAC cable: §16.3 row 2, sideways USB-A
+plug, cable −X, cut 15 cm</td>
 <td>1</td>
 <td>R818 UAC → <strong>HAT USB-A 4</strong></td>
-<td><strong>sideways right-angle, cable −X</strong></td>
-<td>🔴 <strong>TO BUY</strong> (Purchasing matches the listing photo to
-the hand above), then make</td>
+<td>sideways, cable −X</td>
+<td>🔴 <strong>TO MAKE</strong> at the bench (USB-A end per §16.3)</td>
 </tr>
 <tr>
 <td>U6</td>
@@ -5648,14 +5674,13 @@ extension</td>
 </tr>
 <tr>
 <td>U7</td>
-<td>Dongle cable: §16.3 run 1, flat ribbon USB-A F → sideways USB-A M
-("right", as NO.11), <strong>0.3 m</strong> (a 0.5 m is spliced short to
-~25 cm), + a clip-on ferrite</td>
+<td>Dongle cable, made: §16.3 row 1, USB-A socket → sideways USB-A plug
+(NO.11 hand), wire ~22 cm, + a clip-on ferrite</td>
 <td>1</td>
 <td>Sound-card dongle → down the lid opening → <strong>HAT USB-A
 2</strong></td>
-<td>sideways, "right"</td>
-<td>🔴 <strong>TO BUY</strong> (Purchasing #2); clip-on ferrite
+<td>sideways, NO.11 hand</td>
+<td>🔴 <strong>TO MAKE</strong> at the bench; clip-on ferrite
 <strong>COUNT</strong></td>
 </tr>
 <tr>
