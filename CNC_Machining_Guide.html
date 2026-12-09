@@ -19,7 +19,24 @@ can change the bit before pressing Cycle Start.
 <strong><code>X=0, Y=−170</code></strong> or
 <strong><code>X=130, Y=0</code></strong> — 20+ mm clear of the longest
 edge so the operator has room for the tool.</li>
+<li>⚠️ <strong>Superseded 2026-11-21 for every current program:</strong>
+the M0 park is <code>G53 G0 Z-5</code> → <code>G53 G0 X10</code> →
+<code>G53 G0 Y780</code> (back-left, gantry behind the parts; machine
+home DRO = X0 Y833 Z0), with <code>G53 G0 Z-5</code> before every
+spindle start after an M0. The old work-coordinate parks above put the
+gantry over the parts.</li>
 </ul></li>
+<li><strong>Never trust a saved zero — edge-find before every cut
+(2026-12-09).</strong> The heatsink-puck zero saved on 2026-11-22
+(Machine X 92.24, Y 542.37) was <strong>21 mm off in Y</strong>: a tape
+check said "65 mm", and a machine edge-find (drill tip jogged over the
+bar's front edge, Machine Y 492) showed the true front-to-zero distance
+was 50.4 mm instead of 29.5. The corrected zero was Y 521.5, and the
+pucks then came out perfect. Rule: before every real cut, even after a
+clean air cut, jog the tool tip over a physical stock edge and compare
+the Machine DRO with the expected value. A matching DRO only proves the
+machine returned to the saved number, not that the number was right. An
+air cut 30 mm above the stock will not show a Y error of this size.</li>
 <li><strong>Peck-drill vs. direct drill.</strong> We peck-drill (and
 spot-mark with an end mill first) only when the drill could wander on
 entry. Rule of thumb:
