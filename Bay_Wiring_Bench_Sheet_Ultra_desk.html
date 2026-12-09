@@ -410,11 +410,14 @@ POWER wires</strong> (the I²C signal wires are step 8):</p>
 <ul>
 <li>Before screwing each board: meter each mounting hole open to every
 pin (HL-PBB: to both buses).</li>
-<li>Screw on the breakout (M3 × 8 ×2), then the G469 onto it with
-<strong>its 3V3 / 5V corner over the breakout's silk-1 end</strong>, +
-M2 × 8 ×2 into its support posts. <strong>Beep G469 terminal 1 to the Pi
-header's pin 1 end of the breakout before landing any wire</strong>: the
-wrong way round puts 5 V on 3V3 / GPIO pins.</li>
+<li>Screw on the breakout (M3 × 8 ×2), then the G469 onto it
+<strong>turned 180°: its 3V3 / 5V corner (terminals 1 and 2) over the
+breakout's silk-"40" end</strong>, + M2 × 8 ×2 into its support posts
+(if the two holes over the posts don't line up, use the other diagonal
+pair). This goes with the electronics-bay breakout turned so its ribbon
+connector points away from the STM32: both turned, every G469 label is
+on its own Pi pin. Go by the G469 labels, never the breakout's silk. The
+beep test that proves both is in section 3, before first power.</li>
 <li>Screw INA-MAIN onto its raised posts (header toward the PSU end) and
 INA-BATT onto its posts (M1.7 × 6 ×2 each), and the HL-PBB (M3 × 8
 ×2).</li>
@@ -718,11 +721,14 @@ first power step 3</strong> (red goes on +, black on −, by its
 silk).</li>
 <li>FFC ribbon (#30, from the breakout up to the Pi): blue stripe facing
 up (away from the board) at both ends; at least 30 mm of slack at each
-end. From the breakout's connector it goes up the gap beside the buck's
-−X side, over the buck's display half (never over the coil), one 45°
-fold, then up through the lid window. <strong>The span over the buck is
-untied:</strong> it rests on the display and lifts by hand to read the
-display and press its buttons.</li>
+end. At the Pi end, the electronics-bay breakout sits upside down on the
+HAT with its ribbon connector pointing away from the STM32, so the
+ribbon runs straight out to the back-cover hole. From the breakout's
+connector it goes up the gap beside the buck's −X side, over the buck's
+display half (never over the coil), one 45° fold, then up through the
+lid window. <strong>The span over the buck is untied:</strong> it rests
+on the display and lifts by hand to read the display and press its
+buttons.</li>
 <li>Pi cooler extension (#31), its G469 ends (the JST-PH ends plug into
 the cooler): red into G469 terminal 4 (printed 5V); black into terminal
 14 (printed GND); blue (PWM) into terminal 12 (printed 18); yellow
@@ -842,7 +848,25 @@ nulled): 0.0–0.1 Ω (a 4-wire milliohm meter reads ~2 mΩ).</li>
 <li>INA-MAIN's GND screw to the power block's B bus: it beeps.</li>
 <li>Each I²C wire from INA-SERVO back to its G469 pin (3 / 5 / 1 / 9):
 it beeps.</li>
-<li>G469 pin 1 to the Pi's pin 1 through the FFC ribbon: it beeps.</li>
+<li><strong>G469 + breakout turn check</strong> (FFC ribbon in, both its
+latches closed, Pi off). Why: the electronics-bay breakout was once
+fitted turned with the G469 not turned; the ribbon fitted and ran fine,
+but the INA226 didn't answer, because the I²C wires sat on the wrong Pi
+pins. This proves both turns together:
+<ul>
+<li>a. G469 terminal 1 (printed 3V3) to terminal 17 (printed 3V3): it
+beeps.</li>
+<li>b. Terminal 2 (printed 5V) to terminal 4 (printed 5V): it
+beeps.</li>
+<li>c. Terminal 6 (printed GND) to terminal 39 (printed GND): it beeps;
+and terminal 6 to the Pi's USB-A shell: it beeps.</li>
+<li>d. Terminal 2 (5V) to terminal 6 (GND): not a short (a short chirp
+as the capacitors charge is fine).</li>
+<li>e. Terminal 1 (3V3) to terminal 6 (GND): not a short.</li>
+<li>f. Any of these wrong: stop. One of the two boards is the wrong way
+round (with only one turned, a–c all stay silent). Turn that board 180°;
+never re-wire. Then repeat a–e.</li>
+</ul></li>
 <li>The Pi cooler extension, plugged into the cooler: G469 terminal 4 to
 terminal 14 not a short; each colour beeps through to its cooler
 wire.</li>

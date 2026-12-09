@@ -494,9 +494,10 @@ retired.</p>
 used throughout this section:</p>
 <ul>
 <li><strong>Elec-bay breakout</strong> = MECCANIXITY FFC/FPC board,
-<strong>female 2×20</strong> variant. Mounts on the Pi5 GPIO (via the
-tall header, inverted per <code>Electronics_Bay_Design.md</code> §4).
-Female socket faces the Pi5 GPIO male pins.</li>
+<strong>female 2×20</strong> variant. Mounts inverted on the Waveshare
+HAT's 40-pin pass-through, <strong>turned so its FPC connector points
+AWAY from the STM32</strong> (<code>Electronics_Bay_Design.md</code>
+§4). Female socket faces the pass-through pins.</li>
 <li><strong>FFC</strong> = 40-pin 0.5 mm pitch A-type FFC ribbon,
 <strong>500 mm</strong> length. Connects the two MECCANIXITY breakouts.
 Current part per <code>Electronics_Bay_Design.md</code> §3.5
@@ -664,16 +665,15 @@ connection map</strong></a> in
 <blockquote>
 <p>✅ <strong>Drawn in the same orientation as the label sheet in <a
 href="#4-power-bay-g469-terminal-block--ffc-chain-mount">§4 step
-3</a></strong> — <strong>pin 1 at the BOTTOM, ODD pins on the LEFT
-(inner / jumper side), EVEN on the RIGHT (outer side)</strong>, FFC
-exiting left toward the ARM/DROK side, pins 39/40 at the top. Read the
-two figures together: the label sheet says what to write on each screw,
-this one says what to land on it.</p>
-<p>⚠️ <strong>The vendor product photo is mirrored from both of
-them.</strong> On a Pi — and in the G469's own product-photo silk — the
-odd row is on the <em>right</em> standing at the pin-1 end; on this
-breakout as built it is on the <em>left</em>. Cross-read the product
-photo with either figure and every landing lands on the wrong screw.</p>
+3</a></strong> — the G469 seated <strong>turned 180°</strong>:
+<strong>G469 pin 1 at the TOP (over the breakout's silk "40" end), ODD
+pins on the RIGHT (outer side), EVEN on the LEFT (inner side, toward the
+FFC)</strong>, FFC exiting left toward the ARM/DROK side, pins 39/40 at
+the bottom. Read the two figures together: the label sheet says what to
+write on each screw, this one says what to land on it.</p>
+<p>⚠️ <strong>The vendor product photo is a different view.</strong>
+Don't read it together with these two. Cross-read the product photo with
+either figure and every landing lands on the wrong screw.</p>
 </blockquote>
 <blockquote>
 <p>⚠️ <strong>That table is the source of truth, not this
@@ -698,7 +698,7 @@ device — Fan-1 vs Fan-2 tach on GPIO5/GPIO6, or RX vs TX inside one
 UART. Those stay eyeball items.</p>
 </blockquote>
 <p><img src="images/electronics_bay/g469_landing_map.png"
-alt="Power-bay Geekworm G469 landing map. The board is drawn in the bay&#39;s own orientation — pin 1 at the BOTTOM, ODD pins in the LEFT column (inner/jumper side), EVEN pins RIGHT — with every wired terminal coloured by subsystem and leadered out to the device and destination pin it carries: I²C (INA226, bay TMP102, and the onward run to the wand), 4× HC-SR501 PIR, the two bay fans&#39; PWM and tach signals, Ultra&#39;s Pi 5 CPU cooler (Ultra only: PWM, tach and GND on pins 12 / 18 / 14, and a 3rd conductor on 5V pin 4), the SPS30 and ZE15-CO UARTs, device power off the header, and two reserved pins drawn but deliberately unwired. Each shared terminal carries a ×2 or ×3 badge giving the number of conductors in its one ferrule. Four panels below cover the wand&#39;s 6-net tether split across two connectors (SIG OUT 3-pin for SDA/SCL/3V3, PWR OUT 3-pin whose third conductor GND-logic is the wand&#39;s star ground and lands on pin 9), the fan and wand power that does not come off this board at all, the 3V3 rail&#39;s five loads now pinned across its two screws, and the settled ferrule-capacity question." /></p>
+alt="Power-bay Geekworm G469 landing map. The board is drawn in the bay&#39;s own orientation, the G469 turned 180° — pin 1 at the TOP, ODD pins in the RIGHT column (outer side), EVEN pins LEFT (inner side) — with every wired terminal coloured by subsystem and leadered out to the device and destination pin it carries: I²C (INA226, bay TMP102, and the onward run to the wand), 4× HC-SR501 PIR, the two bay fans&#39; PWM and tach signals, Ultra&#39;s Pi 5 CPU cooler (Ultra only: PWM, tach and GND on pins 12 / 18 / 14, and a 3rd conductor on 5V pin 4), the SPS30 and ZE15-CO UARTs, device power off the header, and two reserved pins drawn but deliberately unwired. Each shared terminal carries a ×2 or ×3 badge giving the number of conductors in its one ferrule. Four panels below cover the wand&#39;s 6-net tether split across two connectors (SIG OUT 3-pin for SDA/SCL/3V3, PWR OUT 3-pin whose third conductor GND-logic is the wand&#39;s star ground and lands on pin 9), the fan and wand power that does not come off this board at all, the 3V3 rail&#39;s five loads now pinned across its two screws, and the settled ferrule-capacity question." /></p>
 <p><strong>Three things the drawing makes obvious that the table does
 not:</strong></p>
 <ol type="1">
@@ -1148,33 +1148,33 @@ face.</p>
 <p><img
 src="images/external_sensors/meccanixity_ffc_board_male_silk_correct.png"
 alt="Power-bay MECCANIXITY breakout (MALE variant) — silk is CORRECT on both faces (unlike the female variant above). Top-right view shows the male 2×20 header + FPC connector face; bottom-left view shows the opposite face. Pin numbers on both faces are consistent with each other — reading either face gives the same pin identification. The male board is mounted normally (not inverted) in the power bay per §4 step 2." /></p>
-<p><strong>The physical alignment rule (locked at bench dry-fit
-2026-08-02):</strong></p>
+<p><strong>The physical alignment rule:</strong></p>
 <ul>
 <li>Invert the breakout (female socket faces DOWN onto the pass-through
 pins).</li>
-<li>Rotate the inverted board so the <strong>FPC (flip-lock,
-cable-entry) connector end points OVER / TOWARD the STM32 board</strong>
-(which sits adjacent to the Pi5 in the bay). The FPC connector end is
-UNAMBIGUOUS — you can identify it by touch or eye without reading any
-silk (it's the end with the black + white plastic clamp mechanism).</li>
+<li>Turn the inverted board so the <strong>FPC (flip-lock, cable-entry)
+connector end points AWAY from the STM32 board</strong> (toward the
+back-cover exit). This keeps the STM32's BOOT and RST buttons reachable
+from the top. The FPC connector end is UNAMBIGUOUS — you can identify it
+by touch or eye without reading any silk (it's the end with the black +
+white plastic clamp mechanism).</li>
 <li>Press down onto the pass-through pins. Fully flush seat.</li>
 </ul>
-<p><strong>That's it.</strong> With the FPC connector pointing
-STM32-ward, the breakout's pin 1 lands correctly over Pi5 GPIO pin 1
-(which is the corner pin at the SD-card-slot end of the Pi5 GPIO header
-— the ONE pin with a SQUARE silkscreen pad among the 40; see Pi5 GPIO
-pinout reference at the top of this section for the pin map).</p>
+<p><strong>What this does to the pins:</strong> with the FPC end
+pointing away from the STM32, the breakout's socket <strong>pin
+40</strong> sits over Pi5 GPIO <strong>pin 1</strong> (the corner pin at
+the SD-card-slot end — the ONE pin with a SQUARE silkscreen pad among
+the 40). So power-bay header pin n carries Pi pin 41−n. <strong>Step 3
+seats the G469 turned 180° on the power-bay header, which puts every
+G469 label back on its own Pi pin.</strong> The two turns go together:
+never one without the other.</p>
 <p><img
 src="images/electronics_bay/elecbay_pi5_stack_asbuilt_20260923.png"
 alt="Electronics bay as-built, 2026-09-23, before the Waveshare HAT+ replaced the X1001 (today the breakout sits on the HAT&#39;s pass-through) — Pi5 stack with the FPC breakout above it (silk face and both pin-number columns visible = the correct-to-read face), 40P GPIO FFC exiting toward the bay wall, Kingston NVMe on the X1001 carrier at right on its own PCIe FPC (the black S2Pi ribbon — NOT the GPIO chain), STM32 controller carrier at lower left. Working state: the INA226 in the power bay reads the bus through this chain." /></p>
 <p><img src="images/hardware/elecbay_fpc_orientation.png"
-alt="Elec-bay FPC breakout — inverted mount and the rotation that sets pin 1. SIDE view: Pi5 on 5 mm standoffs, GPIO pins into the extra-tall 2×20 stacking header, breakout INVERTED on the header&#39;s 12 mm upper pins with its blind female socket face DOWN, FPC connector on the now-top face, FFC folding 180° back over the board toward the back-cover exit (blue stripe UP both ends, no flip). PLAN view: rotating the inverted board so the FPC connector end points AT the STM32 carrier is the entire alignment — it puts breakout pin 1 over Pi5 pin 1 (the square-pad corner pin at the SD-card end). Bottom boxes: the 4-step assembly order, and the 180°-wrong consequence — pin 1 ↔ pin 40 end-to-end, step-5 symptom = G469 &quot;3V3&quot; terminal reads a floating GPIO level instead of 3.3 V; fix by rotating the breakout, never by re-wiring. Companion figure to the power-bay G469 mating diagram in step 3." /></p>
-<p><strong>Post-boot verification (belt-and-suspenders after step 5
-below):</strong> if G469 pin 1 reads a floating GPIO level instead of
-3.3 V, the elec-bay breakout is 180° mis-rotated (FPC connector pointing
-AWAY from the STM32 instead of toward it). Power off, rotate the
-elec-bay breakout 180°, re-test.</p></li>
+alt="Elec-bay FPC breakout — inverted, FPC end away from the STM32. SIDE view: Pi5 on 5 mm standoffs, the Waveshare HAT+ on the GPIO, the breakout INVERTED on the HAT&#39;s 40-pin pass-through with its blind female socket face DOWN, FPC connector on the now-top face at the end away from the STM32, FFC running straight out toward the back-cover exit with no fold (blue stripe UP both ends). PLAN view: the FPC end points away from the STM32, which keeps its BOOT / RST buttons reachable from the top and puts breakout socket pin 40 over Pi5 pin 1. Bottom boxes: the 4-step assembly order (ending with the G469 seated turned 180° and the unpowered beep test), and what happens if only one of the two boards is turned — pin 1 ↔ pin 40 end to end; fix by turning the wrong board, never by re-wiring. Companion figure to the G469 label sheet in step 3." /></p>
+<p><strong>Check:</strong> the unpowered beep test in step 5 catches a
+board turned the wrong way before anything is powered.</p></li>
 </ul></li>
 <li><p><strong>Power bay</strong> — the power-bay breakout self-taps
 onto the carrier's 2 posts with <strong>M3 × 8 pan self-taps</strong>
@@ -1193,7 +1193,11 @@ in the power bay prints <strong>only the ODD numbers (1, 3, 5 …
 39)</strong> beside the inner pin row — <strong>pin 2 is the unlabeled
 outer-row pin beside "1"</strong>, and the even row is identified by
 counting from it. This is the pin-1 identification for <strong>anything
-landed directly on these header pins</strong>.</li>
+landed directly on these header pins</strong>. With the elec-bay
+breakout turned (step 1), header pin n carries Pi pin 41−n, and the G469
+sits on it turned 180° (step 3): <strong>the G469's label 1 (3V3) is at
+the breakout's silk "40" end.</strong> Go by the G469 labels, never the
+breakout silk.</li>
 </ul>
 <p><strong>Breakout photos (2026-09-23, G469 not fitted):</strong></p>
 <p><img
@@ -1212,35 +1216,35 @@ the product photos show labels; the physical board is blank (operator,
 2026-09-23). The labels are applied AFTER the terminals' true nets are
 anchored by measurement. The working rule:</p>
 <blockquote>
-<p><strong>Every screw terminal carries the header pin DIRECTLY BESIDE
-it</strong> (the G469 routes each socket row straight out to its
-adjacent terminal column). This holds in <strong>both</strong> 180°
-seatings, so the mount orientation does not matter. The chain stays
-straight — header pin n = Pi pin n, no elec-bay changes, FFC
-untouched.</p>
+<p><strong>The G469 sits on the header TURNED 180°.</strong> Each screw
+is wired to the G469 socket pin beside it, and the labels are stuck on
+the G469, so they travel with it. The elec-bay breakout is turned (step
+1), so header pin n carries Pi pin 41−n; the G469 turned puts its socket
+k on header pin 41−k, which carries Pi pin k. <strong>Every G469 label k
+= Pi pin k.</strong> Its 3V3 / 5V corner sits at the breakout's silk
+"40" end.</p>
 </blockquote>
 <p><img src="images/hardware/g469_bay_labels.png"
-alt="G469 in the power bay — the label map, drawn in the bay&#39;s real orientation: FFC ribbon exits LEFT toward the ARM/DROK side, header on the RIGHT, breakout pin 1 at the BOTTOM where the INA226 bring-up jumpers were. All 40 screw terminals labeled with their true nets: odd pins (3V3, SDA, SCL, IO4, GND, IO17 … up the inner/jumper side), even pins (5V, 5V, GND, TXD, RXD, IO18 … up the outer side). The board ships blank — these are the labels to apply. Rule box: every terminal carries the header pin directly beside it, valid in both 180° seatings; verify with 3V3=3.3 V, both 5V=5 V, GND continuity before labelling or landing wires." /></p>
+alt="G469 in the power bay — the label map, drawn in the bay&#39;s real orientation: FFC ribbon exits LEFT toward the ARM/DROK side, header on the RIGHT, the G469 seated turned 180° with its pin 1 at the TOP (the breakout&#39;s silk &quot;40&quot; end). All 40 screw terminals labeled with their true nets: odd pins (3V3, SDA, SCL, IO4, GND, IO17 … down the outer side), even pins (5V, 5V, GND, TXD, RXD, IO18 … down the inner side). The board ships blank — these are the labels to apply. Rule box: G469 label k = Pi pin k because the elec-bay breakout and the G469 are both turned 180°; the unpowered beep test before first power, then 3V3 = 3.3 V and both 5V = 5 V." /></p>
 <p>✅ <strong>VALIDATED AS-BUILT 2026-09-23:</strong> the INA226 reads
 <strong>0x44 / 13.71 V</strong> from the Pi through the complete chain —
 ferruled wires → labeled G469 terminals → power-bay breakout → FFC →
 elec-bay breakout → Pi5 I²C. This step is proven hardware, not plan.</p>
 <p><strong>Procedure:</strong></p>
 <ol type="1">
-<li>Push the G469's underside socket straight down onto the header —
-flush, no visible pin gap. Either way round. Then <strong>M2 × 8
+<li>Push the G469's underside socket straight down onto the header,
+<strong>turned 180°: its label-1 (3V3) corner at the breakout's silk
+"40" end</strong> — flush, no visible pin gap. Then <strong>M2 × 8
 ×2</strong> through two of its corner holes into the carrier's two
-support posts (shim at fit, never force; §11.3.9).</li>
-<li><strong>Verify — three readings anchor all 40 terminals:</strong>
-bottom-left terminal (beside breakout silk 1) → any GND = <strong>3.3
-V</strong>; both bottom-right terminals → GND = <strong>5 V</strong>;
-any GND terminal ↔︎ Pi ground = continuity (unpowered).</li>
+support posts (shim at fit, never force; §11.3.9). If the two holes over
+the posts don't line up turned, use the other diagonal pair.</li>
 <li><strong>Label the board per the figure</strong> (label maker / paint
-pen), starting from the verified 3V3 corner.</li>
-<li>Re-land the INA226 wires on the labeled <strong>3V3 / SDA / SCL /
-GND</strong> terminals at that same bottom corner — the corner the
-jumpers came off. Re-run the three readings after any future
-re-seat.</li>
+pen), 3V3 at the top-right corner.</li>
+<li><strong>Run the unpowered beep test (step 5a)</strong> before any
+power, then the powered readings (step 5).</li>
+<li>Land the INA226 wires on the labeled <strong>3V3 / SDA / SCL /
+GND</strong> terminals at the top-right corner. Re-run the beep test
+after any future re-seat.</li>
 </ol></li>
 <li><p><strong>FFC routing — insert blue-stripe UP at BOTH ends. No flip
 needed.</strong> (See <a
@@ -1252,24 +1256,42 @@ path.)</p>
 toward the connector's PCB-side fingers). This works despite the
 elec-bay breakout being inverted — bench-verified 2026-08-02. Close each
 flip-lock only after the FFC is fully seated.</li>
-<li><strong>Why no flip:</strong> A-type FFC is straight-through (wire N
-at end A → wire N at end B). Each MECCANIXITY board's PCB traces map its
-socket pin N to FPC-connector wire N (intrinsic to the board design;
-unaffected by the physical mounting orientation of the board). Inverting
-the elec-bay breakout changes where pin 1 sits in 3D space but does NOT
-change the pin-1-to-wire-1 electrical mapping. Combined with the step 1
-rotation rule (FPC end at STM32) that puts breakout pin 1 physically
-over Pi5 GPIO pin 1, the whole chain — Pi5 pin 1 → elec-bay breakout pin
-1 → wire 1 → power-bay breakout pin 1 → G469 pin 1 — is straight-through
-with no flip anywhere.</li>
-<li><strong>Route:</strong> the FFC exits the inverted elec-bay breakout
-and <strong>folds 180° back over the top of the breakout PCB</strong>,
-then routes to the <strong>electronics-bay back-cover big cable
-hole</strong>. Through the back-cover hole, the FFC drops down through
-the <strong>base-servo hole</strong> in the Hiwonder black base plate
-into the power bay area (bundled with the OAK-D S2 cable, iFLYTEK mic
+<li><strong>The pin walk:</strong> A-type FFC is straight-through (wire
+n at one end → wire n at the other), and each MECCANIXITY board maps its
+socket pin n to FPC wire n, whichever way it is mounted. Elec-bay
+breakout turned: Pi pin 1 (3V3) → socket 40 → wire 40 → power-bay header
+pin 40 → G469 socket 1 (turned) → label <strong>3V3</strong>. Pi 2 (5V)
+→ 39 → 39 → 39 → G469 2 → <strong>5V</strong>. Pi 39 (GND) → 2 → 2 → 2 →
+G469 39 → <strong>GND</strong>. Pi 40 (GPIO21) → 1 → 1 → 1 → G469 40 →
+<strong>IO21</strong>.</li>
+<li><strong>Route:</strong> the FFC leaves the inverted elec-bay
+breakout's FPC connector <strong>straight toward the electronics-bay
+back-cover big cable hole</strong> (the connector points that way; no
+fold). Through the back-cover hole, the FFC drops down through the
+<strong>base-servo hole</strong> in the Hiwonder black base plate into
+the power bay area (bundled with the OAK-D S2 cable, iFLYTEK mic
 extension, and STM32 servo bus cable per Electronics_Bay_Design.md §4
-Route A).</li>
+Route A). 5a. <strong>Unpowered beep test — before first power.</strong>
+<strong>Why it exists:</strong> the operator once fitted the elec-bay
+breakout turned with the G469 not turned. The ribbon fitted and ran
+fine, but the INA226 didn't answer, because the I²C wires sat on the
+wrong Pi pins. Both turns go together, so test them together, Pi off,
+both FFC flip-locks closed, meter on continuity, probing only G469
+screws plus one Pi ground point (the Pi's USB-A or Ethernet shell):</li>
+<li>a. G469 <strong>3V3</strong> (pin 1) ↔︎ <strong>3V3</strong> (pin
+17): beeps (the Pi joins its two 3V3 pins).</li>
+<li>b. G469 <strong>5V</strong> (pin 2) ↔︎ <strong>5V</strong> (pin 4):
+beeps.</li>
+<li>c. G469 <strong>GND</strong> (pin 6) ↔︎ <strong>GND</strong> (pin
+39): beeps; and GND (pin 6) ↔︎ the Pi's USB-A shell: beeps.</li>
+<li>d. G469 <strong>5V</strong> (pin 2) ↔︎ <strong>GND</strong> (pin 6):
+must <strong>NOT</strong> beep (a short chirp as the capacitors charge
+is fine).</li>
+<li>e. G469 <strong>3V3</strong> (pin 1) ↔︎ <strong>GND</strong> (pin 6):
+must <strong>NOT</strong> beep.</li>
+<li>f. Any check wrong: <strong>stop.</strong> One of the two boards is
+the wrong way round (with only one turned, a–c all stay silent). Turn
+the wrong board 180°, never re-wire. Then re-run a–e.</li>
 </ul></li>
 <li><p><strong>Verify</strong> — polarity + pin-1 alignment: with the Pi
 powered, probe pin 1 (labeled 3V3) on G469 vs pin 6 (labeled GND):</p>
@@ -1279,11 +1301,9 @@ V) vs GND → should read ~5 V. Assembly is good.</li>
 <li><strong>Reads ~0 V or floating</strong> → the FFC is not seated, or
 one flip-lock is open. Re-seat both ends (both blue-stripe UP).</li>
 <li><strong>Reads any GPIO signal (~0 or 3.3 V depending on IO state),
-NOT rail voltage</strong> → pin-1 ↔︎ pin-40 swap end-to-end. Most likely
-cause: the elec-bay breakout is 180° mis-rotated (FPC connector pointing
-AWAY from the STM32 instead of toward it — see step 1's physical rule).
-Power off, rotate the elec-bay breakout 180°, re-test. Less likely: one
-end of the FFC was inserted blue-stripe DOWN by mistake.</li>
+NOT rail voltage</strong> → pin-1 ↔︎ pin-40 swap end-to-end: only one of
+the two boards is turned (step 1 elec-bay breakout, step 3 G469). Power
+off, turn the wrong one 180°, re-run step 5a.</li>
 <li><strong>Empty <code>i2cdetect</code> bus AND/OR the Pi unstable or
 rebooting</strong> → the G469 is not seated flush. Bench-diagnosed
 2026-09-23: a partial seat shorted through the socket and presented as
@@ -1309,9 +1329,8 @@ with a Kapton wrap or silicone foam ring; nothing rotates at this hole
 bundle still shouldn't rub the plate edge.</li>
 </ul>
 <p><strong>Why 500 mm (not 250 mm):</strong> 250 mm is too short for the
-routed inter-bay path once service loops are added at each aperture and
-Route A's fold-back over the breakout board. 10 × 500 mm in stock. See
-EXTERNAL doc §13 BOM line 4.</p>
+routed inter-bay path once service loops are added at each aperture. 10
+× 500 mm in stock. See EXTERNAL doc §13 BOM line 4.</p>
 <hr />
 <h2 id="5-ina226-power-monitor-install--mount--3-pad-mods--wiring">5.
 INA226 Power-Monitor Install — Mount + 3 Pad Mods + Wiring</h2>
@@ -4108,25 +4127,32 @@ end.</strong></li>
 <strong>ODD row = −Y</strong> (inner, toward the FFC socket). This
 matches CAD's existing "odd −Y / even +Y" note.</li>
 </ul></li>
-<li><strong>The stacked G469 mates pin-for-pin</strong>, so G469 pin n
-sits over header pin n: its <strong>3V3 (1) / 5V (2) corner is at
-+X</strong>, its odd terminals on the −Y long edge, its even terminals
-on the +Y long edge, wire entries facing outward. ⚠️ The G469 socket is
-symmetric and CAN go on rotated 180° (pin 1 ↔︎ 40). Keep the §4 step-3
-rule: the G469's 3V3/5V corner over the breakout's silk-1 end. Then the
-step-5 check ("3V3" terminal reads 3.3 V).</li>
+<li><strong>The G469 is seated TURNED 180° on this header</strong>
+(operator + CTO 2026-12-08), because the elec-bay breakout is turned
+(FPC end away from the STM32, §4 step 1) and header pin n carries Pi pin
+41−n. The G469's socket k sits on header pin 41−k, so <strong>G469 label
+k = Pi pin k</strong>, and:
+<ul>
+<li>its <strong>3V3 (1) / 5V (2) corner is at −X</strong> (over header
+pins 39/40), its <strong>odd labels on the +Y long edge</strong>, its
+<strong>even labels on the −Y long edge</strong>, wire entries facing
+outward;</li>
+<li>its labels <strong>39 / 40 are at +X</strong>, over the breakout's
+silk-"1" end. Go by the G469 labels, never the breakout silk.</li>
+<li>Check before first power: the §4 step 5a unpowered beep test.</li>
+</ul></li>
 <li><strong>What it means for landings:</strong>
 <ul>
-<li><strong>The +X end (riser end) holds pins 1–6:</strong> 3V3 1, 5V 2,
-SDA 3, 5V 4, SCL 5, GND 6. So the <strong>I²C chain + TETHER-S
-(1/3/5/9), the PIR 5 V/GND (2/6) and the SPS30/ZE15 5 V (4)</strong> are
-all nearest the +X end. CAD may want those landings at +X, not at the −X
-climb.</li>
-<li><strong>The −X end holds 33–40:</strong> PIR-FR's OUT (40) + PIR-FL
-(38) + PIR-BL (36), fan PWM 32.</li>
-<li>So <strong>PIR-FR, landing at the +X/riser end (option B), runs the
-full row (~50 mm) to pin 40 at −X.</strong> That's fine electrically, as
-approved; just dress it along the even-row edge.</li>
+<li><strong>The −X end holds labels 1–6:</strong> 3V3 1, 5V 2, SDA 3, 5V
+4, SCL 5, GND 6. So the <strong>I²C chain + TETHER-S (1/3/5/9), the PIR
+5 V/GND (2/6) and the SPS30/ZE15 5 V (4)</strong> land at the −X
+end.</li>
+<li><strong>The +X (riser) end holds labels 33–40:</strong> PIR-FR's OUT
+(40) + PIR-FL (38) + PIR-BL (36), fan PWM 32.</li>
+<li>Every landing sits at the mirror of its CAD-routed position, up to
+~48 mm along the row (the terminals span 48.3 mm, pin pair 1/2 to
+39/40). The bench cut lengths cover it (§16c, D); the CAD routes are not
+re-run (bench wiring decides).</li>
 </ul></li>
 </ul>
 <p><strong>PIRs and the TMP102 on the carrier:</strong></p>
@@ -5657,7 +5683,13 @@ PHONE-USB reroute, carrier release b6a53ce7; INA226-MAIN at X
 165.5–186.5 / Y 40–65, carrier + routes + wired bay dae51147: carrier
 PASS 99/99, route gates and wired HV bay PASS desk + ceiling),
 centreline face to face, no strip or slack. <strong>Cut</strong> =
-routed + both strips + ~20 mm, rounded up. The bench cut lists (Assembly
+routed + both strips + ~20 mm, rounded up. <strong>G469 runs (rows 12,
+13 hop 1, 15–18): + the turned-G469 allowance (D).</strong> CAD routed
+them to the G469 seated the other way round; turned, each label sits at
+the mirror of its routed spot, (19 − 2k) × 2.54 mm along the row for
+label pair k = 0 (1/2) … 19 (39/40), so up to 48.3 mm. Each run's cut
+adds the largest shift among its own labels, rounded up; the CAD routes
+are not re-run (bench wiring decides). The bench cut lists (Assembly
 Guide §16f.3 desk, §16g.3 ceiling) cut some runs longer, to cover both
 G469 pin-1 cases and the longer ceiling routes; where they differ, cut
 to the bench list. Every 18 AWG run is gated at Ø3.3, above the stock's
@@ -5897,7 +5929,7 @@ if it overruns</td>
 <td><strong>FAN-SIG</strong></td>
 <td>4 × 26</td>
 <td>122</td>
-<td><strong>155</strong></td>
+<td><strong>185</strong> (D: + 28 for the turned G469)</td>
 <td>Splice joints</td>
 <td>G469: both PWM in <strong>one ferrule at pin 32</strong>; TACH →
 <strong>29 / 31</strong>, each sharing its ferrule with its 10 k
@@ -5911,7 +5943,8 @@ pull-up; pull-ups' other ends → <strong>17</strong></td>
 <td>G469 → INA-MAIN 65.4–68.1 · INA-MAIN → INA-BATT 62.4–67.6 (Dupont
 back (176, 21) → (192.5, 57)) · INA-BATT → TMP102 65.2 (from INA-BATT's
 header, CAD a38dc218) · TMP102 → INA-SERVO 171</td>
-<td><strong>105 / 105 / 105 / 205</strong></td>
+<td><strong>155</strong> (D: + 49 for the turned G469) <strong>/ 105 /
+105 / 205</strong></td>
 <td>G469 <strong>3 SDA / 5 SCL / 1 3V3 / 9 GND</strong> (shared ferrules
 per the landing map)</td>
 <td>Each board: <strong>female 2.54 mm 4-way housing, each contact
@@ -5937,7 +5970,8 @@ block</td>
 <td><strong>TETHER-S</strong></td>
 <td><strong>1 × 22 GND-logic + 3 × 26</strong></td>
 <td>44 in the bay + ≤ 897 outside</td>
-<td><strong>1.13 m (22) · 1.11 m (26)</strong> (Assembly §16g.3)</td>
+<td><strong>1.13 m (22) · 1.11 m (26)</strong> (Assembly §16g.3; covers
+the turned G469's + 49, D)</td>
 <td>G469 <strong>9</strong> (GND-logic) and <strong>3 / 5 / 1</strong>,
 each in an AIRIC violet with its I²C chain conductor</td>
 <td>Same 6-pin housing: GND-logic <strong>6</strong>, signals <strong>3
@@ -5985,7 +6019,8 @@ twisted</td>
 <td><strong>237 / 285 / 50 / 244</strong> (ceiling wired bay, CAD
 34233681; BL / BR = the fan-side pair at centre 68; FL / FR at centre
 25)</td>
-<td><strong>270 / 320 / 80 / 280</strong></td>
+<td><strong>320 / 370 / 130 / 330</strong> (D: + 49 for the turned
+G469)</td>
 <td>PIR: <strong>Dupont 3-way female</strong>, crimped by net (read the
 HC-SR501 silk)</td>
 <td>G469: OUT → <strong>36 / 11 / 38 / 40</strong>; 5 V → <strong>pin
@@ -5997,8 +6032,8 @@ HC-SR501 silk)</td>
 <td><strong>SPS30</strong></td>
 <td>4 × 26 + vendor ZH1.5 pigtail</td>
 <td>85–90 on-carrier (over the G469 stack)</td>
-<td><strong>125</strong> on-carrier <strong>+ measure</strong> the drop
-below the opening</td>
+<td><strong>170</strong> on-carrier (D: + 44 for the turned G469)
+<strong>+ measure</strong> the drop below the opening</td>
 <td>SPS30 ZH1.5 (vendor) + staggered solder splices</td>
 <td>G469 <strong>4 / 8 / 10 / 20</strong> (E0208; <strong>pin 4 = two
 conductors in one ferrule</strong> with the ZE15's 5 V)</td>
@@ -6009,8 +6044,8 @@ conductors in one ferrule</strong> with the ZE15's 5 V)</td>
 <td><strong>ZE15</strong></td>
 <td>4 × 26</td>
 <td>85–90 on-carrier</td>
-<td><strong>125</strong> on-carrier <strong>+ measure</strong> the drop
-to the sensor</td>
+<td><strong>170</strong> on-carrier (D: + 44 for the turned G469)
+<strong>+ measure</strong> the drop to the sensor</td>
 <td>ZE15 header pins: solder + heat-shrink</td>
 <td>G469 <strong>4 / 25 / 24 / 21</strong></td>
 <td>Card B3</td>
@@ -6063,8 +6098,8 @@ TETHER-S GND-logic 1.13, PHONE-IN 0.82</td>
 </tr>
 <tr>
 <td><strong>26 AWG</strong></td>
-<td><strong>~9.9 m (~33 ft)</strong> + the two sensor drops</td>
-<td>FAN-SIG 0.62, I²C chain 2.14, PIRs 2.85, SPS30 + ZE15 1.00, TETHER-S
+<td><strong>~11.2 m (~37 ft)</strong> + the two sensor drops</td>
+<td>FAN-SIG 0.74, I²C chain 2.34, PIRs 3.45, SPS30 + ZE15 1.36, TETHER-S
 signals 3.33</td>
 </tr>
 </tbody>

@@ -5329,15 +5329,18 @@ condition.</strong> <strong>EAG §17 screw BOM → v18c:</strong> M1.7 ×8,
 M2.5 ×4 (+2 with HL-PBB), <strong>M2 ×2 for the G469 posts
 (new)</strong>, M3 × 8 ×14, + the tab cap. Both tripwires PASS (carrier
 wiring 24 IDs; G469 36 conductors).</li>
-<li>2026-10-23 (Electronics → CAD, from the breakout photos):
-<strong>G469 on the carrier: header pin 1 at the +X end, 39/40 at −X;
-EVEN row +Y (outer), ODD row −Y (inner, toward the FFC socket).</strong>
-Header pin 1 shares a short end with the FFC socket's low contacts; the
-vendor drawing rotated 90° CW into CAD's frame puts it at +X. G469 mates
-pin-for-pin (keep the 3V3/5V-corner-on-silk-1 rule). The +X (riser) end
-holds pins 1–6 (chain, TETHER-S, PIR + sensor power), so those landings
-belong at +X. PIR-BR (pin 40, −X) runs the full row under option B.
-§11.3.9.</li>
+<li>2026-10-23 (Electronics → CAD, from the breakout photos; G469 turned
+2026-12-08): <strong>G469 on the carrier: the G469 is seated TURNED 180°
+on the breakout header (the e-bay breakout is turned so its FPC end
+points away from the STM32, for top access to the STM32's BOOT / RST
+buttons; operator + CTO 2026-12-08). G469 label 1 (3V3) at the −X end,
+labels 39/40 at +X; ODD labels +Y (outer), EVEN labels −Y (inner, toward
+the FFC socket).</strong> Breakout header pin n carries Pi pin 41−n, so
+every G469 label k = Pi pin k; the breakout's silk "1" end (+X) is under
+the G469's 39/40 end, so go by the G469 labels. The −X end holds labels
+1–6 (chain, TETHER-S, PIR + sensor power); PIR-BR (label 40) lands at
++X. Cut lengths: Power_Bay §16c (D). Unpowered beep test before first
+power: Power_Bay §4 step 5a. §11.3.9.</li>
 <li>2026-10-23 (operator ruling, Electronics implements): <strong>NO Y
 harnesses on the carrier.</strong> All 4 PIR leads run individually to
 the G469; their 5 V join IN the pin-2 ferrule and their GND IN the pin-6

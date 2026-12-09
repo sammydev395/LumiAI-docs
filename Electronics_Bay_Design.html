@@ -329,8 +329,8 @@ hole → up the arm (servo daisy chain)</td>
 <td>E5</td>
 <td><strong>GPIO FFC</strong></td>
 <td>MECCANIXITY breakout on the <strong>HAT's 40-pin header</strong>
-(inverted) → folds back → out the back-cover hole → power-bay
-breakout</td>
+(inverted, FPC end AWAY from the STM32) → straight out the back-cover
+hole → power-bay breakout (G469 seated turned 180°)</td>
 <td>MECCANIXITY FFC 40-pin, 0.5 mm, A-type, <strong>500 mm</strong>;
 blue stripe UP both ends</td>
 <td>Width ≈ 21 mm (40 × 0.5 pitch + edges: TO CALIPER), thickness TO
@@ -875,21 +875,18 @@ Pi5 stack</a>) out to the second FPC breakout that lives near the
 destination signal endpoints (STM32 carrier area, wand/G469 GPIO chain,
 PIRs, etc.).</li>
 <li><strong>Length:</strong> 500 mm — much longer than the intra-bay run
-needs; will be shortened by the fold-back over the top of the FPC PCB
-and the routing path through the back-cover cable exit hole. Excess
-length coils flat above the FPC board with no functional cost.</li>
+needs; the connector points at the back-cover cable exit hole, so the
+ribbon runs straight out. Excess length is taken up in the ≥ 30 mm
+service loop at each end.</li>
 <li><strong>A-type orientation (contacts on the same face at BOTH
 ends):</strong> correct for this build. The FPC breakout mounts INVERTED
 — the FFC connector ends up on the OPPOSITE side of the board from where
-it sits on a non-inverted mount, and <strong>the pin-1 marker on the
-female 2×20 socket ends up on the LEFT</strong> of the now-inverted
-board (see <a
-href="#pi5-stack--single-extra-tall-header--inverted-fpc-breakout">§4
-assembly implications</a> for the pin-1-to-Pi5-GPIO orientation
-requirement). With A-type contacts on the same face, the ribbon exits
-the breakout, folds 180° back over the top of the FPC PCB toward the
-back-cover exit hole, and the destination FPC connector accepts the same
-face without any additional twist.</li>
+it sits on a non-inverted mount, and the board is turned so that
+connector points AWAY from the STM32 (see <a
+href="#pi5-stack--single-extra-tall-header--inverted-fpc-breakout">§4</a>).
+With A-type contacts on the same face, the ribbon runs straight from the
+breakout to the back-cover exit hole, and the destination FPC connector
+accepts the same face without any additional twist.</li>
 <li><strong>Pitch:</strong> 0.5 mm — matches the MECCANIXITY 40 P
 breakout board's FPC connector.</li>
 <li><strong>Inventory:</strong> 10 pcs on hand — 1 per build + 9 spares.
@@ -1760,15 +1757,16 @@ stack — single extra-tall header + inverted FPC breakout</h3>
 standoffs + header) → inverted MECCANIXITY FPC breakout directly on the
 HAT's 40-pin pass-through header</strong> (operator 2026-10-17: <em>"the
 HAT gives us the height"</em>; pass-through Ultra-confirmed 2026-10-16).
-No extension header. The breakout mounts INVERTED, the pin-1 rotation
-rule applies (FPC connector end points at the STM32 carrier), and the
-FFC goes blue-stripe-UP at both ends. ✅ <strong>Stack height CHECKED ON
-HARDWARE — IT FITS (operator, 2026-10-18): no extension headers
-needed</strong>; lid clearance is closed (HAT-era heights are not
-tabulated — add them if a future change needs them). The 5 mm Pi5
-standoff lock and the §3.1/§3.4 right-angle USB cable heights still
-bind. Halo's physical seat onto the HAT happens at BringUp Phase 7.6
-step 6.</p>
+No extension header. The breakout mounts INVERTED, turned so its FPC
+connector end points AWAY from the STM32 (top access to the STM32's BOOT
+/ RST buttons; the G469 in the power bay is seated turned 180° to
+match), and the FFC goes blue-stripe-UP at both ends. ✅ <strong>Stack
+height CHECKED ON HARDWARE — IT FITS (operator, 2026-10-18): no
+extension headers needed</strong>; lid clearance is closed (HAT-era
+heights are not tabulated — add them if a future change needs them). The
+5 mm Pi5 standoff lock and the §3.1/§3.4 right-angle USB cable heights
+still bind. Halo's physical seat onto the HAT happens at BringUp Phase
+7.6 step 6.</p>
 <p><strong>Note on the MECCANIXITY FPC breakout board's 2×20 female
 header:</strong> it is a BLIND SOCKET (not thru-holes on the FPC PCB).
 Only the female-header body itself accepts pin insertion — pins do NOT
@@ -1781,34 +1779,29 @@ edge of the electronics bay side covers. Pi5 standoff stays at 5 mm.</p>
 <p><strong>Physical assembly implications:</strong></p>
 <ul>
 <li><img src="images/hardware/elecbay_fpc_orientation.png"
-alt="Elec-bay FPC breakout — inverted mount and the rotation that sets pin 1: side view of the Pi5 → HAT pass-through → inverted breakout stack (⏳ the figure itself still draws the retired tall header; regenerate) with the FFC folding 180° back toward the back-cover exit, and plan view showing the FPC connector end pointing at the STM32 carrier, which is what lands breakout pin 1 over Pi5 pin 1 (square-pad corner, SD-card end). Includes the assembly order and the 180°-wrong symptom (G469 &quot;3V3&quot; terminal reads a floating GPIO level, not 3.3 V)." /></li>
-<li><strong>Board orientation — pin 1 lands on the LEFT of the inverted
-board:</strong> the MECCANIXITY FPC board mounts
-<strong>INVERTED</strong> — its 2 × 20 female socket faces DOWN onto the
-HAT's pass-through pins, and the FPC (FFC ribbon input) connector ends
-up on the OPPOSITE end of the board from where it sits on a non-inverted
-mount. <strong>When inverted, the pin-1 marker on the female socket ends
-up on the LEFT side</strong> of the now-inverted board (as viewed from
-what is now the top). The assembler must position the board so this
-LEFT-side pin-1 lands over the Pi5 GPIO pin 1 (Pi5 GPIO pin 1 is the
-corner-most pin closest to the Pi5's SD-card / USB-C-power edge); check
-the pin-1 silk mark on BOTH the breakout socket and the Pi5 GPIO before
-pressing the board down onto the pass-through pins. FPC-connector-to-FFC
-cable exits from the opposite (right-side) end of the inverted board
-(see <a
-href="#pi5-stack--single-extra-tall-header--inverted-fpc-breakout">cable
-exit paths</a> below for FFC fold-back routing).</li>
-<li><strong>Downstream implication — none. FFC installs blue-stripe UP
-at BOTH ends, no flip anywhere.</strong> Bench-verified 2026-08-02:
-A-type FFC is straight-through (wire N → wire N), and each MECCANIXITY
-board's PCB traces map its socket pin N to FPC-connector wire N
-intrinsic to the board (unaffected by physical mount orientation). The
-elec-bay board's rotation (FPC end pointing at the STM32) puts breakout
-pin 1 physically over Pi5 GPIO pin 1; from there, straight-through wire
-mapping carries pin 1 all the way to the G469. Power-bay breakout mounts
-in whatever orientation makes the cable exit clean — no pin-1
-constraint. Full procedure in <code>Power_Bay_Design.md</code> §4 steps
-1–5.</li>
+alt="Elec-bay FPC breakout — inverted, FPC end away from the STM32: side view of the Pi5 → HAT+ → pass-through → inverted breakout stack with the FFC running straight out toward the back-cover exit, and plan view showing the FPC connector end pointing away from the STM32 (its BOOT / RST buttons reachable from the top), which puts breakout socket pin 40 over Pi5 pin 1. Includes the assembly order (ending with the G469 seated turned 180° and the unpowered beep test) and what happens if only one of the two boards is turned." /></li>
+<li><strong>Board orientation — FPC end AWAY from the STM32:</strong>
+the MECCANIXITY FPC board mounts <strong>INVERTED</strong> — its 2 × 20
+female socket faces DOWN onto the HAT's pass-through pins, and the FPC
+(FFC ribbon input) connector ends up on the now-top face. Turn the board
+so the FPC connector end points <strong>away from the STM32</strong>,
+toward the back-cover exit; that keeps the STM32 child board's BOOT and
+RST buttons reachable through the top cover. The FPC end is the black +
+white flip-lock clamp, identifiable by eye or touch; don't go by the
+socket silk (it is inconsistent between faces, Power_Bay §4 step 1).
+Turned this way, breakout socket <strong>pin 40</strong> sits over Pi5
+GPIO <strong>pin 1</strong> (the square-pad corner at the SD-card /
+USB-C-power edge).</li>
+<li><strong>Downstream — the G469 is seated turned 180°. FFC installs
+blue-stripe UP at BOTH ends, no flip anywhere.</strong> Bench-verified
+2026-08-02: A-type FFC is straight-through (wire n → wire n), and each
+MECCANIXITY board maps its socket pin n to FPC wire n whichever way it
+is mounted. With this board turned, power-bay header pin n carries Pi
+pin 41−n; the G469 seated turned 180° puts its socket k on header pin
+41−k, so <strong>every G469 label k = Pi pin k</strong>. The two turns
+go together; the unpowered beep test (Power_Bay §4 step 5a) proves both
+before first power. Full procedure in <code>Power_Bay_Design.md</code>
+§4 steps 1–5.</li>
 <li><strong>No pin protrusion above FPC PCB:</strong> the FPC breakout's
 female sockets are BLIND (SMT-mount on the FPC PCB underside, no
 thru-holes). The HAT's pass-through pins insert as deep as the socket
@@ -1839,11 +1832,11 @@ in the bay's back cover</strong>, then run down through the
 <strong>base-servo hole in the black base plate</strong> into the power
 bay / down the arm. Cables using Route A:</p>
 <ul>
-<li><strong>FFC ribbon (40-conductor GPIO extension)</strong> — folds
-back over the top of the inverted MECCANIXITY FPC breakout board (which
-sits on the <strong>HAT's 40-pin pass-through header</strong> above the
-Pi5 GPIO) and routes to the back-cover exit. Terminates at the G469
-screw terminal chain in the power bay.</li>
+<li><strong>FFC ribbon (40-conductor GPIO extension)</strong> — runs
+straight from the inverted MECCANIXITY FPC breakout board's connector
+(the board sits on the <strong>HAT's 40-pin pass-through header</strong>
+above the Pi5 GPIO, FPC end away from the STM32) to the back-cover exit.
+Terminates at the G469 screw terminal chain in the power bay.</li>
 <li><strong>OAK-D S2 camera cable</strong> — GELRHONR USB-A→USB-C 1 m
 (§3.1). HAT-side plug stays in the electronics bay; USB-C tail runs
 through the back-cover exit and down the arm to the camera.</li>
