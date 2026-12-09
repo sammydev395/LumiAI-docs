@@ -2667,7 +2667,31 @@ button positions (bench caliper); the Halo dongle's USB cable
 dongle → HAT USB-A 2, UAC → HAT USB-A 4, CH340 on Pi black #2.
 <strong>Print:</strong> audio plates HOLD (operator: not printing yet);
 3dPrint may rebook; no install until the CTO OKs it directly to
-3DPrinter.</td>
+3DPrinter. <strong>R818 PORTS STUDY 2026-12-09 (CTO GO; operator chose
+(b); review only, NOT exported):</strong>
+<code>lumi_halo_mic_top.py</code> + <code>lumi_halo_mic_ports.py</code>
+now model R818_TOP 5.4 (M; the 12-09 exports used 3.0 and put the ring
+only 0.10 over the JSTs, so the bite row FAILs as it must). Board FFC
+edge +Y (the −Y edge's FFC crosses both tool paths, so it FAILs as it
+must); mics clocked 0/60/…/300 so the ring's FFC connector points +Y;
+ring FFC 16.2 long. The 4 side-entry JSTs carry plug + wire-exit bodies:
+UAC at −X has an end-wall pocket 3.73 out; serial at +X fits with no
+pocket (1.27); the speaker lead lies on the plate under it. The
+long-edge J15 / J12 hit the front wall (tip Y 114.8 vs 111) and the
+front clips 60 / 120. Only one is used (RLN/RLP); the power port stays
+empty. Front pockets clear the panel but cut the clip channels and pads
+(run c), so this is open with the CTO. Teansic ends: dongle female 16.7
+out PASS; HAT-2 / HAT-4 males PASS; the Pi black #2 male is 0.77 from
+the E2 plug at the blue port and touches the modelled E2 cable. Routes:
+CH340 205 / U5 201 (run b: 169 PASS / 8 FAIL). Picture: <a
+href="images/hardware/review/review_1209_halo_r818_ports_study.png">review_1209_halo_r818_ports_study.png</a>.
+<strong>RESUME after the GMKtec repaste:</strong> (1) CH340 under-lid
+leg moves from y 84 / z 130.5 (it hits the TURNED breakout PCB) to y 94
+/ z 130.8, crossing under U5 (z 134.5) with a 1.2 gap; (2) U5's −X exit
+off the HAT-4 male rear at y 130.0 (front panel 0.95 → ~2); (3) find
+what sits 0.05 from U5 at guide 0; (4) settle J15/J12 with the CTO; (5)
+re-run (light, exports off), then send the CTO the picture; re-export
+only after the CTO's OK.</td>
 <td></td>
 </tr>
 <tr>
