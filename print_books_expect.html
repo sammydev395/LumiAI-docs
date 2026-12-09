@@ -645,12 +645,13 @@ alt="X1C 11 layer 1 + supports" /></td>
 </tbody>
 </table>
 <h3
-id="x1c-17-17-unproven---halo-mic-top-a-plate--4-clips---x1c-s4-clear-petg">X1C
-17: 17 UNPROVEN - Halo mic top A (plate + 4 clips) - X1C S4 clear
-PETG</h3>
+id="x1c-17-17-unproven---halo-mic-top-a-plate--2-front--2-rear-clips---x1c-s4-clear-petg">X1C
+17: 17 UNPROVEN - Halo mic top A (plate + 2 front + 2 rear clips) - X1C
+S4 clear PETG</h3>
 <p><strong>REBOOKED 2026-12-09 (common mic top, operator approved 12-09
-via LumiAI CTO; CAD da759bc9, print frames): the Halo plate (R818 posts,
-the 2 STM32 guides, panel-tab bosses) + the 4 ring clips. It replaces
+via LumiAI CTO; CAD c37c0956, print frames): the Halo plate (R818 posts,
+the 2 STM32 guides, panel-tab bosses) + the 4 ring clips: 2 front
+channel clips and 2 rear boss clips (two different parts). It replaces
 the carrier v6 + dongle hold (retired 12-09). The audio plates are on
 HOLD (operator): do not print until the CTO releases them. UNPROVEN
 until printed and fitted.</strong></p>
@@ -662,7 +663,7 @@ until printed and fitted.</strong></p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>1h 55m 3s; 42.44 g (3dPrint's prepush slice)</td>
+<td>1h 55m 49s; 42.65 g (3dPrint's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -679,13 +680,20 @@ until printed and fitted.</strong></p>
 <tr>
 <td><code>lumi_halo_mic_top_plate.stl</code></td>
 <td>supports off; brim outer_only 10; hole compensation 0 (M3 pilots
-true size); 4 walls, 40 % gyroid, 0.2; source @ da759bc9; new</td>
+true size); 4 walls, 40 % gyroid, 0.2; source @ c37c0956 (same mesh as
+da759bc9); new</td>
 </tr>
 <tr>
-<td><code>lumi_halo_mic_top_clip.stl</code> x 4</td>
-<td>supports off; brim outer_only 10; hole compensation 0; 3 walls, 100
-% rectilinear, 0.2; a 2 x 2 block right of the plate; source @ da759bc9;
-new</td>
+<td><code>lumi_halo_mic_top_clip.stl</code> x 2</td>
+<td>the FRONT channel clips (75 / 120 deg); supports off; brim
+outer_only 10; hole compensation 0; 3 walls, 100 % rectilinear, 0.2; a
+column at x 182; source @ c37c0956; new</td>
+</tr>
+<tr>
+<td><code>lumi_halo_mic_top_clip_rear.stl</code> x 2</td>
+<td>the REAR boss clips (225 / 315 deg; 4.5 longer, the hole elsewhere:
+not interchangeable with the front clip); the same settings; a column at
+x 232; source @ c37c0956; new</td>
 </tr>
 <tr>
 <td>Strength (CAD lumi_halo_mic_top.py, 76 / 76 PASS)</td>
@@ -695,7 +703,8 @@ clips only locate (0 load under gravity); guide wall 2.05</td>
 <tr>
 <td>EXPECTED</td>
 <td>five loose pieces, each in its own brim, nothing under them; both
-guide bores open</td>
+guide bores open; keep the 2 rear clips (longer) apart from the 2 front
+clips</td>
 </tr>
 <tr>
 <td>Not printed (bench stock)</td>
@@ -710,7 +719,7 @@ guide (3D_Printing_Guide 3.4)</td>
 <tr>
 <td>Picture</td>
 <td><img
-src="images/hardware/review/review_1209_x1c17_halo_mic_top_plate.png"
+src="images/hardware/review/review_1209_x1c17_halo_mic_top_plate_c37c.png"
 alt="X1C 17 layer 1 + supports" /></td>
 </tr>
 </tbody>
@@ -718,12 +727,13 @@ alt="X1C 17 layer 1 + supports" /></td>
 <h3
 id="x1c-18-18-unproven---halo-mic-top-b-shroud---x1c-s4-clear-petg">X1C
 18: 18 UNPROVEN - Halo mic top B (shroud) - X1C S4 clear PETG</h3>
-<p><strong>NEW 2026-12-09 (common mic top; CAD da759bc9): the Halo
-shroud, TOP DOWN as exported, so the visible top is the first layer. Its
-own plate: the plate and the shroud are each 130.5 wide with brims, too
-wide to share the X1C bed. Appended last: no other plate number moves.
-HOLD (operator) until the CTO releases it. UNPROVEN until printed and
-fitted.</strong></p>
+<p><strong>NEW 2026-12-09 (common mic top; CAD c37c0956): the Halo
+shroud with the 2 R818 plug pockets (-X end wall 3.7 out, front wall 4.8
+out; full-height wall jogs, no new overhang), TOP DOWN as exported, so
+the visible top is the first layer. Its own plate: the plate and the
+shroud are each 130.5 wide with brims, too wide to share the X1C bed.
+Appended last: no other plate number moves. HOLD (operator) until the
+CTO releases it. UNPROVEN until printed and fitted.</strong></p>
 <table>
 <tbody>
 <tr>
@@ -732,7 +742,7 @@ fitted.</strong></p>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>1h 26m 10s; 31.27 g (3dPrint's prepush slice)</td>
+<td>1h 28m 13s; 31.32 g (3dPrint's prepush slice)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -750,7 +760,7 @@ gate PASS)</td>
 <tr>
 <td><code>lumi_halo_mic_top_shroud.stl</code></td>
 <td>supports off; brim outer_only 10; hole compensation 0; 4 walls, 40 %
-gyroid, 0.2; source @ da759bc9; new</td>
+gyroid, 0.2; source @ c37c0956; new</td>
 </tr>
 <tr>
 <td>EXPECTED</td>
@@ -765,8 +775,14 @@ the 4 clips (X1C 17)</td>
 <tr>
 <td>Picture</td>
 <td><img
-src="images/hardware/review/review_1209_x1c18_halo_mic_top_shroud.png"
+src="images/hardware/review/review_1209_x1c18_halo_mic_top_shroud_c37c.png"
 alt="X1C 18 layer 1 + supports" /></td>
+</tr>
+<tr>
+<td>Pockets</td>
+<td><img
+src="images/hardware/review/review_1209_x1c18_shroud_pockets_c37c.png"
+alt="X1C 18 pockets, all layers" /></td>
 </tr>
 </tbody>
 </table>
