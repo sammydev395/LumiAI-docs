@@ -2672,13 +2672,33 @@ with the panel set; book plates 10/11 change in that booking, and the
 committed leg / grille exports are deleted in the same commit, not
 before. <strong>Review:</strong>
 <code>docs/images/hardware/review/acoustics_2026-12-07/</code> (README +
-summary table, every number M/T/D). <strong>Open (operator):</strong>
-caliper the Halo speaker's ear step (<code>EAR_STEP_FROM_C</code>, T
-28.0; boss clearance 0.25 hangs on it); weigh the 5090 (T 0.30 kg) and
-the Halo speaker (T 0.06 kg); buy the snap-in RJ45 female, ONE part both
-robots, body + cable bend ≤ 20 behind the panel (D); measure the 90°
-RJ45 male (the EBC right cover stays as is, no notch, operator 12-08);
-bench-measure the Halo speaker lead (route 214.6, D).</td>
+summary table, every number M/T/D). <strong>Connector cut-outs (CTO
+12-10):</strong> the HDMI and RJ45 cut-outs are driven from the
+<code>CONN</code> table in <code>lumi_front_panel_sloped.py</code>: each
+dim is named, with its source (VENDOR listing drawing / STD HDMI-A /
+TYPICAL / D), and every non-D value is printed TO CALIPER. When the
+parts arrive (~12-21..23), the final is a table edit plus one re-run.
+The macro's CONN FIT rows ask &gt;= 0.3 a side between each connector
+body and its cut-out, each with a bite (the same panel, that cut-out 1
+mm smaller, must FAIL). Its CONN MOUTH rows ask the HDMI plug overmould
+to clear the panel and the RJ45 cut-out to keep &gt;= 2.0 web to the
+sloped face. Both panels PASS on the TYPICAL values. <strong>The
+committed Nova + Halo exports still carry the RJ45 end-wall cut 16.5 x
+14.0 (0.25 a side);</strong> the table gives 16.6 x 14.1, and the
+exports move to the table value at the measured re-run (CTO 12-10: not
+before, since the panel ASSY feeds the full-assembly bay stage).
+<strong>Which RJ45 female arrives is open</strong> (snap-in, no ears =
+CTO 12-07, vs the screw-ear female in the operator's cable photo; the
+CTO asked the operator 12-10). The table carries both
+(<code>RJ45_PART</code>). For a snap-in, the vendor's panel-cut spec
+wins over body + 0.3 (<code>cut_vendor_w/_h</code>). <strong>Open
+(operator):</strong> caliper the Halo speaker's ear step
+(<code>EAR_STEP_FROM_C</code>, T 28.0; boss clearance 0.25 hangs on it);
+weigh the 5090 (T 0.30 kg) and the Halo speaker (T 0.06 kg); buy the
+snap-in RJ45 female, ONE part both robots, body + cable bend ≤ 20 behind
+the panel (D); measure the 90° RJ45 male (the EBC right cover stays as
+is, no notch, operator 12-08); bench-measure the Halo speaker lead
+(route 214.6, D).</td>
 <td></td>
 </tr>
 <tr>
