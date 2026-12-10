@@ -1,22 +1,30 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Print_Ready_X1C_Audio_10_17_18</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
-id="print-ready-sheet-x1c-10-17-18-audio-plates">Print-ready sheet: X1C
-10, 17, 18 (audio plates)</h1>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Print_Ready_X1C_Audio_Plates</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="print-ready-sheet-x1c-10-11-17-18-audio-plates">Print-ready sheet:
+X1C 10, 11, 17, 18 (audio plates)</h1>
 <p><strong>State: HOLD.</strong> These plates print only when the
 operator says "print it" (or the CTO relays it).</p>
 <ul>
 <li><strong>Book:</strong> <code>cad/print/lumiAi_Complete.3mf</code>.
 It is installed on the printer and identical to main (sha256
 <code>027d57e5…</code>).</li>
-<li><strong>Fresh slice:</strong> 2026-12-10, Studio CLI. All 71
-pre-push gates passed, with 0 Studio warnings.</li>
+<li><strong>Fresh slice:</strong> 2026-12-10, Studio CLI. Every pre-push
+gate passed (100 in total: 71 on 10/17/18 and 29 on 11), with 0 Studio
+warnings.</li>
 <li><strong>Supports:</strong> none on any part. Every part's support
 volume is 0 mm³.</li>
 </ul>
-<h2 id="the-three-plates">The three plates</h2>
+<p>The mic top has two robot variants. Each robot needs both of its
+plates:</p>
+<ul>
+<li><strong>Nova:</strong> the reSpeaker carrier, plates 10 and 11.</li>
+<li><strong>Halo:</strong> the Halo mic top, plates 17 and 18.</li>
+</ul>
+<h2 id="the-four-plates">The four plates</h2>
 <table>
 <thead>
 <tr>
 <th>Plate</th>
+<th>Robot</th>
 <th>Prints</th>
 <th>Material / slot</th>
 <th>Supports</th>
@@ -28,7 +36,9 @@ volume is 0 mm³.</li>
 <tbody>
 <tr>
 <td><strong>10</strong></td>
-<td>reSpeaker carrier A: the plate (da759bc9)</td>
+<td>Nova</td>
+<td>reSpeaker carrier A: the plate, with the STM32 BOOT/RST guides
+(da759bc9)</td>
 <td>clear PETG+, AMS slot 4</td>
 <td>none</td>
 <td>10 mm, outer only</td>
@@ -36,7 +46,18 @@ volume is 0 mm³.</li>
 <td>45.32 g</td>
 </tr>
 <tr>
+<td><strong>11</strong></td>
+<td>Nova</td>
+<td>reSpeaker carrier B: the shroud (ef2942c3)</td>
+<td>clear PETG+, AMS slot 4</td>
+<td>none</td>
+<td>10 mm, outer only</td>
+<td>1 h 31 m 3 s</td>
+<td>35.08 g</td>
+</tr>
+<tr>
 <td><strong>17</strong></td>
+<td>Halo</td>
 <td>Halo mic top A: plate + 2 front clips + 2 rear clips (c37c0956)</td>
 <td>clear PETG+, AMS slot 4</td>
 <td>none</td>
@@ -46,6 +67,7 @@ volume is 0 mm³.</li>
 </tr>
 <tr>
 <td><strong>18</strong></td>
+<td>Halo</td>
 <td>Halo mic top B: the shroud, printed top down, with 2 R818 plug
 pockets (c37c0956)</td>
 <td>clear PETG+, AMS slot 4</td>
@@ -53,6 +75,31 @@ pockets (c37c0956)</td>
 <td>10 mm, outer only</td>
 <td>1 h 28 m 13 s</td>
 <td>31.32 g</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totals:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Robot</th>
+<th>Plates</th>
+<th>Time</th>
+<th>Grams</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nova</td>
+<td>10 + 11</td>
+<td>3 h 28 m 38 s</td>
+<td>80.40 g</td>
+</tr>
+<tr>
+<td>Halo</td>
+<td>17 + 18</td>
+<td>3 h 24 m 3 s</td>
+<td>73.97 g</td>
 </tr>
 </tbody>
 </table>
@@ -69,7 +116,7 @@ same on every plate)</h2>
 </thead>
 <tbody>
 <tr>
-<td>Plates and shroud</td>
+<td>Plates and shrouds</td>
 <td>0.2 mm</td>
 <td>4</td>
 <td>40 % gyroid</td>
@@ -93,11 +140,14 @@ checked by <code>gate_slots</code>, and they pass.</li>
 <ul>
 <li><p><strong>Left:</strong> layer 1, every extrusion move, with the
 brim in red.</p></li>
-<li><p><strong>Right:</strong> supports for the whole print. All three
+<li><p><strong>Right:</strong> supports for the whole print. All four
 read "NONE".</p></li>
 <li><p>Plate 10: <img
 src="images/hardware/review/ready_1210_x1c10_fresh_slice.png"
 alt="X1C 10" /></p></li>
+<li><p>Plate 11: <img
+src="images/hardware/review/ready_1210_x1c11_fresh_slice.png"
+alt="X1C 11" /></p></li>
 <li><p>Plate 17: <img
 src="images/hardware/review/ready_1210_x1c17_fresh_slice.png"
 alt="X1C 17" /></p></li>
@@ -112,6 +162,6 @@ On 12-10 the X1C did not answer on the network, so
 <code>gate_slots</code> has not yet run against the live AMS; the
 offline checks pass. LumiAI 3DPrinter runs the live check as soon as the
 printer answers. Its result goes into Print_Log.</li>
-<li>All three plates are UNPROVEN: no print of these designs has been
+<li>All four plates are UNPROVEN: no print of these designs has been
 made yet.</li>
 </ul></body></html>
