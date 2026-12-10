@@ -1382,6 +1382,29 @@ heavy build at a time; the log ends with its peak RSS).
 <td></td>
 </tr>
 <tr>
+<td>✅ <strong>FULL ASSEMBLY regenerated 2026-12-10 on
+<code>0a3609be</code>: night chain OVERALL PASS (CTO accepted); 12-08
+reSpeaker set + Nova front panel</strong></td>
+<td><code>cad/Assemblies/Full Assembly - BigClaw - Camera - Arm.step</code>
+(sha256 <code>6a387071…</code>) and
+<code>cad/Assemblies/Electronics Bay.step</code>
+(<code>4492bef5…</code>), renders
+<code>docs/images/hardware/bigclaw_arm_pose_cradle.png</code> /
+<code>bigclaw_arm_pose_wand.png</code> (CTO reviews them before the
+operator). Built at 800% CPU (thermal hold): bay PASS (FRONT PANEL ASSY,
+ON THE LID, CRUSH RIBS, every bite), cradles PASS (least clearance
+portrait 3.32, landscape 2.18, gate 2.0), e-bay 45 gates PASS, text
+PASS, verify PASS (66 gates, 8082 s). Verify gates the reSpeaker carrier
+as the 12-08 production set (RESPEAKER IDENTITY: trimmed plate + shroud
++ 3 XVF3800; its bite FAILS the 11-28 C_ASSY read from git) and prints
+FOOT ON THE FENCE as RETIRED (the carrier has no leg). Stage stamps in
+<code>cad/freecad/output/stage_stamps/</code> match this tree: any edit
+to a stamped macro (comments included) makes pre-flight re-run that
+stage. Run:
+<code>/data/lumi/scratch/stages/full_20261124_2314/SUMMARY</code>.</td>
+<td></td>
+</tr>
+<tr>
 <td>🔶 <strong>FULL ASSEMBLY: night-chain BASELINE (unconverted scripts,
 2026-11-16/17, FreeCAD 2026.11.11 weekly)</strong></td>
 <td><code>cad/freecad/run_full_assembly_night.sh</code> (20:30-06:00, or
