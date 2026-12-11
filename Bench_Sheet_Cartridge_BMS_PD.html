@@ -465,6 +465,11 @@ directly, so the drop under load measures them.</p></li>
 </ol>
 <h2 id="part-9-test-3-charging-through-the-pd-trigger">Part 9: Test 3,
 charging through the PD trigger</h2>
+<p><strong>Stop line for every charging step (Parts 9 and 10): stay at
+the bench the whole time. If any cell pair goes above 3.60 V, or
+anything reads over 55 °C, pull the charger cable out of the PD trigger
+NOW.</strong> Charging today ends when the highest cell pair reaches
+<strong>3.55 V</strong>, whichever step you are on.</p>
 <ol start="53" type="1">
 <li>Load stays <strong>OFF</strong> (still connected). Plug the cable
 into the PD trigger.</li>
@@ -473,9 +478,10 @@ Pass: the current is steady (it does not keep dropping to 0 and coming
 back). Expect 2–3 A.</strong> The BMS card's "2 A charging" is a
 recommendation. The charge flows through the same switch that carries 5
 A out, and the temperatures below prove it.</li>
-<li>Run <strong>15 minutes</strong>. <strong>Hard stop: if any cell pair
-reaches 3.55 V, pull the cable at once</strong> and go to step 57. At 15
-minutes, <strong>write down</strong>:
+<li>Run <strong>15 minutes</strong>. Read the four cell pairs every
+<strong>5 minutes</strong>. If any pair reaches <strong>3.55 V</strong>,
+pull the cable at once and go to step 57. At 15 minutes, <strong>write
+down</strong>:
 <ul>
 <li>KWS-X1 __ V / __ A;</li>
 <li>each cell pair (balance plug back) __ / __ / __ / __ V.
@@ -503,23 +509,9 @@ pack voltage.</strong> Write down what you see.</li>
 <li>Load <strong>OFF</strong>. Plug the balance plug back on. If the
 output stays off, wake the BMS as in step 48. <strong>Pass: the output
 is back at pack voltage.</strong></li>
-<li><strong>End of charge</strong> (do it if there is time today; it
-needs you at the bench for 1–2 hours):
-<ol type="1">
-<li>Plug the cable into the PD trigger and let it charge.</li>
-<li>Every 15 minutes, write down the KWS-X1 current and the four cell
-pairs. Once the highest pair passes 3.50 V, read them every 2
-minutes.</li>
-<li>The charger holds 15 V, which is 3.75 V per cell. Only the BMS ends
-the charge: its card gives the cut at 3.65 V per cell (± 0.025).</li>
-<li><strong>Hard stop: if any cell pair reaches 3.70 V and the KWS-X1
-still shows current, pull the cable at once. That is a FAIL: the BMS is
-not ending the charge.</strong></li>
-<li><strong>Pass: the current drops under 0.1 A by itself, and no cell
-pair is above 3.70 V.</strong></li>
-<li>Write down the four cell pairs just before and just after the
-cut.</li>
-</ol></li>
+<li><strong>End of charge (charging until the BMS cuts it): NOT RUN,
+pending a design ruling.</strong> Do not leave the charger on past 3.55
+V on the highest cell pair.</li>
 <li><strong>Not tested on this pack, on purpose:</strong> the
 over-discharge cut (2.3 V per cell), the over-current cut and the
 short-circuit cut. Provoking them stresses the build cells and the
@@ -629,10 +621,11 @@ Electronics.</td>
 hot.</td>
 </tr>
 <tr>
-<td>A cell pair reaches 3.70 V while current still flows (step 60)</td>
-<td>The BMS is not ending the charge</td>
-<td>Pull the cable. Don't charge this pack through the PD trigger again
-until Electronics answers.</td>
+<td>A cell pair above 3.60 V, or anything over 55 °C, while
+charging</td>
+<td>Stop line</td>
+<td>Pull the charger cable out of the PD trigger now. Write down what
+read high.</td>
 </tr>
 <tr>
 <td>Output doesn't cut when the balance plug is pulled (step 58)</td>
@@ -722,8 +715,8 @@ temps __</td>
 </tr>
 <tr>
 <td>60</td>
-<td>before cut __ / __ / __ / __; after __ A</td>
-<td>cuts by itself: &lt; 0.1 A, no pair &gt; 3.70 V</td>
+<td>not run, pending design ruling</td>
+<td>—</td>
 </tr>
 </tbody>
 </table></body></html>
