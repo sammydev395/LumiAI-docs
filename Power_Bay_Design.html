@@ -5679,20 +5679,24 @@ PHONE-USB reroute, carrier release b6a53ce7; INA226-MAIN at X
 PASS 99/99, route gates and wired HV bay PASS desk + ceiling),
 centreline face to face, no strip or slack. <strong>Cut</strong> =
 routed + both strips + ~20 mm, rounded up. <strong>G469 runs (rows 12,
-13 hop 1, 15–18): + the turned-G469 allowance (D).</strong> CAD routed
-them to the G469 seated the other way round; turned, each label sits at
-the mirror of its routed spot, (19 − 2k) × 2.54 mm along the row for
-label pair k = 0 (1/2) … 19 (39/40), so up to 48.3 mm. Each run's cut
-adds the largest shift among its own labels, rounded up; the CAD routes
-are not re-run (bench wiring decides). The bench cut lists (Assembly
-Guide §16f.3 desk, §16g.3 ceiling) cut some runs longer, to cover both
-G469 pin-1 cases and the longer ceiling routes; where they differ, cut
-to the bench list. Every 18 AWG run is gated at Ø3.3, above the stock's
-measured Ø1.85–2.00 (CAD 2c45839e, all PASS: mains ≥ 8 at 8.65 nearest,
-BATT pair 1.66 to the pack and wall). The 16 AWG buck runs pass at Ø3.6
-(CAD f0105c7a), above the stock's measured Ø2.60–2.75. Retention (forks,
-hooks, clips) is checked at the low end of each range (§11.3.9 cable
-ODs). String-run the mains on the carrier before crimping.</p>
+13 hop 1, 15–18): one rule.</strong> The G469 sits turned 180° (§4:
+label k = Pi pin k, label 1 at the carrier's −X end). Each G469 cut is
+the LONGEST of three, rounded up to 5 mm: the CAD route to the unturned
+pin + the mirror shift ((19 − 2k) × 2.54 mm for label pair k) + strips +
+20; the bench list from before the turn; and today's wiring map (the
+route + the drawn leg to the run's farthest turned pin, CAD endpoint
+pending) + 34. A long cut costs a trim, a short one a re-crimp or a
+banned splice (CTO 2026-12-11). Trim to length as you land it, and
+string-measure the first build: the bench lengths then replace these.
+These values are the same in the Assembly tables (§16f.3, §16g.3), the
+bench sheet, the harness JSON and the harness guides;
+check_bench_sheet_steps.py fails on any difference. Every 18 AWG run is
+gated at Ø3.3, above the stock's measured Ø1.85–2.00 (CAD 2c45839e, all
+PASS: mains ≥ 8 at 8.65 nearest, BATT pair 1.66 to the pack and wall).
+The 16 AWG buck runs pass at Ø3.6 (CAD f0105c7a), above the stock's
+measured Ø2.60–2.75. Retention (forks, hooks, clips) is checked at the
+low end of each range (§11.3.9 cable ODs). String-run the mains on the
+carrier before crimping.</p>
 <p><strong>Dressing (every run, mains included):</strong> the cut's
 slack goes at the <strong>ends</strong>, as a short loop within
 <strong>30–50 mm of each terminal</strong> (the ~20 mm of the cut, or
@@ -5924,7 +5928,7 @@ if it overruns</td>
 <td><strong>FAN-SIG</strong></td>
 <td>4 × 26</td>
 <td>122</td>
-<td><strong>185</strong> (D: + 28 for the turned G469)</td>
+<td><strong>250</strong> (G469 rule; map 214 to the far pin)</td>
 <td>Splice joints</td>
 <td>G469: both PWM in <strong>one ferrule at pin 32</strong>; TACH →
 <strong>29 / 31</strong>, each sharing its ferrule with its 10 k
@@ -5938,8 +5942,8 @@ pull-up; pull-ups' other ends → <strong>17</strong></td>
 <td>G469 → INA-MAIN 65.4–68.1 · INA-MAIN → INA-BATT 62.4–67.6 (Dupont
 back (176, 21) → (192.5, 57)) · INA-BATT → TMP102 65.2 (from INA-BATT's
 header, CAD a38dc218) · TMP102 → INA-SERVO 171</td>
-<td><strong>155</strong> (D: + 49 for the turned G469) <strong>/ 105 /
-105 / 205</strong></td>
+<td><strong>175</strong> (G469 rule; map 141 to the far pin) <strong>/
+105 / 105 / 205</strong></td>
 <td>G469 <strong>3 SDA / 5 SCL / 1 3V3 / 9 GND</strong> (shared ferrules
 per the landing map)</td>
 <td>Each board: <strong>female 2.54 mm 4-way housing, each contact
@@ -5966,7 +5970,7 @@ block</td>
 <td><strong>1 × 22 GND-logic + 3 × 26</strong></td>
 <td>44 in the bay + ≤ 897 outside</td>
 <td><strong>1.13 m (22) · 1.11 m (26)</strong> (Assembly §16g.3; covers
-the turned G469's + 49, D)</td>
+the turned G469)</td>
 <td>G469 <strong>9</strong> (GND-logic) and <strong>3 / 5 / 1</strong>,
 each in an AIRIC violet with its I²C chain conductor</td>
 <td>Same 6-pin housing: GND-logic <strong>6</strong>, signals <strong>3
@@ -6014,8 +6018,8 @@ twisted</td>
 <td><strong>237 / 285 / 50 / 244</strong> (ceiling wired bay, CAD
 34233681; BL / BR = the fan-side pair at centre 68; FL / FR at centre
 25)</td>
-<td><strong>320 / 370 / 130 / 330</strong> (D: + 49 for the turned
-G469)</td>
+<td><strong>390 / 435 / 190 / 405</strong> (G469 rule; map 354 / 399 /
+156 / 368 to the far pin)</td>
 <td>PIR: <strong>Dupont 3-way female</strong>, crimped by net (read the
 HC-SR501 silk)</td>
 <td>G469: OUT → <strong>36 / 11 / 38 / 40</strong>; 5 V → <strong>pin
@@ -6027,7 +6031,7 @@ HC-SR501 silk)</td>
 <td><strong>SPS30</strong></td>
 <td>4 × 26 + vendor ZH1.5 pigtail</td>
 <td>85–90 on-carrier (over the G469 stack)</td>
-<td><strong>170</strong> on-carrier (D: + 44 for the turned G469)
+<td><strong>280</strong> on-carrier (G469 rule; map 242 to the far pin)
 <strong>+ measure</strong> the drop below the opening</td>
 <td>SPS30 ZH1.5 (vendor) + staggered solder splices</td>
 <td>G469 <strong>4 / 8 / 10 / 20</strong> (E0208; <strong>pin 4 = two
@@ -6039,7 +6043,7 @@ conductors in one ferrule</strong> with the ZE15's 5 V)</td>
 <td><strong>ZE15</strong></td>
 <td>4 × 26</td>
 <td>85–90 on-carrier</td>
-<td><strong>170</strong> on-carrier (D: + 44 for the turned G469)
+<td><strong>280</strong> on-carrier (G469 rule; map 242 to the far pin)
 <strong>+ measure</strong> the drop to the sensor</td>
 <td>ZE15 header pins: solder + heat-shrink</td>
 <td>G469 <strong>4 / 25 / 24 / 21</strong></td>

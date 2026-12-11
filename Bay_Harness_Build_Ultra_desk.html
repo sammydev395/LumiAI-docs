@@ -114,9 +114,9 @@ mm</strong> (VBUS to ISENSE+, one terminal pitch, 5.3 mm),
 <strong>INA-SERVO 35 mm</strong> (VBUS to ISENSE+, one pitch); each =
 the span + 7 mm strip at each end + an arch over the block, rounded
 up.</li>
-<li><strong>26 AWG:</strong> 255 (#24: black, red, blue, yellow); 225
+<li><strong>26 AWG:</strong> 255 (#24: black, red, blue, yellow); 250
 (#20: blue, green, blue, white); 195 (#31: red, black, blue, yellow);
-160 (#21: red, blue, yellow, black); 105 (#22: black, yellow, blue,
+175 (#21: red, blue, yellow, black); 105 (#22: black, yellow, blue,
 red); 105 (#23: black, yellow, blue, red)</li>
 <li><strong>Not cut (factory cables / leads):</strong> #14 USB-C, #16
 PHONE-C, #18 FAN1, #19 FAN2, #30 FFC</li>
@@ -223,13 +223,13 @@ strip 10 mm; IP6518 jack + end: soldered, in Part 2</li>
 </ul></li>
 <li><strong>#21 I2C:</strong>
 <ul>
-<li><strong>red 26 AWG, 160 mm:</strong> G469 1 end: E0208 ferrule,
+<li><strong>red 26 AWG, 175 mm:</strong> G469 1 end: E0208 ferrule,
 strip 10 mm; INA-MAIN hdr VCC end: shared, in 3.1</li>
-<li><strong>blue 26 AWG, 160 mm:</strong> G469 3 end: E0208 ferrule,
+<li><strong>blue 26 AWG, 175 mm:</strong> G469 3 end: E0208 ferrule,
 strip 10 mm; INA-MAIN hdr SDA end: shared, in 3.1</li>
-<li><strong>yellow 26 AWG, 160 mm:</strong> G469 5 end: E0208 ferrule,
+<li><strong>yellow 26 AWG, 175 mm:</strong> G469 5 end: E0208 ferrule,
 strip 10 mm; INA-MAIN hdr SCL end: shared, in 3.1</li>
-<li><strong>black 26 AWG, 160 mm:</strong> G469 9 end: E0208 ferrule,
+<li><strong>black 26 AWG, 175 mm:</strong> G469 9 end: E0208 ferrule,
 strip 10 mm; INA-MAIN hdr GND end: shared, in 3.1</li>
 </ul></li>
 <li><strong>#24 I2C:</strong>
@@ -795,11 +795,12 @@ non-mains edge): leave it open: #24 goes through here next, at step
 edge): <strong>tie it now</strong> (it holds #20). <strong>try: its far
 side slips under the breakout's edge. Won't go: skip it (the fork holds
 the run).</strong></li>
-<li>Land: the two resistor legs at G469 17 (one AIRIC violet); green at
-G469 29; resistor leg at G469 29; white at G469 31; resistor leg at G469
-31; the two blue wires at G469 32 (one AIRIC violet). <strong>Not yet
-on:</strong> the breakout + G469; leave those ends free, labelled #20,
-until its Board on step.</li>
+<li>Land: the two resistor legs at G469 17 (outer row) (one AIRIC
+violet); green at G469 29 (outer row); resistor leg at G469 29 (outer
+row); white at G469 31 (outer row); resistor leg at G469 31 (outer row);
+the two blue wires at G469 32 (inner row) (one AIRIC violet).
+<strong>Not yet on:</strong> the breakout + G469; leave those ends free,
+labelled #20, until its Board on step.</li>
 </ul></li>
 <li><strong>#27 FAN-P.</strong> [map steps 6, 7, 11] Start: red at fan2
 V+; black at fan2 GND.
@@ -822,9 +823,32 @@ on:</strong> HL-PBB (the power block); leave those ends free, labelled
 closed). Screw it down, then land the ends that waited:</li>
 </ol>
 <ul>
-<li>#20: the two resistor legs at G469 17 (one AIRIC violet); green at
-G469 29; resistor leg at G469 29; white at G469 31; resistor leg at G469
-31; the two blue wires at G469 32 (one AIRIC violet)</li>
+<li><strong>The electronics-bay end (already fitted):</strong> the FPC
+breakout sits inverted on the HAT's pass-through, its FPC (flip-lock)
+end pointing AWAY from the STM32 (Power_Bay §4 step 1). That turn and
+the G469's turn go together: never one without the other.</li>
+<li><strong>Breakout:</strong> M3 × 8 ×2 onto its two posts, its FFC
+connector toward the electronics-bay exit (Power_Bay §4 step 2).</li>
+<li><strong>G469 on it, TURNED 180°:</strong> its label-1 (3V3) /
+label-2 (5V) corner at the breakout's silk "40" end. On the map that is
+the board's LEFT end (toward the PSU end, "label 1 / 2 end"): labels 1–6
+there, ODD labels on the outer row (the map's TOP row, toward the
+carrier's left edge), EVEN labels on the inner row. Every G469 label k =
+Pi pin k. M2 × 8 ×2 into the support posts (the other diagonal pair if
+the holes don't line up). Go by the G469's labels, never the breakout
+silk (Power_Bay §4 step 3).</li>
+<li><strong>Before ANY wire lands on the G469: the unpowered beep
+test</strong> (Power_Bay §4 step 5a). FFC in, both flip-locks closed, Pi
+OFF, meter on continuity: a. G469 1 (3V3) to 17 (3V3) beeps; b. 2 (5V)
+to 4 (5V) beeps; c. 6 (GND) to 39 (GND) beeps, and 6 to the Pi's USB-A
+shell beeps; d. 2 to 6 does NOT beep (a short chirp is fine); e. 1 to 6
+does NOT beep. Any wrong: stop, turn the wrong board 180°, never
+re-wire, then repeat a–e. (The bench sheet repeats it before first
+power.)</li>
+<li>#20: the two resistor legs at G469 17 (outer row) (one AIRIC
+violet); green at G469 29 (outer row); resistor leg at G469 29 (outer
+row); white at G469 31 (outer row); resistor leg at G469 31 (outer row);
+the two blue wires at G469 32 (inner row) (one AIRIC violet)</li>
 </ul>
 <ol start="11" type="1">
 <li><strong>Board on: INA-MAIN</strong> (its ties F14 are closed). Screw
@@ -986,14 +1010,15 @@ middle): <strong>tie it now</strong> (it holds #3, #12, #13, #18,
 (off-map); black at cooler black (off-map); blue at cooler blue
 (off-map); yellow at cooler yellow (off-map).
 <ul>
-<li>Land: red at G469 4; blue at G469 12; black at G469 14; yellow at
-G469 18.</li>
+<li>Land: red at G469 4 (inner row); blue at G469 12 (inner row); black
+at G469 14 (inner row); yellow at G469 18 (inner row).</li>
 </ul></li>
 </ol>
 <h3 id="47-i²c-chain-and-the-ffc">4.7 I²C chain and the FFC</h3>
 <ol type="1">
-<li><strong>#21 I2C.</strong> [map step 8] Start: red at G469 1; blue at
-G469 3; yellow at G469 5; black at G469 9.
+<li><strong>#21 I2C.</strong> [map step 8] Start: red at G469 1 (outer
+row); blue at G469 3 (outer row); yellow at G469 5 (outer row); black at
+G469 9 (outer row).
 <ul>
 <li>Through tie point <strong>F30</strong> (beside TMP102, the non-mains
 edge): leave it open: #22 goes through here next, at step 4.7.2; tie it
