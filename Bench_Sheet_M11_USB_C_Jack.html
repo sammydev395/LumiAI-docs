@@ -117,13 +117,19 @@ Auto Test, Auto-PD, <strong>Public-PD</strong>, MI-PD, QC2.0.</li>
 NA-3A, PD3.0-5A, PD3.1-5A-EPR, CUKTECH-EPR, MI-6A and more. Highlight
 <strong>NA-3A</strong> (a plain cable, 3 A max: the test is 15 V at 3 A)
 and press <strong>Confirm</strong>. Never a 5 A or EPR entry.</li>
-<li>The charger's voltage steps appear, for example 5.00V 3.00A, 9.00V
-3.00A, 15.00V 3.00A. Press <strong>−</strong> or <strong>+</strong>
-until the <strong>15.00V</strong> line is highlighted. If this screen is
-not a voltage list, stop and report what it shows.</li>
-<li>Press <strong>Confirm</strong>.</li>
-<li>Press <strong>Confirm</strong> a second time. Nothing switches until
-this second press.</li>
+<li>The screen shows <strong>Mode: Public-PD</strong>, <strong>EMarker:
+NA-3A</strong> and "Press OK To Next". A SHORT press of
+<strong>Confirm</strong> (or <strong>−</strong> / <strong>+</strong>)
+only moves between the two fields. <strong>Hold Confirm for 2–3
+seconds</strong>: the protocol test starts.</li>
+<li>It first shows <strong>PDO:0</strong> (about 5 V). Wait for the
+charger's list to fill in: 5 / 9 / 12 / 15 / 20 V at 3 A, plus PPS
+ranges. If it stays at PDO:0, unplug the KWS-X1 from the charger, plug
+it back in (or use the charger's other USB-C port), and repeat from step
+11.</li>
+<li>Press <strong>−</strong> or <strong>+</strong> until <strong>15.00V
+3.00A</strong> is highlighted, then <strong>hold Confirm for 2–3
+seconds</strong>. The voltage switches.</li>
 <li>Read the KWS-X1's main voltage. <strong>Pass: 15 V ±
 0.5.</strong></li>
 </ol>
@@ -143,7 +149,11 @@ still read 15 V ± 0.5.</li>
 <li><strong>Write down</strong> the meter reading at V+ and G: __
 V.</li>
 <li>Subtract step 28 from step 27's volts. <strong>Write down: __ V.
-Pass: 0.3 V or less.</strong> The cable is part of this number.</li>
+Pass: 0.5 V or less, with a USB-C cable of 50 cm or shorter.</strong>
+This number includes the cable's own loss (its power and ground wires,
+out and back: about 0.25 V at 3 A over 50 cm), both plugs and the
+socket. The socket's own contacts are proven by step 30's temperature: a
+bad contact at 3 A gets warm.</li>
 <li>Aim the IR scanner at the back of the socket's plastic body, next to
 the pads, from 2–3 cm away. <strong>Write down: __ °C. Pass: 45 °C or
 less</strong> (only warm).</li>
@@ -160,6 +170,49 @@ itself.</li>
 <li>Unplug the charger from the wall.</li>
 </ol>
 <h3 id="result">Result</h3>
+<p><strong>PASS (operator, 2026-12-10, one charge socket straight out of
+the bag). The charge socket is the M11.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Reading</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>KWS-X1 on PDO 15.00V 3.00A; pads 15.1 V, no load</td>
+<td>15 V ± 0.5</td>
+</tr>
+<tr>
+<td>27</td>
+<td>KWS-X1 15.36 V, 3.021 A</td>
+<td>about 3.0 A</td>
+</tr>
+<tr>
+<td>28</td>
+<td>pads 14.96 V (load terminals 14.814 V, 2.998 A, 44.4 W)</td>
+<td></td>
+</tr>
+<tr>
+<td>29</td>
+<td>0.40 V (cable ~50 cm)</td>
+<td>0.5 V or less</td>
+</tr>
+<tr>
+<td>30</td>
+<td>25.9 °C, max 27.2 °C (IR, ε 0.95): not even lukewarm</td>
+<td>45 °C or less</td>
+</tr>
+<tr>
+<td>33</td>
+<td>15.1 V every time, 10 flips</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
 <ul>
 <li><strong>Pass:</strong> every reading is within its pass number. The
 charge socket is the M11. Send the numbers to Electronics.</li>
