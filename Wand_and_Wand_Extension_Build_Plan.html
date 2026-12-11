@@ -1727,15 +1727,15 @@ first) is the build list. (nets, gauges, terminations, assembly order).
 Layout: <a
 href="Lumi_Wand_Flashlight_Variant.html#37-axial-section-layout-locked-2026-05-28">Flashlight
 §3.7</a>.</p></li>
-<li><p><strong>Dual USB-C panel:</strong> mount both jacks through slots
-in the perfboard scrap (shell tabs bent over and soldered flat) and
-solder their flying leads — <a
-href="Electronics_Soldering_Guide.html#13-part-9-dual-usb-c-bulkhead-panel-flashlight-extension--jack-solder--flying-leads">Soldering
-Guide §13</a> (the legs fit no 0.1″ hole: slot mount, bent shell tabs
-are the anchor, no CC resistors), then wire per <a
-href="Lumi_Wand_Flashlight_Variant.html#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">Flashlight
-§3.8.3</a>. ⚠️ <strong>Charge-jack VBUS/GND are 22 AWG, not
-28.</strong></p></li>
+<li><p><strong>The two M11 USB-C sockets:</strong> take the two 5.1K
+resistors off each, solder E11 / E12 straight onto their six pads on the
+bench and test, then fit them at 210° in the −Y half (charge LOWER, dev
+UPPER, nut over the tails, finger-tight then snug), land the far ends,
+test, then strain-relieve: <a
+href="Electronics_Soldering_Guide.html#13-part-9-the-two-m11-usb-c-sockets-flashlight-extension">Soldering
+Guide §13</a>; design and wire table in <a
+href="Lumi_Wand_Flashlight_Variant.html#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">Flashlight
+§3.8.3</a>.</p></li>
 <li><p>Crimp the <strong>male 6-pin JST-XH board-to-board
 pigtail</strong> (extension side, V+ / GND-power / SDA / SCL / 3V3 /
 <strong>GND-logic</strong>) and the wand-side female pigtail for rail
@@ -1747,16 +1747,16 @@ and come up separately, exactly as they arrive separately from the bay
 in the Ultra SKU (<a
 href="Lumi_Wand_Integration.html#93a-internal-y-jst-xh-female-cradle--gripper-jaw-ear-v96">Integration
 §9.3a</a>).</p></li>
-<li><p>Mount rocker, PD trigger, buck, USB panel into the enclosure;
-route + strain-relieve. <strong>The enclosure board is the headered
-LiLyGO T-Display-S3 (DEFAULT, operator 2026-10-24)</strong>: it runs the
-bench-proven firmware, so it can go in once §2.6 passes. The Waveshare
-is the alternate and waits for the §5.0a port. <strong>LiLyGO fitting
-order:</strong> joint board first; then <strong>plug the dev lead (the
-HOTNOW 90° plug) into the LiLyGO BEFORE tilting it in</strong> through
-the 62 window (its USB-C is on the display side and can't be reached
-once the board is seated); the display beds on the seat strips and is
-held down by the printed <strong>LiLyGO display frame</strong>
+<li><p>Mount rocker, PD trigger, buck and the two M11 sockets into the
+enclosure; route + strain-relieve. <strong>The enclosure board is the
+headered LiLyGO T-Display-S3 (DEFAULT, operator 2026-10-24)</strong>: it
+runs the bench-proven firmware, so it can go in once §2.6 passes. The
+Waveshare is the alternate and waits for the §5.0a port. <strong>LiLyGO
+fitting order:</strong> joint board first; then <strong>plug the dev
+lead (the HOTNOW 90° plug) into the LiLyGO BEFORE tilting it in</strong>
+through the 62 window (its USB-C is on the display side and can't be
+reached once the board is seated); the display beds on the seat strips
+and is held down by the printed <strong>LiLyGO display frame</strong>
 (<code>lumi_wand_lilygo_frame</code>, fit PASS 2026-12-06): it drops
 into the pocket round the window from outside and takes <strong>4 ×
 HanTof M2 × 10 pan self-taps</strong> (M2 × 8 also passes: 5.6 mm of
@@ -2195,7 +2195,7 @@ pinned header is <strong>soldered</strong> to its board; the extension's
 the rim before its board's screws go in.</em> — clock the 225° tab,
 ring-thread wand ↔︎ extension (threads validated), end-cap on the bottom
 peg (<a
-href="Lumi_Wand_Flashlight_Variant.html#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3
+href="Lumi_Wand_Flashlight_Variant.html#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3
 dev-port USB-C</a> accessible).</li>
 <li><strong>Gripper fit — do this before the enclosed soak, not
 after.</strong> Close the BigClaw on the <strong>+Y ear</strong> (not

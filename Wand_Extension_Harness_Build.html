@@ -40,14 +40,20 @@ h6; the insulated jumper from strip 1 h5 to strip 6 h5.</li>
 reads OPEN across the cut.</li>
 <li>Screw the board down (4 × M2).</li>
 </ul>
-<p><strong>Step 2, USB panel (§3.8.3)</strong> <strong>Details:</strong>
-<a
-href="Lumi_Wand_Flashlight_Variant.html#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">Flashlight
-§3.8.3, USB-C jacks + panel</a>.</p>
+<p><strong>Step 2, M11 sockets (§3.8.3)</strong>
+<strong>Details:</strong> <a
+href="Lumi_Wand_Flashlight_Variant.html#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">Flashlight
+§3.8.3, the two M11 sockets</a>; <a
+href="Electronics_Soldering_Guide.html#13-part-9-the-two-m11-usb-c-sockets-flashlight-extension">Soldering
+§13, the M11 sockets</a>.</p>
 <ul>
-<li>Solder the two USB-C jacks onto the panel board; their grounds stay
-as two separate islands.</li>
-<li>Meter one jack's GND to the other's: OPEN.</li>
+<li>On each socket's little board, remove both resistors marked
+"5.1K".</li>
+<li>Meter A5 to G and B5 to G on each socket: OPEN (about 5.1 kΩ means a
+resistor is still on).</li>
+<li>Meter V+ to G on each socket: OPEN.</li>
+<li>Leave the sockets out of the half for now: their wires go on at the
+bench (step 4).</li>
 </ul>
 <p><strong>Step 4, Assembly order</strong> <strong>Details:</strong> <a
 href="Lumi_Wand_Flashlight_Variant.html#411-extension-harness--rocker-buck-and-pd-trigger-wiring">Flashlight
@@ -107,18 +113,18 @@ end.</p>
 <ul>
 <li><strong>18 AWG red:</strong> 80 (#6); 70 (#1); 60 (#4)</li>
 <li><strong>18 AWG black:</strong> 90 × 2 (#5, #19); 80 (#2)</li>
-<li><strong>22 AWG red:</strong> 110 (#16); 100 (#8); 90 × 2 (#10, #12);
-80 (#14)</li>
-<li><strong>22 AWG black:</strong> 110 (#16); 100 × 2 (#9, #12); 90
-(#12); 80 × 2 (#11, #15); 70 (#7)</li>
+<li><strong>22 AWG red:</strong> 100 (#8); 90 × 2 (#10, #12); 80 (#14);
+75 (#16)</li>
+<li><strong>22 AWG black:</strong> 100 × 2 (#9, #12); 90 (#12); 80 × 2
+(#11, #15); 75 (#16); 70 (#7)</li>
 <li><strong>24 AWG red:</strong> 90 (#13)</li>
 <li><strong>24 AWG blue:</strong> 110 (#13)</li>
 <li><strong>24 AWG yellow:</strong> 110 (#13)</li>
 <li><strong>24 AWG white:</strong> 90 (#18)</li>
 <li><strong>24 AWG vendor lead (as supplied):</strong> 100 × 2 (#3); 80
 (#3); 70 × 2 (#3)</li>
-<li><strong>26 AWG red:</strong> 110 × 2 (#16)</li>
-<li><strong>26 AWG black:</strong> 110 × 8 (#16, #17)</li>
+<li><strong>26 AWG red:</strong> 75 × 2 (#16)</li>
+<li><strong>26 AWG black:</strong> 75 × 2 (#16); 60 × 6 (#17)</li>
 </ul>
 <h3 id="22-single-wire-ends-a-crimp-or-terminal-on-one-wire">2.2
 Single-wire ends (a crimp or terminal on one wire)</h3>
@@ -271,11 +277,19 @@ unswitched: charging bypasses the rocker).</li>
 </ul>
 <p><strong>#16 E11</strong></p>
 <ul>
-<li>One end: the PD trigger's own USB-C (its USB-C end faces down).</li>
+<li>One end: the PD trigger's own USB-C (its USB-C end faces down),
+through a short USB-C male lead broken out to six tails.</li>
+<li>Other end: the CHARGE M11 socket (the LOWER one at 210°), each wire
+soldered to the pad of the same name, 3 mm heat-shrink on each joint.
+Its two 5.1K resistors come off first.</li>
 </ul>
 <p><strong>#17 E12</strong></p>
 <ul>
-<li>One end: the LCD board's USB-C (it faces up).</li>
+<li>One end: the LCD board's USB-C (it faces up), through the 90° dev
+plug broken out to six tails.</li>
+<li>Other end: the DEV M11 socket (the UPPER one at 210°), each wire
+soldered to the pad of the same name, 3 mm heat-shrink on each joint.
+Its two 5.1K resistors come off first.</li>
 </ul>
 <p><strong>#18 E13</strong></p>
 <ul>
@@ -432,13 +446,18 @@ VOUT−.</li>
 <li><strong>#16 E11.</strong> [map step 4] Start: PD USB-C (down).</li>
 </ol>
 <ul>
-<li>Land: upper panel jack.</li>
+<li>Land: charge M11, LOWER (210°): V+ / G / D+ / D− / A5 (CC1) / B5
+(CC2), each soldered to its pad. CAD model routes + 20 (LumiAI
+Electronics 12-11); string-measure the first build.</li>
 </ul>
 <ol start="19" type="1">
-<li><strong>#17 E12.</strong> [map step 4] Start: LCD USB-C (up).</li>
+<li><strong>#17 E12.</strong> [map step 4] Start: LCD USB-C (up, the 90°
+dev plug).</li>
 </ol>
 <ul>
-<li>Land: lower panel jack.</li>
+<li>Land: dev M11, UPPER (210°), the same six pads. CAD model routes +
+20 (LumiAI Electronics 12-11); string-measure the first build. Waveshare
+not modelled.</li>
 </ul>
 <h2 id="close-up-the-build-steps-word-for-word">Close-up (the build
 steps, word for word)</h2>

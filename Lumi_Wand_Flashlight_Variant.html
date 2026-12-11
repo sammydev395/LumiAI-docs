@@ -573,13 +573,12 @@ window, no posts/screws. The two flat 2.5 mm strips are the glue surface
 connector assortment kit</strong> in the LCD facet at the bottom short
 edge, jumpered internally to the LilyGO's onboard USB-C, taking the
 plug/unplug stress off the board's SMD connector.</del>
-<strong>Superseded 2026-06-25/26</strong> — the dev USB-C is the
-<strong>LOWER jack on the −X dual-USB panel</strong>, see <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>.
-(The stress-relief rationale carries over: the panel jack, not the
-LiLyGO's SMD connector, takes the wear; it still does NOT charge the
-LiFePO4 pack — charge is the PD-trigger USB-C, upper jack, <a
-href="#38-usb-c-pd-charge-port-locked-2026-05-28">§3.8</a>.)</td>
+<strong>Now:</strong> the dev USB-C is the <strong>UPPER M11 socket at
+210°</strong>, <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>.
+The socket, not the LiLyGO's SMD connector, takes the wear; it does NOT
+charge the LiFePO4 pack (charge is the LOWER M11, to the PD trigger, <a
+href="#38-usb-c-pd-charge-port-locked-2026-05-28">§3.8</a>).</td>
 </tr>
 <tr>
 <td>Button cutouts</td>
@@ -588,8 +587,8 @@ LilyGO's <strong>Boot, Reset, and IO14 user button</strong> (all three
 on the bottom short edge of the board, flanking the LilyGO's onboard
 USB-C), via direct holes + dimples or slim printed button caps.</del>
 <strong>Superseded</strong> — no bulkhead in the LCD facet anymore (dev
-USB-C is the lower −X jack, <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>);
+USB-C is the UPPER M11 socket at 210°, <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>);
 button access is under the v9.6 glue-mount facet review.</td>
 </tr>
 <tr>
@@ -599,7 +598,7 @@ against the facet membrane; or 2× M2 self-tap screws into printed bosses
 through the LilyGO's Ø3 mounting hole.</del> <strong>Superseded by the
 v9.6 GLUE mount</strong> — the glass overhang glued to the flat seat IS
 the retention (see the Retention row above); dev USB-C relocation (<a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>)
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>)
 removed the facet bulkhead the posts referenced.</td>
 </tr>
 <tr>
@@ -3264,12 +3263,11 @@ and the rocker) — this iteration's board is 40 × 15 × 7 mm, and the pad
 is sized <strong>40 × 20 to also fit the earlier 30 × 20 module</strong>
 so the print doesn't change if we swap (see <a
 href="#41-power-topology">§4.1</a>); <strong>PD/QC trigger on a RAISED
-pad at 225°</strong> (free sector on the other side of the rocker from
-the buck), with its USB-C jumpered to the <strong>−X dual USB-C panel
-(180°)</strong> carrying the PD-charge + ESP32-dev jacks. The +Y LCD is
-<strong>either display variant</strong> via <code>LCD_TYPE</code> (v9.6:
-LilyGO = GLUE mount, Waveshare = SCREW mount — <a
-href="#32-lcd-side-wall-facet">§3.2</a>/<a
+pad at 315°</strong>, its USB-C wired to the <strong>charge M11
+socket</strong> (the lower of the two M11 USB-C sockets at 210°; the
+upper one is the ESP32 dev socket). The +Y LCD is <strong>either display
+variant</strong> via <code>LCD_TYPE</code> (v9.6: LilyGO = GLUE mount,
+Waveshare = SCREW mount — <a href="#32-lcd-side-wall-facet">§3.2</a>/<a
 href="#322-waveshare-esp32-s3-lcd-19-with-touch--full-spec-card">§3.2.2</a>).
 The LiLyGO board sits at <strong>Z 100.42–161.42</strong> with at least
 <strong>19.47 mm</strong> of USB-C plug room under the joint cradle
@@ -3400,29 +3398,24 @@ WIDTHS</strong> along the 13 mm cutout axis, not depths, and the blades
 are <strong>7 mm pitch</strong> (outer pair 14 c/c, -106 drawing); 4.8
 is the blade width.</li>
 </ul>
-<p><strong>Free wall arcs</strong> at the electronics zone (LiLyGo
-build): <strong>122–160°</strong> (37.7°, between the LCD and the USB
-panel) is the only wide one; the rest are slivers (21.6–25.5, 54.5–58.0,
-200.3–203.0, 331.1–338.4). The PD and rocker footprints overlap, so
-<strong>203–299°</strong> is one occupied arc. <strong>The
+<p><strong>Wall positions</strong> at the electronics zone (LiLyGo
+build, the 12-06 layout): BMS 0°, ground-bus board 40°, LCD 90°, buck
+150°, XT30 pair 165° (hanging axially), M11 sockets 210°, rocker 270°,
+PD trigger 315°. The free arcs between them are drawn on the <a
+href="images/hardware/ext_wiring.html">wiring map</a>. <strong>The
 centre:</strong> the KCD1-104's blades + flag Fastons reach <strong>r
-11.7</strong> at 270° (X −10.4..+10.4, Z 138.6..146.4); everywhere else
-it is clear inside <strong>r 22.7</strong>.</p>
+11.7</strong> at 270° (X −10.4..+10.4, Z 138.6..146.4).</p>
 <p><strong>Cartridge main-lead connector:</strong> <strong>XT30</strong>
 (operator, 2026-11-05), mated pair hanging axially at 165°, r 16,
 <strong>FEMALE DOWN</strong>, ext Z 105–136 (gaps: placement paragraph
-above). The E11 / E12 USB runs cross over it side by side at Z 137.3,
-with <strong>6.7 mm</strong> between the XT30 top (Z 136) and the L4/L3
-DuPont (Z 142.7).</p>
+above).</p>
 <p>The sprung M8 nut sits at <strong>Z 94.4–103.4</strong> (r ≤ 7.5) and
 the cartridge tube tops out at <strong>Z 104.1</strong> — both below the
-connectors' Z 105 wire bend. The E11 / E12 USB leads hug the wall in
-122–160°, 18 mm outboard of either connector. The 2.7 mm to the LiLyGo
-header is to the <strong>pin tips</strong> — a DuPont female on those
-pins would come further in.
-<strong><code>REF_BMS_XH-5_balance_plug</code></strong> (XHP-5 on the
-BMS header at the B− end; top-entry, 9.8 mated height and Y +4 ⏳)
-clears everything.</p>
+connectors' Z 105 wire bend. The 2.7 mm to the LiLyGo header is to the
+<strong>pin tips</strong> — a DuPont female on those pins would come
+further in. <strong><code>REF_BMS_XH-5_balance_plug</code></strong>
+(XHP-5 on the BMS header at the B− end; top-entry, 9.8 mated height and
+Y +4 ⏳) clears everything.</p>
 <p><strong>What the files now carry, and where each value came
 from</strong> (2026-10-24 — the operator: the parts are documented,
 resolve them from the repo, don't ask for measurements).</p>
@@ -3464,12 +3457,13 @@ href="Lumi_Wand_Integration.html">Integration §10.5.4</a> table</td>
 <td><code>gen_joint_stripboard.py</code>; §4.1.1 resolved table</td>
 </tr>
 <tr>
-<td>USB-C panel jacks</td>
-<td><strong>upper = Charge</strong> (PD trigger), <strong>lower =
-Dev</strong> (LCD); body <strong>8.83</strong> wide</td>
-<td>§3.8.3;
-<code>images/lumi_wand/flashlight/usbc_kit_dimensions_all_16.png</code>
-row 3</td>
+<td>M11 USB-C sockets</td>
+<td><strong>lower = Charge</strong> (PD trigger), <strong>upper =
+Dev</strong> (LCD), both at 210° in the −Y half; D-D bore 11.4 / 9.4,
+nut 14 AF × 2.25</td>
+<td><a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>;
+<a href="Bench_Sheet_M11_USB_C_Jack.html">bench sheet</a></td>
 </tr>
 <tr>
 <td>BMS pads</td>
@@ -3576,12 +3570,10 @@ beside E1 (= pack B+), VOUT− → BMS <code>P−</code> pad (E10)</td>
 </tr>
 <tr>
 <td>Mount location</td>
-<td><del><strong>−X face of extension wall in the electronics
-zone</strong>, perpendicular to the BMS (+X face); USB-C opens out the
-side of the flashlight</del> — <strong>moved 2026-06-25 to the RAISED
-VHB pad at 225°</strong>, USB-C jumpered to the −X dual-USB panel; see
-<a href="#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a>/<a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a></td>
+<td><strong>RAISED VHB pad at 315°</strong>; its USB-C is wired to the
+<strong>charge M11 socket</strong> (lower, 210°) by E11. See <a
+href="#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a> / <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a></td>
 </tr>
 <tr>
 <td>USB-C body cutout in wall</td>
@@ -3661,12 +3653,11 @@ inaccessible to the end user, preventing accidental reconfiguration.</p>
 <h4 id="382-pd-trigger-placement-on-extension-side-wall">3.8.2 PD
 trigger placement on extension side wall</h4>
 <p>The PD trigger module sits in the <strong>electronics zone on a
-RAISED flat VHB pad at 225°</strong> (the free sector between the rocker
-on −Y and the −X USB panel — moved here 2026-06-25 from its earlier −X
-facet). Its USB-C is jumpered out to the <strong>−X dual USB-C
-panel</strong> (180°), which carries both the PD-trigger charge USB-C
-and the ESP32 dev USB-C as panel-mount jacks. The flashlight's
-electronics-zone side features are now:</p>
+RAISED flat VHB pad at 315°</strong> (the 12-06 layout). Its USB-C is
+wired out to the <strong>charge M11 socket</strong> (the lower of the
+two at 210°, <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>).
+The flashlight's electronics-zone side features are now:</p>
 <table>
 <thead>
 <tr>
@@ -3685,9 +3676,9 @@ href="#322-waveshare-esp32-s3-lcd-19-with-touch--full-spec-card">§3.2.2</a>.
 <em>(Alternate: LiLyGO GLUE mount — 63 × 25 mm slot + 3.5 mm flat
 glue-seat strips for a 32 mm glass, <code>LCD_TYPE="lilygo"</code>,
 §3.2. <strong>The two facets are not interchangeable</strong> — see the
-§3.2 print-check callout.)</em> Dev USB-C is NOT in this facet — it's
-the lower −X jack, <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a></td>
+§3.2 print-check callout.)</em> Dev USB-C is NOT in this facet: it is
+the UPPER M11 socket at 210° (<a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>).</td>
 </tr>
 <tr>
 <td>−Y (270°)</td>
@@ -3716,7 +3707,7 @@ mm slim PCB; pad stands proud of the curved wall, wall keeps full
 thickness behind it — <em>not</em> a pocket/recess)</td>
 </tr>
 <tr>
-<td>315°</td>
+<td>150°</td>
 <td><strong>Buck converter, 30 × 20 mm board, on 2 printed
 posts</strong>: one screw through each of its <strong>two 3 mm
 half-round notches, in the middle of the 20 mm ends</strong> (operator
@@ -3730,39 +3721,25 @@ side by side along <strong>one long edge</strong>, centred on its length
 between the BMS and the rocker</td>
 </tr>
 <tr>
-<td>225°</td>
+<td>315°</td>
 <td><strong>PD/QC trigger module on a RAISED flat VHB pad</strong> (~40
-× 17 × 12 mm). Free sector on the OTHER side of the rocker from the
-buck. <em>(Moved here 2026-06-25 — was a −X facet.)</em></td>
+× 17 × 12 mm).</td>
 </tr>
 <tr>
-<td><strong>−X (180°)</strong></td>
-<td><strong>Dual USB-C panel on a small perfboard scrap</strong> — two
-<strong>Type-C 6-pin Female vertical PCB-mount</strong> jacks (8.83 ×
-8.83 mm footprint) soldered to a ~30 × 20 mm piece of the in-house
-LAMPVPATH 2 × 8 cm double-sided perfboard (same family as the wand rail
-#1/#2 boards, just shorter cut). The perfboard mounts inside the cavity
-with 4× M2 self-tap posts on the cyl inner wall. PD-trigger USB-C
-(charge) on the upper jack, ESP32 USB-C (dev) on the lower jack, each
-fed by a short internal jumper. <em>(This is where the PD module used to
-mount; now it just carries the two jacks on a perfboard mount, matching
-how the wand-body sidewall JST-XH is bulkhead-mounted on rail #1.)</em>
-See <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3
-USB-C jack selection + perfboard mount</a> below.</td>
+<td><strong>210° (−Y half)</strong></td>
+<td><strong>Two M11 USB-C sockets</strong>, each through its own D-D
+hole and held by its nut: <strong>charge LOWER</strong> (to the PD
+trigger), <strong>dev UPPER</strong> (to the LiLyGO). <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>.</td>
 </tr>
 </tbody>
 </table>
 <p>The side features all fit within the 66 mm electronics zone axial
 range; the PD trigger module is shorter axially (~40 mm) than the LCD
 (62 mm) so it tucks easily within the zone without extending it.</p>
-<p><strong>Mounting on the extension wall:</strong> <del>2× small
-printed posts (Ø3 × 4 mm, with Ø1.8 self-tap pilots) inside the cavity
-hold the PD trigger PCB in place; alternatively, friction-fit clips
-printed into the wall facet ridge.</del> <strong>Moved 2026-06-25 — the
-PD trigger mounts on the RAISED VHB pad at 225°</strong>, see <a
-href="#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a>/<a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>.</p>
+<p><strong>Mounting on the extension wall:</strong> the PD trigger
+mounts on the <strong>RAISED VHB pad at 315°</strong> (<a
+href="#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a>).</p>
 <p><strong>Wire routing:</strong> 2× short wires from the trigger screw
 terminal up to the BMS perfboard's P+ and P− pads. ~30 mm wire length
 total.</p>
@@ -3772,211 +3749,137 @@ USB-C connectors. Mounting on the end-cap floor would require either (a)
 a custom vertical-USB-C trigger PCB (significant fab effort) or (b) a
 90° elbow PCB adapter (bulky). Moving the module to the extension side
 wall solves this with zero custom hardware.</p>
-<h4
-id="383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">3.8.3
-USB-C jack selection + perfboard mount (locked 2026-06-26)</h4>
-<p><strong>Jack choice — Type-C 6-pin Female VERTICAL PCB-mount (8.83 ×
-8.83 mm).</strong> Selected from the in-house Teansic 180-pcs USB
-connector assortment kit (Type-C section: 6 variants × 10 pcs each, 60
-USB-C jacks on hand). The vertical PCB-mount geometry is the right one
-because:</p>
-<ul>
-<li><strong>Body sits on the perfboard;</strong> USB-C opening faces
-perpendicular to the PCB plane (away from PCB) → opening points radially
-OUTWARD through the cyl wall cutout, which is exactly the orientation
-the dual-USB panel needs.</li>
-<li>The 8.83 × 8.83 mm body footprint fits comfortably on a ~30 × 20 mm
-perfboard scrap with the two jacks stacked along the long axis at 16 mm
-centre-to-centre (matches the existing
-<code>USB_SLOT_SPACING = 16.0</code> in <a
-href="../cad/freecad/lumi_wand_flashlight_extension.py"><code>cad/freecad/lumi_wand_flashlight_extension.py</code></a>).</li>
-<li>6-pin USB-C 2.0 is sufficient — we only carry VBUS, GND, CC1, CC2,
-D+, D−. The PD trigger module handles all PD-protocol negotiation
-internally; the panel jack is just a passive bulkhead. No 16-pin or
-24-pin USB-C 3.x needed.</li>
-</ul>
-<p><strong>Side variants ruled out (also in the kit but not used
-here):</strong></p>
-<ul>
-<li><em>Type-C 6-pin Female (low-profile SMD)</em> — body lies parallel
-to PCB, opening faces the PCB edge. Wrong orientation for a panel-mount
-on a flat radial perfboard.</li>
-<li><em>Type-C 16-pin and 24-pin variants</em> — overkill (3.x
-SuperSpeed lanes that aren't routed anywhere) and physically larger
-(15.45 mm long for the 24-pin male).</li>
-<li><em>Type-C 2-pin Female</em> — power-only, no D+/D− → the ESP32 dev
-port can't enumerate over USB, defeating its dev/programming purpose.
-(Could be considered for the PD-trigger charge jack only, but not worth
-the BoM split.)</li>
-</ul>
-<p><img src="images/lumi_wand/flashlight/usbc_kit_6_typec_variants.png"
-alt="Teansic USB connector kit — Type-C section: 6 variants × 10 pcs each. We pick the 6-pin Female vertical PCB-mount variant, 8.83 × 8.83 mm. Go by the 8.83 × 8.83 mm square footprint and the vertical body (the row-3 socket in the 16-variant image below); the Type-C male plug on a green breakout PCB is the wrong part." /></p>
-<p><img src="images/lumi_wand/flashlight/usbc_kit_dimensions_all_16.png"
-alt="Teansic USB kit — full 16-variant dimensioned overview. The Type-C 6-pin Female vertical PCB-mount we use measures 8.83 × 8.83 mm (third row, third panel — small square footprint with vertical USB-C body). Other Type-C variants shown for reference (low-profile SMD at 8.86 × 6.8 mm, 16-pin at 8.9 × 7.36 mm, 24-pin male at 8.25 × 15.45 mm) are NOT used in this build." /></p>
-<p><strong>Perfboard scrap — cut from the LAMPVPATH 2 × 8 cm
-double-sided 12-pack</strong> (Amazon, in stock):</p>
-<p><img src="images/lumi_wand/proto_board_2x8cm_dimensions.png"
-alt="LAMPVPATH double-sided perfboard, 12-pack, 2 × 8 cm (~20 × 80 mm) at 0.06&quot; (1.5 mm) thick. Same product family as the wand rail #1/#2 boards in Lumi_Wand_Integration.md §10.5.3 (which are also cut from the 80 × 20 mm strip), so this is shared inventory. For the dual-USB panel we use a SHORTER ~30 × 20 mm piece cut from one strip — leaves a ~50 × 20 mm spare from the same strip for any future small-PCB needs." /></p>
-<p><strong>Perfboard cut + drill:</strong></p>
+<h4 id="383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">3.8.3
+USB-C sockets: two M11 at 210° (charge lower, dev upper)</h4>
+<p><strong>Two xiwai M11 screw-nut USB-C sockets</strong> go through the
+wall of the extension's <strong>−Y half at 210°</strong>, one above the
+other, each in its own D-D hole. There is no panel board: each socket is
+held by its own nut, and its wires solder straight onto the pads on its
+back end.</p>
 <table>
 <thead>
 <tr>
-<th>Spec</th>
-<th>Value</th>
-<th>Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cut size</td>
-<td><strong>~30 × 20 mm</strong></td>
-<td>Sized for 2× Type-C 6-pin Female (8.83 × 8.83 mm each) stacked along
-the long axis with 16 mm centre-to-centre spacing and ~3 mm border at
-each short end</td>
-</tr>
-<tr>
-<td>Source</td>
-<td>Cut from one 80 × 20 mm LAMPVPATH strip</td>
-<td>Leaves a ~50 × 20 mm spare from the same strip — keep for future
-small-PCB needs (e.g. spare bulkhead, TMP102 carrier)</td>
-</tr>
-<tr>
-<td>Mounting holes</td>
-<td>4× Ø2.2 mm at the corners (existing LAMPVPATH corner Ø3 holes can be
-used as-is, OR drill 4 fresh Ø2.2 mm holes at the chosen perimeter)</td>
-<td>M2 self-tap mount onto the printed cavity-wall posts</td>
-</tr>
-<tr>
-<td>Jack mount</td>
-<td><strong>Slot cut to the shell outline</strong></td>
-<td>The kit jack's 8 legs (6 signal pins + a shell tab at each end) are
-in one row at ~1.1–1.3 pitch and fit no 2.54 hole. So the <strong>metal
-shell goes up through a slot cut to its outer profile</strong> and is
-soldered to the board on both faces: a fillet round the shell on the
-outer face, the two shell tabs bent out like wings and soldered on the
-inner face, held flat by a printed clamp plate on the 4 M2 screws; the
-signal pins take flying leads (<a
-href="Electronics_Soldering_Guide.html#131-️-the-kits-jack-fits-no-01-hole-slot-mount">Soldering
-§13.1</a>). Side load goes to the printed wall; push-in and pull-out go
-through the clamp plate and the posts, never through solder alone (<a
-href="Electronics_Soldering_Guide.html#1312-who-carries-the-plug-force">§13.1.2</a>)</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Cavity-wall posts (CAD addition):</strong> 4× <strong>Ø5 × 4
-mm posts with Ø1.5 mm self-tap pilots</strong> at the corners of a 26 ×
-16 mm rectangle inside the cavity, centred behind the dual-USB panel at
-angular 180°. The perfboard hole pattern matches this 26 × 16 mm post
-pattern. <strong>DONE 2026-06-26:</strong>
-<code>make_usb_panel_posts()</code> in <a
-href="../cad/freecad/lumi_wand_flashlight_extension.py"><code>cad/freecad/lumi_wand_flashlight_extension.py</code></a>
-builds the 4 posts (Ø5, Ø1.5 pilot, ~4 mm standoff) along the +X 180°
-radial so their tips are coplanar for the flat perfboard, and
-<code>make_extension_halves()</code> fuses them before the XZ split —
-the Y = ±8 posts straddle the Y = 0 seam, so each printed half carries
-two. Verified: posts present in both halves, pilots bored, no OD
-breach.</p>
-<p><strong>Internal wiring — no soldering on the source modules; the
-only iron work is at the panel-jack legs (<a
-href="Electronics_Soldering_Guide.html#13-part-9-dual-usb-c-bulkhead-panel-flashlight-extension--jack-solder--flying-leads">Soldering
-Guide §13</a>).</strong></p>
-<p>Both runs are <strong>6 conductors, straight through, nothing
-added</strong>: VBUS, GND, CC1, CC2, D+, D−.</p>
-<table>
-<thead>
-<tr>
-<th>Run</th>
-<th>From</th>
-<th>To</th>
-<th>Length</th>
-<th>Conductors</th>
+<th>Socket</th>
+<th>Hole</th>
+<th>Wire</th>
+<th>Goes to</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Charge</strong></td>
-<td><strong>Upper</strong> panel jack</td>
-<td>PD trigger module's onboard USB-C</td>
-<td>~40 mm</td>
-<td><strong>VBUS + GND in 22 AWG</strong>, CC1/CC2/D+/D− in 28 AWG</td>
+<td><strong>LOWER</strong> (CAD Z 132.5)</td>
+<td><strong>E11</strong></td>
+<td>the PD trigger's own USB-C (315°)</td>
 </tr>
 <tr>
 <td><strong>Dev</strong></td>
-<td><strong>Lower</strong> panel jack</td>
-<td>LCD board's onboard USB-C — ⚠️ the build board is the
-<strong>headered LiLyGO</strong> (<code>LCD_TYPE = "lilygo"</code> since
-2026-09-18); the Waveshare (<a
-href="#421-esp32-waveshare-esp32-s3-touch-lcd-19-pin-assignments--build-board-mapped-2026-08-28">§4.2.1</a>)
-is the alternate facet</td>
-<td>~60–80 mm</td>
-<td>all six in 28 AWG; keep D+/D− adjacent + equal length</td>
+<td><strong>UPPER</strong> (CAD Z 152.5)</td>
+<td><strong>E12</strong></td>
+<td>the LiLyGO's own USB-C, through its 90° dev plug</td>
 </tr>
 </tbody>
 </table>
-<p>Easiest build for either run: a short <strong>USB-C male
-jumper</strong> plugged into the module's own USB-C, with its far end
-broken out to 6 discrete tails soldered to the panel-jack legs.</p>
-<blockquote>
-<h3
-id="warning-3831-the-charge-runs-vbusgnd-were-undersized--corrected-2026-08-28">⚠️
-3.8.3.1 The charge run's VBUS/GND were undersized — corrected
-2026-08-28</h3>
-<p>This section originally specified <strong>28 AWG for all six
-conductors on both runs.</strong> That is fine for the dev jack and
-<strong>wrong for the charge jack</strong>, because the pack's entire
-charge current flows through that jack's VBUS and GND.</p>
+<p><strong>The socket, measured by the operator (2026-12-08, <a
+href="Bench_Sheet_M11_USB_C_Jack.html">bench sheet</a>):</strong></p>
 <ul>
-<li>Charging is a <strong>dumb CV</strong> arrangement: the PD trigger
-presents <strong>15 V</strong> onto the pack via BMS P+/P−, and current
-is limited by the <strong>PD source's own current limit</strong>,
-tapering as the pack rises to the BMS's 14.6 V cutoff. There is no
-charge controller in the loop to hold current down.</li>
-<li>The stated <strong>~1.5–2 h for a 4 Ah pack</strong> implies a bulk
-rate around <strong>3 A</strong>; the BMS's charge ceiling is <strong>5
-A</strong>. Size for 5 A.</li>
-<li><strong>28 AWG is rated ~1.4 A</strong> chassis (0.23 A for power
-transmission). At 3–5 A it is an overload, in a sealed cavity, next to a
-lithium pack.</li>
-<li><strong>Use 22 AWG (~7 A) for the charge jack's VBUS and
-GND.</strong> 22 AWG silicone is in stock. Signal conductors stay 28
-AWG. Ampacity ladder for reference: 26 AWG ≈ 2.2 A · 24 AWG ≈ 3.5 A · 22
-AWG ≈ 7 A.</li>
+<li>Thread Ø11 × 8 long, with two flats 9.0 across, top and bottom,
+parallel to the long side of the USB-C opening. The wall hole is a
+<strong>D-D bore 11.4 / 9.4</strong> (0.4 clearance), so the socket
+can't turn in it.</li>
+<li>Flange Ø13 × 2, flush in a Ø13.6 ring on the outside of the
+wall.</li>
+<li><strong>Nut 14 across flats × 2.25, no washer</strong>, on the
+inside. The wall it clamps is 2.0 (it can grip up to about 3.75).</li>
+<li>Body behind the flange: 14.5. USB-C opening 9 × 3.6.</li>
+<li><strong>Pads on the back end: face 1 G / D− / D+ / V+, face 2 A5 /
+B5.</strong> A5 = CC1 and B5 = CC2, the standard receptacle names.</li>
+<li><strong>Each socket's little board carries two resistors marked
+"5.1K". Remove both from each socket before it is wired</strong> (<a
+href="Electronics_Soldering_Guide.html#131-take-the-two-51k-resistors-off-each-socket">Soldering
+§13.1</a>). The PD trigger and the LiLyGO terminate CC themselves; a
+second pair can stop the charger giving 15 V.</li>
 </ul>
-<p><strong>Two things still to verify on the bench:</strong></p>
-<ol type="1">
-<li><strong>The 6-pin jack's own VBUS rating.</strong> Six-pin USB-C
-variants are commonly rated <strong>3 A</strong>, some 5 A — the Teansic
-kit doesn't publish it. If it's a 3 A part, that becomes the real
-ceiling, not the wire.</li>
-<li><strong>Pick a modest PD brick.</strong> A <strong>15 V / 3 A (45
-W)</strong> source keeps the whole chain inside comfortable margin and
-still hits the documented charge time. The trigger's "100 W" capability
-(6.6 A at 15 V) is headroom you have no reason to use here.</li>
-</ol>
-</blockquote>
-<p><strong>Two rules that are easy to get wrong</strong> (both enforced
-in <a href="Electronics_Soldering_Guide.html#133-flying-leads">Soldering
-Guide §13.3</a>):</p>
+<p><strong>The charge socket carries 15 V at 3 A:</strong> PASS on the
+bench, 2026-12-10 (10 minutes at 3 A, the socket's body 27.2 °C at most,
+10 flipped replugs, <a
+href="Bench_Sheet_M11_USB_C_Jack.html#part-2-the-15-v-test-charge-socket">bench
+sheet Part 2</a>).</p>
+<p><strong>Wiring: six wires on each socket, straight through, nothing
+added</strong> (LumiAI Electronics, 2026-12-11):</p>
+<table>
+<thead>
+<tr>
+<th>Wire</th>
+<th>Pads</th>
+<th>Gauge</th>
+<th>Cut</th>
+<th>Far end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E11</strong></td>
+<td>V+, G</td>
+<td><strong>22 AWG</strong></td>
+<td><strong>75</strong></td>
+<td>the PD trigger's USB-C: a short USB-C male lead in it, broken out to
+six tails, each soldered to the socket pad of the same name</td>
+</tr>
+<tr>
+<td></td>
+<td>D+, D−, A5 (CC1), B5 (CC2)</td>
+<td><strong>26 AWG</strong></td>
+<td><strong>75</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>E12</strong></td>
+<td>V+, G, D+, D−, A5 (CC1), B5 (CC2)</td>
+<td><strong>26 AWG</strong> × 6</td>
+<td><strong>60</strong></td>
+<td>the LiLyGO's USB-C, through the 90° dev plug; keep D+ / D− side by
+side and the same length</td>
+</tr>
+</tbody>
+</table>
+<p>Cuts are CAD's routes + 20; string-measure the first build.
+<strong>CC1 / CC2 must go through on E11:</strong> the PD trigger asks
+the charger for 15 V over CC, so an E11 without them gives 5 V only. (In
+the 15 V bench test only V+ / G were wired, because the tester sat in
+line and did the asking.)</p>
+<p><strong>Two rules that are easy to get wrong:</strong></p>
 <ul>
-<li><strong>No 5.1 kΩ CC pull-downs on these jacks.</strong> They are
-passive bulkheads — the PD trigger and the ESP32 board each terminate CC
-themselves. A second sink termination breaks PD negotiation.</li>
-<li><strong>Shield → that jack's GND.</strong> Both ends are the same
-system; a floating shell has no benefit.</li>
-<li>🔴 <strong>Do NOT join the two jacks' GNDs (or shields) on the panel
-board</strong> (2026-10-24). The charge jack's GND is <strong>BMS
-P−</strong> (through the PD trigger, E10); the dev jack's GND is the
-<strong>LCD board = P−logic</strong> (E7). Bridging them makes a second
-P−logic ↔︎ BMS P− path in parallel with <strong>E14</strong>, the
-extension's one star point (§4.1.1). Keep two separate copper islands,
-and meter them <strong>OPEN</strong> with nothing plugged in before the
-panel is wired to anything.</li>
+<li><strong>No 5.1 kΩ resistors at the sockets</strong> (above): remove
+the ones each socket ships with.</li>
+<li>🔴 <strong>Never join the two sockets' grounds.</strong> The charge
+socket's G is <strong>BMS P−</strong> (through the PD trigger, E10); the
+dev socket's G is the <strong>LiLyGO = P−logic</strong> (E7). Joining
+them makes a second P−logic ↔︎ BMS P− path beside <strong>E14</strong>,
+the extension's one star point (§4.1.1). The sockets sit in a printed
+wall, so they are apart unless a wire joins them.</li>
 </ul>
-<p>The USB-C jacks here are panel bulkheads through a printed wall, and
-the technique — a scrap-PCB bulkhead captured in a printed pocket — is
-the one the wand uses for its <strong>6-pin cradle</strong> (<a
-href="Lumi_Wand_Integration.html#93b-end-cap--end-plate--retaining-ring-v911-active-3d-printed">Integration
-§9.3b</a>).</p>
+<p><strong>Strain relief</strong> (no board to anchor to; LumiAI
+Electronics, 2026-12-11):</p>
+<ul>
+<li>3 mm heat-shrink on each pad joint.</li>
+<li>Once the tests pass: a thin bead of RTV 81158 over each pad
+face.</li>
+<li>One heat-shrink sleeve over the whole tail, from the socket body
+back about 15 mm.</li>
+<li>One zip tie to the buck posts (~26 mm from the socket tails), so a
+tug on the tail stops at the tie and never reaches the pads.</li>
+</ul>
+<p><strong>Order (LumiAI Electronics, 2026-12-11):</strong> resistors
+off → solder all six wires on the <strong>bench</strong> → bench tests
+(continuity, neighbours, V+ → G open) → feed the tails from outside
+through the D-D hole, flats top and bottom → nut over the tails from the
+inside, finger-tight, then snug with a 14 mm spanner just until the
+socket can't be turned by hand (never crank it: the wall is printed; no
+measured torque) → land the far ends → the 15 V and dev tests → strain
+relief. Details: <a
+href="Electronics_Soldering_Guide.html#13-part-9-the-two-m11-usb-c-sockets-flashlight-extension">Soldering
+§13</a>.</p>
 <h4 id="384-p-ground-bus-board-40--locked-2026-09-19">3.8.4 P−
 ground-bus board (40°) — locked 2026-09-19</h4>
 <p><strong>Why it exists.</strong> The extension is <em>not</em> getting
@@ -4016,9 +3919,8 @@ wires do not land on the Lisolec's <code>P−</code> pad, and a seven-way
 solder blob in a sealed, drop-tested handheld is the joint that fails at
 week 4 (<a
 href="#411-extension-harness--rocker-buck-and-pd-trigger-wiring">§4.1.1</a>).</p>
-<p><strong>Both nodes land on one board</strong>, two buses, same mount
-technique as the dual-USB panel (<a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>).</p>
+<p><strong>Both nodes land on one board</strong>, two buses, screwed
+down on printed posts.</p>
 <blockquote>
 <h3
 id="zap-p-is-split--the-wands-star-ground-does-not-survive-a-single-bus-2026-09-23">⚡
@@ -4310,7 +4212,7 @@ cut it replaced (1.75 mm), because six strips happen to be narrower. For
 reference: 44° × 20 mm = <strong>0.00</strong>, 44° × 16 mm = 0.08, 40°
 × 20 mm = <strong>0.00</strong>, 40° × 14 mm = 2.66 but 14 mm leaves no
 room for the post pattern.</p>
-<p>The 139° sector (between the LCD and the USB panel) is slightly
+<p>The sector between the LCD (90°) and the buck (150°) is slightly
 wider, but sits <strong>142° from the BMS <code>P−</code> pad</strong>
 that feeds this bus, against 40° here — and P− is the highest-current
 run on the board.</p>
@@ -4915,14 +4817,6 @@ deep, <strong>22.86 mm apart</strong> (9 × 2.54, on the board's own
 grid), on the middle row's radius <code>JST_F_SCREW_R</code> =
 <strong>24.91</strong>.</td>
 </tr>
-<tr>
-<td><em>(contrast)</em> <strong>USB-C panel board</strong></td>
-<td><strong>Screwed</strong> — 4× M2 self-tap into Ø5 printed posts on a
-26 × 16 mm pattern (<a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>).
-A different job: that board IS the bulkhead and takes plug/unplug
-force.</td>
-</tr>
 </tbody>
 </table>
 <p>⚠️ <strong>Assembly order.</strong> Wand: build the board on the
@@ -5054,15 +4948,13 @@ bypasses BMS overcurrent protection on the tapped half.</li>
 arm-tether SKU — no flashlight-specific PWM wiring.</li>
 <li><strong>USB-C charging is via the PD trigger module</strong> (see <a
 href="#38-usb-c-pd-charge-port-locked-2026-05-28">§3.8</a>), NOT the
-LilyGO's built-in USB-C. <del>The LilyGO's USB-C is exposed as a
-dev/programming port via the <strong>panel-mount USB-C bulkhead in the
-LCD facet</strong> (see §3.2)</del> — superseded: the dev USB-C is the
-<strong>LOWER jack on the −X dual-USB panel</strong>, see <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>.
-Plugging in there powers ESP32+LCD off USB but does NOT charge the
-LiFePO4 pack. <strong>Two separate USB-C ports on the
-flashlight:</strong> charge (PD-trigger, upper −X jack) + dev (lower −X
-jack).</li>
+LilyGO's built-in USB-C. The LilyGO's USB-C is the <strong>dev socket:
+the UPPER M11 at 210°</strong>, <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>.
+Plugging in there powers ESP32 + LCD off USB but does NOT charge the
+LiFePO4 pack. <strong>Two separate USB-C sockets on the
+flashlight:</strong> charge (the LOWER M11, to the PD trigger) + dev
+(the UPPER M11).</li>
 <li>Charging bypasses the rocker switch — PD trigger output wires
 connect directly to BMS P+/P− (BMS on the +X pad, <a
 href="#37-axial-section-layout-locked-2026-05-28">§3.7</a>). Pack
@@ -5074,8 +4966,8 @@ Extension harness — rocker, buck and PD trigger wiring</h3>
 <p><em>Added 2026-08-28. <a href="#41-power-topology">§4.1</a> is the
 topology; this is what actually gets built. Pack + BMS is <a
 href="#361-pack-assembly--bms-install--the-actual-bench-procedure">§3.6.1</a>;
-USB-C panel is <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>.
+the M11 USB-C sockets are <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>.
 Any heat work: <a
 href="Electronics_Soldering_Guide.html#14-part-10-5-v-buck--pd-trigger--pad-soldering-only-if-the-units-arrive-bare-pad">Soldering
 Guide §14</a>. Bench order: <a
@@ -5087,7 +4979,7 @@ makes the rest make sense</h4>
 leg</strong> — B+ is a straight pass-through. So <strong>the rocker sits
 in the POSITIVE leg</strong>, and <strong>P− is system ground for
 everything</strong>: buck, LED rail, fan, rocker lamp, PD trigger
-return, panel-jack GND. There is no other ground node in the
+return, the M11 sockets' G. There is no other ground node in the
 extension.</p>
 <p><img src="images/hardware/ext_wiring.png"
 alt="Flashlight extension harness E1–E14 — the pack / BMS / rocker positive leg runs left to right, and the system ground along the bottom is now TWO buses: P−power (black, LED return — joint pin 2 and the rocker lamp) and P−logic (purple, the I²C reference — buck GND, joint pin 6, LCD GND), separated by the strip-3 hole-3 cut with the E14 BMS feed surface-soldered across it as the single star point. The joint is a 6-pin JST-XH: 1 V+, 2 GND-power, 3 SDA, 4 SCL, 5 3V3, 6 GND-logic. E10 goes straight to the BMS P− pad and no longer lands on the board" /></p>
@@ -5239,19 +5131,22 @@ charges whether the wand is on or off.</td>
 <tr>
 <td>E11</td>
 <td>PD trigger <strong>USB-C</strong></td>
-<td><strong>Upper</strong> panel jack</td>
-<td>see <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a></td>
-<td>VBUS/GND <strong>22 AWG</strong>, signals <strong>26 AWG</strong>
-(the jack legs' pitch; 24 AWG does not fit them (operator)).</td>
+<td><strong>Charge M11 socket, LOWER</strong> (210°): pads V+ / G / D+ /
+D− / A5 (CC1) / B5 (CC2)</td>
+<td><strong>V+ / G 22 AWG</strong>, D+ / D− / A5 / B5 <strong>26
+AWG</strong></td>
+<td>Six straight through (<a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>);
+CC1 / CC2 must go through or the PD trigger gets 5 V only.</td>
 </tr>
 <tr>
 <td>E12</td>
-<td>LCD board <strong>USB-C</strong></td>
-<td><strong>Lower</strong> panel jack</td>
-<td><strong>26 AWG × 6</strong> (the jack legs' pitch)</td>
-<td>Dev/programming only — does <strong>not</strong> charge the
-pack.</td>
+<td>LCD board <strong>USB-C</strong> (the 90° dev plug)</td>
+<td><strong>Dev M11 socket, UPPER</strong> (210°): the same six
+pads</td>
+<td><strong>26 AWG × 6</strong></td>
+<td>Dev/programming only; does <strong>not</strong> charge the pack. D+
+/ D− side by side, same length.</td>
 </tr>
 <tr>
 <td>E13</td>
@@ -5307,11 +5202,10 @@ centre</strong> (a trunk inside r 9) and comes back out, plus 20 mm for
 the two ends, rounded <strong>up</strong> to 10 mm.
 <strong>String-measure the first build and correct this
 table.</strong></p>
-<p><strong>Routing room (LiLyGO build):</strong> the only wide free wall
-arc is <strong>122–160°</strong> (between the LCD and the USB panel),
-and <strong>203–297° is fully occupied</strong> (PD trigger + rocker).
-<strong>Run the harness through the centre, not around the
-wall</strong>; use 122–160° for the E11 / E12 USB leads.</p>
+<p><strong>Routing room (LiLyGO build):</strong> run the harness through
+the centre, not around the wall. E11 runs from the charge M11 (210°,
+lower) to the PD trigger's USB-C (315°); E12 from the dev M11 (210°,
+upper) to the LiLyGO's dev plug, as drawn on the map.</p>
 <h5
 id="mounting-orientation--decided-here-every-one-of-these-modules-can-go-either-way-up">Mounting
 orientation — decided here (every one of these modules can go either way
@@ -5335,7 +5229,7 @@ balance connector and <code>P−</code> at the other (listing photo
 taps come from the cartridge top (Z ≈ 104), so that end faces them.</td>
 </tr>
 <tr>
-<td><strong>Buck</strong> (315°)</td>
+<td><strong>Buck</strong> (150°)</td>
 <td><strong>IN end UP</strong> (toward the joint), <strong>OUT end
 DOWN</strong></td>
 <td>Input pads <code>VIN+</code> / <code>GND</code> at one short end,
@@ -5344,7 +5238,7 @@ output <code>OUT+</code> / <code>GND</code> at the other
 the four buck / PD combinations (−42 mm against the worst).</td>
 </tr>
 <tr>
-<td><strong>PD trigger</strong> (225°)</td>
+<td><strong>PD trigger</strong> (315°)</td>
 <td><strong>USB-C end DOWN, screw terminal UP</strong></td>
 <td>USB-C at one end, a 2-way <code>VBUS</code> / <code>GND</code>
 terminal at the other
@@ -5686,17 +5580,23 @@ pad</strong></td>
 </tr>
 <tr>
 <td>E11</td>
-<td>6 (VBUS / GND 22, 4 × <strong>26</strong>)</td>
-<td><strong>110</strong></td>
-<td>110</td>
-<td>PD USB-C (down) → upper panel jack</td>
+<td>6 (V+ / G 22, 4 × <strong>26</strong>)</td>
+<td><strong>75</strong></td>
+<td>75</td>
+<td>PD USB-C (down) → <strong>charge M11, LOWER</strong> (210°): V+ / G
+/ D+ / D− / A5 (CC1) / B5 (CC2), each soldered to its pad. CAD model
+routes + 20 (LumiAI Electronics 12-11); string-measure the first
+build</td>
 </tr>
 <tr>
 <td>E12</td>
 <td>6 × <strong>26</strong></td>
-<td><strong>110</strong></td>
-<td>100</td>
-<td>LCD USB-C (<strong>up</strong>) → lower panel jack</td>
+<td><strong>60</strong></td>
+<td>60</td>
+<td>LCD USB-C (<strong>up</strong>, the 90° dev plug) → <strong>dev M11,
+UPPER</strong> (210°), the same six pads. CAD model routes + 20 (LumiAI
+Electronics 12-11); string-measure the first build. Waveshare not
+modelled</td>
 </tr>
 <tr>
 <td>E13</td>
@@ -5721,15 +5621,15 @@ pass-through), so <code>VOUT+</code> lands on the <strong>rocker
 LINE</strong> terminal with E1, which is still the unswitched pack+
 node, so charging still bypasses the rocker.</p>
 <p><strong>Totals per extension (LiLyGO):</strong> 18 AWG 0.45 m (PK± +
-E1 + BMS B− 0.29 m, plus 0.16 m) · 22 AWG ≈ 1.1 m · <strong>24 AWG ≈ 0.7
+E1 + BMS B− 0.29 m, plus 0.16 m) · 22 AWG ≈ 1.0 m · <strong>24 AWG ≈ 0.7
 m</strong> (+0.14 m if B1 / B3 go 24 with drilled holes) · <strong>26
-AWG ≈ 1.0 m</strong> (the E11 / E12 USB signal legs; +0.14 m if B1 / B3
-stay 26). All in stock.</p>
+AWG ≈ 0.7 m</strong> (the E11 / E12 USB-C leads; +0.14 m if B1 / B3 stay
+26). All in stock.</p>
 <blockquote>
 <h3
-id="24-awg-for-the-extension-operator-2026-10-25-every-former-26-awg-run-is-now-24-except-the-usb-c-jack-signal-leads-e11--e12-26-and-b1--b3-24-with-drilled-holes-or-26">24
+id="24-awg-for-the-extension-operator-2026-10-25-every-former-26-awg-run-is-now-24-except-the-usb-c-socket-leads-e11-signals-e12-26-and-b1--b3-24-with-drilled-holes-or-26">24
 AWG for the extension (operator, 2026-10-25): every former 26 AWG run is
-now 24, EXCEPT the USB-C jack signal leads (E11 / E12, 26) and B1 / B3
+now 24, EXCEPT the USB-C socket leads (E11 signals, E12: 26) and B1 / B3
 (24 with drilled holes, or 26)</h3>
 <p><strong>Stock:</strong> the in-house <strong>multi-AWG silicone kit's
 24 AWG</strong> (Assembly Guide §1.2, preferred: flexible, Ø ≈ 1.4–1.5).
@@ -5751,10 +5651,9 @@ conductor is ~0.6 mm. ✅</li>
 <li><strong>Ferrules:</strong> one place only: E10's two 22 AWG ends at
 the PD trigger's screw terminal take an XHF ferrule (or go in bare
 stranded, never tinned). None elsewhere in the extension.</li>
-<li>✅ <strong>USB-C jack legs (E11 signals, E12): 26 AWG, the
-SPEC</strong> (operator, 2026-10-25: "24 does not fit"). The 6-pin
-vertical jacks' signal legs are ~1.0–1.6 mm pitch (Soldering §13.1).
-Pre-tin, strip ~2 mm, heat-shrink each joint.</li>
+<li>✅ <strong>USB-C socket leads (E11 signals, E12): 26 AWG, the
+SPEC</strong> (operator, 2026-10-25). The M11's pads take them; pre-tin,
+strip ~2 mm, heat-shrink each joint.</li>
 <li>✅ <strong>Cartridge tap hole (operator ruling,
 2026-10-25).</strong> B1 and B3 pass together through ONE
 <strong>Ø2.2</strong> hole in each cap
@@ -5784,8 +5683,8 @@ build card — extension (proven baseline first)</h4>
 (India rig, <a
 href="Wand_Bench_Test_Phases.html">Wand_Bench_Test_Phases</a> Phases 0–1).
 <strong>New here:</strong> the pack → BMS → rocker → buck → PD chain,
-the split P− ground bus with its E14 star, the USB panel, and the
-extension's cut lengths.</p>
+the split P− ground bus with its E14 star, the two M11 USB-C sockets,
+and the extension's cut lengths.</p>
 <p>Words used below: <strong>E1 … E17</strong> = the extension's wire
 numbers (the cut table above). <strong>BMS</strong> = the battery
 protection board. <strong>+X side</strong> = the BMS side of the
@@ -5830,11 +5729,15 @@ h6; the insulated jumper from strip 1 h5 to strip 6 h5.</li>
 reads OPEN across the cut.</li>
 <li>Screw the board down (4 × M2).</li>
 </ul></li>
-<li><strong>USB panel</strong> (§3.8.3):
+<li><strong>M11 sockets</strong> (§3.8.3):
 <ul>
-<li>Solder the two USB-C jacks onto the panel board; their grounds stay
-as two separate islands.</li>
-<li>Meter one jack's GND to the other's: <strong>OPEN</strong>.</li>
+<li>On each socket's little board, remove both resistors marked
+"5.1K".</li>
+<li>Meter A5 to G and B5 to G on each socket: <strong>OPEN</strong>
+(about 5.1 kΩ means a resistor is still on).</li>
+<li>Meter V+ to G on each socket: <strong>OPEN</strong>.</li>
+<li>Leave the sockets out of the half for now: their wires go on at the
+bench (step 4).</li>
 </ul></li>
 <li><strong>Cut every wire to its length</strong> (the cut table in
 §4.1.1; on the map, each wire's card). Label it with its E-number, one
@@ -5868,7 +5771,24 @@ PD trigger's VOUT+ terminal (XHF ferrule, or bare stranded, never
 tinned).</li>
 <li>E10−: from the PD trigger's VOUT− terminal (XHF ferrule, or bare
 stranded) to the BMS's P− pad, soldered.</li>
-<li>The USB panel wires E11–E12.</li>
+<li>E11 and E12 onto the sockets' pads <strong>on the bench</strong>,
+one wire per pad, 3 mm heat-shrink on each joint (each wire's card gives
+the pads). Meter each pad → its free far end: continuous; neighbouring
+pads: no short; V+ → G: OPEN.</li>
+<li>Feed each socket's tails from outside through its D-D hole at 210°
+(charge LOWER, dev UPPER, flats top and bottom). Slide the nut over the
+tails from the inside and thread it on (14 AF, no washer): finger-tight,
+then snug with a 14 mm spanner just until the socket can't be turned by
+hand. Never crank it.</li>
+<li>Land the far ends: E11 on the PD trigger's USB-C lead, E12 on the
+LiLyGO's dev plug.</li>
+<li>Plug a PD charger into the charge socket: the PD trigger's VOUT+ to
+VOUT− reads <strong>15 V</strong> (this proves CC1 / CC2 go through).
+Unplug it.</li>
+<li>Plug the dev socket into a PC: the LiLyGO shows up.</li>
+<li>Then the strain relief: a thin RTV bead over each socket's pad face,
+one heat-shrink sleeve over the whole tail (socket body back about 15
+mm), one zip tie to the buck posts (~26 mm from the socket tails).</li>
 <li>The joint plug: crimp an SXH on the joint end of each E8 and E9
 wire, click them into the XHP-6 (pin 1 by the plug, Soldering §9.5.3),
 feed the six free ends down through the pocket floor's window, epoxy the
@@ -6003,7 +5923,7 @@ tug on the loom never reaches the connector.</td>
 contacts <em>and</em> JST-XH (<a
 href="Electronics_Assembly_Guide.html#11-tools--in-hand-inventory-non-soldering">Assembly
 Guide §1.1</a>), so both routes are in hand. <strong>24 AWG</strong>
-signals except the <strong>USB-C jack leads (26)</strong>, <strong>22
+signals except the <strong>USB-C socket leads (26)</strong>, <strong>22
 AWG</strong> for the 5 V/GND pair.</p>
 <p><strong>Mechanically the fitted headers are fine.</strong> Pins
 protrude off the <strong>back</strong> (component side) into the cavity,
@@ -6072,8 +5992,8 @@ mistake on this bench.</li>
 <strong>verify 15 V out against a PD source BEFORE E10 lands on
 P+/P−.</strong> The DIP is set once at assembly and faces into the
 cavity thereafter.</li>
-<li><strong>Panel jacks (E11–E12)</strong> last — they are the most
-fragile joints and want the least handling.</li>
+<li><strong>The M11 sockets' wires (E11–E12)</strong> last: the finest
+joints, they want the least handling.</li>
 </ol>
 <h4 id="terminations">Terminations</h4>
 <ul>
@@ -6085,11 +6005,11 @@ href="Electronics_Assembly_Guide.html#122-driver-end--soldered-to-the-keshys-cli
 Guide §12.2</a>, cold-flow rule 2026-08-14).</li>
 <li><strong>Module mounting:</strong> buck (30 × 20) on <strong>2
 printed posts through the 3 mm notches in its short ends</strong> at
-<strong>315°</strong>, PD trigger on the raised VHB pad at
-<strong>225°</strong> (no mounting holes on the trigger or the BMS), BMS
+<strong>150°</strong>, PD trigger on the raised VHB pad at
+<strong>315°</strong> (no mounting holes on the trigger or the BMS), BMS
 at <strong>0°</strong>, rocker at <strong>270°</strong>, LCD at
-<strong>90°</strong>, USB panel at <strong>180°</strong> (<a
-href="#37-axial-section-layout-locked-2026-05-28">§3.7</a>).</li>
+<strong>90°</strong>, the two M11 USB-C sockets at <strong>210°</strong>
+in the −Y half (the 12-06 layout).</li>
 <li><strong>Distribution node → <a
 href="#384-p-ground-bus-board-40--locked-2026-09-19">the ground-bus
 board, §3.8.4</a>.</strong> The <strong>P−</strong> node is the one that
@@ -6862,38 +6782,31 @@ href="#41-power-topology">§4.1</a>.</td>
 NO soldering. Screw-terminal output → BMS P+/P−. <strong>Horizontal
 USB-C</strong> means the module can't live in the end-cap — <del>mounts
 on the EXTENSION SIDE WALL (-X face)</del> mounts on the <strong>RAISED
-VHB pad at 225°</strong> (moved 2026-06-25), USB-C jumpered to the −X
-dual-USB panel. See <a
+VHB pad at 315°</strong>, its USB-C wired to the charge M11 socket
+(E11). See <a
 href="#38-usb-c-pd-charge-port-locked-2026-05-28">§3.8</a>/<a
 href="#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a>.</td>
 </tr>
 <tr>
-<td>1</td>
-<td><del><strong>Panel-mount USB-C female bulkhead</strong> (M2 mounting
-flanges)</del> → <strong>Type-C 6-pin Female vertical PCB-mount
-jack</strong> on the −X dual-USB panel</td>
-<td><strong>In-house USB connector assortment kit</strong> (180 pcs / 16
-models, already in stock)</td>
-<td>bundled</td>
-<td><strong>ESP32 dev port</strong> — <del>mounts in the LCD facet (+Y)
-at the bottom short edge per §3.2</del> superseded 2026-06-26: the dev
-USB-C is the <strong>LOWER jack on the −X dual-USB perfboard
-panel</strong>, <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>.
-Wires internally to the LilyGO's onboard USB-C. Function: firmware
-re-flash + serial console + dev access. Does NOT charge the LiFePO4 pack
-— that path is via the PD trigger module above.</td>
+<td>2</td>
+<td><strong>xiwai M11 screw-nut USB-C socket</strong> (thread Ø11 with
+flats 9.0, nut 14 AF × 2.25, 6 back pads)</td>
+<td>In hand</td>
+<td>—</td>
+<td><strong>Charge socket (LOWER) + dev socket (UPPER)</strong> at 210°
+in the −Y half, <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>.
+Remove each one's two 5.1K resistors before wiring. The charge socket
+passed the 15 V / 3 A test (2026-12-10).</td>
 </tr>
 <tr>
 <td>1</td>
-<td><strong>Internal dev-USB jumper</strong> (~60-80 mm) — <del>short
-USB-C male ↔︎ USB-C male cable to the LCD-facet bulkhead</del>
-6-conductor 28 AWG ribbon to the lower −X jack per <a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a></td>
-<td>AliExpress / Amazon</td>
-<td>$1-2</td>
-<td>Internal jumper from the lower −X dual-USB-panel jack to the
-LilyGO's onboard USB-C (~60-80 mm depending on ESP32 placement).</td>
+<td><strong>Internal dev-USB lead</strong>: the 90° USB-C plug in the
+LiLyGO, broken out to E12's six 26 AWG tails</td>
+<td>In hand</td>
+<td>—</td>
+<td>E12, LiLyGO USB-C → dev M11 socket, 60 mm cut (<a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>).</td>
 </tr>
 <tr>
 <td>1</td>
@@ -6916,29 +6829,11 @@ KCD1-106/N</del> — compatible-family cutout reference)</td>
 ring on the printed half-shells)</td>
 </tr>
 <tr>
-<td>4</td>
-<td><strong>Schmalz Tech ST-PERF-1-1 perfboard</strong> (1" × 1", FR4 LF
-HASL plated-through, 2.54 mm pitch, 4× Ø3.175 mm corner mounting
-holes)</td>
-<td>Amazon (purchased 2026-05-27)</td>
-<td>bundled</td>
-<td><del>Used to fabricate BOTH the JST-XH bulkhead PCB (arm-tether SKU)
-AND the USB-C PD trigger mount PCB (flashlight SKU).</del>
-<strong>Retired from both roles — all 4 are spare inventory:</strong>
-the JST-XH bulkhead lives on rail #1 (LAMPVPATH 80 × 20 mm strip, <a
-href="Lumi_Wand_Integration.html#1053-the-three-rails--one-board-built-three-times">Integration
-§10.5.3</a>), the PD trigger mounts on the 225° VHB pad (<a
-href="#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a>), and
-the dual-USB panel is a LAMPVPATH scrap (<a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>).</td>
-</tr>
-<tr>
 <td>1</td>
 <td><strong>+Y joint-connector board (wand only)</strong>: <strong>3
 rows × 12 cols (7.62 × 30.48 mm, three full rows)</strong>, cut from
 0.1" stripboard, no corner chamfer</td>
-<td><strong>In-house</strong> (same stock as the wand rails + the
-dual-USB panel)</td>
+<td><strong>In-house</strong> (same stock as the wand rails)</td>
 <td>bundled</td>
 <td><strong>Wand side only.</strong> It carries the soldered 6-pin
 header and is <strong>SCREWED down</strong> with 2 × M2 × 6 self-tap,
@@ -7057,21 +6952,17 @@ href="#36-lisolec-4s-lifepo4-bms--5-a-is-the-build-part-physically-verified-2026
 <li>✅ Buck: canonical 5 V rail = 12V/24V→5V <strong>10 A</strong> buck
 (§5.0 rows 5/6, bench-verified); fixed-12V 8 A units NOT USED (optional
 pre-regulator/spares)</li>
-<li>✅ USB-C: <strong>PD trigger 15V</strong> (HWS003-class) <del>on the
-extension side wall (-X facet at angle 180°)</del> — moved 2026-06-25 to
-the RAISED VHB pad at 225°, USB-C jumpered to the −X dual-USB panel (see
-<a href="#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a>/<a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>);
-NOT on the tail cap — see <a
+<li>✅ USB-C: <strong>PD trigger 15V</strong> (HWS003-class) on the
+RAISED VHB pad at 315°, its USB-C wired to the charge M11 socket (lower,
+210°) (<a
+href="#382-pd-trigger-placement-on-extension-side-wall">§3.8.2</a> / <a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>);
+NOT on the tail cap, see <a
 href="#38-usb-c-pd-charge-port-locked-2026-05-28">§3.8</a></li>
 <li>✅ Rocker switch: <strong>R&amp;D 3-pin KCD1, LED-illuminated
 (lights at 12 V) — delivered 2026-08-21</strong> (<del>KCD1-104/N or
 KCD1-106/N</del> compatible-family cutout reference; cutout 19.4 × 13 mm
 — <a href="#33-rocker-switch-cutout-locked-2026-05-28">§3.3</a>)</li>
-<li>✅ Bulkhead PCB: <del><strong>Schmalz Tech ST-PERF-1-1</strong>
-(4-pack purchased)</del> retired to spare inventory — bulkhead lives on
-rail #1 LAMPVPATH, dual-USB panel on a LAMPVPATH scrap (<a
-href="#383-usb-c-jack-selection--perfboard-mount-locked-2026-06-26">§3.8.3</a>)</li>
 <li>✅ MCU/Display <strong>(revised 2026-08-28, two-stage):</strong>
 <strong>bench = LiLyGO T-Display-S3 NON-TOUCH</strong> (bring-up
 verified 2026-08-27; the TOUCH unit is FAULTY and retired) ·
@@ -7107,8 +6998,9 @@ Waveshare SCREW via <code>LCD_TYPE</code>, §3.2), rocker facet on −Y
 JST-XH MALE cradle (§3.9a), 26700 cartridge guide + stop rings, buck
 pocket in radial gap. <strong>Its own tail cap</strong>
 (<code>lumi_wand_ext_tail_plate</code> + <code>_ring</code>, the wand
-end cap's Ø70 M72×3 design) plus the printed retaining ring; the USB-C
-jacks are on the −X dual-USB perfboard panel.</li>
+end cap's Ø70 M72×3 design) plus the printed retaining ring; the two M11
+USB-C sockets are at 210° in the −Y half (<a
+href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>).</li>
 </ol>
 <h3
 id="software-scope-updated-2026-08--firmware-v1-implemented">Software

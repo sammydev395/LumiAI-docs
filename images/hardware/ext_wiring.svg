@@ -47,26 +47,26 @@
 <rect x="880" y="124" width="140" height="84" rx="5" fill="#eef2f7" stroke="#2d4b73" stroke-width="1.8"/>
 <text x="950" y="142" font-size="12.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">PD TRIGGER</text>
 <text x="950" y="142" font-size="12.5" text-anchor="middle" font-weight="700"  fill="#111">PD TRIGGER</text>
-<text x="950" y="158" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">225° pad · 15 V</text>
-<text x="950" y="158" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">225° pad · 15 V</text>
+<text x="950" y="158" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">315° pad · 15 V</text>
+<text x="950" y="158" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">315° pad · 15 V</text>
 <text x="950" y="171" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">bypasses the rocker</text>
 <text x="950" y="171" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">bypasses the rocker</text>
 <rect x="1110" y="124" width="165" height="98" rx="5" fill="#eef2f7" stroke="#b3382b" stroke-width="1.8"/>
-<text x="1192" y="142" font-size="12.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">USB-C PANEL</text>
-<text x="1192" y="142" font-size="12.5" text-anchor="middle" font-weight="700"  fill="#111">USB-C PANEL</text>
-<text x="1192" y="158" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">180° · 2× 6-pin F</text>
-<text x="1192" y="158" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">180° · 2× 6-pin F</text>
-<text x="1192" y="171" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">upper = charge</text>
-<text x="1192" y="171" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">upper = charge</text>
-<text x="1192" y="184" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">lower = dev</text>
-<text x="1192" y="184" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">lower = dev</text>
-<text x="1192" y="197" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">2 GND islands: NEVER bridge</text>
-<text x="1192" y="197" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">2 GND islands: NEVER bridge</text>
+<text x="1192" y="142" font-size="12.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">2× M11 SOCKETS</text>
+<text x="1192" y="142" font-size="12.5" text-anchor="middle" font-weight="700"  fill="#111">2× M11 SOCKETS</text>
+<text x="1192" y="158" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">210° · nut-held, no board</text>
+<text x="1192" y="158" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">210° · nut-held, no board</text>
+<text x="1192" y="171" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">charge = LOWER</text>
+<text x="1192" y="171" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">charge = LOWER</text>
+<text x="1192" y="184" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">dev = UPPER</text>
+<text x="1192" y="184" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">dev = UPPER</text>
+<text x="1192" y="197" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">their G pads: NEVER join</text>
+<text x="1192" y="197" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">their G pads: NEVER join</text>
 <rect x="645" y="300" width="130" height="76" rx="5" fill="#eef2f7" stroke="#2d4b73" stroke-width="1.8"/>
 <text x="710" y="318" font-size="12.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">5 V BUCK</text>
 <text x="710" y="318" font-size="12.5" text-anchor="middle" font-weight="700"  fill="#111">5 V BUCK</text>
-<text x="710" y="334" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">315° pad</text>
-<text x="710" y="334" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">315° pad</text>
+<text x="710" y="334" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">150° posts</text>
+<text x="710" y="334" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">150° posts</text>
 <text x="710" y="347" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">verify 5.00 V</text>
 <text x="710" y="347" font-size="9.5" text-anchor="middle" font-weight="400"  fill="#5a6b7a">verify 5.00 V</text>
 <text x="710" y="360" font-size="9.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">LOADED</text>
@@ -165,17 +165,17 @@
 </g>
 <g id="w_E11_10">
 <path d="M 1020 150 L 1110 150" fill="none" stroke="#7a3fb0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1065" y="143" font-size="9.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">E11 upper</text>
-<text x="1065" y="143" font-size="9.5" text-anchor="middle" font-weight="700"  fill="#7a3fb0">E11 upper</text>
-<text x="1065" y="155" font-size="8.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">VBUS/GND 22 · sig 26 · 110 mm</text>
-<text x="1065" y="155" font-size="8.5" text-anchor="middle" font-weight="400"  fill="#7a8794">VBUS/GND 22 · sig 26 · 110 mm</text>
+<text x="1065" y="143" font-size="9.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">E11 charge</text>
+<text x="1065" y="143" font-size="9.5" text-anchor="middle" font-weight="700"  fill="#7a3fb0">E11 charge</text>
+<text x="1065" y="155" font-size="8.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">V+/G 22 · 4 × 26 · 75 mm</text>
+<text x="1065" y="155" font-size="8.5" text-anchor="middle" font-weight="400"  fill="#7a8794">V+/G 22 · 4 × 26 · 75 mm</text>
 </g>
 <g id="w_E12_11">
 <path d="M 1193 208 L 1193 250 L 1265 250 L 1265 348 L 1230 348" fill="none" stroke="#7a3fb0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1300" y="293" font-size="9.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">E12 lower</text>
-<text x="1300" y="293" font-size="9.5" text-anchor="middle" font-weight="700"  fill="#7a3fb0">E12 lower</text>
-<text x="1300" y="305" font-size="8.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">26 AWG ×6 · 110 / WS 100 mm</text>
-<text x="1300" y="305" font-size="8.5" text-anchor="middle" font-weight="400"  fill="#7a8794">26 AWG ×6 · 110 / WS 100 mm</text>
+<text x="1300" y="293" font-size="9.5" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">E12 dev</text>
+<text x="1300" y="293" font-size="9.5" text-anchor="middle" font-weight="700"  fill="#7a3fb0">E12 dev</text>
+<text x="1300" y="305" font-size="8.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">26 AWG ×6 · 60 mm</text>
+<text x="1300" y="305" font-size="8.5" text-anchor="middle" font-weight="400"  fill="#7a8794">26 AWG ×6 · 60 mm</text>
 </g>
 <g id="w_E10_12">
 <path d="M 880 180 L 830 180 L 830 236 L 310 236 L 310 222" fill="none" stroke="#d92b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -269,16 +269,16 @@
 <text x="36" y="884" font-size="11" text-anchor="start" font-weight="700"  fill="#a8410f">E9 — LiLyGO: SDA = GPIO 17, SCL = GPIO 18 (bench-proven, config.h).  Waveshare: SDA 15 / SCL 16.</text>
 <text x="36" y="899" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">On the LiLyGO, GPIO 15 is LCD_Power_On — never land I²C on it there. On the Waveshare, 47/48 are the touch + IMU bus, so the wand gets 15/16. Do not mix the two maps.</text>
 <text x="36" y="899" font-size="10" text-anchor="start" font-weight="400"  fill="#555">On the LiLyGO, GPIO 15 is LCD_Power_On — never land I²C on it there. On the Waveshare, 47/48 are the touch + IMU bus, so the wand gets 15/16. Do not mix the two maps.</text>
-<text x="36" y="920" font-size="11" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">USB panel — the two jacks are two GND islands. NEVER bridge them.</text>
-<text x="36" y="920" font-size="11" text-anchor="start" font-weight="700"  fill="#b3382b">USB panel — the two jacks are two GND islands. NEVER bridge them.</text>
-<text x="36" y="935" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">Charge-jack GND = BMS P− (via the PD trigger); dev-jack GND = the LCD = P−logic. Joining them parallels E14, the only star point. Meter OPEN before wiring.</text>
-<text x="36" y="935" font-size="10" text-anchor="start" font-weight="400"  fill="#555">Charge-jack GND = BMS P− (via the PD trigger); dev-jack GND = the LCD = P−logic. Joining them parallels E14, the only star point. Meter OPEN before wiring.</text>
+<text x="36" y="920" font-size="11" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">M11 sockets — the two sockets' G pads stay apart. NEVER join them.</text>
+<text x="36" y="920" font-size="11" text-anchor="start" font-weight="700"  fill="#b3382b">M11 sockets — the two sockets' G pads stay apart. NEVER join them.</text>
+<text x="36" y="935" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">Charge-socket G = BMS P− (via the PD trigger); dev-socket G = the LCD = P−logic. Joining them parallels E14, the only star point.</text>
+<text x="36" y="935" font-size="10" text-anchor="start" font-weight="400"  fill="#555">Charge-socket G = BMS P− (via the PD trigger); dev-socket G = the LCD = P−logic. Joining them parallels E14, the only star point.</text>
 <text x="36" y="956" font-size="11" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">E10 — the PD trigger bypasses the rocker by design.</text>
 <text x="36" y="956" font-size="11" text-anchor="start" font-weight="700"  fill="#111">E10 — the PD trigger bypasses the rocker by design.</text>
 <text x="36" y="971" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">The pack charges whether the wand is on or off. Dumb CV: the trigger presents 15 V onto the pack via the rocker LINE (pack B+) and BMS P−, current limited by the PD source, tapering to the BMS's 14.6 V cutoff.</text>
 <text x="36" y="971" font-size="10" text-anchor="start" font-weight="400"  fill="#555">The pack charges whether the wand is on or off. Dumb CV: the trigger presents 15 V onto the pack via the rocker LINE (pack B+) and BMS P−, current limited by the PD source, tapering to the BMS's 14.6 V cutoff.</text>
-<text x="36" y="992" font-size="11" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">E11 — no 5.1 kΩ CC pull-downs on the panel jacks.</text>
-<text x="36" y="992" font-size="11" text-anchor="start" font-weight="700"  fill="#111">E11 — no 5.1 kΩ CC pull-downs on the panel jacks.</text>
-<text x="36" y="1007" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">They are passive bulkheads; the PD trigger and the ESP32 each terminate CC themselves. A second sink termination breaks PD negotiation.</text>
-<text x="36" y="1007" font-size="10" text-anchor="start" font-weight="400"  fill="#555">They are passive bulkheads; the PD trigger and the ESP32 each terminate CC themselves. A second sink termination breaks PD negotiation.</text>
+<text x="36" y="992" font-size="11" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">E11 / E12 — take the two 5.1K resistors off each M11 socket; all six pads go through.</text>
+<text x="36" y="992" font-size="11" text-anchor="start" font-weight="700"  fill="#111">E11 / E12 — take the two 5.1K resistors off each M11 socket; all six pads go through.</text>
+<text x="36" y="1007" font-size="10" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round">The PD trigger and the ESP32 each terminate CC themselves; a second pair can stop the charger giving 15 V. E11 without A5 / B5 (CC1 / CC2) gives 5 V only.</text>
+<text x="36" y="1007" font-size="10" text-anchor="start" font-weight="400"  fill="#555">The PD trigger and the ESP32 each terminate CC themselves; a second pair can stop the charger giving 15 V. E11 without A5 / B5 (CC1 / CC2) gives 5 V only.</text>
 </svg>
