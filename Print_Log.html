@@ -2772,5 +2772,30 @@ both (brim-support-break, brimrisk, gcode floating, breakaway grid /
 audit, floating, void probe, brim weld (REPORT), flat ledge, brim on
 blocks, support budget, gate_bed_fan C).</td>
 </tr>
+<tr>
+<td>2026-12-11</td>
+<td>13:15:56</td>
+<td>H2S <code>lumiAi_Complete_PROD_H2S.3mf</code></td>
+<td>Installed 7b408286 (D2C3B3812B72E04C..., full sha256 = the pushed
+LFS oid) on the CTO's own OK and standing go (install on a live
+gate_slots PASS once the printers were back); the book was not open in
+Studio. The CTO lifted the 12-06 extension hold in their own message
+12-10 (M11 jacks measured 12-08, M11 15 V test and +Y joint-seat /
+plug-pocket bench test PASS 12-10, operator go). book_diff vs ab545a12
+(10B1DB82): 33 plates, ONLY 6, 7, 11, 12 changed: H2S 6 = "06 Ext +Y
+LilyGO + -Y 0.24 - H2S S2 ASA black" (production, no supports, 339.3
+min, 133.5 g, 797 layers); H2S 7 = "07 Ext +Y Waveshare 0.24 - H2S S2
+ASA black" (production, 2 slot-end support columns, 237.7 min, 76.1 g,
+797 layers); H2S 11 / 12 = "RETIRED, kept for numbering - do not print"
+(retired tag only). H2S 6 / 7 read UNPROVEN until printed. Live
+gate_slots --printer h2s 12-11 13:15: PASS, 0 failures, 1 warning (AMS
+tray 4 empty; S2 = ASA black GFB98 as booked). Gates from a 7b408286
+staging: name_slot, verify (0 failures), gate_bed_fan A/B PASS. H2S 6:
+exactly one FAIL, gate_gcode_floating L366 z 87.80 74.2 mm overhang wall
+(+Y LilyGO window-end lintel), WAIVED by the CTO 12-10 (Coupons_H2S 6
+precedent; print_books_expect H2S 6); every other gate PASS (flat ledge
+carries the in-code e683441c waivers, worst bridge 27.5 &lt; 30). H2S 7:
+every gate PASS, 0 warnings.</td>
+</tr>
 </tbody>
 </table></body></html>
