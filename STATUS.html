@@ -242,12 +242,17 @@ the stripboard screwed under it (2× M2) and the extension's plug pocket
 seats over it. No geometry change. <strong>M11 15 V test: PASS</strong>
 (operator 2026-12-10: 3 A for 10 min, socket 27.2 °C max, 10 flipped
 replugs OK; <a href="Bench_Sheet_M11_USB_C_Jack.html">sheet</a>): the
-charge socket is the M11. <strong>Open before the halves rebook: 🔴 a
-fit-gate FAIL on the −Y half: "tripod block prints support-free
-flange-down" (1 cantilever face, 40 mm², 4.0 deep, in the tripod block
-zone; from the M11 jack geometry 5a5fbe88). Do not rebook the −Y half
-until 3dPrint/CAD fixes it and the full fit gate passes to the
-end.</strong></td>
+charge socket is the M11. <strong>−Y half tripod row "tripod block
+prints support-free flange-down": PASS. The earlier FAIL was false, a
+support-classifier misread, not a part change and not from the M11 jack
+geometry 5a5fbe88:</strong> the tripod crown (the 4 mm flat between the
+52° flanks) is a 4.0 bridge, but one edge probe read wrong (OCC isInside
+on the B-spline export) and the gate called it a 40 mm², 4.0-deep
+cantilever. <code>lumi_printgate.support_report</code> now takes 2 of 3
+edge probes (bites: <code>bite_printgate_edge_probes.py</code>); the
+old-vs-new sweep over every caller changed only this face; the full wand
+fit gate passes to the end. <strong>Next: the halves rebook (operator GO
+12-10).</strong></td>
 <td><strong>No book rebook, nothing to print</strong> from the halves
 until the operator says "print it".</td>
 </tr>
