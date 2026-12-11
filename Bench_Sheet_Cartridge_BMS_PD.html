@@ -532,6 +532,45 @@ extension.</li>
 href="Electronics_Soldering_Guide.html#165-bms-wires--gauge-where-each-lands-and-how-to-solder-them">Soldering
 Guide §16.5</a>.</li>
 </ul>
+<h2 id="part-10a-optional-last-the-charge-diode-check">Part 10a
+(optional, last): the charge diode check</h2>
+<p><strong>What it measures:</strong> one 1N5408 diode (in stock, 3 A)
+placed between the PD trigger and the pack would make the charge finish
+below the BMS cut. Its drop near the end of a charge, when the current
+has tapered off, sets where the pack finishes. This part measures that
+drop and how hot the diode gets. <strong>The pack is NOT connected for
+this part. Nothing charges through the diode today.</strong></p>
+<ol start="62" type="1">
+<li>Balance plug off the BMS, then the XT30 apart. The cartridge is out
+of the circuit.</li>
+<li>Take E10+ out of Wago A.</li>
+<li>The diode: the end with the grey band is the
+<strong>cathode</strong>. Put the <strong>cathode</strong> leg into
+<strong>Wago A</strong>. Join the other leg (anode) to E10+'s free end
+with a 2-way Wago. The diode hangs in free air, touching nothing.</li>
+<li>Load: CC, <strong>0.1 A</strong>, input OFF. Plug the cable into the
+PD trigger.</li>
+<li>Load <strong>ON</strong> at 0.1 A. Meter across the diode's two legs
+(red on the anode side). <strong>Write down: drop at 0.1 A __
+V.</strong> Then Wago A to Wago B: <strong>__ V. This is where a pack
+would finish charging. Divide by 4: __ V per cell.</strong>
+<ul>
+<li><strong>3.60 V per cell or less:</strong> one diode works.</li>
+<li><strong>Above 3.60 V per cell:</strong> write it down. The fallback
+is two diodes in series (finish about 13.3–13.4 V, about 3.35 V per
+cell).</li>
+</ul></li>
+<li>Raise the load to <strong>3.0 A</strong>. Run <strong>15
+minutes</strong>. Don't touch the diode: it gets hot.</li>
+<li>At 15 minutes, <strong>write down:</strong> drop across the diode at
+3 A __ V; IR on the diode's body __ °C. No pass line: Electronics judges
+it against the inside of the extension.</li>
+<li>If a second 1N5408 is on hand: load to 0.1 A, add it in series (band
+toward Wago A, as the first), and <strong>write down</strong> Wago A to
+Wago B __ V and __ V per cell.</li>
+<li>Load <strong>OFF</strong>. Pull the cable out of the PD trigger.
+Take the diode(s) out and put E10+ back into Wago A.</li>
+</ol>
 <h2 id="part-11-if-something-fails">Part 11: If something fails</h2>
 <table>
 <thead>
@@ -717,6 +756,21 @@ temps __</td>
 <td>60</td>
 <td>not run, pending design ruling</td>
 <td>—</td>
+</tr>
+<tr>
+<td>66</td>
+<td>drop at 0.1 A __ V; finish __ V = __ V per cell</td>
+<td>≤ 3.60 V per cell for one diode</td>
+</tr>
+<tr>
+<td>68</td>
+<td>drop at 3 A __ V; diode __ °C after 15 min</td>
+<td>(record)</td>
+</tr>
+<tr>
+<td>69</td>
+<td>two diodes: __ V = __ V per cell</td>
+<td>(record)</td>
 </tr>
 </tbody>
 </table></body></html>
