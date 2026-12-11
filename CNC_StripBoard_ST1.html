@@ -8,10 +8,15 @@ href="../cad/freecad/gen_stripboard_nc.py"><code>gen_stripboard_nc.py</code></a>
 <li><a
 href="../cad/exports/cnc/ST1_Set_OneJob.nc"><code>ST1_Set_OneJob.nc</code></a>:
 <strong>board 1</strong> (G54): rail A (strips 1–6) + rail B (strips
-8–13), holes 2–21 each, 4 × Ø2.2. <strong>Board 2</strong> (G55): rail C
-+ ground-bus board (strips 8–13 × holes 2–10, 4 × Ø2.2) + joint board
-(strips 8–19 × holes 13–15, 2 × Ø2.2). One wand set takes both boards
-(Soldering §9.4 step 1).</li>
+8–13), <strong>holes 4–23</strong> each (M2 holes at holes 7 and 20), 4
+× Ø2.2. <strong>Board 2</strong> (G55): rail C + ground-bus board
+(strips 8–13 × holes 2–10, 4 × Ø2.2) + joint board (strips 8–19 × holes
+13–15, 2 × Ø2.2). One wand set takes both boards (Soldering §9.4 step
+1).</li>
+<li><a
+href="../cad/exports/cnc/ST1_Set_OneJob_R4-23.nc"><code>ST1_Set_OneJob_R4-23.nc</code></a>:
+byte-identical copy under the name the operator loaded for the
+2026-12-10 cut.</li>
 <li>Plot (TOP view, copper face up, every cutter path numbered over the
 hole grid, both boards):
 <code>ST1_Set_OneJob_toolpath_TOP.png</code>.</li>
@@ -30,8 +35,25 @@ run-out of board 2's cross-cuts into board 1's strip-19 margin, and
 board 2's joint cross-cuts out the other way. End to end also keeps the
 teach simple: the same hole-1 end of both boards.</p>
 <p><strong>Tools</strong> (all 1/8" shank, one 1/8" OZ8 collet): T0
-cone-point rod (teach), T1 micro PCB drill Ø2.2, T2 Genmitsu nano-blue
-end mill Ø1.4 (backup Ø1.2).</p>
+cone-point rod (teach; <strong>if there is no rod, teach with the Ø2.2
+drill tip, spindle OFF, lowered gently</strong>: the 118° point centres
+in the 1 mm hole; done 2026-12-10), T1 micro PCB drill Ø2.2, T2 Genmitsu
+nano-blue end mill Ø1.4 (backup Ø1.2).</p>
+<p><strong>Big corner mounting holes (real boards, found
+2026-12-10).</strong> Each board has 4 big holes (about Ø3) near the
+corners, at about strip 2 / hole 2, strip 18 / hole 2, strip 2 / hole 30
+and strip 18 / hole 30. Their pattern is 71.12 × ~41.1 mm. <strong>Never
+teach in a big hole.</strong> Hole 1 is the <strong>small</strong> hole
+at the very corner, diagonally outside the big one. On 12-10 the first
+teach went into the big hole, so the X 76.2 check landed on the seam.
+Re-taught on the small corner hole, both checks were dead on.
+<strong>The rails sit on holes 4–23 (not 2–21) so their ends clear the
+big hole at strip 2 / hole 2.</strong> At 2–21 the rail-end edge (0.87
+past hole 2) fell inside the big hole and would have left a ~2.4 mm bite
+in rails A and C. Now the rail-end kerf starts at X 5.35 from hole 1,
+1.2 mm clear of the big hole's edge. The operator approved this, and the
+piece sizes are unchanged. Ground bus and joint already clear all four
+big holes.</p>
 <p><strong>Registration is on the hole grid, one teach per
 board.</strong> The boards will not line up exactly where they touch, so
 each has its own work offset. M0 #0: jog the cone into board 1's corner
@@ -48,12 +70,12 @@ per tool change.</p>
 <p><strong>Edge rule</strong> (hole-centre distances; Electronics,
 Soldering §9.4): cutter line = edge + 0.70. | Piece | Edges | |---|---|
 | Rail | stock long edge uncut; milled long edge 1.84 (cutter centred on
-the scrap strip; band 0.97–2.15); ends 0.87 past hole 2 / hole 21 (50.0
-long) | | Ground bus | strip edges 1.27, ends 2.54 past hole 2 / hole 10
-→ 15.24 × 25.40 (Flashlight §3.8.4; its M2 holes at holes 1 and 9 keep
-1.44 to the end) | | Joint | outer row (hole 13) 1.27, inner row (hole
-15) 0.50, strip ends 1.27 → 6.85 × 30.48 (on holes 13–15 so the 25.40
-ground bus clears it) |</p>
+the scrap strip; band 0.97–2.15); ends 0.87 past hole 4 / hole 23 (50.0
+long; holes 4–23 to clear the big corner hole) | | Ground bus | strip
+edges 1.27, ends 2.54 past hole 2 / hole 10 → 15.24 × 25.40 (Flashlight
+§3.8.4; its M2 holes at holes 1 and 9 keep 1.44 to the end) | | Joint |
+outer row (hole 13) 1.27, inner row (hole 15) 0.50, strip ends 1.27 →
+6.85 × 30.48 (on holes 13–15 so the 25.40 ground bus clears it) |</p>
 <p>Changing a number in <code>piece_map()</code> and re-running the
 generator regenerates NC and plot. The generator raster-checks that each
 piece separates, is the stated size, and that no kept hole sits closer
@@ -78,9 +100,9 @@ A rail is 50.00 along X × 16.70 along Y; the ground bus 25.40 along X ×
 internal u/v are Y/X.)</p>
 <p><strong>Dust:</strong> FR-4 is a respiratory hazard. Dry, hand-held
 vacuum at the cut, P3 mask, wipe down after. Never cut it wet.</p>
-<p><strong>Before the first cut: OPEN (Machining 2026-12-09, none
-recorded yet).</strong> These come first and go on the bench sheet.
-Nothing is cut without the operator's go.</p>
+<p><strong>Before the first cut: recorded 2026-12-10 (Machining, at the
+bench with the operator).</strong> Nothing is cut without the operator's
+go.</p>
 <table>
 <thead>
 <tr>
@@ -94,31 +116,35 @@ Nothing is cut without the operator's go.</p>
 <td>1</td>
 <td>Spare-board <strong>thickness</strong> with calipers (the NC assumes
 1.6; if different, set <code>THK</code> and re-run the generator)</td>
-<td>OPEN</td>
+<td>DONE: 1.6</td>
 </tr>
 <tr>
 <td>2</td>
 <td><strong>Pitch</strong> over 30 holes = 76.20 mm, and the
 <strong>strip gap</strong></td>
-<td>OPEN</td>
+<td>DONE: calipers 76 / 45 (hole grid). The machine teach confirmed it
+on board 1: hole 31/1 at X 76.200 and hole 1/19 at Y 45.720 both seat
+dead on, so pitch is 2.54 and the board is 19 × 31. Strip gap not
+measured.</td>
 </tr>
 <tr>
 <td>3</td>
 <td><strong>Stick-out</strong>: Ø1.4 mill needs ≥ 1.6 + 0.3 + 2 ≈ 4 mm
 of clean cutter below the OZ8 nut; Ø2.2 drill short, just clear of the
 nut</td>
-<td>OPEN</td>
+<td>Drill: short, DONE. Mill: checked at the tool change (M0 #2)</td>
 </tr>
 <tr>
 <td>4</td>
 <td><strong>T0 cone-point teach rod</strong> (1/8" shank) on hand. It is
 not in the CNC guide's tool inventory</td>
-<td>OPEN</td>
+<td>NONE on hand. Used the Ø2.2 drill tip, spindle off (see Tools)</td>
 </tr>
 <tr>
 <td>5</td>
 <td><strong>First run on a scrap board</strong></td>
-<td>OPEN</td>
+<td>SKIPPED: real run on two boards, the operator's decision (no spare
+boards)</td>
 </tr>
 </tbody>
 </table>

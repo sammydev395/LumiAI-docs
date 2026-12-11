@@ -1541,18 +1541,21 @@ OK? A visual sweep check of the camera against the turning claw.</td>
 <td></td>
 </tr>
 <tr>
-<td>🔶 <strong>WAND STRIPBOARD ST1: NC fixed 2026-12-09, PRE-CUT ITEMS
-OPEN</strong></td>
-<td><code>ST1_Set_OneJob.nc</code> (2 ST1 boards end to end, G54/G55
-grid teach, Ø2.2 drill then Ø1.4 mill). Machining verified it against
-the doc and fixed a crash hazard: the spindle started and rapided
-sideways at Z0 after the Z-touch M0. There is now a G53 Z-5 lift before
-each spindle start, plus an audit row that fails without it (old NC
-fails, new passes). <strong>OPEN before any cut:</strong> spare-board
-thickness (1.6?), pitch 76.20 over 30 holes and the strip gap, bit
-stick-out (mill ≥ 4 mm clean), T0 cone-point teach rod on hand?, first
-run on scrap. See CNC_StripBoard_ST1.md. Nothing cuts without the
-operator's go.</td>
+<td>🔶 <strong>WAND STRIPBOARD ST1: CUTTING 2026-12-10 (real run,
+operator's go via CTO)</strong></td>
+<td><code>ST1_Set_OneJob_R4-23.nc</code> (identical to
+<code>ST1_Set_OneJob.nc</code>): 2 ST1 boards end to end, G54/G55 grid
+teach, Ø2.2 drill then Ø1.4 mill, G53 Z-5 lift before each spindle start
+(audit passes, 6 lifts). <strong>Rails A/B/C moved to holes
+4–23</strong> to clear the real boards' big corner mounting holes (~Ø3
+at strip 2 / hole 2). Sizes are unchanged; the operator approved.
+<strong>Teach on the SMALL corner hole, never a big one.</strong> The
+first teach went into the big hole and the check caught it. Pre-cut:
+thickness 1.6 ✓; pitch 2.54 / 19×31 confirmed by the board-1 teach
+checks ✓; no cone rod, so the Ø2.2 drill tip with the spindle off is
+used for the teach; scrap run skipped by the operator's decision; mill
+stick-out checked at the tool change. Result per board to follow. See
+CNC_StripBoard_ST1.md.</td>
 <td></td>
 </tr>
 <tr>
