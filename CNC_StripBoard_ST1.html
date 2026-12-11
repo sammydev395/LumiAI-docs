@@ -98,6 +98,10 @@ same:</strong> machine X = hole direction, machine Y = strip direction.
 A rail is 50.00 along X × 16.70 along Y; the ground bus 25.40 along X ×
 15.25 along Y; the joint 6.85 along X × 30.50 along Y. (The generator's
 internal u/v are Y/X.)</p>
+<p><strong>Tape: fresh double-sided tape only, no heat-aged
+tape.</strong> Over the full underside of both boards, pressed hard. On
+2026-12-10 a roll that had spent a year in a hot garage (~90 °F) let go
+near the end of the mill, and the pieces lifted.</p>
 <p><strong>Dust:</strong> FR-4 is a respiratory hazard. Dry, hand-held
 vacuum at the cut, P3 mask, wipe down after. Never cut it wet.</p>
 <p><strong>Before the first cut: recorded 2026-12-10 (Machining, at the
@@ -164,4 +168,57 @@ design; Electronics accepted).</p>
 <p><strong>Larger sheets.</strong> The generator is grid-indexed (strip
 and hole numbers, pitch, stock size): a bigger sheet needs a tiling of
 piece maps with one scrap row between neighbouring pieces and one teach
-per sheet. Not written yet.</p></body></html>
+per sheet. Not written yet.</p>
+<p><strong>Result 2026-12-10 (real run, two boards,
+<code>ST1_Set_OneJob_R4-23.nc</code> @ b564f85f): DONE ✅.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>both</td>
+<td>Teach (Ø2.2 drill tip, spindle off, small corner hole)</td>
+<td>Hole 31/1 at X 76.200 and hole 1/19 at Y 45.720 seated dead on, on
+both boards. Re-checked after a re-home.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Drill: rail A row (strip 3.5) at holes 7, 20; rail B row (strip
+10.5) at holes 7, 20</td>
+<td>PASS, clean through</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Drill: rail C row at holes 7, 20; ground bus strips 9 and 12 at
+holes 2, 10; joint strips 9 and 18 at hole 14</td>
+<td>PASS, clean through</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Mill: rails A, B</td>
+<td>PASS. Both free, 2 holes each, no factory corner hole inside a
+rail</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mill: rail C, joint</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mill: ground bus</td>
+<td>PARTIAL. The tape let go near the end and the operator stopped the
+mill. The ground bus stayed attached to scrap on its back long edge and
+a small corner tail. It was hand-sawed along the strip gaps to 6 strips
+× 9 holes, all 4 holes in.</td>
+</tr>
+</tbody>
+</table>
+<p>All pieces were deburred. Before soldering: file the cut edges,
+especially the rail ends where the cutter crossed the strips, and meter
+adjacent strips for shorts.</p></body></html>

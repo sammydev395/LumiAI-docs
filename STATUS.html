@@ -1541,21 +1541,16 @@ OK? A visual sweep check of the camera against the turning claw.</td>
 <td></td>
 </tr>
 <tr>
-<td>🔶 <strong>WAND STRIPBOARD ST1: CUTTING 2026-12-10 (real run,
-operator's go via CTO)</strong></td>
-<td><code>ST1_Set_OneJob_R4-23.nc</code> (identical to
-<code>ST1_Set_OneJob.nc</code>): 2 ST1 boards end to end, G54/G55 grid
-teach, Ø2.2 drill then Ø1.4 mill, G53 Z-5 lift before each spindle start
-(audit passes, 6 lifts). <strong>Rails A/B/C moved to holes
-4–23</strong> to clear the real boards' big corner mounting holes (~Ø3
-at strip 2 / hole 2). Sizes are unchanged; the operator approved.
-<strong>Teach on the SMALL corner hole, never a big one.</strong> The
-first teach went into the big hole and the check caught it. Pre-cut:
-thickness 1.6 ✓; pitch 2.54 / 19×31 confirmed by the board-1 teach
-checks ✓; no cone rod, so the Ø2.2 drill tip with the spindle off is
-used for the teach; scrap run skipped by the operator's decision; mill
-stick-out checked at the tool change. Result per board to follow. See
-CNC_StripBoard_ST1.md.</td>
+<td>✅ <strong>WAND STRIPBOARD ST1: CUT 2026-12-10</strong></td>
+<td>Real run on 2 boards, <code>ST1_Set_OneJob_R4-23.nc</code> @
+b564f85f. Rails A/B/C sit on holes 4–23, clear of the factory corner
+holes. Teach was on the small corner hole with the Ø2.2 drill tip; both
+boards checked dead on. <strong>All 12 holes PASS. Rails A, B, C and the
+joint PASS. Ground bus PARTIAL:</strong> the heat-aged tape let go near
+the end; it was hand-sawed to 6 strips × 9 holes with all 4 holes in.
+All 5 pieces are in hand and deburred. Meter the rail ends for strip
+shorts before soldering. Next FR-4 job: fresh double-sided tape only.
+See CNC_StripBoard_ST1.md.</td>
 <td></td>
 </tr>
 <tr>
