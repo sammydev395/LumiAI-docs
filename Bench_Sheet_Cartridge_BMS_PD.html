@@ -1,0 +1,711 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bench_Sheet_Cartridge_BMS_PD</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css"><style>.markdown-body{max-width:980px;margin:24px auto;padding:0 16px}</style></head><body class="markdown-body"><h1
+id="bench-sheet-battery-cartridge--bms--pd-trigger-wand-extension">Bench
+sheet: battery cartridge + BMS + PD trigger (wand extension)</h1>
+<p><strong>What it proves:</strong> the cartridge's soldered contact
+plates, the BMS and the PD trigger work together at the extension's real
+load:</p>
+<ul>
+<li>the plates and springs lose little under load;</li>
+<li>the BMS switches on, carries the load, and cuts off when a sense
+wire comes loose;</li>
+<li>the PD trigger holds 15 V at the extension's full load;</li>
+<li>the charge current is steady and nothing gets hot.</li>
+</ul>
+<p>Everything is on the bench. Nothing goes into the extension
+today.</p>
+<p><strong>The extension's real load:</strong> <strong>2.9 A</strong>
+from the pack. That is the wand at full white (2.6 A), plus the 5 V buck
+(0.25 A) and the fan (0.05 A).</p>
+<p>Words used below:</p>
+<ul>
+<li><strong>cartridge:</strong> the printed cell holder. It has two end
+caps, two spacers, the rod and two nuts, and holds the four cells.</li>
+<li><strong>top cap:</strong> the cap with the four
+<strong>springs</strong>. Its links and leads are pack +, pack − and
+link B.</li>
+<li><strong>base cap:</strong> the cap with the four
+<strong>buttons</strong>. It carries links A and C.</li>
+<li><strong>plate:</strong> the flat metal back of each spring or
+button. It sits in a pocket on the cap's inside face.</li>
+<li><strong>link:</strong> a short 18 AWG wire joining two plates on the
+same cap.</li>
+<li><strong>tap:</strong> a thin sense wire from a link to the BMS's
+balance plug.</li>
+<li><strong>BMS:</strong> the small blue battery-protection board,
+Lisolec LT-4S2355, 5 A. It has two big pads, <strong>B−</strong> and
+<strong>P−</strong>, and a 5-pin balance socket.</li>
+<li><strong>PD trigger:</strong> the small board with the USB-C socket,
+the red 3-way switch block and the green 2-screw terminal (VBUS,
+GND).</li>
+<li><strong>XT30:</strong> the yellow two-pin power plug. The cartridge
+gets the <strong>female</strong> half (its contacts are recessed). The
+extension side gets the <strong>male</strong> half.</li>
+</ul>
+<h2 id="part-1-before-you-start">Part 1: Before you start</h2>
+<ul>
+<li>Rings and watch off. Work on the silicone mat, never on bare
+metal.</li>
+<li>A charged cell can weld a screwdriver tip. <strong>Keep the cells
+out of the cartridge for all soldering.</strong> No iron ever touches a
+cell.</li>
+<li>Any loose lead that is live gets a piece of tape over its end until
+it lands.</li>
+<li>The balance plug goes on <strong>LAST</strong> and comes off
+<strong>FIRST</strong>. Plug in: XT30 first, then the balance plug.
+Unplug: balance plug first, then XT30.</li>
+</ul>
+<h2 id="part-2-what-you-need-all-in-stock-no-purchases">Part 2: What you
+need (all in stock, no purchases)</h2>
+<p><strong>Parts</strong></p>
+<ul>
+<li>The cartridge: both caps, both spacers, rod, both nuts, and the four
+26700 cells in it now.</li>
+<li>Keystone contacts: <strong>4 springs (5222)</strong> for the top cap
+and <strong>4 buttons (5221)</strong> for the base cap. Count them at
+the bench: 4 + 4 needed.</li>
+<li>16 × M1.2 × 3 round-head self-tap screws (2 per plate).</li>
+<li>One Lisolec 5 A BMS, with its own balance cable (5-pin plug, thin
+black wire = pin 1).</li>
+<li>One PD trigger module.</li>
+<li>One XT30 pair (one male, one female).</li>
+<li>18 AWG silicone wire, red and black.</li>
+<li>22 AWG silicone wire, red and black.</li>
+<li>26 AWG wire, only if you don't drill the base cap's tap hole (step
+18).</li>
+<li>Heat-shrink, 3 mm and 5 mm.</li>
+<li>Two Wago 221 lever connectors, 3-way or bigger.</li>
+<li>Flux and solder.</li>
+</ul>
+<p><strong>Tools</strong></p>
+<ul>
+<li>Soldering iron (the 80 W Yanecty) with the biggest chisel tip, plus
+a fine tip for the 24 AWG taps.</li>
+<li>Wire stripper, flush cutter, scalpel.</li>
+<li>Precision Phillips screwdriver for the M1.2 screws.</li>
+<li>13 mm socket or spanner for the cartridge nuts.</li>
+<li>Multimeter, with thin probe tips.</li>
+<li>The electronic load.</li>
+<li>The 600 W GaN charger.</li>
+<li>The KWS-X1 USB-C tester.</li>
+<li>The HOTNOW 65 W USB-C cable.</li>
+<li>The IR scanner.</li>
+<li>A timer, and a pen for the result table at the end.</li>
+</ul>
+<h2 id="part-3-prep">Part 3: Prep</h2>
+<p><strong>Take the cartridge apart and check the cells</strong></p>
+<ol type="1">
+<li>Undo one nut, slide that cap and spacer off, and take the four cells
+out. Leave the other cap on the rod.</li>
+<li>Meter each cell on DC volts and write each reading down.
+<strong>Pass: 2.5–3.65 V each, all four within 0.05 V of each
+other.</strong></li>
+<li>Number the cells <strong>C1–C4</strong> with a marker, in the order
+you wrote them down.</li>
+<li>Put the cells aside, away from the bench.</li>
+<li>Take both caps off the rod. If any plate is already screwed in,
+unscrew it.</li>
+</ol>
+<p><strong>Cut the wires</strong></p>
+<ol start="6" type="1">
+<li><p>Cut these 18 AWG wires and strip 4 mm at each end:</p>
+<ul>
+<li><strong>PK+:</strong> red, 70 mm (pack +);</li>
+<li><strong>PK−:</strong> black, 80 mm (pack −);</li>
+<li><strong>link A, link B, link C:</strong> red, 50 mm each.</li>
+</ul></li>
+<li><p>Cut these from the BMS's own balance cable. Leave the wires in
+its plug and cut each one to length from the plug. Strip 3 mm at the far
+end.</p>
+<table>
+<thead>
+<tr>
+<th>Plug pin</th>
+<th>Wire</th>
+<th>Length</th>
+<th>Goes to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong> (thin black)</td>
+<td>B−</td>
+<td>100 mm</td>
+<td>the PK− lead, 5 mm behind the XT30</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>B1</td>
+<td>70 mm</td>
+<td>the middle of <strong>link C</strong> (base cap)</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>B2</td>
+<td>80 mm</td>
+<td>the middle of <strong>link B</strong> (top cap)</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>B3</td>
+<td>70 mm</td>
+<td>the middle of <strong>link A</strong> (base cap)</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>B4</td>
+<td>100 mm</td>
+<td>the PK+ lead, 5 mm behind the XT30</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>Pin 2 goes to link C and pin 4 goes to link A.</strong>
+The BMS counts its cells up from pack −. Pin 2 must sit one cell above
+pack −, and that point is link C (between C3 and C4).</p></li>
+<li><p>Put a small tape flag on each tap wire's far end:
+<strong>2</strong>, <strong>3</strong> or <strong>4</strong>.</p></li>
+</ol>
+<h2 id="part-4-solder-the-cartridge-cells-out">Part 4: Solder the
+cartridge (cells out)</h2>
+<p><strong>How every plate joint is made</strong></p>
+<ul>
+<li>The lead comes up through the 5 × 4 slot in the middle of the
+plate's pocket, from the cap's outside face.</li>
+<li>Hold the plate <strong>lifted clear</strong> above its pocket and
+solder the wire's bare end to the <strong>back</strong> of the plate,
+over the middle of the slot.</li>
+<li>Flux the plate, tin the plate spot and the wire end separately (big
+chisel, about 420 °C), then join them in 2–3 seconds.</li>
+<li>Keep the solder on the slot area only. The back of the plate must
+still sit flat in the pocket.</li>
+<li>If a joint stalls, add flux and re-tin. Don't hold the iron on
+longer.</li>
+</ul>
+<p><strong>The meter check after every joint</strong></p>
+<ul>
+<li><strong>Beep:</strong> the wire's far end to the front of the plate
+(the spring tip or button top). <strong>Pass: beeps.</strong></li>
+<li><strong>Tug:</strong> pull the wire firmly by hand. <strong>Pass:
+nothing moves.</strong></li>
+</ul>
+<p><strong>Top cap (springs)</strong></p>
+<p>Use the cap drawing <a
+href="images/hardware/cap_top_views.png">cap_top_views.png</a>. Read the
+cell labels, not the corners: the base cap is drawn from below, so it is
+mirrored.</p>
+<ol start="9" type="1">
+<li><strong>C1 plate:</strong> PK+ (red) up the C1 slot; solder to the
+plate back. Meter check.</li>
+<li><strong>C4 plate:</strong> PK− (black) up the C4 slot; solder. Meter
+check.</li>
+<li><strong>Link B:</strong> one end up the C2 slot, solder to the C2
+plate. Slide a 10 mm piece of 5 mm heat-shrink onto the link. Then the
+other end up the C3 slot, solder to the C3 plate. Meter check at both
+ends.</li>
+<li><strong>Tap on link B:</strong> with the scalpel, open a 4 mm window
+in the link's insulation at its middle. Wrap the bare end of tap wire
+<strong>3</strong> round it and solder. Slide the heat-shrink over the
+joint and shrink it. <strong>Beep: tap 3's plug pin to the C2 plate and
+to the C3 plate. Pass: beeps to both.</strong></li>
+<li>Seat the four plates in their pockets, wires dressing down their
+slots, and screw each with 2 × M1.2 × 3. Snug, don't strip the
+plastic.</li>
+<li>Beep the plates on the top cap. <strong>Pass: C2 ↔︎ C3 beeps (link
+B); every other pair is open (C1 ↔︎ C2, C1 ↔︎ C4, C3 ↔︎ C4, C1 ↔︎ C3, C2 ↔︎
+C4).</strong></li>
+</ol>
+<p><strong>Base cap (buttons)</strong></p>
+<ol start="15" type="1">
+<li><strong>Link A:</strong> C1 plate to C2 plate, the same way as step
+11, with a 10 mm piece of 5 mm heat-shrink slid on first. Meter check at
+both ends.</li>
+<li><strong>Link C:</strong> C3 plate to C4 plate, the same way. Meter
+check at both ends.</li>
+<li><strong>Taps:</strong> tap wire <strong>4</strong> onto the middle
+of <strong>link A</strong>; tap wire <strong>2</strong> onto the middle
+of <strong>link C</strong>. Same method as step 12. <strong>Beep: plug
+pin 4 to the C1 and C2 plates; pin 2 to the C3 and C4 plates. Pass:
+beeps to each, and pin 2 does NOT beep to the C1 or C2
+plate.</strong></li>
+<li>Taps 2 and 4 leave the base cap through the Ø2.2 hole on +X (near
+the edge), insulated. The BMS cable's wires are 24 AWG: drill the hole
+out to Ø3.6 on <strong>both</strong> caps and deburr. Or swap those two
+wires for 26 AWG (same lengths, same pins), which go through the hole as
+printed.</li>
+<li>Seat and screw the four plates, as step 13.</li>
+<li>Beep the base-cap plates. <strong>Pass: C1 ↔︎ C2 beeps (link A), C3 ↔︎
+C4 beeps (link C), C2 ↔︎ C3 open, C1 ↔︎ C4 open.</strong></li>
+</ol>
+<p><strong>XT30 female (cartridge side)</strong></p>
+<p>The housing has + and − moulded beside the cups. If yours has no
+marks, stop and ask Electronics.</p>
+<ol start="21" type="1">
+<li>Slide 3 mm heat-shrink onto PK+ and PK−.</li>
+<li>Solder PK+ (red) into the <strong>+</strong> cup and PK− (black)
+into the <strong>−</strong> cup. Tin the cup and the wire separately,
+then join with the iron on the cup.</li>
+<li>Tap wire <strong>5</strong> (B4): strip a 4 mm window in PK+ about 5
+mm behind its cup, wrap and solder. Tap wire <strong>1</strong> (B−,
+thin black) onto PK− the same way. Cover each joint and its cup with one
+piece of heat-shrink.</li>
+<li>Beep: the XT30 <strong>+</strong> contact to the C1 plate (top cap);
+the <strong>−</strong> contact to the C4 plate (top cap). <strong>Pass:
+both beep; + to − open.</strong></li>
+</ol>
+<p><strong>No RTV today.</strong> The slot seals and service-loop tacks
+go on after this test passes (Part 10).</p>
+<h2 id="part-5-put-the-cells-in-and-check-the-pack">Part 5: Put the
+cells in and check the pack</h2>
+<ol start="25" type="1">
+<li><p>Assemble the cartridge with the cells facing as below.
+<strong>"Top" = the end against the top cap (springs).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>At the top cap</th>
+<th>At the base cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td><strong>+</strong></td>
+<td>−</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>−</td>
+<td><strong>+</strong></td>
+</tr>
+<tr>
+<td>C3</td>
+<td><strong>+</strong></td>
+<td>−</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>−</td>
+<td><strong>+</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Order on the rod: base cap, spacer, the four cells, the second
+spacer, top cap. Then run both nuts on until the caps sit flat.</p></li>
+<li><p>Meter the XT30 female: red probe on <strong>+</strong>, black on
+<strong>−</strong>. <strong>Write down: __ V. Pass: the four cell
+readings from step 2 added together, ± 0.1 V (expect about 12.8–13.6
+V).</strong> If you read about 9.6 V, or about 6.4 V, a cell is in
+backwards. Stop and turn it.</p></li>
+<li><p>Meter the balance plug, <strong>not plugged in</strong>, pin to
+pin, probing the metal at the back of the plug:</p>
+<table>
+<thead>
+<tr>
+<th>Pins</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 → 2</td>
+<td>2.5–3.65 V (this is C4)</td>
+</tr>
+<tr>
+<td>2 → 3</td>
+<td>2.5–3.65 V (C3)</td>
+</tr>
+<tr>
+<td>3 → 4</td>
+<td>2.5–3.65 V (C2)</td>
+</tr>
+<tr>
+<td>4 → 5</td>
+<td>2.5–3.65 V (C1)</td>
+</tr>
+<tr>
+<td>1 → 5</td>
+<td>equal to step 26</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Any reading near 0 V, near 6–10 V, or negative means a tap is
+on the wrong pin. Stop. Never plug the balance plug in until all five
+pass.</strong></p></li>
+</ol>
+<h2 id="part-6-bench-wiring-bms--pd-trigger">Part 6: Bench wiring (BMS +
+PD trigger)</h2>
+<p>These are the extension's own wires (the harness guide's #4, #5, #14,
+#15, #19). They get used again in the build.</p>
+<ol start="28" type="1">
+<li><strong>XT30 male, + cup:</strong> red 18 AWG, 60 mm
+(<strong>E1</strong>). Strip 10 mm at the free end.</li>
+<li><strong>XT30 male, − cup:</strong> black 18 AWG, 90 mm
+(<strong>E15</strong>). Solder the free end to the BMS's
+<strong>B−</strong> pad. Heat-shrink on both cups.</li>
+<li><strong>BMS P− pad:</strong> black 18 AWG, 90 mm
+(<strong>E14</strong>). Strip 10 mm at the free end.</li>
+<li><strong>BMS P− pad, also:</strong> black 22 AWG, 80 mm
+(<strong>E10−</strong>). Its other end goes into the PD trigger's
+<strong>GND</strong> screw.</li>
+<li><strong>PD trigger VBUS screw:</strong> red 22 AWG, 80 mm
+(<strong>E10+</strong>). Strip 10 mm at the free end. Screw-terminal
+ends are <strong>never tinned</strong>: bare twisted strands, or a
+ferrule.</li>
+<li><strong>PD trigger switches:</strong> <strong>1 ON, 2 OFF, 3
+OFF</strong> (15 V). Set them now, with nothing plugged in.</li>
+<li>Beep: XT30 male <strong>+</strong> to <strong>−</strong>.
+<strong>Pass: open.</strong></li>
+<li><strong>Wago A (pack +):</strong> E1's free end, E10+'s free end,
+and a red 18 AWG lead to the load's <strong>A+</strong>.</li>
+<li><strong>Wago B (P−):</strong> E14's free end, and a black 18 AWG
+lead to the load's <strong>A−</strong>.</li>
+<li>Electronic load: constant current (CC), <strong>0.5 A</strong>,
+input <strong>OFF</strong>.</li>
+</ol>
+<h2 id="part-7-test-1-the-pd-trigger-alone-at-the-real-load">Part 7:
+Test 1, the PD trigger alone at the real load</h2>
+<p>The cartridge stays <strong>unplugged</strong> for this test.</p>
+<ol start="38" type="1">
+<li>Plug the charger into the wall. Plug the KWS-X1 into one of the
+charger's USB-C ports. Leave the KWS-X1 on its main screen and don't
+open any menu. It is only a meter here: the PD trigger does the
+asking.</li>
+<li>Plug the cable from the KWS-X1 into the PD trigger's USB-C
+socket.</li>
+<li>Meter Wago A to Wago B. <strong>Write down: __ V. Pass: 15 V ±
+0.5.</strong></li>
+<li>Load input <strong>ON</strong>, then raise it to <strong>2.9
+A</strong>. Run <strong>5 minutes</strong>.</li>
+<li><strong>Write down:</strong> KWS-X1 __ V / __ A; meter at the Wagos
+__ V; IR on the PD trigger __ °C. <strong>Pass: 14.5 V or more at the
+Wagos; the current steady at about 2.9 A (it must not drop to 0 or back
+to 5 V); PD trigger 50 °C or less.</strong></li>
+<li>Raise the load slowly to <strong>3.5 A</strong>, watching the
+KWS-X1. <strong>Write down what the charger does:</strong> holds 15 V /
+the voltage sags / it cuts out and restarts. This is not pass or fail.
+It tells us what the charger does when the pack asks for more than 3 A
+while charging.</li>
+<li>Load <strong>OFF</strong>. Pull the cable out of the PD
+trigger.</li>
+</ol>
+<h2
+id="part-8-test-2-the-cartridge-through-the-bms-at-the-real-load">Part
+8: Test 2, the cartridge through the BMS at the real load</h2>
+<ol start="45" type="1">
+<li><p><strong>Before the first mate:</strong> the female XT30 still
+reads step 26's voltage, + on its <strong>+</strong>. The male XT30's
+<strong>+</strong> beeps to Wago A, and its <strong>−</strong> beeps to
+the BMS B− pad.</p></li>
+<li><p>Mate the XT30.</p></li>
+<li><p>Plug the balance plug onto the BMS's 5-pin socket. Pin 1 (thin
+black) goes to the socket's <strong>B−</strong> end.</p></li>
+<li><p>Meter Wago A to Wago B. <strong>Pass: equal to step 26, within
+0.05 V.</strong> If it reads 0 V (or only a few volts), the BMS is
+asleep. Plug the cable into the PD trigger for 2 seconds, pull it out,
+and read again.</p></li>
+<li><p><strong>Write down the open readings:</strong> Wago A to B __ V;
+and each cell pair, by sliding the thin probe tip into the back of the
+balance plug beside each wire until it touches metal: 1→2 __, 2→3 __,
+3→4 __, 4→5 __ V.</p></li>
+<li><p>Load input <strong>ON</strong>, raise to <strong>2.9 A</strong>.
+Run <strong>10 minutes</strong>.</p></li>
+<li><p>At 10 minutes, <strong>write down</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Reading</th>
+<th>Where</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load current</td>
+<td>the load's display</td>
+<td>2.9 A</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Wago A to B</td>
+<td></td>
+</tr>
+<tr>
+<td>Each cell pair, loaded</td>
+<td>balance plug back, as step 49</td>
+<td><strong>each one 0.15 V or less below its step 49
+reading</strong></td>
+</tr>
+<tr>
+<td>Through the XT30</td>
+<td>balance plug pin 5 to Wago A (pin 5's wire carries no current, so it
+reads the pack lead just behind the XT30)</td>
+<td>0.05 V or less</td>
+</tr>
+<tr>
+<td>Across the BMS</td>
+<td>B− pad to P− pad</td>
+<td>0.15 V or less</td>
+</tr>
+<tr>
+<td>Temperatures (IR, 2–3 cm away)</td>
+<td>BMS chips, XT30, each cap's outside face over each plate, each
+cell's side, the three links</td>
+<td>BMS 55 °C or less; everything else 45 °C or less</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why 0.15 V per cell:</strong> each cell pair includes the
+cell itself (about 0.04 V at 2.9 A), one button, one spring, two plate
+joints and a share of the wires. 0.15 V at 2.9 A is about 50 milliohms
+in all, which allows about 30 milliohms for the spring. This is the
+plate and contact check. A normal multimeter can't read milliohms
+directly, so the drop under load measures them.</p></li>
+<li><p>Load <strong>OFF</strong>.</p></li>
+</ol>
+<h2 id="part-9-test-3-charging-through-the-pd-trigger">Part 9: Test 3,
+charging through the PD trigger</h2>
+<ol start="53" type="1">
+<li>Load stays <strong>OFF</strong> (still connected). Plug the cable
+into the PD trigger.</li>
+<li>Watch the KWS-X1 for 1 minute. <strong>Write down: __ V / __ A.
+Pass: the current is steady (it does not keep dropping to 0 and coming
+back). Expect 2–3 A.</strong> The BMS card's "2 A charging" is a
+recommendation. The charge flows through the same switch that carries 5
+A out, and the temperatures below prove it.</li>
+<li>Run <strong>15 minutes</strong>. At 15 minutes, <strong>write
+down</strong>:
+<ul>
+<li>KWS-X1 __ V / __ A;</li>
+<li>each cell pair (balance plug back) __ / __ / __ / __ V.
+<strong>Pass: all four rising, still within 0.05 V of each
+other.</strong> One running ahead means a bad tap or a weak cell;</li>
+<li>IR: BMS, PD trigger, XT30, the caps over the plates, the cells.
+<strong>Pass: BMS and PD trigger 55 °C or less; everything else 45 °C or
+less.</strong></li>
+</ul></li>
+<li><strong>Wand on while charging:</strong> load <strong>ON</strong> at
+<strong>2.9 A</strong>, for 5 minutes. <strong>Write down:</strong>
+KWS-X1 __ V / __ A; Wago A to B __ V. <strong>Pass: the charger stays on
+(no cut-out), and the output stays above 12.5 V.</strong> The charger
+gives what it can (about 3 A) and the pack covers the rest.</li>
+<li>Load <strong>OFF</strong>. Pull the cable out of the PD
+trigger.</li>
+</ol>
+<h2 id="part-10-test-4-the-bms-protections">Part 10: Test 4, the BMS
+protections</h2>
+<ol start="58" type="1">
+<li><strong>Sense-wire break:</strong> load <strong>ON</strong> at
+<strong>0.5 A</strong>. Pull the balance plug off the BMS. <strong>Pass:
+the output cuts. The load reads 0 A and Wago A to B is far below the
+pack voltage.</strong> Write down what you see.</li>
+<li>Load <strong>OFF</strong>. Plug the balance plug back on. If the
+output stays off, wake the BMS as in step 48. <strong>Pass: the output
+is back at pack voltage.</strong></li>
+<li><strong>End of charge</strong> (do it if there is time today; it
+needs you at the bench for 1–2 hours):
+<ol type="1">
+<li>Plug the cable into the PD trigger and let it charge.</li>
+<li>Every 15 minutes, write down the KWS-X1 current and the four cell
+pairs.</li>
+<li>When the highest cell nears 3.65 V, the BMS cuts the charge.</li>
+<li><strong>Pass: after the cut, the KWS-X1 reads under 0.1 A, and no
+cell pair is above 3.70 V.</strong></li>
+<li>Write down the four cell pairs just before and just after the
+cut.</li>
+</ol></li>
+<li><strong>Not tested on this pack, on purpose:</strong> the
+over-discharge cut (2.3 V per cell), the over-current cut and the
+short-circuit cut. Provoking them stresses the build cells and the
+board, and the board's card already states them.</li>
+</ol>
+<p><strong>Unplug in this order:</strong> charger cable out of the PD
+trigger → load OFF → balance plug off → XT30 apart.</p>
+<p><strong>After it passes</strong> (this is the build, so it stays
+done):</p>
+<ul>
+<li>Seal each slot mouth on both caps with Permatex 81158 all round the
+wire.</li>
+<li>Tack a 15–20 mm service loop to the cap face 8–10 mm out from each
+slot. Keep the loop running outward, never toward the centre nut.</li>
+<li>Let it cure <strong>24 h</strong> before the cartridge goes into the
+extension.</li>
+<li>Then tug each lead at its loop. Method: <a
+href="Electronics_Soldering_Guide.html#165-bms-wires--gauge-where-each-lands-and-how-to-solder-them">Soldering
+Guide §16.5</a>.</li>
+</ul>
+<h2 id="part-11-if-something-fails">Part 11: If something fails</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A cell under 2.5 V, or the four spread more than 0.05 V (step
+2)</td>
+<td>A tired or unmatched cell</td>
+<td>Go on with the test and write the spread down; send it to
+Electronics.</td>
+</tr>
+<tr>
+<td>A plate joint won't beep, or moves on the tug</td>
+<td>Cold joint</td>
+<td>More flux, re-tin both sides, rejoin. Don't hold the iron
+longer.</td>
+</tr>
+<tr>
+<td>Two plates beep that should be open (steps 14 / 20)</td>
+<td>Solder or a screw bridging</td>
+<td>Find it with the meter; clear it.</td>
+</tr>
+<tr>
+<td>About 9.6 V or 6.4 V at the XT30 (step 26)</td>
+<td>A cell in backwards</td>
+<td>Turn it to the table in step 25.</td>
+</tr>
+<tr>
+<td>A balance-plug pair near 0 V, 6–10 V, or negative (step 27)</td>
+<td>A tap on the wrong pin</td>
+<td>Do <strong>not</strong> plug in. Move the wire to the right pin
+(step 7 table).</td>
+</tr>
+<tr>
+<td>0 V at the Wagos after a wake (step 48)</td>
+<td>BMS not seeing the cells</td>
+<td>Check the balance plug is fully seated and pin 1 is at B−; check the
+B− pad joint.</td>
+</tr>
+<tr>
+<td>BMS cuts the moment the load switches on</td>
+<td>Switch-on surge or over-current</td>
+<td>Write down the current it cut at; send it to Electronics.</td>
+</tr>
+<tr>
+<td>PD trigger under 14.5 V at 2.9 A, or the charger cuts out (Part
+7)</td>
+<td>Trigger or charger limit</td>
+<td>Write down the numbers; send them to Electronics.</td>
+</tr>
+<tr>
+<td>One cell pair sags more than 0.15 V (step 51)</td>
+<td>A poor contact on that cell</td>
+<td>IR the caps: the hot plate is the one. Check its two screws and its
+joint. If the hot part is the spring, solder a spring bypass: a loose
+strand of thin tinned copper from the spring's base coil to its tip
+coil, longer than the spring so it never fights it. Then repeat Part
+8.</td>
+</tr>
+<tr>
+<td>XT30 or BMS drop over the pass line (step 51)</td>
+<td>Bad cup joint or pad joint</td>
+<td>Reflow that joint; repeat Part 8.</td>
+</tr>
+<tr>
+<td>Charging current keeps dropping to 0 and coming back (step 54)</td>
+<td>The pack asks more than the charger's 3 A and the charger
+resets</td>
+<td>Pull the cable. Write down what the KWS-X1 showed; send it to
+Electronics.</td>
+</tr>
+<tr>
+<td>Anything over its temperature line</td>
+<td>Too much loss there</td>
+<td>Load OFF / cable out at once. Write down which part and how
+hot.</td>
+</tr>
+<tr>
+<td>Output doesn't cut when the balance plug is pulled (step 58)</td>
+<td>Wire-break protection not working</td>
+<td>Don't use this BMS in the build; use the other one and repeat Parts
+8–10.</td>
+</tr>
+</tbody>
+</table>
+<p>Send every number to Electronics, pass or fail.</p>
+<h2 id="result">Result</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Reading</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>C1 __ C2 __ C3 __ C4 __ V</td>
+<td>2.5–3.65 V, within 0.05 V</td>
+</tr>
+<tr>
+<td>26</td>
+<td>__ V</td>
+<td>sum of step 2 ± 0.1 V</td>
+</tr>
+<tr>
+<td>27</td>
+<td>1→2 __ 2→3 __ 3→4 __ 4→5 __ 1→5 __ V</td>
+<td>2.5–3.65 V each</td>
+</tr>
+<tr>
+<td>40</td>
+<td>__ V</td>
+<td>15 V ± 0.5</td>
+</tr>
+<tr>
+<td>42</td>
+<td>KWS __ V / __ A; Wagos __ V; trigger __ °C</td>
+<td>≥ 14.5 V, steady, ≤ 50 °C</td>
+</tr>
+<tr>
+<td>43</td>
+<td>charger at 3.5 A: __</td>
+<td>(record)</td>
+</tr>
+<tr>
+<td>48</td>
+<td>__ V</td>
+<td>= step 26 ± 0.05 V</td>
+</tr>
+<tr>
+<td>49</td>
+<td>open: out __; pairs __ / __ / __ / __ V</td>
+<td></td>
+</tr>
+<tr>
+<td>51</td>
+<td>load __ A; out __ V; pairs __ / __ / __ / __ V; XT30 __ V; BMS __ V;
+temps __</td>
+<td>sag ≤ 0.15 V each; XT30 ≤ 0.05 V; BMS ≤ 0.15 V; BMS ≤ 55 °C, rest ≤
+45 °C</td>
+</tr>
+<tr>
+<td>54</td>
+<td>__ V / __ A</td>
+<td>steady</td>
+</tr>
+<tr>
+<td>55</td>
+<td>__ V / __ A; pairs __ / __ / __ / __ V; temps __</td>
+<td>rising together; ≤ 55 / 45 °C</td>
+</tr>
+<tr>
+<td>56</td>
+<td>KWS __ V / __ A; out __ V</td>
+<td>no cut-out; &gt; 12.5 V</td>
+</tr>
+<tr>
+<td>58–59</td>
+<td>cut? __ back? __</td>
+<td>cuts; comes back</td>
+</tr>
+<tr>
+<td>60</td>
+<td>before cut __ / __ / __ / __; after __ A</td>
+<td>&lt; 0.1 A; no pair &gt; 3.70 V</td>
+</tr>
+</tbody>
+</table></body></html>

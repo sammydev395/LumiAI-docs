@@ -2041,9 +2041,10 @@ links follow the locked orientation in <a
 href="#3613-series-topology-and-which-way-the-cells-face">§3.6.1.3</a>:
 <strong>top cap</strong> carries <code>pack+</code> (C1), link B
 (C2−↔︎C3+) with tap B2, and <code>pack−</code> (C4); <strong>bottom
-cap</strong> carries link A (C1−↔︎C2+) with tap B1 and link C (C3−↔︎C4+)
-with tap B3. Add a flat or key on one cap so the cartridge cannot rotate
-in the bore and twist its own tail.</p>
+cap</strong> carries link A (C1−↔︎C2+) with tap B3 and link C (C3−↔︎C4+)
+with tap B1 (the BMS counts up from pack−: B1 is one cell above it). Add
+a flat or key on one cap so the cartridge cannot rotate in the bore and
+twist its own tail.</p>
 <h3 id="warning-what-is-new-with-swappable-cells-abrasion">⚠️ What IS
 new with swappable cells: abrasion</h3>
 <p>A soldered pack is wrapped once and never moves. A user-replaceable
@@ -2816,9 +2817,9 @@ Series topology, and which way the cells face</h4>
 <p>4S1P — one string of four:</p>
 <pre><code>  pack+ ──┬─ Cell1(+)
           │
-     Cell1(−) ──── Cell2(+)     ← link A, tap B1
+     Cell1(−) ──── Cell2(+)     ← link A, tap B3
      Cell2(−) ──── Cell3(+)     ← link B, tap B2
-     Cell3(−) ──── Cell4(+)     ← link C, tap B3
+     Cell3(−) ──── Cell4(+)     ← link C, tap B1
           │
   pack− ──┴─ Cell4(−)           ← tap B−   (B4 taps pack+)</code></pre>
 <p><strong>Orientation — ✅ LOCKED 2026-09-03: alternate them, up / down
@@ -2930,7 +2931,7 @@ links:</strong></p>
 <tbody>
 <tr>
 <td><strong>B1</strong></td>
-<td>link A junction</td>
+<td>link C junction (C4 +, one cell above pack−)</td>
 <td>BOTTOM</td>
 </tr>
 <tr>
@@ -2940,7 +2941,7 @@ links:</strong></p>
 </tr>
 <tr>
 <td><strong>B3</strong></td>
-<td>link C junction</td>
+<td>link A junction</td>
 <td>BOTTOM</td>
 </tr>
 <tr>
@@ -3070,9 +3071,10 @@ solder to their 18 AWG pack lead ~5 mm behind the cartridge XT30 female
 cup (§3.6.1.4a); B1–B3 each onto its link at the link's midpoint (taps
 are taken mid-link, <a
 href="#-both-caps-in-plan--every-contact-link-and-tap-in-place">§3.4 cap
-plan</a>); B4 onto the <code>pack+</code> plate. B1 = link A
-(Cell1−/Cell2+), B2 = link B, B3 = link C, B4 = <code>pack+</code>. ⚠️
-<strong>Order is not a style preference</strong> — see <a
+plan</a>); B4 onto the <code>pack+</code> plate. B1 = link C
+(Cell3−/Cell4+, one cell above pack−: the BMS counts its cells up from
+B−), B2 = link B, B3 = link A (Cell1−/Cell2+), B4 = <code>pack+</code>.
+⚠️ <strong>Order is not a style preference</strong> — see <a
 href="#3610-read-first--the-two-things-that-actually-hurt">§3.6.1.0</a>.</li>
 <li><strong>Measure at the balance connector BEFORE plugging it
 in.</strong> Probe pin-to-pin: B−→B1, B1→B2, B2→B3, B3→B4 must each read
