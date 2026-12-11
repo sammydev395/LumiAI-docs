@@ -35,9 +35,10 @@ switch.</p>
 fuse block. <strong>Main (10 A):</strong> 12 V straight to a 15 A
 dual-input backup switch module, which runs the STM32 board; the board's
 internal 9600 mAh pack is the switch's standby input and only takes over
-when the rail drops out. <strong>Charge (7.5 A):</strong> 12 V → DROK
-set to 12.0 V / 2 A → the pack's barrel charge jack. <strong>19 V (10
-A):</strong> DROK buck-boost → UPS-C → Jetson Orin Nano. See
+when the rail drops out (bench 2026-12-11: the pack cannot yet carry the
+board on its own; see §3.5). <strong>Charge (7.5 A):</strong> 12 V →
+DROK set to 12.0 V / 2 A → the pack's barrel charge jack. <strong>19 V
+(10 A):</strong> DROK buck-boost → UPS-C → Jetson Orin Nano. See
 §3.5.</p></li>
 <li><p><strong>ArmPi Mini and ArmPi FPV:</strong> Both robots now
 require separate 12 V feeds - one for the Waveshare UPS 3S (which powers
@@ -500,8 +501,13 @@ Jetson)</h3>
 <p>The robot takes three drops from the Kohree fuse block. The STM32
 board runs straight off the rail through a dual-input backup switch; its
 9600 mAh pack is the standby input and only takes over when the rail
-drops out. The pack keeps charging from its own drop. The Jetson stays
-on its own 19 V path. Install, settings and the proof steps: <a
+drops out. The pack keeps charging from its own drop. Bench reading
+2026-12-11: on its own the pack cannot carry the board yet (4.45 V at
+the T output with about 0.8 A load and the charge feed off; 11.92 V with
+the feed on). The cause is not established. Until it is, the standby
+input only holds the board while drop 2 is feeding the pack, and only up
+to the DROK's 2 A limit. The Jetson stays on its own 19 V path. Install,
+settings and the proof steps: <a
 href="https://github.com/sammydev395/Multi-Robot/blob/d56394c/docs/Rosmaster_Backup_Switch_Bench_Sheet.md">Rosmaster
 backup switch bench sheet</a> (Multi-Robot repo).</p>
 <pre><code>fuse block [10 A] ── rail drop 1, 16 AWG ──────────► V1+ (1) / GND (2) ─┐
@@ -534,12 +540,15 @@ Wire for these runs is 18 AWG or heavier.</li>
 <p><strong>(2) Pack charge: rail drop 2 → DROK → pack barrel
 jack</strong></p>
 <ul>
-<li><strong>Drop:</strong> the existing 7.5 A slot and its 16 AWG
-barrel-plug drop (5.5 mm × 2.5 mm, 90°).</li>
+<li><strong>Drop:</strong> the existing 7.5 A slot and its 16 AWG drop,
+into the DROK's input terminals.</li>
 <li><strong>DROK</strong> set to <strong>12.0 V output, 2 A current
 limit</strong>, input about 2.3 A. At 12.0 V the pack charges to about
-three-quarters full. No diode; the bench sheet checks for backflow with
-the drop's fuse pulled.</li>
+three-quarters full. The bench setting of about 12.2 V is fine: it stays
+under the pack's 12.6 V full-charge voltage. Measured 2026-12-11: 1.0 A
+out of the DROK (clamp), of which the board took about 0.8 A through the
+pack. No diode; the bench sheet checks for backflow with the drop's fuse
+pulled.</li>
 </ul>
 <p><strong>Yahboom STM32 board (the load on drop 1):</strong></p>
 <ul>
@@ -570,10 +579,11 @@ at the Kohree fuse block negative bus.</p>
 <ul>
 <li><strong>Board main:</strong> bare 16 AWG into the switch module's
 screw terminals; T-type plugs to the pack and the board.</li>
-<li><strong>Pack charge:</strong> 5.5 mm × 2.5 mm 90° barrel connector
-with 16 AWG pigtail, from the DROK output.</li>
-<li><strong>19 V (DROK):</strong> 4.0 mm × 1.7 mm 90° barrel connector
-with 16 AWG pigtail.</li>
+<li><strong>Pack charge:</strong> 4.0 mm × 1.7 mm 180° barrel connector
+(the pack's 4017 charge port) with 16 AWG pigtail, from the DROK
+output.</li>
+<li><strong>19 V (DROK):</strong> 5.5 mm × 2.5 mm 90° barrel connector
+with 16 AWG pigtail, into the UPS-C.</li>
 </ul>
 <h3
 id="36-usb-c-touch-display-power-3-aoc-16t15-monitors--netgear-gs305-ethernet-switch">3.6
