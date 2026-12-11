@@ -220,9 +220,9 @@ then the operator's "print it". Until then #14's mid tie on Ultra waits
 it").</td>
 </tr>
 <tr>
-<td>🔶 <strong>EXTENSION HALVES UNPROVEN: M11 jack holes on the MEASURED
-jack (operator 2026-12-08, CTO OK 12-08; owner
-3dPrint/CAD)</strong></td>
+<td>✅ <strong>EXTENSION HALVES RELEASED for production: M11 15 V test
+PASS + +Y joint bench PASS + operator go (2026-12-10, via LumiAI CTO;
+owner 3dPrint/CAD)</strong></td>
 <td>The halves carry the 12-06 layout: 2× xiwai M11 USB-C jacks at 210°
 (charge lower, dev upper), the PD trigger pad at 315°, the buck on 2
 posts at 150°. The M11 holes now follow the operator's calipers (<a
@@ -251,10 +251,14 @@ on the B-spline export) and the gate called it a 40 mm², 4.0-deep
 cantilever. <code>lumi_printgate.support_report</code> now takes 2 of 3
 edge probes (bites: <code>bite_printgate_edge_probes.py</code>); the
 old-vs-new sweep over every caller changed only this face; the full wand
-fit gate passes to the end. <strong>Next: the halves rebook (operator GO
-12-10).</strong></td>
-<td><strong>No book rebook, nothing to print</strong> from the halves
-until the operator says "print it".</td>
+fit gate passes to the end. <strong>REBOOKED 2026-12-10 (CTO review
+OK):</strong> H2S 6 = Ext +Y LilyGO + −Y (no supports, 5h 39m, 133.5 g),
+H2S 7 = Ext +Y Waveshare (2 slot-end columns, 3h 58m, 76.1 g); full fit
+gate PASS to the end; prepush PASS but for the H2S 6 lintel floating
+flag, a held FAIL the CTO accepted (the Coupons_H2S 6 precedent). <a
+href="print_books_expect.html">print_books_expect</a> H2S 6 / 7.</td>
+<td><strong>Print H2S 6 and 7</strong> once 3DPrinter has installed the
+book (live AMS check at install).</td>
 </tr>
 <tr>
 <td>🔶 <strong>WAVESHARE +Y SLOT-END GABLE, option (A) PARKED (LumiAI
@@ -1471,7 +1475,7 @@ extension tail plate + detachable ear (outer end down), 2 h 25 m, 33.7 g
 · <strong>04</strong> +Y half 5 h 10 m, 74.0 g · <strong>05</strong> −Y
 half + head ring 5 h 47 m, 83.4 g · <strong>07</strong> ext +Y LilyGO 4
 h 43 m, 89.7 g · <strong>08</strong> ext −Y 4 h 33 m, 88.8 g ·
-<strong>09</strong> ALT ext +Y Waveshare (corbels) 4 h 25 m, 89.9 g ·
+<strong>09</strong> ext +Y Waveshare (corbels) 4 h 25 m, 89.9 g ·
 <strong>26</strong> end ring + retaining ring + extension tail ring 4 h
 42 m, 59.2 g · <strong>20</strong> lens plate NylonX slot 5 (external),
 3 h 43 m, 57.3 g. ⚠️ <strong>ASA total 429 g against about 400 g on the
@@ -1765,20 +1769,25 @@ BOTH cradle Ls in PAHT-CF</strong> (L_portrait + L_landscape, released
 UNPROVEN; three waivers expire on the first print). <strong>Brim
 (12-04):</strong> outer 10 on the mic carrier / shroud, the cradle bases
 (both books) and the drill template; the grip post keeps its brim skin
-(knife note). H2S 6 released UNPROVEN (lintel coupon PASS); H2S 7 (ALT
-ext +Y Waveshare) released UNPROVEN 12-06: the Waveshare strap coupon
-PASSED (board, headers, glass seat, screws) and left the coupon book.
-<strong>FILAMENT SWAP 12-04 (operator, via LumiAI CTO): X1C SLOT 2 =
-YELLOW PETG, H2S SLOT 4 = RED Kingroon HS PETG; plates moved into the
-vacated numbers, none shifted:</strong> X1C 7 = the yellow inlays (13:
-beam 3, o desk 2, o ceiling 2, Halo 2, Creator dot 4 = 1 desk fence + 2
-cradle C2 tiles + 1 spare), X1C 9 = the cradle T knob caps in yellow: 2
-x O14 + 1 x O10 side_fixed (CAD 25d99d7a), released UNPROVEN, X1C 14 =
-grip post + boss (the L prints in PAHT-CF on H2S-0.6 4), X1C 12 the
-MUS-14 retrofit frame, X1C 13 .. 15 the cradle set in black PETG on X1C
-SLOT 1 (black PETG since 12-04); H2S 29 = the main lock station (red),
-H2S 32 = the QR twin-pawl station (red, HOLD), H2S 20 the drill template
-now red (281 long: no X1C fit), and the COUPON books
+(knife note). H2S 6 (ext +Y LilyGO + −Y) and H2S 7 (ext +Y Waveshare) =
+PRODUCTION (operator go 2026-12-10, via LumiAI CTO: M11 15 V test PASS,
++Y joint bench PASS); the two +Y halves are equal production variants,
+named and labelled alike. H2S 11 / 12 = "RETIRED, kept for numbering -
+do not print" (the Halo mic carrier v5 + R818 shroud V1.1, replaced by
+the common mic top; CTO 12-09): each holds the RETIRED tag so H2S 13+
+keep their numbers; the two exports are in
+<code>cad/exports/{step,stl}/archive/</code>. <strong>FILAMENT SWAP
+12-04 (operator, via LumiAI CTO): X1C SLOT 2 = YELLOW PETG, H2S SLOT 4 =
+RED Kingroon HS PETG; plates moved into the vacated numbers, none
+shifted:</strong> X1C 7 = the yellow inlays (13: beam 3, o desk 2, o
+ceiling 2, Halo 2, Creator dot 4 = 1 desk fence + 2 cradle C2 tiles + 1
+spare), X1C 9 = the cradle T knob caps in yellow: 2 x O14 + 1 x O10
+side_fixed (CAD 25d99d7a), released UNPROVEN, X1C 14 = grip post + boss
+(the L prints in PAHT-CF on H2S-0.6 4), X1C 12 the MUS-14 retrofit
+frame, X1C 13 .. 15 the cradle set in black PETG on X1C SLOT 1 (black
+PETG since 12-04); H2S 29 = the main lock station (red), H2S 32 = the QR
+twin-pawl station (red, HOLD), H2S 20 the drill template now red (281
+long: no X1C fit), and the COUPON books
 <code>lumiAi_Coupons_H2S.3mf</code> (5: 1 the window-end test, 2 the
 lens-tower coupons (held), 3 the wand flip proof, 4 the QR test station
 on S3 red, 5 the LilyGO RETAINER INSERTS for the printed H2S 6 +Y half,
@@ -1838,7 +1847,7 @@ crashed slicing the six together, rc -64 / -101, even laid out with
 every brim on the bed; each set alone slices clean, so the rings are
 back on their own plate, 30), <strong>04 shell +Y + -Y + head
 ring</strong>, 05 EBC covers, <strong>06 ext +Y LilyGO + -Y</strong>, 07
-ALT ext +Y Waveshare, <strong>08 base cover top + base</strong> (his own
+ext +Y Waveshare, <strong>08 base cover top + base</strong> (his own
 layout, side by side; verify's 20 mm brim gap waived, 7.3 left), 09
 fence back, 10 fence front, 11 test coupon, 12 HOLD sensor carriers,
 <strong>13 head ring + lens plate</strong> (head coupons removed; two
@@ -3608,17 +3617,18 @@ test-fit the flange in the retaining ring and the seam against the PETG+
 +Y half.</td>
 </tr>
 <tr>
-<td>All extension halves in ASA (H2S plates 07 +Y LilyGO, 08 −Y, 09 ALT
-+Y Waveshare)</td>
+<td>All extension halves in ASA (H2S 6 = +Y LilyGO + −Y, H2S 7 = +Y
+Waveshare)</td>
 <td>ASA black slot 2, door closed, tree_strong / branch 5 / angle 35,
 critical-regions-only OFF, brim 15 mm gap 0 (the verify_3mf brim
 exception covers every extension half; the builder applies these last,
 after EXT_FAST). There is no separate Waveshare −Y half:
 <code>lumi_wand_ext_half_minus_waveshare.stl</code> is the same geometry
-as the LilyGO −Y (identical vertex set), so plate 08 serves both. ✅ The
-+Y LilyGO window prints with no stringing in ASA (the PETG+ stringing
-there is solved by the material); both ASA halves fit together with the
-battery cartridge assembly inside.</td>
+as the LilyGO −Y (identical vertex set), so the one −Y half on H2S 6
+serves both +Y variants. ✅ The +Y LilyGO window prints with no
+stringing in ASA (the PETG+ stringing there is solved by the material);
+both ASA halves fit together with the battery cartridge assembly
+inside.</td>
 </tr>
 <tr>
 <td>🎯 <strong>PRODUCTION MATERIAL = ASA (operator,

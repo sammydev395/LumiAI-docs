@@ -1926,32 +1926,38 @@ regions. Please re-orient the object or enable support generation.</td>
 </tr>
 </tbody>
 </table>
-<h3
-id="h2s-6-06-hold-do-not-print---extension-layout-change-12-06---h2s-s2-asa-black">H2S
-6: 06 HOLD do not print - extension layout change 12-06 - H2S S2 ASA
-black</h3>
-<p><strong>HOLD, do not print (operator 12-06, via LumiAI CTO): the
-extension halves change with the extension layout (the +Y: frame pocket
-+ bosses + the 150 deg buck posts; the -Y: the 210 deg USB panel, PD at
-315). Objects unchanged; the plate name says HOLD.</strong></p>
-<p><strong>RELEASED UNPROVEN (LumiAI CTO 12-04): lintel coupon 12-04
-PASS on the operator's photos; first full half = proof.</strong> The
-LilyGO 27 mm lintel bridged as one continuous band, no hanging strands
-(slightly wavy top), the outer strip intact. Its 31.6 lintel bridge (z
-87.80) and the 116.4 mm² lintel face (reach 16.0) are waived by name,
-pinned to wand CAD c6c924e6 and band / face-limited. 5h 36m 50s; 133.17
-g (prepush slice).</p>
-<p><img src="images/review/review_1204_h2s6_lilygo_released.png"
-alt="H2S 6 released" /></p>
+<h3 id="h2s-6-06-ext-y-lilygo---y-024---h2s-s2-asa-black">H2S 6: 06 Ext
++Y LilyGO + -Y 0.24 - H2S S2 ASA black</h3>
+<p><strong>PRODUCTION (operator go 2026-12-10, via LumiAI CTO: M11 15 V
+test PASS, +Y joint seat + plug pocket bench PASS).</strong> The 12-06
+extension layout: the +Y LilyGO @ wand CAD e683441c (frame pocket +
+bosses + the 150° buck posts), the −Y @ 5a5fbe88 (the M11 jacks at 210°,
+PD at 315°, the tripod block). Full wand fit gate PASS to the end on
+this tree. Both halves print bare: no trees (the zero-tree pass; the z
+89.3 shelf is a 45° chamfer).</p>
+<p><strong>Window-end LINTEL (+Y LilyGO, print z 87.58, 101.1 mm², reach
+16.0):</strong> verify waives that face only, pinned to e683441c.
+gate_gcode_floating reads its first loop as <strong>1 floating start
+(74.2 mm of overhang wall at z 87.80, x 106.8 y 163.2)</strong>: the
+lintel's own loops bridging the 27 mm window gap, anchored at both ends.
+<strong>HELD FAIL, ACCEPTED by the LumiAI CTO 2026-12-10</strong> on
+this precedent: the same lintel and face as the Coupons_H2S 6 waiver (81
+mm at z 68.36; printed 12-06, usable, fit PASS) and as verify's 12-08
+waiver. Any other floating start on this plate, or this one changed, is
+a new FAIL.</p>
+<p><img src="images/hardware/review/rebook_1210_h2s6_supports.png"
+alt="H2S 6 supports + layer 1" /></p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 2 ASA (Generic ASA @BBL H2S 0.4 nozzle)</td>
+<td>slot 2 ASA black (Generic ASA @BBL H2S 0.4 nozzle); CHAMBER DOOR
+CLOSED</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>5h 35m 41s total, 316.7 min model; 133.17 g</td>
+<td>5h 39m 24s total, 5h 21m 44s model; 133.50 g (3dPrint/CAD prepush
+slice 12-10)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -1963,66 +1969,47 @@ alt="H2S 6 released" /></p>
 </tr>
 <tr>
 <td><code>lumi_wand_ext_half_plus_lilygo-supports.stl</code></td>
-<td>supports painted only; brim outer_only 15; source @ c6c924e6
-2026-11-25 2147; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
+<td>VERTICAL on the flange end; 0.24 layers, 3 walls, 15 % gyroid;
+tree(manual) with nothing painted = no supports; brim outer_only 15, gap
+0; source @ e683441c 2026-12-07 0159</td>
 </tr>
 <tr>
 <td><code>lumi_wand_ext_half_minus_lilygo-supports.stl</code></td>
-<td>supports painted only; brim outer_only 15; source @ b03b25b7
-2026-11-25 1859; no Print_Log row (the log starts 2026-11-19; older
-prints unrecorded)</td>
+<td>as the +Y; source @ 5a5fbe88 2026-12-08 0930</td>
 </tr>
 <tr>
 <td>Supports</td>
-<td>none in the G-code</td>
+<td>none in the G-code (0 mm³)</td>
 </tr>
 <tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 50; Inner wall 50; Outer wall 50; Prime
-tower 50</td>
+<td>Gates</td>
+<td>prepush: every gate PASS on plate 6 except gate_gcode_floating (the
+lintel above, held FAIL accepted by the CTO 12-10)</td>
 </tr>
 </tbody>
 </table>
-<h3
-id="h2s-7-07-hold-do-not-print---extension-layout-change-12-06---h2s-s2-asa-black">H2S
-7: 07 HOLD do not print - extension layout change 12-06 - H2S S2 ASA
-black</h3>
-<p><strong>HOLD, do not print (operator 12-06, via LumiAI CTO): the
-extension halves change with the extension layout (the +Y: frame pocket
-+ bosses + the 150 deg buck posts; the -Y: the 210 deg USB panel, PD at
-315). Objects unchanged; the plate name says HOLD.</strong></p>
-<p><strong>RELEASED UNPROVEN 2026-12-06 (LumiAI CTO):</strong> the
-Waveshare strap coupon PASSED on the operator's photos (the board slides
-in, both headers sit in their slots, the glass seat is flush, the M2
-screws line up; the break-away columns came out "tricky but doable").
-Objects and settings unchanged; the first full half is the proof. The +Y
-Waveshare half on the T_IN 5.0 strap fix (wand CAD c264180d: inner rail
-2.8, USB-C plug path 0.53). The PCB slot end, option (B): the 2 strap
-end-leg tops (105.08 mm² each, print z 83.08) and the 2 header-slot end
-lips (8.40 mm² each, z 82.38) are painted, NORMAL supports with a
-3-layer interface: 2 columns from the bed to the leg tops, 6254 mm³ (9.6
-%). 3h 57m 03s; 75.65 g; floating 0; prepush plate 7 PASS 29 / 29. The
-flange-end top ledges (73.2 mm at z 172.76) carry the PROVISIONAL ledge
-waiver, region-locked (flange top vertex-identical to the waived mesh,
-1380 / 1380).</p>
+<h3 id="h2s-7-07-ext-y-waveshare-024---h2s-s2-asa-black">H2S 7: 07 Ext
++Y Waveshare 0.24 - H2S S2 ASA black</h3>
+<p><strong>PRODUCTION (operator go 2026-12-10, via LumiAI CTO).</strong>
+The Waveshare +Y is the other production +Y (with the −Y on H2S 6), @
+wand CAD e683441c (the 12-06 layout: the 150° buck posts). Full wand fit
+gate PASS to the end on this tree.</p>
 <p><strong>REMOVAL: pull the 2 slot-end columns out through the board
-slot (or the open split face) -- the coupon's were "tricky but doable";
-the leg top is the board end's face, clean it.</strong></p>
-<p><img src="images/review/review_1206_h2s7_released.png"
-alt="H2S 7 layer 1 + supports" /></p>
-<p><img
-src="images/review/review_1204_h2s7_waveshare_slot_end_columns.png"
-alt="H2S 7 slot-end columns" /></p>
+slot (or the open split face); the strap coupon's were "tricky but
+doable". The leg top is the board end's face, clean it.</strong></p>
+<p><img src="images/hardware/review/rebook_1210_h2s7_supports.png"
+alt="H2S 7 supports + layer 1" /></p>
 <table>
 <tbody>
 <tr>
 <td>Material / slot</td>
-<td>slot 2 ASA (Generic ASA @BBL H2S 0.4 nozzle)</td>
+<td>slot 2 ASA black (Generic ASA @BBL H2S 0.4 nozzle); CHAMBER DOOR
+CLOSED</td>
 </tr>
 <tr>
 <td>Time / mass</td>
-<td>3h 57m 03s; 75.65 g (3dPrint/CAD prepush slice 12-06)</td>
+<td>3h 57m 34s total, 3h 39m 54s model; 76.13 g (3dPrint/CAD prepush
+slice 12-10)</td>
 </tr>
 <tr>
 <td>Studio warnings</td>
@@ -2034,19 +2021,19 @@ alt="H2S 7 slot-end columns" /></p>
 </tr>
 <tr>
 <td><code>lumi_wand_ext_half_plus_waveshare-supports.stl</code></td>
-<td>supports painted only (the 2 slot-end leg tops + 2 header-slot
-lips), NORMAL, interface 3; brim outer_only 15; source @ c264180d (T_IN
-5.0)</td>
+<td>VERTICAL on the flange end; 0.24 layers, 3 walls, 15 % gyroid;
+supports painted only (the 2 slot-end leg tops + 2 header-slot lips),
+NORMAL, interface 3 layers / 0.35, top z gap 0.24; brim outer_only 15,
+gap 0; source @ e683441c</td>
 </tr>
 <tr>
 <td>Supports</td>
-<td>2 NORMAL columns, bed to the slot-end leg tops (z 83.08), 6254
-mm³</td>
+<td>2 NORMAL columns, bed to the slot-end leg tops, 6254 mm³ (9.5 % of
+the part), top z 82.76</td>
 </tr>
 <tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Brim 50; Inner wall 50; Outer wall 50; Prime
-tower 50</td>
+<td>Gates</td>
+<td>prepush: every gate PASS on plate 7</td>
 </tr>
 </tbody>
 </table>
@@ -2183,74 +2170,18 @@ Prime tower 50</td>
 </tr>
 </tbody>
 </table>
-<h3 id="h2s-11-11-mic-carrier---x1c-s4-petg">H2S 11: 11 Mic carrier -
-X1C S4 PETG</h3>
-<p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
-outer_only 10, gap 0 (was auto_brim, which laid nothing);
-gate_brim_blocks: no snap-out block touched.</p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 3 PETG (PolyLite PETG @BBL H2S-1)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>2h 13m 12s total, 126.3 min model; 36.97 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>regular Magigoo (H2S house glue)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Gap infill 50; Inner wall 50; Outer wall 50;
-Prime tower 50</td>
-</tr>
-</tbody>
-</table>
-<h3 id="h2s-12-12-r818-shroud---x1c-s4-petg">H2S 12: 12 R818 shroud -
-X1C S4 PETG</h3>
-<p><strong>Brim (LumiAI CTO 12-04, 3DPrinter's sweep):</strong>
-outer_only 10, gap 0 (was auto_brim, which laid nothing);
-gate_brim_blocks: no snap-out block touched.</p>
-<table>
-<tbody>
-<tr>
-<td>Material / slot</td>
-<td>slot 3 PETG (PolyLite PETG @BBL H2S-1)</td>
-</tr>
-<tr>
-<td>Time / mass</td>
-<td>48m 18s total, 41.4 min model; 12.10 g</td>
-</tr>
-<tr>
-<td>Studio warnings</td>
-<td>none</td>
-</tr>
-<tr>
-<td>Bed prep</td>
-<td>regular Magigoo (H2S house glue)</td>
-</tr>
-<tr>
-<td>Supports</td>
-<td>none in the G-code</td>
-</tr>
-<tr>
-<td>Layer 1 speeds (moves)</td>
-<td>Bottom surface 105; Inner wall 50; Outer wall 50; Prime tower
-50</td>
-</tr>
-</tbody>
-</table>
+<h3 id="h2s-11-11-retired-kept-for-numbering---do-not-print">H2S 11: 11
+RETIRED, kept for numbering - do not print</h3>
+<p><strong>RETIRED (LumiAI CTO 2026-12-09):</strong> the Halo mic
+carrier v5 is replaced by the common mic top (X1C 17 / 18). The plate
+keeps its number so H2S 13+ do not move; it holds the RETIRED tag only
+(an empty plate fails Studio's CLI slice). Nothing to print. The export
+is in <code>cad/exports/{step,stl}/archive/</code>.</p>
+<h3 id="h2s-12-12-retired-kept-for-numbering---do-not-print">H2S 12: 12
+RETIRED, kept for numbering - do not print</h3>
+<p><strong>RETIRED (LumiAI CTO 2026-12-09):</strong> the R818 shroud
+V1.1, replaced by the common mic top. Same as H2S 11: the RETIRED tag
+only, nothing to print.</p>
 <h3 id="h2s-14-14-camera-adapter---x1c-s3-petg">H2S 14: 14 Camera
 adapter - X1C S3 PETG</h3>
 <table>
