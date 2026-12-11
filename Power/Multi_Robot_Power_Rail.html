@@ -3,9 +3,9 @@ id="multi-robot-bench-power-rail--updated-armpi-mini-armpi-fpv-armpi-ultra-rosma
 Bench Power Rail – UPDATED (ArmPi Mini, ArmPi FPV, ArmPi Ultra,
 ROSMASTER X3 Plus)</h1>
 <p><strong>Single 12 V 1500 W PSU • Kohree 12-Way Fuse Block • ArmPi
-Ultra DROK Buck Converter + Motor Driver • Yahboom 12 V LiPo + 19 V
-UPS-C • 3× USB-C Touch Displays • NETGEAR GS305 Ethernet
-Switch</strong></p>
+Ultra DROK Buck Converter + Motor Driver • Yahboom 12 V board feed +
+pack backup switch + 19 V UPS-C • 3× USB-C Touch Displays • NETGEAR
+GS305 Ethernet Switch</strong></p>
 <h2 id="1-system-overview">1. System Overview</h2>
 <p>This document describes the complete power rail for four robots
 mounted along a bench:</p>
@@ -16,8 +16,8 @@ input)</li>
 input)</li>
 <li>Hiwonder ArmPi Ultra (Raspberry Pi 5 + STM32 via DROK buck converter
 + 4-Channel Encoder Motor Driver, 12 V input)</li>
-<li>Yahboom ROSMASTER X3 Plus (Jetson Orin Nano, internal 9600 mAh Li-Po
-pack, UPS-C module)</li>
+<li>Yahboom ROSMASTER X3 Plus (Jetson Orin Nano, internal 9600 mAh pack
+behind a dual-input backup switch, UPS-C module)</li>
 </ul>
 <p>Additionally, the system powers three AOC 16T15 15.6" IPS touch
 displays via USB-C ports (5 V required) and a NETGEAR GS305 5-Port
@@ -31,10 +31,14 @@ converter with USB-C outputs for displays and adapter connection for the
 switch.</p>
 <p><strong>IMPORTANT UPDATES:</strong></p>
 <ol type="1">
-<li><p><strong>Yahboom ROSMASTER X3 Plus:</strong> In addition to the
-existing 19 V path (via the DROK buck-boost converter → UPS-C → Jetson
-Orin Nano), the robot also requires a dedicated 12 V feed to its
-internal Li-Po/BMS charge input.</p></li>
+<li><p><strong>Yahboom ROSMASTER X3 Plus:</strong> Three drops from the
+fuse block. <strong>Main (10 A):</strong> 12 V straight to a 15 A
+dual-input backup switch module, which runs the STM32 board; the board's
+internal 9600 mAh pack is the switch's standby input and only takes over
+when the rail drops out. <strong>Charge (7.5 A):</strong> 12 V → DROK
+set to 12.0 V / 2 A → the pack's barrel charge jack. <strong>19 V (10
+A):</strong> DROK buck-boost → UPS-C → Jetson Orin Nano. See
+§3.5.</p></li>
 <li><p><strong>ArmPi Mini and ArmPi FPV:</strong> Both robots now
 require separate 12 V feeds - one for the Waveshare UPS 3S (which powers
 the Raspberry Pi 5) and one for the Hiwonder STM32 expansion board. This
@@ -86,48 +90,48 @@ v
                    |
                12 V (10 AWG)
                    v
-+-------------------------------------------------------------------------------------+
-| KOHREE 12-WAY FUSE BLOCK                                                            |
-| (12 V + Common Ground Bus)                                                          |
-+-------------------------------------------------------------------------------------+
- |        |        |        |        |        |      |          |                | 
- |        |        |        |        |        |      |          |                | 
- |        |        |        |        |        |      |          |                | 
- |        |        |        |        |        |      |          |                | 
- |        |        |        |        |        |      |          |                | 
- |        |        |        |        |        |      |          |                | 
-[5A]    [5A]     [5A]     [5A]     [15A]    [15A]    [7.5A]     [10A]            [10A]
- |        |        |        |        |        |      |          |                | 
- |        |        |        |        |        |      |          |                |  
- |        |        |        |        |        |      |          |                |
- |        |        |        |        |        |      |          |                |
- |        |        |        |        |        |      |          |                |
- |        |        |        |        |        |      |          |                |
- |        |        |        |        |        |      |          |                |
- |        |        |        |        |        |      |          |                |
- | 5.5    | 3.0    | 5.5    | 5.5    |        |      | 4.0      | 5.5            |
- |  X     |  X     |  X     |  X     |        |      |  X       |  X             | 
- | 2.1    | 1.1    | 2.1    | 2.1    |        |      | 1.7      | 2.5            |
- | mm     | mm     | mm     | mm     |        |      | mm       | mm             |
- |barrel  |barrel  |barrel  |barrel  |        |      |barrel    |barrel          |
- | male   | male   | male   | male   |        |      | male     | male           |
- |        |        |        |180 deg |        |      |180 deg   |90 deg          |
-12V→    12V→     12V→     12V→     12V→      110V→  12V→       12V→             12V→ |
-ArmPi   ArmPi    ArmPi    ArmPi    ArmPi    ArmPi  Yahboom    DROK 6-30V           XWST 20A
-Mini    Mini     FPV      FPV      Ultra    Ultra  Li-Po/BMS  Buck-Boost→19V      Buck Conv
-UPS     STM32    UPS      STM32    (single   UPS   (CHARGE)     |                   |
-  |       |        |        |        line)    |      |          |                   |
-  |       |        |        |        |        |      |         19V                 5 V
-UPS→RPi5 12V    UPS→RPi5   12V      12AWG   12AWG    |          |                   |
-3S      STM32   3S        STM32      |        |      |          v                   |
-                                     |        |      |       Waveshare            USB-C
-                                     |        |      |         UPS-C            Pigtails
-                                     |        |      |       (15–19V)        (3× displays)
-                                     |        |      |         input         + NETGEAR GS305
-                                     |        |      |          |             Ethernet Switch
-                                     |        |      |          |-→ 19V        (5V, 0.7A)    
-                                     |        |     LiPo             | Jetson    
-                                     |        |    9600maH            Orin Nano      
++-------------------------------------------------------------------------------------------------+
+| KOHREE 12-WAY FUSE BLOCK                                                                        |
+| (12 V + Common Ground Bus)                                                                      |
++-------------------------------------------------------------------------------------------------+
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+[5A]    [5A]     [5A]     [5A]     [15A]    [15A]    [7.5A]     [10A]            [10A]        [10A]
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ |        |        |        |        |        |      |          |                |              |
+ | 5.5    | 3.0    | 5.5    | 5.5    |        |      | 4.0      | 5.5            |              |
+ |  X     |  X     |  X     |  X     |        |      |  X       |  X             |              |
+ | 2.1    | 1.1    | 2.1    | 2.1    |        |      | 1.7      | 2.5            |              |
+ | mm     | mm     | mm     | mm     |        |      | mm       | mm             |              |
+ |barrel  |barrel  |barrel  |barrel  |        |      |barrel    |barrel          |              |
+ | male   | male   | male   | male   |        |      | male     | male           |              |
+ |        |        |        |180 deg |        |      |180 deg   |90 deg          |              |
+12V→    12V→     12V→     12V→     12V→      110V→  12V→       12V→             12V→ |        12V→
+ArmPi   ArmPi    ArmPi    ArmPi    ArmPi    ArmPi  Yahboom    DROK 6-30V           XWST 20A   Yahboom
+Mini    Mini     FPV      FPV      Ultra    Ultra  CHARGE     Buck-Boost→19V      Buck Conv   MAIN
+UPS     STM32    UPS      STM32    (single   UPS   DROK 12 V    |                   |         (BOARD)
+  |       |        |        |        line)    |      |          |                   |           |
+  |       |        |        |        |        |      |         19V                 5 V          v
+UPS→RPi5 12V    UPS→RPi5   12V      12AWG   12AWG    |          |                   |         backup
+3S      STM32   3S        STM32      |        |      |          v                   |         switch
+                                     |        |      |       Waveshare            USB-C       V1+ in
+                                     |        |      |         UPS-C            Pigtails        |
+                                     |        |      |       (15–19V)        (3× displays)    VO+ out
+                                     |        |      |         input         + NETGEAR GS305    |
+                                     |        |      |          |             Ethernet Switch   v
+                                     |        |      |          |-→ 19V        (5V, 0.7A)     board
+                                     |        |     pack             | Jetson                 T input
+                                     |        |    9600mAh            Orin Nano      
                                      |        |MR30 male 3Pin                
                                      |        |          ┌──────────────────────────────┐
                                      |        |     MR30 │  PSC-100-12 Power-UPS        │
@@ -489,71 +493,87 @@ simultaneously)</li>
 Female connector on the Master Power Switch, allowing seamless switching
 between main PSU and UPS battery backup</li>
 </ul>
-<h3 id="35-yahboom-rosmaster-x3-plus--updated-dual-feed">3.5 Yahboom
-ROSMASTER X3 Plus – UPDATED Dual Feed</h3>
-<p>The Yahboom ROSMASTER X3 Plus requires TWO power paths:</p>
-<p><strong>(1) 12 V for Internal Li-Po/BMS (NEW BRANCH)</strong></p>
-<p>The robot includes a 9600 mAh Li-Po battery and onboard BMS, which
-expects a 12 V supply for charging. The 12 V feed charges the battery,
-and the battery then powers the Yahboom ROS robot control board V3.0
-(STM32F103RCT6 expansion board), which serves as the motor controller
-and peripheral interface board.</p>
-<p><strong>Yahboom STM32 Expansion Board Details:</strong></p>
+<h3
+id="35-yahboom-rosmaster-x3-plus--three-drops-board-main-pack-charge-19-v-jetson">3.5
+Yahboom ROSMASTER X3 Plus – three drops (board main, pack charge, 19 V
+Jetson)</h3>
+<p>The robot takes three drops from the Kohree fuse block. The STM32
+board runs straight off the rail through a dual-input backup switch; its
+9600 mAh pack is the standby input and only takes over when the rail
+drops out. The pack keeps charging from its own drop. The Jetson stays
+on its own 19 V path. Install, settings and the proof steps: <a
+href="https://github.com/sammydev395/Multi-Robot/blob/d56394c/docs/Rosmaster_Backup_Switch_Bench_Sheet.md">Rosmaster
+backup switch bench sheet</a> (Multi-Robot repo).</p>
+<pre><code>fuse block [10 A] ── rail drop 1, 16 AWG ──────────► V1+ (1) / GND (2) ─┐
+                                                                        ├─ backup switch ─ VO+ (6) / GND (5) ──► board T input
+pack T output ─────────────────────────────────────► V2+ (4) / GND (3) ─┘
+
+fuse block [7.5 A] ─ rail drop 2, 16 AWG ──► DROK (12.0 V, 2 A limit) ──► pack barrel charge jack
+
+fuse block [10 A] ── 10–12 AWG ──► DROK buck-boost (19.0 V) ──► Waveshare UPS-C ──► Jetson Orin Nano</code></pre>
+<p><strong>(1) Board main: rail drop 1 → backup switch → STM32
+board</strong></p>
+<ul>
+<li><strong>Drop:</strong> its own slot, 10 A blade fuse, 16 AWG, to the
+switch module's main input (terminals 1 V1+ / 2 GND). No converter: the
+rail is already at the board's voltage. The board's whole load, chassis
+motors and arm, comes off this drop; 10 A matches the pack's own
+maximum.</li>
+<li><strong>Switch module:</strong> "15A Dual DC Power Switching Board"
+(eight power MOSFETs), 6–36 V on either input. Standby input (terminals
+4 V2+ / 3 GND) = the pack's T output; output (terminals 6 VO+ / 5 GND) =
+the board's T input, through two T-type cables (pack side, board side).
+Red LED = running on main, green = running on standby. Pots: switches to
+the pack below 11.5 V and back to main above 12.0 V (TP1 = 2.30 V, TP2 =
+2.40 V), so the rail must hold at least 12.4 V at the module with the
+robot running; below that the lower pair (11.0 V / 11.5 V) is used.</li>
+<li><strong>No inline fuses</strong> on the pack or board runs: the
+distribution-box fuses and the pack's own protection board cover them.
+Wire for these runs is 18 AWG or heavier.</li>
+</ul>
+<p><strong>(2) Pack charge: rail drop 2 → DROK → pack barrel
+jack</strong></p>
+<ul>
+<li><strong>Drop:</strong> the existing 7.5 A slot and its 16 AWG
+barrel-plug drop (5.5 mm × 2.5 mm, 90°).</li>
+<li><strong>DROK</strong> set to <strong>12.0 V output, 2 A current
+limit</strong>, input about 2.3 A. At 12.0 V the pack charges to about
+three-quarters full. No diode; the bench sheet checks for backflow with
+the drop's fuse pulled.</li>
+</ul>
+<p><strong>Yahboom STM32 board (the load on drop 1):</strong></p>
 <ul>
 <li><strong>Model:</strong> ROS robot control board V3.0 with
 STM32F103RCT6 (Yahboom YB-ERF01-V3.0)</li>
-<li><strong>Power Input:</strong> Single 12 V DC input via T-type
-connector (connected to 9600 mAh Li-Po battery)</li>
-<li><strong>Power Outputs:</strong>
-<ul>
-<li>2× DC 12V outputs (for motors and other 12V peripherals)</li>
-<li>1× DC 5V output</li>
-<li>1× Type-C 5V output (Raspberry Pi 5 power supply protocol)</li>
-</ul></li>
+<li><strong>Power input:</strong> single 12 V DC input via T-type
+connector (from the backup switch's output)</li>
+<li><strong>Power outputs:</strong> 2× DC 12 V (motors and other 12 V
+peripherals), 1× DC 5 V, 1× Type-C 5 V (Raspberry Pi 5 power
+protocol)</li>
 <li><strong>Features:</strong> 4-channel encoder motor drive, 4-channel
 PWM servo control, serial bus servo support, 9-axis IMU (ICM20948), CAN
-bus communication</li>
-<li><strong>Standby Current:</strong> ~50 mA (board itself draws minimal
-power)</li>
-<li><strong>Load:</strong> The board receives power from the battery via
-its 12V input, then distributes it via its outputs to motors, servos,
-and other peripherals, accounting for the higher current draw on this
-branch</li>
+bus</li>
+<li><strong>Standby current:</strong> ~50 mA (board alone)</li>
 </ul>
-<p><strong>Power Path:</strong> 12 V from Kohree fuse block → [7.5 A ATC
-fuse] → 16 AWG drop to Yahboom main DC input / BMS charge input →
-Charges 9600 mAh Li-Po battery via BMS → Battery connects to STM32
-board's 12V input (T-type connector) → STM32 board distributes battery
-power via its outputs:</p>
-<ul>
-<li>2× 12V outputs → motors and 12V peripherals</li>
-<li>1× 5V output → 5V peripherals</li>
-<li>1× Type-C 5V output → Raspberry Pi 5 (if used)</li>
-</ul>
-<p><strong>(2) 19 V Path for Jetson Orin Nano via UPS-C
-(EXISTING)</strong></p>
+<p><strong>(3) 19 V path: Jetson Orin Nano via UPS-C</strong></p>
 <p>The Jetson Orin Nano is powered through a Waveshare
-UPS-Power-Module-(C), which expects 15–19 V input. To supply this, a
-DROK buck-boost converter is used to boost from 12 V to 19 V. This
-powers the Jetson Orin Nano along with all peripherals: 2 cameras
-(monocular + stereo RGB/IR), void output box, 7DOF arm, Lidar, and
-4-wheel mecanum chassis.</p>
-<p><strong>Path:</strong> 12 V from Kohree fuse block → [10 A ATC fuse]
-→ 10–12 AWG into DROK DC 6–30 V → 0.5–30 V buck/boost module → DROK
-configured to output 19.0 V → 19 V into Waveshare UPS-C input → UPS-C →
-regulated 19 V to Jetson Orin Nano SOC board and all peripherals.</p>
-<p><strong>Grounding:</strong></p>
+UPS-Power-Module-(C), which expects 15–19 V input. A DROK buck-boost
+converter boosts the 12 V rail to 19 V for the Jetson and the
+peripherals it feeds (cameras, lidar).</p>
+<p>12 V from Kohree fuse block → [10 A ATC fuse] → 10–12 AWG into DROK
+DC 6–30 V → 0.5–30 V buck/boost module → DROK configured to output 19.0
+V → 19 V into Waveshare UPS-C input → UPS-C → regulated 19 V to the
+Jetson Orin Nano and its peripherals.</p>
+<p><strong>Grounding:</strong> all three drops share common ground back
+at the Kohree fuse block negative bus.</p>
+<p><strong>Connectors at the robot end:</strong></p>
 <ul>
-<li>The 12 V feed (Li-Po/BMS) and the 19 V feed (UPS-C) must share
-common ground back at the Kohree fuse block negative bus to avoid
-reference issues.</li>
-</ul>
-<p><strong>Connectors at Robot End:</strong></p>
-<ul>
-<li><strong>Li-Po/BMS Branch:</strong> 5.5mm × 2.5mm 90-degree barrel
-connector with 16 AWG pigtail</li>
-<li><strong>19V (DROK) Branch:</strong> 4.0mm × 1.7mm 90-degree barrel
-connector with 16 AWG pigtail</li>
+<li><strong>Board main:</strong> bare 16 AWG into the switch module's
+screw terminals; T-type plugs to the pack and the board.</li>
+<li><strong>Pack charge:</strong> 5.5 mm × 2.5 mm 90° barrel connector
+with 16 AWG pigtail, from the DROK output.</li>
+<li><strong>19 V (DROK):</strong> 4.0 mm × 1.7 mm 90° barrel connector
+with 16 AWG pigtail.</li>
 </ul>
 <h3
 id="36-usb-c-touch-display-power-3-aoc-16t15-monitors--netgear-gs305-ethernet-switch">3.6
@@ -688,16 +708,22 @@ Current Draw Estimates (at 12V)</h3>
 typically doesn't run simultaneously with motor driver</td>
 </tr>
 <tr>
-<td>Yahboom Li-Po/BMS</td>
-<td>Battery charging + system</td>
-<td>2.0–3.0 A</td>
-<td>6.0 A</td>
-<td>Charging: up to 1C (9.6A), operation: 1–3A</td>
+<td>Yahboom board main</td>
+<td>STM32 board + chassis motors + arm, via the backup switch</td>
+<td>1.5–2.5 A</td>
+<td>8.0 A</td>
+<td>Estimate, not yet measured; 10 A fuse = the pack's own maximum</td>
+</tr>
+<tr>
+<td>Yahboom pack charge</td>
+<td>DROK 12.0 V / 2 A → pack barrel jack</td>
+<td>0.3–1.0 A</td>
+<td>2.3 A</td>
+<td>DROK input at its 2 A output limit (pack low after an outage)</td>
 </tr>
 <tr>
 <td>Yahboom 19V (DROK)</td>
-<td>Jetson Orin Nano + 2 cameras + 7DOF arm + Lidar + 4-wheel chassis
-via UPS-C</td>
+<td>Jetson Orin Nano + cameras + Lidar via UPS-C</td>
 <td>4.0–7.0 A</td>
 <td>8.0–12.0 A</td>
 <td>Jetson + all peripherals: 60–100W typical, 120–150W peak at 19V;
@@ -733,8 +759,9 @@ input)</li>
 LED]</li>
 <li>ArmPi Ultra LED Driver: 0.75 A (average, gripper LEDs) [Production -
 typically not simultaneous with motor driver]</li>
-<li>Yahboom Li-Po/BMS: 2.5 A (average)</li>
-<li>Yahboom 19V (DROK): 5.5 A (average, Jetson + all peripherals)</li>
+<li>Yahboom board main: 2.0 A (average)</li>
+<li>Yahboom pack charge: 0.5 A (average, pack topped up)</li>
+<li>Yahboom 19V (DROK): 5.5 A (average, Jetson + its peripherals)</li>
 <li>Displays (XWST): 2.9 A (average)</li>
 <li>Ethernet Switch (XWST): 0.35 A (average)</li>
 <li><strong>Total Typical Load: ~30.8 A at 12V</strong> (with motor
@@ -754,20 +781,21 @@ at 9V input via DROK) [Dev/Test only - typically not simultaneous with
 LED]</li>
 <li>ArmPi Ultra LED Driver: 1.25 A (gripper LEDs at peak) [Production -
 typically not simultaneous with motor driver]</li>
-<li>Yahboom Li-Po/BMS: 6.0 A (charging at 1C)</li>
-<li>Yahboom 19V (DROK): 10.0 A (Jetson + all systems active)</li>
+<li>Yahboom board main: 8.0 A (chassis motors + arm, estimate)</li>
+<li>Yahboom pack charge: 2.3 A (DROK at its 2 A limit)</li>
+<li>Yahboom 19V (DROK): 10.0 A (Jetson + its peripherals at peak)</li>
 <li>Displays (XWST): 3.5 A (all displays at full brightness)</li>
 <li>Ethernet Switch (XWST): 0.35 A (steady load)</li>
-<li><strong>Total Peak Load: ~55.6 A at 12V</strong> (with motor driver)
-or <strong>~48.1 A at 12V</strong> (with LED driver, production)</li>
+<li><strong>Total Peak Load: ~59.9 A at 12V</strong> (with motor driver)
+or <strong>~52.4 A at 12V</strong> (with LED driver, production)</li>
 </ul>
 <p><strong>Power Consumption:</strong></p>
 <ul>
 <li>Typical: 30.8 A × 12 V = <strong>~370 W</strong> (with motor driver)
 or 28.0 A × 12 V = <strong>~336 W</strong> (with LED driver,
 production)</li>
-<li>Peak: 55.6 A × 12 V = <strong>~667 W</strong> (with motor driver) or
-48.1 A × 12 V = <strong>~577 W</strong> (with LED driver,
+<li>Peak: 59.9 A × 12 V = <strong>~719 W</strong> (with motor driver) or
+52.4 A × 12 V = <strong>~629 W</strong> (with LED driver,
 production)</li>
 </ul>
 <h3 id="43-power-supply-capacity-analysis">4.3 Power Supply Capacity
@@ -783,41 +811,41 @@ Analysis</h3>
 <li>Typical load: 30.8 A / 62.5 A = <strong>49% of PSU capacity</strong>
 (with motor driver) or 28.0 A / 62.5 A = <strong>45% of PSU
 capacity</strong> (with LED driver, production)</li>
-<li>Peak load: 55.6 A / 62.5 A = <strong>89% of PSU capacity</strong>
-(with motor driver) or 48.1 A / 62.5 A = <strong>77% of PSU
+<li>Peak load: 59.9 A / 62.5 A = <strong>96% of PSU capacity</strong>
+(with motor driver) or 52.4 A / 62.5 A = <strong>84% of PSU
 capacity</strong> (with LED driver, production)</li>
-<li><strong>PSU Headroom: 6.9 A remaining (11% capacity) at peak load
-with motor driver, or 14.4 A remaining (23% capacity) with LED
-driver</strong></li>
+<li><strong>PSU Headroom: 2.6 A remaining (4% capacity) at peak load
+with motor driver, or 10.1 A remaining (16% capacity) with LED
+driver.</strong> These peaks add every branch's peak at once, which the
+bench does not do in practice; they are the worst case.</li>
 </ul>
 <p><strong>Master Fuse Analysis:</strong></p>
 <ul>
-<li>Master fuse: 60–70 A MIDI fuse (upgraded from 40 A)</li>
+<li>Master fuse: 60 A MIDI fuse</li>
 <li>Typical load: 30.8 A / 60 A = <strong>51% of fuse capacity</strong>
 (with 60 A fuse, motor driver) or 28.0 A / 60 A = <strong>47% of fuse
 capacity</strong> (with 60 A fuse, LED driver)</li>
-<li>Peak load: 55.6 A / 60 A = <strong>93% of fuse capacity</strong>
-(with 60 A fuse, motor driver, at limit) or 48.1 A / 60 A = <strong>80%
-of fuse capacity</strong> (with 60 A fuse, LED driver)</li>
-<li>Peak load: 55.6 A / 70 A = <strong>79% of fuse capacity</strong>
-(with 70 A fuse, motor driver, provides headroom) or 48.1 A / 70 A =
-<strong>69% of fuse capacity</strong> (with 70 A fuse, LED driver)</li>
-<li><strong>Note:</strong> Use 60 A MIDI fuse for typical operation, or
-70 A MIDI fuse for additional headroom during peak loads. The 40 A fuse
-will trip during peak loads and must be upgraded.</li>
+<li>Peak load: 59.9 A / 60 A = <strong>100% of fuse capacity</strong>
+(with 60 A fuse, motor driver) or 52.4 A / 60 A = <strong>87% of fuse
+capacity</strong> (with 60 A fuse, LED driver)</li>
+<li><strong>Note:</strong> The worst-case sum is 59.9 A against the 60 A
+master fuse and the 62.5 A PSU, assuming every branch peaks at the same
+time. Measure the Yahboom board-main drop under load (clamp meter)
+before deciding anything; the master-fuse decision is pending with the
+operator.</li>
 </ul>
 <p><strong>Recommendations:</strong></p>
 <ul>
-<li>Set PSU current limit to 60–65 A for safety margin (peak load is
-55.6 A with motor driver, 48.1 A with LED driver)</li>
-<li>Master fuse upgraded to 60–70 A MIDI fuse to accommodate peak loads
-(~56 A with motor driver, ~48 A with LED driver)</li>
+<li>Set PSU current limit to 60–65 A for safety margin (worst-case peak
+59.9 A with motor driver, 52.4 A with LED driver)</li>
+<li>Master fuse: 60 A MIDI (worst-case peak ~60 A with motor driver, ~52
+A with LED driver; operator decision pending, see the note above)</li>
 <li>All branch fuses are appropriately sized for their loads</li>
-<li>System operates at 89% of PSU capacity at peak load with motor
-driver (77% with LED driver) - monitor for thermal issues and ensure
+<li>System reaches 96% of PSU capacity at the worst-case peak with motor
+driver (84% with LED driver) - monitor for thermal issues and ensure
 adequate ventilation</li>
-<li>Consider monitoring actual peak loads - if consistently below 50 A,
-a 60 A fuse is appropriate; if approaching 60 A, use 70 A fuse</li>
+<li>Measure the Yahboom board-main drop under load (clamp meter) to
+replace its 8 A estimate</li>
 </ul>
 <h2 id="5-wire-gauges-and-fuse-ratings">5. Wire Gauges and Fuse
 Ratings</h2>
@@ -835,10 +863,9 @@ Ratings</h2>
 <tr>
 <td>Master PSU Output</td>
 <td>12 V</td>
-<td>60–70 A MIDI (58V DC rated)</td>
+<td>60 A MIDI (58V DC rated)</td>
 <td>10 AWG</td>
-<td>MIDI fuse holder, protects entire bus (upgraded from 40A due to peak
-load)</td>
+<td>MIDI fuse holder, protects entire bus</td>
 </tr>
 <tr>
 <td>ArmPi Mini UPS 3S</td>
@@ -885,11 +912,19 @@ converter (powers STM32/Pi5 and Motor Driver) + LED Driver</td>
 (backup power source)</td>
 </tr>
 <tr>
-<td>Yahboom Li-Po/BMS</td>
+<td>Yahboom board main</td>
+<td>12 V</td>
+<td>10 A</td>
+<td>16 AWG</td>
+<td>Rail drop 1 → backup switch main input → STM32 board (pack = standby
+input)</td>
+</tr>
+<tr>
+<td>Yahboom pack charge</td>
 <td>12 V</td>
 <td>7.5 A</td>
 <td>16 AWG</td>
-<td>Battery charging + system</td>
+<td>Rail drop 2 → DROK 12.0 V / 2 A → pack barrel jack</td>
 </tr>
 <tr>
 <td>Yahboom 19 V (UPS-C)</td>
@@ -914,9 +949,8 @@ converter (powers STM32/Pi5 and Motor Driver) + LED Driver</td>
 0.5–62.5A)</li>
 <li>1 × MIDI fuse holder (ANS style, rated 30–200A, splash-proof, flame
 retardant)</li>
-<li>2 × 60–70 A MIDI fuses (rated 60–70A / 58V DC, high temperature
-resistant, tin-plated zinc terminals, includes 1 spare) -
-<strong>Upgraded from 40A due to peak load requirements</strong></li>
+<li>2 × 60 A MIDI fuses (rated 60 A / 58 V DC, high temperature
+resistant, tin-plated zinc terminals, includes 1 spare)</li>
 <li>1 × Kohree 12-way marine ATC fuse block with negative bus</li>
 </ul>
 <h3 id="robot-specific-components">Robot-Specific Components</h3>
@@ -978,14 +1012,22 @@ drains)</li>
 </ul>
 <p><strong>ROSMASTER X3 Plus (Yahboom):</strong></p>
 <ul>
-<li>1 × dedicated 12 V branch for Li-Po/BMS (7.5 A fuse)</li>
+<li>1 × "15A Dual DC Power Switching Board" backup switch module (6–36 V
+inputs, eight MOSFETs), on 10 mm nylon studs on the top deck</li>
+<li>1 × 10 A ATC fuse in Kohree block for the board-main drop (new
+slot)</li>
+<li>2 × T-type cables (one to the pack's T output, one to the board's T
+input; bare ends to the module)</li>
+<li>1 × DROK buck-boost converter for the pack charge (set to 12.0 V, 2
+A limit)</li>
+<li>1 × 7.5 A ATC fuse in Kohree block for the pack-charge drop</li>
 <li>1 × DROK 6–30 V → 0.5–30 V buck-boost converter (configured to 19 V
 output)</li>
-<li>1 × 15 A fuse on DROK input from 12 V bus (Jetson + cameras + arm +
-lidar + chassis)</li>
+<li>1 × 10 A ATC fuse in Kohree block for the 19 V DROK input</li>
 <li>1 × Waveshare UPS-Power-Module-(C) for Jetson</li>
-<li>Wiring: 16 AWG for Li-Po/BMS branch, 10–12 AWG for DROK input
-branch</li>
+<li>Wiring: 16 AWG for the board-main and pack-charge drops, 18 AWG or
+heavier for the pack / board T runs, 10–12 AWG for the 19 V DROK
+input</li>
 </ul>
 <p><strong>USB-C Touch Displays (3× AOC 16T15) + Ethernet
 Switch:</strong></p>
@@ -1039,12 +1081,14 @@ UPS-C → Jetson Orin Nano</li>
 </ul>
 <p><strong>Updates made:</strong></p>
 <ol type="1">
-<li><p><strong>Yahboom ROSMASTER X3 Plus:</strong> Added a dedicated 12
-V feed for its internal Li-Po/BMS system:</p>
+<li><p><strong>Yahboom ROSMASTER X3 Plus:</strong> Three drops:</p>
 <ul>
-<li><strong>New:</strong> 12 V → 7.5 A fused branch → Yahboom Li-Po/BMS
-input</li>
-<li><strong>Existing:</strong> 12 V → 10 A fused branch → DROK → 19 V →
+<li><strong>Board main:</strong> 12 V → 10 A fused branch → backup
+switch (main input) → STM32 board; the 9600 mAh pack is the switch's
+standby input</li>
+<li><strong>Pack charge:</strong> 12 V → 7.5 A fused branch → DROK 12.0
+V / 2 A → pack barrel jack</li>
+<li><strong>19 V:</strong> 12 V → 10 A fused branch → DROK → 19 V →
 UPS-C → Jetson Orin Nano</li>
 </ul></li>
 <li><p><strong>ArmPi Mini and ArmPi FPV:</strong> Updated to provide
@@ -1101,6 +1145,6 @@ connector adapter or USB-C adapter</li>
 <p>Each robot has independent power paths for better isolation and
 reliability. All three displays and the ethernet switch share a single
 buck converter, which is sufficient given the 20 A capacity. The system
-uses 8 of the 12 available fuse positions in the Kohree block.
-<strong>Note:</strong> Master fuse upgraded from 40 A to 60–70 A MIDI
-fuse to accommodate peak loads (~59 A).</p></body></html>
+uses 9 of the 12 available fuse positions in the Kohree block. The
+master fuse is a 60 A MIDI (worst-case peak ~60 A; operator decision
+pending, §4.3).</p></body></html>
