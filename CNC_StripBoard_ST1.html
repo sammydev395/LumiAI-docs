@@ -15,8 +15,15 @@ href="../cad/exports/cnc/ST1_Set_OneJob.nc"><code>ST1_Set_OneJob.nc</code></a>:
 1).</li>
 <li><a
 href="../cad/exports/cnc/ST1_Set_OneJob_R4-23.nc"><code>ST1_Set_OneJob_R4-23.nc</code></a>:
-byte-identical copy under the name the operator loaded for the
-2026-12-10 cut.</li>
+the file <strong>as cut on 2026-12-10</strong> (joint still 6.85). Kept
+as the record; <code>ST1_Set_OneJob.nc</code> now has the 7.62
+joint.</li>
+<li><a
+href="../cad/exports/cnc/ST1_Joint_Leftover.nc"><code>ST1_Joint_Leftover.nc</code></a>:
+<strong>one 7.62 joint from the leftover</strong> of the 12-10 cut still
+taped on the router
+(<code>gen_stripboard_nc.py --joint-leftover</code>). See <em>Joint
+re-cut from the leftover</em> below.</li>
 <li>Plot (TOP view, copper face up, every cutter path numbered over the
 hole grid, both boards):
 <code>ST1_Set_OneJob_toolpath_TOP.png</code>.</li>
@@ -74,8 +81,12 @@ the scrap strip; band 0.97–2.15); ends 0.87 past hole 4 / hole 23 (50.0
 long; holes 4–23 to clear the big corner hole) | | Ground bus | strip
 edges 1.27, ends 2.54 past hole 2 / hole 10 → 15.24 × 25.40 (Flashlight
 §3.8.4; its M2 holes at holes 1 and 9 keep 1.44 to the end) | | Joint |
-outer row (hole 13) 1.27, inner row (hole 15) 0.50, strip ends 1.27 →
-6.85 × 30.48 (on holes 13–15 so the 25.40 ground bus clears it) |</p>
+<strong>3 full rows, symmetric:</strong> hole-13 and hole-15 edges both
+1.27, strip ends 1.27 → <strong>7.62 × 30.48</strong> (on holes 13–15 so
+the 25.40 ground bus clears it). Was 6.85 with a 0.50 inner edge through
+the hole-15 row, which left no room for the wires. Widened 2026-12-10;
+CAD fit PASS, with the fan-gap row at 1.10 against 1.5 waived by CTO.
+|</p>
 <p>Changing a number in <code>piece_map()</code> and re-running the
 generator regenerates NC and plot. The generator raster-checks that each
 piece separates, is the stated size, and that no kept hole sits closer
@@ -96,7 +107,7 @@ loose on it once the mill finishes.</p>
 <p><strong>Axes in the NC header, RESULT rows and plot are the
 same:</strong> machine X = hole direction, machine Y = strip direction.
 A rail is 50.00 along X × 16.70 along Y; the ground bus 25.40 along X ×
-15.25 along Y; the joint 6.85 along X × 30.50 along Y. (The generator's
+15.25 along Y; the joint 7.62 along X × 30.50 along Y. (The generator's
 internal u/v are Y/X.)</p>
 <p><strong>Tape: fresh double-sided tape only, no heat-aged
 tape.</strong> Over the full underside of both boards, pressed hard. On
@@ -162,9 +173,9 @@ generator's audit FAILs any spindle start, XY move or drill cycle that
 follows an M0 without a G53 Z lift first. Checked: the old 822a59cc NC
 fails it (lines 86 and 171), and the new NC passes. Toolpath and plot
 are unchanged.</p>
-<p><strong>Known tight spot:</strong> the joint's inner row edge sits
-0.03 mm outside the hole wall (6.85 width, the inner row is empty by
-design; Electronics accepted).</p>
+<p><strong>Former tight spot (gone at 7.62):</strong> at 6.85 the
+joint's inner row edge sat 0.03 mm outside the hole wall. At 7.62 both
+long edges are 1.27.</p>
 <p><strong>Larger sheets.</strong> The generator is grid-indexed (strip
 and hole numbers, pitch, stock size): a bigger sheet needs a tiling of
 piece maps with one scrap row between neighbouring pieces and one teach
@@ -221,4 +232,42 @@ a small corner tail. It was hand-sawed along the strip gaps to 6 strips
 </table>
 <p>All pieces were deburred. Before soldering: file the cut edges,
 especially the rail ends where the cutter crossed the strips, and meter
-adjacent strips for shorts.</p></body></html>
+adjacent strips for shorts.</p>
+<p><strong>Joint re-cut from the leftover (2026-12-10,
+<code>ST1_Joint_Leftover.nc</code>).</strong> One 7.62 × 30.48 joint (3
+full rows × 12 strips, M2 in the middle row) cut from the <strong>left
+leftover</strong> (the board-1 frame) still taped on the router. It sits
+in the uncut right-end column (set holes 25–31 × strips 1–19), on strips
+4–15 × set holes 27–29. The kerfs are 5.2 mm clear of the old rail-end
+cut, inside the board edge, and clear of the factory holes at strip 2 /
+18, hole 30. <strong>One tool, at the operator's request: the Genmitsu
+Ø1.4 end mill</strong> teaches, pecks the 2 M2 holes at Ø1.4 (the
+operator opens them to Ø2.2 by hand), and cuts the profile. One closed
+profile, 3 passes (Z −0.5 / −1.0 / −1.4), each ramped in over 10 mm with
+no plunge into material. <strong>The last pass leaves a 0.2 mm
+skin</strong>, so the piece can't move on the old tape.</p>
+<p>Bench steps:</p>
+<ol type="1">
+<li>Load <code>ST1_Joint_Leftover.nc</code>, with the Ø1.4 end mill in
+the collet (≥ 4 mm of cutter). Press the left leftover down hard,
+especially its right column. Vacuum on, mask on, then Cycle Start. It
+pauses at <strong>TEACH THE LEFTOVER</strong>.</li>
+<li>Spindle off. Jog over the <strong>small hole at the front-right
+corner of the left leftover</strong> (strip 1, set hole 31),
+<strong>not</strong> the big hole. Lower to about 0.2 above the copper,
+centre it by eye from the front <strong>and</strong> the side, then Zero
+X and Zero Y.</li>
+<li>Check: raise Z, MDI <code>G0 X-15.24 Y0</code>, and the mill must
+sit centred over a hole 6 to the left. Raise Z, MDI
+<code>G0 X0 Y45.72</code>, and it must sit over the small back-right
+corner hole. If either misses, stop. If both are good, Cycle Start: it
+parks and pauses at <strong>Z0</strong>.</li>
+<li>MDI <code>G0 X-1.27 Y22.86</code> (solid copper). Push-test the
+leftover, paper touch, Zero Z, jog up.</li>
+<li>Cycle Start. It pecks the 2 holes, cuts the profile, and parks.
+There's no other stop.</li>
+<li>Vacuum. <strong>Free the joint by snapping it along the kerf with
+pliers, or a few strokes of the fine hand saw. No knife.</strong> File
+every edge along the strips, open the 2 holes to Ø2.2 by hand, then
+meter neighbouring strips (Soldering Guide §9.4 step 1a).</li>
+</ol></body></html>
