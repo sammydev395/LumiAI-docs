@@ -294,8 +294,9 @@ spacer, top cap. Then run both nuts on until the caps sit flat.</p></li>
 <li><p>Meter the XT30 female: red probe on <strong>+</strong>, black on
 <strong>−</strong>. <strong>Write down: __ V. Pass: the four cell
 readings from step 2 added together, ± 0.1 V (expect about 12.8–13.6
-V).</strong> If you read about 9.6 V, or about 6.4 V, a cell is in
-backwards. Stop and turn it.</p></li>
+V).</strong> If you read about 6.6 V, one cell is in backwards; about 0
+V, two are; about 9.9 V, a cell is bypassed (a link or tap touching the
+wrong plate). Stop and fix it.</p></li>
 <li><p>Meter the balance plug, <strong>not plugged in</strong>, pin to
 pin, probing the metal at the back of the plug:</p>
 <table>
@@ -472,8 +473,9 @@ Pass: the current is steady (it does not keep dropping to 0 and coming
 back). Expect 2–3 A.</strong> The BMS card's "2 A charging" is a
 recommendation. The charge flows through the same switch that carries 5
 A out, and the temperatures below prove it.</li>
-<li>Run <strong>15 minutes</strong>. At 15 minutes, <strong>write
-down</strong>:
+<li>Run <strong>15 minutes</strong>. <strong>Hard stop: if any cell pair
+reaches 3.55 V, pull the cable at once</strong> and go to step 57. At 15
+minutes, <strong>write down</strong>:
 <ul>
 <li>KWS-X1 __ V / __ A;</li>
 <li>each cell pair (balance plug back) __ / __ / __ / __ V.
@@ -506,10 +508,15 @@ needs you at the bench for 1–2 hours):
 <ol type="1">
 <li>Plug the cable into the PD trigger and let it charge.</li>
 <li>Every 15 minutes, write down the KWS-X1 current and the four cell
-pairs.</li>
-<li>When the highest cell nears 3.65 V, the BMS cuts the charge.</li>
-<li><strong>Pass: after the cut, the KWS-X1 reads under 0.1 A, and no
-cell pair is above 3.70 V.</strong></li>
+pairs. Once the highest pair passes 3.50 V, read them every 2
+minutes.</li>
+<li>The charger holds 15 V, which is 3.75 V per cell. Only the BMS ends
+the charge: its card gives the cut at 3.65 V per cell (± 0.025).</li>
+<li><strong>Hard stop: if any cell pair reaches 3.70 V and the KWS-X1
+still shows current, pull the cable at once. That is a FAIL: the BMS is
+not ending the charge.</strong></li>
+<li><strong>Pass: the current drops under 0.1 A by itself, and no cell
+pair is above 3.70 V.</strong></li>
 <li>Write down the four cell pairs just before and just after the
 cut.</li>
 </ol></li>
@@ -562,9 +569,14 @@ longer.</td>
 <td>Find it with the meter; clear it.</td>
 </tr>
 <tr>
-<td>About 9.6 V or 6.4 V at the XT30 (step 26)</td>
-<td>A cell in backwards</td>
+<td>About 6.6 V at the XT30 (step 26)</td>
+<td>One cell in backwards (about 0 V: two)</td>
 <td>Turn it to the table in step 25.</td>
+</tr>
+<tr>
+<td>About 9.9 V at the XT30 (step 26)</td>
+<td>A cell bypassed: a link or tap touching the wrong plate</td>
+<td>Beep the plates again (steps 14 / 20) and find the bridge.</td>
 </tr>
 <tr>
 <td>A balance-plug pair near 0 V, 6–10 V, or negative (step 27)</td>
@@ -615,6 +627,12 @@ Electronics.</td>
 <td>Too much loss there</td>
 <td>Load OFF / cable out at once. Write down which part and how
 hot.</td>
+</tr>
+<tr>
+<td>A cell pair reaches 3.70 V while current still flows (step 60)</td>
+<td>The BMS is not ending the charge</td>
+<td>Pull the cable. Don't charge this pack through the PD trigger again
+until Electronics answers.</td>
 </tr>
 <tr>
 <td>Output doesn't cut when the balance plug is pulled (step 58)</td>
@@ -705,7 +723,7 @@ temps __</td>
 <tr>
 <td>60</td>
 <td>before cut __ / __ / __ / __; after __ A</td>
-<td>&lt; 0.1 A; no pair &gt; 3.70 V</td>
+<td>cuts by itself: &lt; 0.1 A, no pair &gt; 3.70 V</td>
 </tr>
 </tbody>
 </table></body></html>
