@@ -1414,10 +1414,10 @@ is 0.1″ pin header, body-IN. The only JST-XH left on the wand is the
 <p><strong>Order, per rail — and all three rails are the same
 board:</strong></p>
 <ol type="1">
-<li><p><strong>Cut the board</strong> to <strong>6 strips × 20
+<li><strong>Cut the board</strong> to <strong>6 strips × 20
 holes</strong>, milled on the CNC with a Ø1.5 mm router. All distances
 are from the <strong>hole centre</strong> of the nearest used row (the
-holes are Ø0.94):</p>
+holes are Ø0.94):
 <ul>
 <li><strong>Long edges:</strong> between <strong>0.97</strong> (keeps
 0.5 mm of board outside the hole wall) and <strong>2.15</strong> from
@@ -1446,6 +1446,28 @@ push-score a board to size with the X-Acto</strong> (operator safety
 call 2026-10-06).</li>
 </ul></li>
 </ul></li>
+</ol>
+<p>1a. <strong>Deburr and meter every cut piece before ANY
+solder</strong> (all five: rails A, B and C, the extension's ground-bus
+board and the +Y joint board). The cuts across the strips leave copper
+burrs at the rail ends that can bridge two strips.</p>
+<ul>
+<li><strong>File</strong> each cut end and edge flat with a fine file,
+stroking ALONG the strips (outward, off the copper), never across them.
+Brush the dust off. Check each end under the 10× magnifier: a clean FR-4
+gap between every pair of strips, right to the edge.</li>
+<li><strong>The ground-bus board's sawn edge</strong> (hand saw, 6
+strips × 9 holes): the same file and look, along the whole sawn
+edge.</li>
+<li><strong>Meter every neighbouring strip pair for a short:</strong>
+continuity mode, one probe on strip n, the other on strip n+1, at BOTH
+ends of the piece. Silence on every pair. A beep: file that end again
+and re-meter. Then meter each strip end to end: a beep on every strip (a
+cut can also lift or crack a strip).</li>
+<li>Only the ground-bus board's strip-3 cut at hole 3 is meant to be
+open inside a strip (Assembly Guide §14a): meter it OPEN there.</li>
+</ul>
+<ol start="2" type="1">
 <li><p><strong>No track cuts.</strong> <strong>Do not make any cuts on
 this board.</strong> Each strip carries exactly one net end to end:</p>
 <table>
