@@ -20,8 +20,8 @@ as the record; <code>ST1_Set_OneJob.nc</code> now has the 7.62
 joint.</li>
 <li><a
 href="../cad/exports/cnc/ST1_Joint_Leftover.nc"><code>ST1_Joint_Leftover.nc</code></a>:
-<strong>one 7.62 joint from the leftover</strong> of the 12-10 cut still
-taped on the router
+<strong>one 7.62 joint from the board-2 L-piece leftover</strong> of the
+12-10 cut, still taped on the router
 (<code>gen_stripboard_nc.py --joint-leftover</code>). See <em>Joint
 re-cut from the leftover</em> below.</li>
 <li>Plot (TOP view, copper face up, every cutter path numbered over the
@@ -233,37 +233,43 @@ a small corner tail. It was hand-sawed along the strip gaps to 6 strips
 <p>All pieces were deburred. Before soldering: file the cut edges,
 especially the rail ends where the cutter crossed the strips, and meter
 adjacent strips for shorts.</p>
-<p><strong>Joint re-cut from the leftover (2026-12-10,
+<p><strong>Joint re-cut from the leftover (2026-12-11,
 <code>ST1_Joint_Leftover.nc</code>).</strong> One 7.62 × 30.48 joint (3
-full rows × 12 strips, M2 in the middle row) cut from the <strong>left
-leftover</strong> (the board-1 frame) still taped on the router. It sits
-in the uncut right-end column (set holes 25–31 × strips 1–19), on strips
-4–15 × set holes 27–29. The kerfs are 5.2 mm clear of the old rail-end
-cut, inside the board edge, and clear of the factory holes at strip 2 /
-18, hole 30. <strong>One tool, at the operator's request: the Genmitsu
-Ø1.4 end mill</strong> teaches, pecks the 2 M2 holes at Ø1.4 (the
-operator opens them to Ø2.2 by hand), and cuts the profile. One closed
-profile, 3 passes (Z −0.5 / −1.0 / −1.4), each ramped in over 10 mm with
-no plunge into material. <strong>The last pass leaves a 0.2 mm
-skin</strong>, so the piece can't move on the old tape.</p>
+full rows × 12 strips, M2 in the middle row) cut from the
+<strong>board-2 L-piece by the right rail</strong>, which the operator
+picked on 12-11 because its tape holds better. The piece is set holes
+16–31 × strips 8–19, plus a leg of holes 24–31 × strips 1–7. The joint
+sits on strips 8–19 × set holes 19–21: left of the leg, with 2 hole rows
+of waste to the old joint cut, and clear of both big factory holes
+(strip 18 / hole 30 and strip 2 / hole 30). It is taught on the grid, so
+the piece's outside size doesn't matter. (The 12-10 pick, the board-1
+left leftover, is superseded.) <strong>One tool, at the operator's
+request: the Genmitsu Ø1.4 end mill</strong> teaches, pecks the 2 M2
+holes at Ø1.4 (the operator opens them to Ø2.2 by hand), and cuts the
+profile. One closed profile, 3 passes (Z −0.5 / −1.0 / −1.4), each
+ramped in over 10 mm with no plunge into material. <strong>The last pass
+leaves a 0.2 mm skin</strong>, so the piece can't move on the old
+tape.</p>
 <p>Bench steps:</p>
 <ol type="1">
 <li>Load <code>ST1_Joint_Leftover.nc</code>, with the Ø1.4 end mill in
-the collet (≥ 4 mm of cutter). Press the left leftover down hard,
-especially its right column. Vacuum on, mask on, then Cycle Start. It
-pauses at <strong>TEACH THE LEFTOVER</strong>.</li>
-<li>Spindle off. Jog over the <strong>small hole at the front-right
-corner of the left leftover</strong> (strip 1, set hole 31),
-<strong>not</strong> the big hole. Lower to about 0.2 above the copper,
-centre it by eye from the front <strong>and</strong> the side, then Zero
-X and Zero Y.</li>
-<li>Check: raise Z, MDI <code>G0 X-15.24 Y0</code>, and the mill must
-sit centred over a hole 6 to the left. Raise Z, MDI
-<code>G0 X0 Y45.72</code>, and it must sit over the small back-right
-corner hole. If either misses, stop. If both are good, Cycle Start: it
-parks and pauses at <strong>Z0</strong>.</li>
-<li>MDI <code>G0 X-1.27 Y22.86</code> (solid copper). Push-test the
-leftover, paper touch, Zero Z, jog up.</li>
+the collet (≥ 4 mm of cutter). Press the L-piece down hard, especially
+the wide part. Vacuum on, mask on, then Cycle Start. It pauses at
+<strong>TEACH THE LEFTOVER</strong>.</li>
+<li>Spindle off. Jog over the <strong>small hole at the back-right
+corner of the L-piece</strong>: the last hole of the long back row, next
+to the rail (strip 19, set hole 31). <strong>Not</strong> the big hole
+one row towards you and one hole to the left. Lower to about 0.2 above
+the copper, centre it by eye from the front <strong>and</strong> the
+side, then Zero X and Zero Y.</li>
+<li>Check: raise Z, MDI <code>G0 X-35.56 Y0</code>, and the mill must
+sit centred over the third hole from the left end of the back row (set
+hole 17). Raise Z, MDI <code>G0 X0 Y-45.72</code>, and it must sit over
+the small front-right corner hole at the end of the leg (strip 1). If
+either misses, stop. If both are good, Cycle Start: it parks and pauses
+at <strong>Z0</strong>.</li>
+<li>MDI <code>G0 X-29.21 Y-12.70</code> (copper inside the joint, strip
+14). Push-test the piece, paper touch, Zero Z, jog up.</li>
 <li>Cycle Start. It pecks the 2 holes, cuts the profile, and parks.
 There's no other stop.</li>
 <li>Vacuum. <strong>Free the joint by snapping it along the kerf with
