@@ -1601,16 +1601,16 @@ extension.</li>
 <ol type="1">
 <li>The header sits on the header side, its pins pushed through the
 OUTER row. Its pins are soldered on the solder side.</li>
-<li>The six wires are soldered in the MIDDLE row, also on the solder
+<li>The six wires are soldered in the INNER row, also on the solder
 side.</li>
 <li>Nothing is soldered on the header side.</li>
 <li>The board screws on under the +Y cradle, header side against the
 cradle, with the header poking up through the slot in the cradle.</li>
 </ol>
 <p><strong>The board:</strong> 3 rows × 12 columns of 0.1″ stripboard,
-6.85 × 30.48 mm, square corners. The copper strips run ACROSS the board,
-so each column is one connection, three holes long. Nothing to cut in
-the copper.</p>
+7.62 × 30.48 mm (three full rows, 1.27 edge on both long sides), square
+corners. The copper strips run ACROSS the board, so each column is one
+connection, three holes long. Nothing to cut in the copper.</p>
 <table>
 <thead>
 <tr>
@@ -1625,18 +1625,19 @@ the copper.</p>
 </tr>
 <tr>
 <td><strong>MIDDLE</strong></td>
-<td>the six wires, one per hole, columns 4–9; the two screw holes,
-columns 2 and 11</td>
+<td>the two screw holes, columns 2 and 11. Columns 4–9 stay empty: the
+header's plastic covers them</td>
 </tr>
 <tr>
 <td><strong>INNER</strong></td>
-<td>nothing. It rests on the cradle.</td>
+<td>the six wires, one per hole, columns 4–9, clear of the header. This
+row rests on the cradle, so its header side stays flush</td>
 </tr>
 </tbody>
 </table>
 <p>Columns 1, 3, 10 and 12 stay empty: they are for the ties.</p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11; the INNER row is empty. The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 7.62 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes the two M2 screws at columns 2 and 11 and is otherwise empty under the header; the INNER row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9). The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
 <p><strong>The extension plug:</strong> a 6-way XH plug housing with a
 crimped contact on each of six wires. It is epoxied into a pocket in the
 extension's rim, and its wires go down through a window in the pocket
@@ -1647,21 +1648,24 @@ below the plug.</p>
 <ol type="1">
 <li>Cut the board to 3 rows × 12 columns, strips running across. No
 corner chamfer.</li>
-<li>Trim the INNER row's long edge to 0.5 mm from its holes.</li>
+<li>Check the deburr and strip meter of §9.4 step 1a: all three rows
+full, a clean FR-4 gap between every column.</li>
 <li>Drill Ø2.2 through the MIDDLE row at columns 2 and 11.</li>
 <li>Mark pin 1: a dot on the solder side at the column 4 end (see
 §9.5.3).</li>
 <li>Strip and tin the six wire ends, 2.5 mm each.</li>
-<li>Push each wire end into its MIDDLE-row hole from the solder side and
-solder it on the solder side, one wire per hole:
+<li>Push each wire end into its INNER-row hole from the solder side, tip
+just reaching the header-side face, and solder it on the solder side,
+one wire per hole:
 <ul>
 <li>column 4: red 22 AWG power bus wire, 70 mm</li>
 <li>column 5: black 22 AWG power bus wire, 60 mm</li>
 <li>column 6: SDA · column 7: SCL · column 8: 3V3 · column 9: GND-logic
 (S30, 4 × 26 AWG)</li>
 </ul></li>
-<li>Clip any wire end that pokes through to the header side flush with
-the board. The header's plastic sits over that row.</li>
+<li>On the header side, clip any wire tip and file any solder bump flush
+with the board: that row rests on the cradle, and the board must sit
+flat.</li>
 <li>Push the header's pins through the OUTER row, columns 4–9, from the
 header side.</li>
 <li>Solder the six pins on the solder side. Never put a wire in a pin's

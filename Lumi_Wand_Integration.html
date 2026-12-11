@@ -4271,26 +4271,27 @@ v9.11.</p>
 <strong>header side</strong> faces up, toward the end cap and the
 extension, and carries only the header. The <strong>solder side</strong>
 faces down, toward the lenses, and carries every joint: the header's
-pins and the six middle-row wires. The board screws on under the +Y
+pins and the six inner-row wires. The board screws on under the +Y
 cradle, header side against it, the header through the cradle's slot. In
 CAD Z that is the cradle's head-side face, board Z 8.5–10.1, the
 header's mouth toward the end plate. The two M2 × 6 go in from the
 solder side into the ears.</p>
-<p><strong>The board is STRIPBOARD, 3 ROWS × 12 COLUMNS — 6.85 × 30.48
-mm.</strong> Cut 3 strips wide (7.62) and trim the INNER long edge back
-to 0.5 mm from the inner row. Operator, 2026-10-02: <em>"we are
-soldering the connector to the stripboard … two rows of pins for each
-strip and with 6 columns aka two rows in each col. we mount jst-xh on
-one row top and solder outgoing wires to 2nd rows bottom."</em> The
-strips run <strong>across</strong> the rows, so <strong>every column is
-one isolated net</strong> — header in the <strong>OUTER</strong> row,
-one wire per <strong>MIDDLE</strong>-row hole (the power bus wires in
-columns 4 / 5, S30 in 6–9). <strong>No track cuts</strong>: the strips
-are already separate from each other, and the board <em>is</em> the
+<p><strong>The board is STRIPBOARD, 3 ROWS × 12 COLUMNS — 7.62 × 30.48
+mm</strong>, three full rows (1.27 edge on both long sides, operator
+2026-12-10). Operator, 2026-10-02: <em>"we are soldering the connector
+to the stripboard … two rows of pins for each strip and with 6 columns
+aka two rows in each col. we mount jst-xh on one row top and solder
+outgoing wires to 2nd rows bottom."</em> The strips run
+<strong>across</strong> the rows, so <strong>every column is one
+isolated net</strong> — header in the <strong>OUTER</strong> row, screws
+in the <strong>MIDDLE</strong> row (under the header's plastic), one
+wire per <strong>INNER</strong>-row hole (the power bus wires in columns
+4 / 5, S30 in 6–9). <strong>No track cuts</strong>: the strips are
+already separate from each other, and the board <em>is</em> the
 junction. <strong>Full layout and both populations: <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</strong></p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11; the INNER row is empty. The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 7.62 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes the two M2 screws at columns 2 and 11 and is otherwise empty under the header; the INNER row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9). The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
 <p>⚠️ <strong>THREE rows, not the two sketched, and the screw is
 why.</strong> On a 2-row board every row sits half a pitch (<strong>1.27
 mm</strong>) from a long edge, and a <strong>Ø2.2</strong> clearance
@@ -6260,7 +6261,7 @@ your hand.</strong></p>
 <h5 id="10545-the-joint-seats-the-same-way-on-both-sides">10.5.4.5 The
 joint seats the same way on both sides</h5>
 <p><img src="images/hardware/joint_seating.png"
-alt="Side cut through the +Y joint, drawn end cap up, lenses down: the extension on top, the wand below. Wand: the 6-pin header sits on the stripboard&#39;s header side and pokes up through the +Y cradle&#39;s slot; the board is screwed on under the cradle with two M2 × 6 screws from the solder side; the header&#39;s pins and the six middle-row wires are soldered on the solder side; no glue on this half. Extension: the 6-pin plug sits in a pocket recessed into the rim, epoxied, its six crimped wires going out through the pocket floor&#39;s window straight to where they land; no board. The two halves are drawn side by side; a dashed arrow shows that, when mated, the plug drops straight down into the header. The red band is the 4.0 mm the two halves mate." /></p>
+alt="Side cut through the +Y joint, drawn end cap up, lenses down: the extension on top, the wand below. Wand: the 6-pin header sits on the stripboard&#39;s header side and pokes up through the +Y cradle&#39;s slot; the board is screwed on under the cradle with two M2 × 6 screws from the solder side; the header&#39;s pins and the six inner-row wires are soldered on the solder side; no glue on this half. Extension: the 6-pin plug sits in a pocket recessed into the rim, epoxied, its six crimped wires going out through the pocket floor&#39;s window straight to where they land; no board. The two halves are drawn side by side; a dashed arrow shows that, when mated, the plug drops straight down into the header. The red band is the 4.0 mm the two halves mate." /></p>
 <p><strong>Two different halves.</strong> The <strong>wand</strong>
 carries the 6-pin <strong>header</strong> (the XH part with solder
 pins), soldered to a 3 × 12 stripboard that is screwed onto its cradle;
@@ -6282,14 +6283,15 @@ href="#93a-internal-y-jst-xh-female-cradle--gripper-jaw-ear-v96">§9.3a</a>).</p
 6 self-tap</strong> screws into Ø1.5 pilots in the cradle's ears, 5.0 mm
 deep, <strong>22.86 mm apart</strong> (9 × 2.54), on the middle row's
 radius <code>JST_F_SCREW_R</code> = <strong>24.91</strong>. The board is
-<strong>3 rows × 12 columns of STRIPBOARD (6.85 × 30.48 mm, inner edge
-trimmed)</strong> with the strips running across the rows, so every
-column is one net: header in the OUTER row, one wire per MIDDLE-row hole
-(power bus wires in columns 4 / 5, S30 in 6–9), INNER row a stiffener,
-screws at columns 2 and 11. Full layout: <a
+<strong>3 rows × 12 columns of STRIPBOARD (7.62 × 30.48 mm, three full
+rows)</strong> with the strips running across the rows, so every column
+is one net: header in the OUTER row, screws in the MIDDLE row at columns
+2 and 11 (its columns 4–9 sit under the header's plastic and stay
+empty), one wire per INNER-row hole (power bus wires in columns 4 / 5,
+S30 in 6–9). Full layout: <a
 href="images/hardware/joint_stripboard.png"><code>joint_stripboard.png</code></a>.</p>
 <p><img src="images/hardware/joint_stripboard.png"
-alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 6.85 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9) and the two M2 screws at columns 2 and 11; the INNER row is empty. The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
+alt="The wand&#39;s joint stripboard: 3 rows by 12 columns of 0.1-inch stripboard, 7.62 x 30.48 mm, copper strips running ACROSS the rows so every column is one connection three holes long. The two sides are named once: the HEADER SIDE (up, toward the end cap and the extension) carries only the header; the SOLDER SIDE (down, toward the lenses) carries every joint. The OUTER row takes the header&#39;s pins in columns 4 to 9; the MIDDLE row takes the two M2 screws at columns 2 and 11 and is otherwise empty under the header; the INNER row takes one wire per hole in columns 4 to 9 (red and black power bus wires in 4 and 5, the four S30 logic wires in 6 to 9). The six middle columns are coloured by net: 13.8 V, GND-power, SDA, SCL, 3V3, GND-logic. Notes under the board list the wires, the order, the column 4 to 5 open check, the screws and pin 1. The extension has no board: its plug is wired direct." /></p>
 <table>
 <thead>
 <tr>
@@ -6335,9 +6337,9 @@ per side</strong>, clipped to <code>JST_F_CLIP_R</code> =
 </tr>
 <tr>
 <td>Wires</td>
-<td>six, one per MIDDLE-row hole on its <strong>UP</strong> face: the
-red / black 22 AWG power bus wires (columns 4 / 5), spliced off the
-board to P30 / P150 / P270, and S30 (4 × 26 AWG, columns 6–9)</td>
+<td>six, one per INNER-row hole on its <strong>UP</strong> face: the red
+/ black 22 AWG power bus wires (columns 4 / 5), spliced off the board to
+P30 / P150 / P270, and S30 (4 × 26 AWG, columns 6–9)</td>
 <td>six wires crimped into the plug, down through the floor window,
 direct to their destinations</td>
 </tr>
@@ -7062,7 +7064,7 @@ row; seat it FULLY.</li>
 built on the bench in this order (Soldering Guide §9.5.3; <a
 href="Electronics_Assembly_Guide.html">Assembly Guide §14a.2</a>):
 <ul>
-<li>Solder the leads into the MIDDLE row first, one per hole: the two 22
+<li>Solder the leads into the INNER row first, one per hole: the two 22
 AWG power bus wires (PBUS: red 70 mm in pin 1's column, black 60 mm in
 pin 2's) and S30's four wires in the columns of socket pins 3, 4, 5,
 6.</li>
@@ -7258,10 +7260,10 @@ sideways under it to |X| 10.5 first.</p>
 <tr>
 <td><strong>PBUS</strong></td>
 <td>2 × <strong>22</strong>, red + black, single (palette: power)</td>
-<td>cradle board MIDDLE row, pin 1's column (red, 13.8 V) / pin 2's
+<td>cradle board INNER row, pin 1's column (red, 13.8 V) / pin 2's
 column (black, <code>GND-power</code>) → the two in-line splices</td>
 <td><strong>red 70 · black 60</strong></td>
-<td><strong>Soldered one per MIDDLE-row hole</strong> (columns 4 / 5),
+<td><strong>Soldered one per INNER-row hole</strong> (columns 4 / 5),
 like S30; nothing lapped on the copper</td>
 <td><strong>1-into-3 in-line splice</strong> to P30 / P150 / P270, about
 Ø4 × 15, each under its own two layers of heat-shrink (outer
@@ -7300,7 +7302,7 @@ to the rail. The blacks start lower (the GND-power splice sits at Z
 <code>GND-logic</code>) → rail 30 <code>SIG IN</code>, col 7, strips 1 /
 2 / 3 / 4</td>
 <td><strong>140</strong></td>
-<td>Soldered, one wire per middle-row hole</td>
+<td>Soldered, one wire per inner-row hole</td>
 <td>4-pin Dupont F</td>
 <td><strong>The only logic pigtail.</strong> Crimp by net (the cradle
 order is 3-4-5-6, the rail order is SDA-SCL-3V3-GND-logic: the same
@@ -7771,7 +7773,7 @@ Dupont.</li>
 <li><strong>Cradle: no room for a 4th row</strong> (it would sit 1.44 mm
 into the fan). <strong>The three rail pigtails per power net join off
 the board, at an in-line splice on that net's bus wire</strong> (PBUS
-row); the board carries one wire per MIDDLE-row hole and no lap
+row); the board carries one wire per INNER-row hole and no lap
 joints.</li>
 </ol>
 <h2 id="11-i²c-bus-layout-ultra">11. I²C Bus Layout (Ultra)</h2>

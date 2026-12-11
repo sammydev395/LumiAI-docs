@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1980" height="880" viewBox="0 0 1980 880" font-family="DejaVu Sans, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/>
 <text x="40" y="44" font-size="21" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">THE WAND'S JOINT BOARD — TOP VIEW, looking down on the HEADER SIDE</text>
 <text x="40" y="44" font-size="21" text-anchor="start" font-weight="700"  fill="#111">THE WAND'S JOINT BOARD — TOP VIEW, looking down on the HEADER SIDE</text>
-<text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">3 rows × 12 columns · 6.85 × 30.48 mm · the copper strips (on the solder side, underneath) run ACROSS the rows, so each COLUMN is one connection · nothing to cut</text>
-<text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="#2d6a4f">3 rows × 12 columns · 6.85 × 30.48 mm · the copper strips (on the solder side, underneath) run ACROSS the rows, so each COLUMN is one connection · nothing to cut</text>
+<text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">3 rows × 12 columns · 7.62 × 30.48 mm · the copper strips (on the solder side, underneath) run ACROSS the rows, so each COLUMN is one connection · nothing to cut</text>
+<text x="40" y="70" font-size="14" text-anchor="start" font-weight="700"  fill="#2d6a4f">3 rows × 12 columns · 7.62 × 30.48 mm · the copper strips (on the solder side, underneath) run ACROSS the rows, so each COLUMN is one connection · nothing to cut</text>
 <text x="40" y="94" font-size="14" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">HEADER SIDE = up, toward the end cap and the extension.   SOLDER SIDE = down, toward the lenses.</text>
 <text x="40" y="94" font-size="14" text-anchor="start" font-weight="700"  fill="#b03030">HEADER SIDE = up, toward the end cap and the extension.   SOLDER SIDE = down, toward the lenses.</text>
 <polygon points="257.0,207.0 332.8,207.0 1213.2,207.0 1289.0,207.0 1289.0,465.0 257.0,465.0" fill="#f3e4cf" stroke="#b08a5a" stroke-width="2"/>
@@ -84,15 +84,15 @@
 <text x="1315" y="256" font-size="13" text-anchor="start" font-weight="700"  fill="#333">header pins, columns 4–9</text>
 <text x="231" y="342" font-size="13" text-anchor="end" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">MIDDLE</text>
 <text x="231" y="342" font-size="13" text-anchor="end" font-weight="700"  fill="#555">MIDDLE</text>
-<text x="1315" y="342" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">six wires (solder side) · screws at 2 and 11</text>
-<text x="1315" y="342" font-size="13" text-anchor="start" font-weight="700"  fill="#333">six wires (solder side) · screws at 2 and 11</text>
+<text x="1315" y="342" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">screws at 2 and 11 · 4–9 empty (under the header)</text>
+<text x="1315" y="342" font-size="13" text-anchor="start" font-weight="700"  fill="#333">screws at 2 and 11 · 4–9 empty (under the header)</text>
 <text x="231" y="428" font-size="13" text-anchor="end" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">INNER</text>
 <text x="231" y="428" font-size="13" text-anchor="end" font-weight="700"  fill="#555">INNER</text>
-<text x="1315" y="428" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">empty: rests on the cradle</text>
-<text x="1315" y="428" font-size="13" text-anchor="start" font-weight="700"  fill="#333">empty: rests on the cradle</text>
+<text x="1315" y="428" font-size="13" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">six wires (solder side), header side flush</text>
+<text x="1315" y="428" font-size="13" text-anchor="start" font-weight="700"  fill="#333">six wires (solder side), header side flush</text>
 <rect x="536" y="200" width="474" height="156" rx="4" fill="#f2c98a" fill-opacity="0.35" stroke="#111" stroke-width="2.6"/>
-<text x="773" y="188" font-size="13" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6-pin HEADER (its plastic covers the middle row: clip wire ends flush first)</text>
-<text x="773" y="188" font-size="13" text-anchor="middle" font-weight="700"  fill="#111">6-pin HEADER (its plastic covers the middle row: clip wire ends flush first)</text>
+<text x="773" y="188" font-size="13" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">6-pin HEADER (its plastic covers the middle row; the wires are in the INNER row, clear of it)</text>
+<text x="773" y="188" font-size="13" text-anchor="middle" font-weight="700"  fill="#111">6-pin HEADER (its plastic covers the middle row; the wires are in the INNER row, clear of it)</text>
 <text x="558" y="542" font-size="12" text-anchor="middle" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">13.8 V</text>
 <text x="558" y="542" font-size="12" text-anchor="middle" font-weight="700"  fill="#d92b2b">13.8 V</text>
 <text x="558" y="560" font-size="10.5" text-anchor="middle" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">pin 1</text>
@@ -131,14 +131,14 @@
 <text x="40" y="615" font-size="12" text-anchor="start" font-weight="700"  fill="#111">HOW IT GOES TOGETHER</text>
 <text x="40" y="634" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">1. The header sits on the header side, pins through the OUTER row. Its pins are soldered on the solder side.</text>
 <text x="40" y="634" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">1. The header sits on the header side, pins through the OUTER row. Its pins are soldered on the solder side.</text>
-<text x="40" y="653" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">2. The six wires go in the MIDDLE row, soldered on the solder side: red bus 4, black bus 5, SDA 6, SCL 7, 3V3 8, GND-L 9.</text>
-<text x="40" y="653" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">2. The six wires go in the MIDDLE row, soldered on the solder side: red bus 4, black bus 5, SDA 6, SCL 7, 3V3 8, GND-L 9.</text>
+<text x="40" y="653" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">2. The six wires go in the INNER row, soldered on the solder side: red bus 4, black bus 5, SDA 6, SCL 7, 3V3 8, GND-L 9.</text>
+<text x="40" y="653" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">2. The six wires go in the INNER row, soldered on the solder side: red bus 4, black bus 5, SDA 6, SCL 7, 3V3 8, GND-L 9.</text>
 <text x="40" y="672" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">3. Nothing is soldered on the header side.</text>
 <text x="40" y="672" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">3. Nothing is soldered on the header side.</text>
 <text x="40" y="691" font-size="11.5" text-anchor="start" font-weight="400"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">4. The board screws on UNDER the +Y cradle, header side against it, header up through the cradle slot.</text>
 <text x="40" y="691" font-size="11.5" text-anchor="start" font-weight="400"  fill="#444">4. The board screws on UNDER the +Y cradle, header side against it, header up through the cradle slot.</text>
-<text x="40" y="729" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">ORDER: wires first, clip their ends flush, then the header.</text>
-<text x="40" y="729" font-size="12" text-anchor="start" font-weight="700"  fill="#111">ORDER: wires first, clip their ends flush, then the header.</text>
+<text x="40" y="729" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">ORDER: wires first, their ends flush on the header side (that row rests on the cradle), then the header.</text>
+<text x="40" y="729" font-size="12" text-anchor="start" font-weight="700"  fill="#111">ORDER: wires first, their ends flush on the header side (that row rests on the cradle), then the header.</text>
 <text x="40" y="748" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">MUST: meter column 4 to column 5 OPEN (13.8 V to GND-power), plus a loupe look.</text>
 <text x="40" y="748" font-size="12" text-anchor="start" font-weight="700"  fill="#b03030">MUST: meter column 4 to column 5 OPEN (13.8 V to GND-power), plus a loupe look.</text>
 <text x="40" y="767" font-size="12" text-anchor="start" font-weight="700"  fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">SCREWS: 2 × M2 × 6 through columns 2 and 11, from the solder side into the cradle. Never M2 × 8.</text>
