@@ -87,8 +87,9 @@ black wire.</li>
 <li>Meter on beep: V+ to G. <strong>Pass: no beep (open).</strong></li>
 <li>Electronic load: set it to constant current (CC), <strong>0.5
 A</strong>, input <strong>OFF</strong>.</li>
-<li>Connect the red wire to the load's <strong>+</strong> and the black
-wire to its <strong>−</strong>.</li>
+<li>Connect the red wire to the load's power input <strong>A+</strong>
+and the black wire to <strong>A−</strong> (the big power terminals, not
+the small sense terminals).</li>
 </ol>
 <p><strong>Set the KWS-X1 to 15 V</strong> (nothing plugged into its
 socket yet)</p>
@@ -150,10 +151,13 @@ still read 15 V ± 0.5.</li>
 V.</li>
 <li>Subtract step 28 from step 27's volts. <strong>Write down: __ V.
 Pass: 0.5 V or less, with a USB-C cable of 50 cm or shorter.</strong>
-This number includes the cable's own loss (its power and ground wires,
-out and back: about 0.25 V at 3 A over 50 cm), both plugs and the
-socket. The socket's own contacts are proven by step 30's temperature: a
-bad contact at 3 A gets warm.</li>
+This number is cable + socket: the cable's own power and ground wires,
+out and back, take about 0.25 V at 3 A over 50 cm, and its plugs take
+some more. <strong>The socket's own share is what remains: 0.3 V or
+less.</strong> The socket's contacts can't be metered on their own (they
+sit inside the mated plug), so step 30 proves them: a contact losing
+even 0.1 V at 3 A heats its tiny contact area and reads warm on the
+scanner.</li>
 <li>Aim the IR scanner at the back of the socket's plastic body, next to
 the pads, from 2–3 cm away. <strong>Write down: __ °C. Pass: 45 °C or
 less</strong> (only warm).</li>
