@@ -80,7 +80,7 @@ long with a blank tail.</p>
 <ul>
 <li><strong>1</strong> × 1</li>
 <li><strong>2</strong> × 1</li>
-<li><strong>3</strong> × 5</li>
+<li><strong>3</strong> × 4</li>
 <li><strong>4</strong> × 1</li>
 <li><strong>5</strong> × 1</li>
 <li><strong>6</strong> × 1</li>
@@ -97,7 +97,7 @@ long with a blank tail.</p>
 <li><strong>17</strong> × 6</li>
 <li><strong>18</strong> × 1</li>
 <li><strong>19</strong> × 1</li>
-<li><strong>Total: 37 labels</strong></li>
+<li><strong>Total: 36 labels</strong></li>
 </ul>
 <p><strong>Print-ready sheets:</strong> <a
 href="labels/labels_wand_extension.pdf">labels_wand_extension.pdf</a>
@@ -121,8 +121,8 @@ end.</p>
 <li><strong>24 AWG blue:</strong> 110 (#13)</li>
 <li><strong>24 AWG yellow:</strong> 110 (#13)</li>
 <li><strong>24 AWG white:</strong> 90 (#18)</li>
-<li><strong>24 AWG vendor lead (as supplied):</strong> 100 × 2 (#3); 80
-(#3); 70 × 2 (#3)</li>
+<li><strong>24 AWG vendor lead (as supplied):</strong> 175 × 2 (#3); 85
+(#3); 60 (#3)</li>
 <li><strong>26 AWG red:</strong> 75 × 2 (#16)</li>
 <li><strong>26 AWG black:</strong> 75 × 2 (#16); 60 × 6 (#17)</li>
 </ul>
@@ -145,11 +145,12 @@ href="Lumi_Wand_Flashlight_Variant.html#3614a-cartridge-connectors--xt30-for-the
 <ul>
 <li>Fit the XT30 FEMALE plug on the cartridge: E16 PK+ / PK−, 18
 AWG.</li>
-<li>Run E17 BAL to the XH-5 female balance plug.</li>
-<li>Solder the B− and B4 sense wires to the pack leads, about 5 mm
-behind each XT30 cup.</li>
+<li>Run E17 BAL, the BMS's own 4-pin balance cable, cut per the E17 row:
+B1 175, B2 60, B3 175, B+ 85.</li>
+<li>Solder the B+ sense wire to the PK+ lead, about 5 mm behind the XT30
+FEMALE + cup. There is no B− wire.</li>
 <li>Check polarity before the first mate. Then mate the XT30 first and
-the XH-5 last.</li>
+the balance plug last.</li>
 </ul>
 <h3 id="32-per-wire-housings-twists-joins-from-each-wire-card">3.2 Per
 wire: housings, twists, joins (from each wire card)</h3>
@@ -174,14 +175,13 @@ the XT30 FEMALE half.</li>
 </ul>
 <p><strong>#3 E17 (BAL)</strong></p>
 <ul>
-<li>B− and B4: sense wires. Solder B− to the black pack − lead (PK−) and
-B4 to the red pack + lead (PK+), each about 5 mm behind its XT30 FEMALE
-cup.</li>
-<li>Other end: crimp XH contacts and push them into the XH-5 female
-housing in order: pin 1 B−, 2 B1, 3 B2, 4 B3, 5 B4. Check this against
-the BMS's own silk before plugging.</li>
-<li>It plugs onto the BMS's balance header. Mate the XT30 first and the
-XH-5 last; unplug the XH-5 first.</li>
+<li>Drill the +X hole in BOTH cartridge caps from 2.2 to 3.6 mm and
+deburr both faces. Then feed B1, then B3, one at a time (0.1 mm per side
+clearance).</li>
+<li>B+: a sense wire. Solder it to the red pack + lead (PK+), about 5 mm
+behind the XT30 FEMALE + cup. There is no B− wire.</li>
+<li>It plugs onto the BMS's 4-pin balance socket. Mate the XT30 first
+and the balance plug last; unplug the balance plug first.</li>
 </ul>
 <p><strong>#4 E1</strong></p>
 <ul>
@@ -323,10 +323,16 @@ C4 plate (pack −).
 <li>Land: XT30 FEMALE cups (includes 30 mm extraction slack).</li>
 </ul></li>
 <li><strong>#3 E17 (BAL).</strong> [map step 0] Start: cartridge side:
-B1 / B3 (+X valley) 70: 24 AWG with the cap holes hand-drilled to ~Ø3.6,
-or 26 AWG as printed · B2 80 · B− / B4 sense (from the XT30 F cups) 100.
+B1 ← middle of link C (base cap) · B2 ← middle of link B (top cap) · B3
+← middle of link A (base cap) · B+ ← PK+ lead 5 mm behind the XT30
+FEMALE + cup. B1 / B3 run under the base cap to the +X hole, up the +X
+valley between C2 and C3, out the top cap's hole; drill both caps' holes
+to Ø3.6, deburr both faces, feed B1 then B3 one at a time (0.1 mm per
+side clearance).
 <ul>
-<li>Land: XH-5 F onto the BMS balance header (incl. 30 mm slack).</li>
+<li>Land: the BMS's 4-pin balance socket, plug as supplied. Cut = CAD
+route + 30 slack + 3 strip, rounded up to 5; confirm with a string at
+the first build.</li>
 </ul></li>
 <li><strong>#18 E13.</strong> [map steps 1, 4, 7] Start: ground-bus tap.
 <ul>

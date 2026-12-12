@@ -5281,13 +5281,13 @@ positions CAD estimated — resolved from the repo</h5>
 <tbody>
 <tr>
 <td><strong>1. BMS power pads + balance</strong></td>
-<td><code>B−</code> pad at one short end next to the <strong>5-pin
-balance connector</strong>; <code>P−</code> pad at the other short end
-(beside the NTC lead). <strong>There is NO
-<code>B+</code>/<code>P+</code> pad</strong>: common-port, B+ is a
-pass-through, and the BMS sees B+ only via the balance plug (B4). With
-the mount above: <strong>B− ≈ Z 123, P− ≈ Z 165</strong>, both on the
-inner face.</td>
+<td><code>B−</code> pad at one short end next to the <strong>4-pin
+balance socket</strong> (B1 / B2 / B3 / B+, B1 beside the
+<code>B−</code> pad); <code>P−</code> pad at the other short end (beside
+the NTC lead). <strong>There is NO <code>B+</code>/<code>P+</code>
+pad</strong>: common-port, B+ is a pass-through, and the BMS sees B+
+only via the balance plug (pin 4, B+). With the mount above: <strong>B−
+≈ Z 123, P− ≈ Z 165</strong>, both on the inner face.</td>
 <td><code>lifepo4_bms_lisolec_lead.png</code>; §3.6.1.4;
 <code>lisolec_4s_bms_install_notes.png</code></td>
 </tr>
@@ -5468,14 +5468,17 @@ and R11's cavity in the 3V3 (R12) 2-way housing.</li>
 </tr>
 <tr>
 <td><strong>E17</strong> BAL</td>
-<td><strong>B2, B−, B4: 24; B1 / B3: 24 (cap holes hand-drilled) or 26
-(holes as printed)</strong></td>
-<td><strong>70 / 80 / 100</strong></td>
+<td><strong>24 (the BMS's own balance cable)</strong></td>
+<td><strong>B1 175 · B2 60 · B3 175 · B+ 85</strong></td>
 <td>same</td>
-<td><strong>cartridge side:</strong> <strong>B1 / B3 (+X valley) 70: 24
-AWG with the cap holes hand-drilled to ~Ø3.6, or 26 AWG as
-printed</strong> · B2 80 · B− / B4 sense (from the XT30 F cups) 100 →
-XH-5 F onto the BMS balance header (incl. 30 mm slack)</td>
+<td><strong>cartridge side:</strong> B1 ← middle of link C (base cap) ·
+B2 ← middle of link B (top cap) · B3 ← middle of link A (base cap) · B+
+← PK+ lead 5 mm behind the XT30 FEMALE + cup. B1 / B3 run under the base
+cap to the +X hole, up the +X valley between C2 and C3, out the top
+cap's hole; drill both caps' holes to Ø3.6, deburr both faces, feed B1
+then B3 one at a time (0.1 mm per side clearance) → the BMS's 4-pin
+balance socket, plug as supplied. Cut = CAD route + 30 slack + 3 strip,
+rounded up to 5; confirm with a string at the first build</td>
 </tr>
 <tr>
 <td>E1</td>
@@ -5638,8 +5641,8 @@ conductor) is also in stock; peel singles if the kit runs short. The
 wand harness (§10.5.9) and the power bay are unchanged.</p>
 <p><strong>Termination check:</strong></p>
 <ul>
-<li><strong>JST-XH</strong> (joint pins 3 / 4 / 5, the XH-5 balance
-plug): rated 28–22 AWG. ✅</li>
+<li><strong>JST-XH</strong> (joint pins 3 / 4 / 5, the BMS's 4-pin
+balance plug): rated 28–22 AWG. ✅</li>
 <li><strong>DuPont</strong> (E13's 2-way on L4 + L3; E9 housings on the
 RIGHT row, −X): PEBA DuPont pins take 22–28 AWG. ✅ Use
 <strong>silicone</strong> 24: its Ø ~1.5 closes in the insulation grip;
@@ -5654,23 +5657,20 @@ stranded, never tinned). None elsewhere in the extension.</li>
 <li>✅ <strong>USB-C socket leads (E11 signals, E12): 26 AWG, the
 SPEC</strong> (operator, 2026-10-25). The M11's pads take them; pre-tin,
 strip ~2 mm, heat-shrink each joint.</li>
-<li>✅ <strong>Cartridge tap hole (operator ruling,
-2026-10-25).</strong> B1 and B3 pass together through ONE
-<strong>Ø2.2</strong> hole in each cap
-(<code>TAP_WIRE_HOLE = 2.2</code>, sized for two 26 AWG). Two insulated
-24 AWG need ~3.0 mm (the hole prints ~1.9). <strong>Either way is
-accepted, with no print change:</strong>
+<li>✅ <strong>Cartridge tap hole (operator ruling, 2026-10-25; bench
+drill-out, no print change).</strong> B1 and B3 pass together through
+ONE hole in each cap, printed <strong>Ø2.2</strong>
+(<code>TAP_WIRE_HOLE</code>). They are the BMS's own <strong>24
+AWG</strong> balance wires (Ø1.7 each), which do not pass Ø2.2:
 <ul>
-<li><strong>24 AWG: hand-drill the hole in BOTH caps to ~Ø3.6</strong>,
-from the outboard face, with a sharp bit at low speed. <strong>Deburr
-both faces</strong> so the insulation can't be scraped, and keep the
-wires <strong>off the cell-link plates and link wires</strong> on the
-outboard face. Margins at Ø3.6: the hole edge sits at r 26.8, which
-leaves ~1.2 mm inside the top stop ring's Ø56 bore (r 28) and ~4.0 mm to
-the cells (was 4.7).</li>
-<li><strong>26 AWG: leave the printed hole alone.</strong></li>
-<li>CAD keeps <code>TAP_WIRE_HOLE = 2.2</code> for now. B2, B− and B4
-sense do not use that hole, so they are 24 regardless.</li>
+<li><strong>Hand-drill the hole in BOTH caps to Ø3.6</strong>, from the
+outboard face, with a sharp bit at low speed. <strong>Deburr both
+faces</strong>, then <strong>feed B1, then B3, one at a time</strong> (2
+× 1.7 = 3.4 in 3.6: 0.1 mm per side). Keep the wires <strong>off the
+cell-link plates and link wires</strong> on the outboard face. Margins
+at Ø3.6: the hole edge sits at r 26.8, ~1.2 mm inside the top stop
+ring's Ø56 bore (r 28) and ~4.0 mm from the cells.</li>
+<li>B2 and B+ do not use that hole.</li>
 </ul></li>
 </ul>
 </blockquote>
@@ -5702,18 +5702,19 @@ GND · GND · 3V (seen from the component side). <strong>P−power /
 P−logic</strong> = the two halves of the ground-bus board's ground
 strip. <strong>PD trigger</strong> = the USB-C board that asks a charger
 for 15 V. <strong>LiLyGO</strong> = the LCD board. <strong>XT30 /
-XH-5</strong> = the battery plug / the balance plug.
+balance plug</strong> = the battery plug / the BMS's 4-pin balance plug.
 <strong>AWG</strong> = wire size.</p>
 <ol start="0" type="1">
 <li><strong>Cartridge connectors</strong> (§3.6.1.4a):
 <ul>
 <li>Fit the XT30 FEMALE plug on the cartridge: E16 PK+ / PK−, 18
 AWG.</li>
-<li>Run E17 BAL to the XH-5 female balance plug.</li>
-<li>Solder the <code>B−</code> and <code>B4</code> sense wires to the
-pack leads, about 5 mm behind each XT30 cup.</li>
+<li>Run E17 BAL, the BMS's own 4-pin balance cable, cut per the E17 row:
+B1 175, B2 60, B3 175, B+ 85.</li>
+<li>Solder the <code>B+</code> sense wire to the PK+ lead, about 5 mm
+behind the XT30 FEMALE + cup. There is no <code>B−</code> wire.</li>
 <li><strong>Check polarity before the first mate.</strong> Then mate the
-XT30 first and the XH-5 last.</li>
+XT30 first and the balance plug last.</li>
 </ul></li>
 <li><strong>Ground-bus board first, on the bench</strong> (§3.8.4):
 <ul>
