@@ -18,10 +18,12 @@ href="Lumi_Wand_Integration.html#-wand-topology--three-rails-one-inlet">topology
 <strong>USA bench</strong> · <strong>India window closed
 2026-09-14</strong> <strong>Goal:</strong> a working <strong>standalone
 Lumi Wand spotlight</strong> — wand + battery extension,
-<strong>ESP32-S3 as I²C master</strong> (bench = LiLyGO T-Display-S3
-non-touch; shell = Waveshare ESP32-S3-LCD-1.9 — see §0 and §5.0a). The
-same wand also runs as the <strong>Ultra SKU</strong> on the robot's
-power-bay tether; both SKUs share every printed part and every rail.</p>
+<strong>ESP32-S3 as I²C master</strong> (two production builds, one per
+LCD board: the LiLyGO T-Display-S3 non-touch and the Waveshare
+ESP32-S3-LCD-1.9; the Waveshare build waits for the §5.0a port — see §0
+and §5.0a). The same wand also runs as the <strong>Ultra SKU</strong> on
+the robot's power-bay tether; both SKUs share every printed part and
+every rail.</p>
 <blockquote>
 <h2 id="round_pushpin-where-the-build-stands--2026-09-23-usa-bench">📍
 Where the build stands — 2026-09-23, USA bench</h2>
@@ -294,18 +296,19 @@ India.</strong></p>
 <tbody>
 <tr>
 <td>Control platform</td>
-<td><strong>TWO-STAGE (locked 2026-08-28).</strong> <strong>Bench stage
-(weeks 1–3) = LiLyGO T-Display-S3, NON-TOUCH unit</strong> — the touch
-unit is <strong>FAULTY</strong> (panel never draws, board runs hot,
-suspected shorted panel/flex; labeled and retired). The non-touch unit
-is bench-proven: factory demo + our firmware both verified on it.
-Consequences: <strong>no CST816 on the bus</strong> — I²C is exclusively
-ours, and a bus scan shows <strong>only</strong> our devices; the
-touch-UI goal is parked for the whole India window. Display driver:
-<strong>LovyanGFX</strong> (TFT_eSPI never drew on this hardware).
-<strong>Shell stage (week 4) = Waveshare ESP32-S3-LCD-1.9 (With
-Touch)</strong> — in hand in India; it is the board that goes into the
-printed extension (SCREW mount, <code>LCD_TYPE="waveshare"</code>, <a
+<td><strong>TWO PRODUCTION BUILDS, one per LCD board.</strong>
+<strong>LiLyGO build = LiLyGO T-Display-S3, NON-TOUCH unit</strong>
+(also the bench board) — the touch unit is <strong>FAULTY</strong>
+(panel never draws, board runs hot, suspected shorted panel/flex;
+labeled and retired). The non-touch unit is bench-proven: factory demo +
+our firmware both verified on it. Consequences: <strong>no CST816 on the
+bus</strong> — I²C is exclusively ours, and a bus scan shows
+<strong>only</strong> our devices; the touch-UI goal is parked for the
+whole India window. Display driver: <strong>LovyanGFX</strong> (TFT_eSPI
+never drew on this hardware). <strong>Waveshare build = Waveshare
+ESP32-S3-LCD-1.9 (With Touch)</strong> — in hand in India; it goes into
+the Waveshare build's printed extension (SCREW mount,
+<code>LCD_TYPE="waveshare"</code>, <a
 href="Lumi_Wand_Flashlight_Variant.html#322-waveshare-esp32-s3-lcd-19-with-touch--full-spec-card">Flashlight
 §3.2.2</a>). ⚠️ <strong>Gated on the §5.0a firmware port</strong> — the
 Waveshare GPIO map differs from the LiLyGO and is not yet written.</td>
@@ -1749,23 +1752,24 @@ href="Lumi_Wand_Integration.html#93a-internal-y-jst-xh-female-cradle--gripper-ja
 §9.3a</a>).</p></li>
 <li><p>Mount rocker, PD trigger, buck and the two M11 sockets into the
 enclosure; route + strain-relieve. <strong>The enclosure board is the
-headered LiLyGO T-Display-S3 (DEFAULT, operator 2026-10-24)</strong>: it
-runs the bench-proven firmware, so it can go in once §2.6 passes. The
-Waveshare is the alternate and waits for the §5.0a port. <strong>LiLyGO
-fitting order:</strong> joint board first; then <strong>plug the dev
-lead (the HOTNOW 90° plug) into the LiLyGO BEFORE tilting it in</strong>
-through the 62 window (its USB-C is on the display side and can't be
-reached once the board is seated); the display beds on the seat strips
-and is held down by the printed <strong>LiLyGO display frame</strong>
-(<code>lumi_wand_lilygo_frame</code>, fit PASS 2026-12-06): it drops
-into the pocket round the window from outside and takes <strong>4 ×
-HanTof M2 × 10 pan self-taps</strong> (M2 × 8 also passes: 5.6 mm of
-thread in the boss vs 7.6) through its counterbores into the four
-printed bosses (Ø1.6 pilots printed, no drilling), no glue. 🔴
-<strong>Seat the frame screws fully:</strong> heads down in their
-counterbores. A part-seated screw leaves the frame loose and it rattles.
-Check that BOOT and the user key both press with a small screwdriver
-through the frame's two Ø4.5 holes.</p></li>
+build's own LCD: the headered LiLyGO T-Display-S3 on the LiLyGO build,
+the Waveshare on the Waveshare build (both production builds).</strong>
+The LiLyGO runs the bench-proven firmware, so it can go in once §2.6
+passes; the Waveshare goes in once the §5.0a port is bench-proven.
+<strong>LiLyGO fitting order:</strong> joint board first; then
+<strong>plug the dev lead (the HOTNOW 90° plug) into the LiLyGO BEFORE
+tilting it in</strong> through the 62 window (its USB-C is on the
+display side and can't be reached once the board is seated); the display
+beds on the seat strips and is held down by the printed <strong>LiLyGO
+display frame</strong> (<code>lumi_wand_lilygo_frame</code>, fit PASS
+2026-12-06): it drops into the pocket round the window from outside and
+takes <strong>4 × HanTof M2 × 10 pan self-taps</strong> (M2 × 8 also
+passes: 5.6 mm of thread in the boss vs 7.6) through its counterbores
+into the four printed bosses (Ø1.6 pilots printed, no drilling), no
+glue. 🔴 <strong>Seat the frame screws fully:</strong> heads down in
+their counterbores. A part-seated screw leaves the frame loose and it
+rattles. Check that BOOT and the user key both press with a small
+screwdriver through the frame's two Ø4.5 holes.</p></li>
 </ol>
 <p><strong>Exit gate W2:</strong> all three rails pass smoke test · all
 24 star channels verified post-cure · TMP102 bonded and alive at 0x49 ·
@@ -2236,9 +2240,8 @@ unenclosed in week 3, enclosed in week 4.</p>
 <tr>
 <td>Waveshare firmware port not written (§5.0a)</td>
 <td>Start it week 1, not week 4; bench-prove the ported firmware on the
-breadboard rig with the Waveshare BEFORE it goes in the shell. Fallback:
-ship the India unit on the bench LiLyGO and defer the Waveshare to a
-Rev-2 shell</td>
+breadboard rig with the Waveshare BEFORE it goes in the shell. The
+Waveshare build cannot close until then</td>
 </tr>
 <tr>
 <td>Printed extension facet may be LiLyGO-geometry, not Waveshare</td>

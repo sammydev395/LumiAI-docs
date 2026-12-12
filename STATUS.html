@@ -5380,13 +5380,14 @@ IN up, PD USB-C down, LCD USB-C down); cut table recomputed (70–100 mm).
 Only two items are not in the docs: the delivered KCD1 3-pin terminal
 order (±10 mm), and 🔴 the <strong>cartridge 5-pin JST-XH vs 16 AWG main
 leads</strong> contradiction (a design question).</li>
-<li>2026-10-24 (operator via peer): <strong>Flashlight extension default
-LCD = the headered LiLyGO T-Display-S3</strong>; Waveshare is the
-documented alternate (firmware port §5.0a not done). Flashlight §3.7
-corrected (it said Waveshare). E6 / E9 now carry per-board callouts
-(5V-pin vs VSYS; I²C 17/18 vs 15/16). New rule: <strong>never join the
-two USB-panel jack GNDs</strong> (it would parallel E14, the star).
-Extension cut lengths wait for CAD's layout JSON.</li>
+<li>2026-10-24 (operator via peer): <strong>Flashlight extension LCD
+boards: the headered LiLyGO T-Display-S3 and the Waveshare, each its own
+production build</strong> (both halves booked, H2S 6 / H2S 7); the
+Waveshare build waits for the firmware port §5.0a. E6 / E9 now carry
+per-board callouts (5V-pin vs VSYS; I²C 17/18 vs 15/16). New rule:
+<strong>never join the two USB-panel jack GNDs</strong> (it would
+parallel E14, the star). Extension cut lengths wait for CAD's layout
+JSON.</li>
 <li>2026-10-24 (operator via peer): <strong>2e883d7 decisions propagated
 to every wand doc</strong>: BringUp Phase 5 (PCA trim + soldered I/O +
 OE link, rail 270 no-berg, pre-power checks OE 0 Ω / lead continuity /
