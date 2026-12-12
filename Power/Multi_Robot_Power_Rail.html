@@ -501,20 +501,38 @@ Jetson)</h3>
 <p>The robot takes three drops from the Kohree fuse block. The STM32
 board runs straight off the rail through a dual-input backup switch; its
 9600 mAh pack is the standby input and only takes over when the rail
-drops out. The pack keeps charging from its own drop. Bench reading
-2026-12-11: on its own the pack cannot carry the board yet (4.45 V at
-the T output with about 0.8 A load and the charge feed off; 11.92 V with
-the feed on). The cause is not established. Until it is, the standby
-input only holds the board while drop 2 is feeding the pack, and only up
-to the DROK's 2 A limit. The Jetson stays on its own 19 V path. Install,
-settings and the proof steps: <a
+drops out. The pack keeps charging from its own drop. The Jetson stays
+on its own 19 V path.</p>
+<p><strong>Pack state (2026-12-12): the pack is sound.</strong> Off the
+robot it charged normally on its own charger (8.88 → 11.86 V). It had
+been starved: the X3 PLUS board does not support running while its pack
+charges (Yahboom), so with the board on the pack the board took the
+charge. The board now runs on the rail directly; the backup switch goes
+in next. Charged from the rail through the DROK, the pack tapered to
+0.02–0.03 A at 12.27 V; its 1 h rest reading is pending.</p>
+<ul>
+<li><strong>The standby input covers short cuts only.</strong> The
+pack's 8.1 V cut-off with the board on it is unproven.</li>
+<li><strong>Rail drop 2's fuse stays out until all three hold:</strong>
+(a) the backup switch is in; (b) on the DROK feed the charge current
+falls under 0.1 A at 12.2 V, and the pack then reads 12.0 V or more
+after 1 h at rest (11.9–12.0 V: rest it again; below 11.9 V: stop and
+tell Electronics); (c) the operator watches the first hour of charging
+on the robot.</li>
+<li><strong>At backup-switch install the charge-current clamp reading
+(bench sheet B8) is a gate: 2 A or less passes.</strong> Above 2 A, the
+pack charges only with its T plug off the switch, and the operator keeps
+a hand on the pack for the first 5 minutes. Why: the switch's common
+ground ties the DROK's IN− and OUT− together outside the DROK, which can
+defeat its current limit. Install, settings and the proof steps: <a
 href="https://github.com/sammydev395/Multi-Robot/blob/d56394c/docs/Rosmaster_Backup_Switch_Bench_Sheet.md">Rosmaster
-backup switch bench sheet</a> (Multi-Robot repo).</p>
+backup switch bench sheet</a> (Multi-Robot repo).</li>
+</ul>
 <pre><code>fuse block [10 A] ── rail drop 1, 16 AWG ──────────► V1+ (1) / GND (2) ─┐
                                                                         ├─ backup switch ─ VO+ (6) / GND (5) ──► board T input
 pack T output ─────────────────────────────────────► V2+ (4) / GND (3) ─┘
 
-fuse block [7.5 A] ─ rail drop 2, 16 AWG ──► DROK (12.0 V, 2 A limit) ──► pack barrel charge jack
+fuse block [7.5 A] ─ rail drop 2, 16 AWG ──► DROK (12.2 V, 2 A limit) ──► pack barrel charge jack
 
 fuse block [10 A] ── 10–12 AWG ──► DROK buck-boost (19.0 V) ──► Waveshare UPS-C ──► Jetson Orin Nano</code></pre>
 <p><strong>(1) Board main: rail drop 1 → backup switch → STM32
@@ -532,7 +550,9 @@ the board's T input, through two T-type cables (pack side, board side).
 Red LED = running on main, green = running on standby. Pots: switches to
 the pack below 11.5 V and back to main above 12.0 V (TP1 = 2.30 V, TP2 =
 2.40 V), so the rail must hold at least 12.4 V at the module with the
-robot running; below that the lower pair (11.0 V / 11.5 V) is used.</li>
+robot running; below that the lower pair (11.0 V / 11.5 V) is used. The
+PSU holds <strong>12.84 V</strong> steady at the station. It feeds other
+robots too and is not turned down for this one.</li>
 <li><strong>No inline fuses</strong> on the pack or board runs: the
 distribution-box fuses and the pack's own protection board cover them.
 Wire for these runs is 18 AWG or heavier.</li>
@@ -542,12 +562,14 @@ jack</strong></p>
 <ul>
 <li><strong>Drop:</strong> the existing 7.5 A slot and its 16 AWG drop,
 into the DROK's input terminals.</li>
-<li><strong>DROK</strong> set to <strong>12.0 V output, 2 A current
-limit</strong>, input about 2.3 A. At 12.0 V the pack charges to about
-three-quarters full. The bench setting of about 12.2 V is fine: it stays
-under the pack's 12.6 V full-charge voltage. Measured 2026-12-11: 1.0 A
-out of the DROK (clamp), of which the board took about 0.8 A through the
-pack. No diode; the bench sheet checks for backflow with the drop's fuse
+<li><strong>DROK</strong> (the 12 A / 160 W unit taken off the Ultra; CV
+and CC pots) set to <strong>about 12.2 V output, 2 A current
+limit</strong>, input about 2.3 A. 12.2 V stays under the pack's 12.6 V
+full-charge voltage. <strong>Set the current limit with the pack
+charging:</strong> turn the CC pot until the display reads 2 A. While it
+limits, the output sits low (about 10.75 V at 2 A) and climbs as the
+pack fills. With the limit unset it gave 5 A and warmed the barrel plug.
+No diode; the bench sheet checks for backflow with the drop's fuse
 pulled.</li>
 </ul>
 <p><strong>Yahboom STM32 board (the load on drop 1):</strong></p>
