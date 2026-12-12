@@ -303,8 +303,8 @@ with 20mm cooling fan) → HiWonder STM32 controller → Raspberry Pi 5 (5 V
 via STM32), and 4-Channel Encoder Motor Driver (9 V input) → Mecanum
 Chassis Motors (Development/Testing only)</li>
 <li><strong>Branch 2:</strong> Lumi Wand v2.0 LED driver (PCA9685 12-ch
-I2C + 12× PT4115 / 3W 700 mA buck modules) → 3× RGBW LED stars (gripper
-holds the wand handle) (Production)</li>
+I2C + 12× KESHY 3W 700 mA (XL4001E-class) driver modules) → 3× RGBW LED
+stars (gripper holds the wand handle) (Production)</li>
 </ul>
 <p><strong>DROK Buck Converter Specifications:</strong></p>
 <ul>
@@ -349,17 +349,17 @@ converter (motor driver accepts 5-15V, 9V is within range).</li>
 <li><strong>Architecture:</strong> PCA9685 16-channel I²C PWM driver (12
 channels in use) → 12× constant-current buck driver modules (one per LED
 channel) → 3× 4-channel RGBW LED stars</li>
-<li><strong>Driver modules:</strong> PT4115 single-channel CC bucks
-running at 700 mA each (or equivalent 3 W 700 mA XL4001E-class modules —
-see <a
-href="../Lumi_Wand_Integration.html">Lumi_Wand_Integration.md</a>)</li>
+<li><strong>Driver modules:</strong> 12× <strong>KESHY 3W 700
+mA</strong> single-channel CC bucks (XL4001E-class, factory-set at 700
+mA, active-HIGH PWM), the only driver in use — see <a
+href="../Lumi_Wand_Integration.html">Lumi_Wand_Integration.md</a></li>
 <li><strong>LED stars:</strong> 3× RGBW (one R, one G, one B, one W per
 star = 12 channels total)</li>
 <li><strong>Input Voltage:</strong> 10.6 V (via DROK buck on the wand
 bench supply, bumped from the legacy 9 V — see <a
 href="../../coordination/fleet/...">DROK voltage memory</a>).</li>
-<li><strong>Control:</strong> I²C from RPi 5 → PCA9685 → 12× PWM-DIM
-into PT4115 modules</li>
+<li><strong>Control:</strong> I²C from RPi 5 → PCA9685 → 12× PWM into
+the KESHY modules</li>
 <li><strong>Peak Power:</strong> <strong>~33 W</strong> at the input
 (~27 W of LED) (<a
 href="../Lumi_Wand_Integration.html#53-power-draw-summary"><code>Lumi_Wand_Integration.md</code>
@@ -1013,9 +1013,9 @@ TL-B6B which was audibly noisy)</li>
 <li>1 × WINSINN 20mm blower fan for DROK converter heatsink</li>
 <li>1 × HiWonder 4-Channel Encoder Motor Driver (5–15V input, 8A
 continuous, 10A peak, powered from 9V) [Development/Testing only]</li>
-<li>1 × Lumi Wand v2.0 LED driver assembly (PCA9685 + 12× PT4115 / 3W
-700 mA buck modules + 3× RGBW LED stars + CNC heatsink + PETG handle,
-<strong>~33 W peak</strong> (<a
+<li>1 × Lumi Wand v2.0 LED driver assembly (PCA9685 + 12× KESHY 3W 700
+mA (XL4001E-class) driver modules + 3× RGBW LED stars + CNC heatsink +
+PETG handle, <strong>~33 W peak</strong> (<a
 href="../Lumi_Wand_Integration.html#53-power-draw-summary"><code>Lumi_Wand_Integration.md</code>
 §5.3</a>, measured 2026-09-01) — <em>read "~84 W" until 2026-09-01</em>;
 10.6 V via DROK-bumped rail) [Production]</li>

@@ -264,12 +264,15 @@ contents.</td>
 <td><strong>TWO-STAGE BOARD PLAN (locked 2026-08-28).</strong>
 <strong>Bench / breadboard bring-up = LiLyGO T-Display-S3
 NON-TOUCH</strong> (the touch LiLyGO is FAULTY — dead panel, runs hot —
-retired as a spare). <strong>Shell integration = Waveshare
-ESP32-S3-LCD-1.9 (With Touch)</strong>, in hand in India — it is the
-board that goes into the printed extension
+retired as a spare). <strong>Shell integration: both boards are
+production builds</strong> — the headered <strong>LiLyGO
+T-Display-S3</strong> (<a
+href="#37-axial-section-layout-locked-2026-05-28">§3.7</a>) and the
+<strong>Waveshare ESP32-S3-LCD-1.9 (With Touch)</strong>
 (<code>LCD_TYPE="waveshare"</code>, SCREW mount, <a
-href="#322-waveshare-esp32-s3-lcd-19-with-touch--full-spec-card">§3.2.2</a>).
-⚠️ Gated on the firmware port — <a
+href="#322-waveshare-esp32-s3-lcd-19-with-touch--full-spec-card">§3.2.2</a>),
+chosen by <code>LCD_TYPE</code>. ⚠️ The Waveshare build is gated on its
+firmware port — <a
 href="#421-esp32-waveshare-esp32-s3-touch-lcd-19-pin-assignments--build-board-mapped-2026-08-28">§4.2.1</a>
 and <a
 href="Wand_and_Wand_Extension_Build_Plan.html#50a-waveshare-lcd-board-port--prerequisite-for-everything-below">India
@@ -1534,10 +1537,12 @@ went 0.9 deep (fe84484) to keep 2.4 mm under each pocket.</td>
 <tr>
 <td><strong>Cartridge output</strong></td>
 <td>✅ <strong>XT30 (<code>pack+</code> / <code>pack−</code>, 18 AWG) +
-a 5-pin JST-XH (balance sense <code>B−</code> / <code>B1</code> /
-<code>B2</code> / <code>B3</code> / <code>B4</code>, 26 AWG) straight
-onto the BMS balance header</strong> (operator, 2026-10-24): <a
-href="#3614a-cartridge-connectors--xt30-for-the-main-leads--5-pin-jst-xh-for-balance-operator-2026-10-24">§3.6.1.4a</a>.
+the BMS's own 4-pin balance cable (<code>B1</code> / <code>B2</code> /
+<code>B3</code> / <code>B+</code>, 24 AWG), its plug straight onto the
+BMS balance socket; no <code>B−</code> sense wire (the BMS reads pack −
+through its <code>B−</code> pad)</strong> (operator, 2026-10-24; 4-pin
+confirmed at the bench 2026-12-11): <a
+href="#3614a-cartridge-connectors--xt30-for-the-main-leads--the-bmss-4-pin-balance-cable-operator-2026-10-24">§3.6.1.4a</a>.
 The main leads cannot crimp into an XH contact (28–22 AWG), and the
 2.6–2.9 A peak sits at the XH per-pin limit, so the main leads are on an
 XT30 (rated well above the 2.6–2.9 A peak).</td>
@@ -2029,12 +2034,13 @@ N</strong> at 4 N per contact, against <strong>~2,400 N</strong> for an
 M8 nylon rod. 🔴 <strong>It is now a SOLID rod</strong>, so the two
 bottom-cap balance taps (<code>B1</code>, <code>B3</code>) <strong>no
 longer run up its bore.</strong> They leave the bottom (rigid) cap
-through a <strong>Ø2.2 wire hole at r 25 on +X</strong> (two insulated
-26 AWG) — the open valley between two cells — run up the outside of the
-pack, clear of the cells (4.7 mm), outside the spacer wall at that angle
-(r 20.7) and inside the top stop ring's Ø56 bore, and pass the top cap
-through the same hole. The fit gate proves the straight run is clear of
-every cartridge part.</p>
+through a <strong>wire hole at r 25 on +X</strong>, printed Ø2.2 and
+hand-drilled to Ø3.6 (the two insulated 24 AWG balance wires, threaded
+before their tap joints) — the open valley between two cells — run up
+the outside of the pack, clear of the cells (4.7 mm), outside the spacer
+wall at that angle (r 20.7) and inside the top stop ring's Ø56 bore, and
+pass the top cap through the same hole. The fit gate proves the straight
+run is clear of every cartridge part.</p>
 <p><strong>End caps:</strong> with no cage the caps do everything. The
 links follow the locked orientation in <a
 href="#3613-series-topology-and-which-way-the-cells-face">§3.6.1.3</a>:
@@ -2682,8 +2688,9 @@ peak)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Wiring sequence</strong> — the vendor's 5-step summary below
-is <em>not</em> a build procedure. <strong>The bench procedure is <a
+<p><strong>Wiring sequence</strong> — the vendor's 5-step summary, as it
+applies to our board and its 4-pin cable, is below. It is <em>not</em> a
+build procedure. <strong>The bench procedure is <a
 href="#361-pack-assembly--bms-install--the-actual-bench-procedure">§3.6.1</a></strong>
 (cell matching, connecting bare flat-top cells with no spot welder,
 series topology + orientation, insulation, tap order,
@@ -2696,16 +2703,18 @@ alt="Lisolec BMS wiring diagram — B1/B2/B3/B4 sampling + P+/P-/B+/B- outputs" 
 src="images/lumi_wand/flashlight/lisolec_4s_bms_install_notes.png"
 alt="Lisolec BMS install notes — connection method" /></p>
 <ol type="1">
-<li><strong>Sampling cables first</strong> — solder the black sampling
-wire to pack overall negative B−, then red sampling wires to B1+, B2+,
-B3+, B4+ (positive of each cell in series).</li>
+<li><strong>Sampling cable first</strong> — solder the 4-pin cable's
+wires in order <strong>B1, B2, B3, B+</strong> (B1 = one cell above pack
+−, B+ = pack +). This board has no B− sampling wire: it reads pack − at
+its big B− pad.</li>
 <li><strong>Measure before connecting the plug</strong> — verify each
 adjacent-cable voltage is in the LiFePO4 range 2.5-3.65 V (NOT 2.8-4.2 V
 Li-ion range — Lisolec ships LiFePO4 firmware).</li>
-<li><strong>Solder BMS B− wire to pack B−</strong> (the main
+<li><strong>Solder the BMS B− pad wire to the XT30 MALE
+<code>−</code></strong>: it meets pack − through the XT30 (the main
 current-carrying ground).</li>
-<li><strong>Plug the sampling cable into the BMS only after voltages
-verified.</strong></li>
+<li><strong>Plug the 4-pin balance plug into the BMS only after the
+voltages are verified.</strong></li>
 <li><strong>Confirm</strong> the pack voltage (B+ ↔︎ B−) equals the
 output voltage (B+ ↔︎ BMS <code>P−</code>) after activation. The BMS has
 no P+ pad: the pack's + runs straight on (E1).</li>
@@ -2736,8 +2745,8 @@ never bare metal. Keep one pack lead insulated at all times</strong>
 BMS front-end samples cell taps in sequence; connecting them out of
 order, or plugging the balance connector while a tap is missing, puts
 the full pack differential across one cell's input and kills the board.
-<strong>B− first, then B1 → B2 → B3 → B4 ascending, and the connector
-goes in LAST.</strong></li>
+<strong>The BMS <code>B−</code> pad lead first, then B1 → B2 → B3 → B+
+ascending, and the balance plug goes in LAST.</strong></li>
 </ul>
 <h4 id="3611-incoming-cell-check--matching">3.6.1.1 Incoming cell check
 + matching</h4>
@@ -2820,7 +2829,7 @@ Series topology, and which way the cells face</h4>
      Cell2(−) ──── Cell3(+)     ← link B, tap B2
      Cell3(−) ──── Cell4(+)     ← link C, tap B1
           │
-  pack− ──┴─ Cell4(−)           ← tap B−   (B4 taps pack+)</code></pre>
+  pack− ──┴─ Cell4(−)           (no B− tap: the BMS reads pack − at its B− pad; B+ taps pack+)</code></pre>
 <p><strong>Orientation — ✅ LOCKED 2026-09-03: alternate them, up / down
 / up / down.</strong> Not a recommendation any more — this is the build
 arrangement, and the physical pack was assembled to it.</p>
@@ -2944,13 +2953,8 @@ links:</strong></p>
 <td>BOTTOM</td>
 </tr>
 <tr>
-<td><strong>B4</strong></td>
+<td><strong>B+</strong></td>
 <td>pack+ (C1 +)</td>
-<td>TOP</td>
-</tr>
-<tr>
-<td><strong>B−</strong></td>
-<td>pack− (C4 −)</td>
 <td>TOP</td>
 </tr>
 </tbody>
@@ -2958,11 +2962,12 @@ links:</strong></p>
 <p><strong>B1 and B3 originate at the bottom</strong> and must reach the
 BMS at the top. ✅ <strong>Route (cartridge v3, 2026-10-06):</strong>
 out of the bottom cap through the <strong>Ø2.2 hole at r 25 on
-+X</strong> (both 26 AWG taps stay <strong>insulated</strong> through
-it), up the <strong>outside</strong> of the pack in the open valley
-between two cells — 4.7 mm clear of the cells, outside the spacer wall
-(r 20.7) and inside the stop ring's Ø56 bore — and through the same hole
-in the top cap. The fit gate proves the run clear.</p>
++X</strong>, hand-drilled to Ø3.6 on both caps, both faces deburred
+(both 24 AWG taps stay <strong>insulated</strong> through it, B1 fed
+first, then B3), up the <strong>outside</strong> of the pack in the open
+valley between two cells — 4.7 mm clear of the cells, outside the spacer
+wall (r 20.7) and inside the stop ring's Ø56 bore — and through the same
+hole in the top cap. The fit gate proves the run clear.</p>
 <p>⚠️ <strong>The series order must go AROUND the square, not diagonally
 across it:</strong></p>
 <pre><code>[C1][C2]        C1-C2 adjacent  ✓
@@ -3026,18 +3031,18 @@ than staying lit off an unprotected node.</p>
 technique for both: <a
 href="Electronics_Soldering_Guide.html#165-bms-wires--gauge-where-each-lands-and-how-to-solder-them"><code>Electronics_Soldering_Guide.md</code>
 §16.5</a>.</strong> Short version: <strong>18 AWG</strong> for
-<code>pack+</code> and the BMS <code>B−</code> return, <strong>26
-AWG</strong> for all five sense taps; leads land on the back of the
-contact plates through the wire slots (see the box below and
-§16.5).</em></p>
+<code>pack+</code> and the BMS <code>B−</code> return, the BMS's own
+<strong>24 AWG</strong> 4-pin balance cable for the four sense taps (B1,
+B2, B3, B+; no B− sense wire); leads land on the back of the contact
+plates through the wire slots (see the box below and §16.5).</em></p>
 <blockquote>
 <p><strong>⚠️ The SEQUENCE below is live and unchanged; the LANDINGS are
 not.</strong> <a
 href="Electronics_Soldering_Guide.html#165-bms-wires--gauge-where-each-lands-and-how-to-solder-them">Soldering
-Guide §16.5</a> is explicit about this: the order — <strong>B− first,
-B1→B4 ascending, balance connector LAST</strong> — carries over intact
-(gauges: see §16.5 — 26 AWG taps; leads landing on a plate are 18 AWG
-silicone since 2026-10-09). What changed is <strong>where each lead
+Guide §16.5</a> is explicit about this: the order — <strong>the B− pad
+lead first, B1 → B2 → B3 → B+ ascending, balance plug LAST</strong>
+(gauges: see §16.5 — 24 AWG taps from the BMS cable; leads landing on a
+plate are 18 AWG silicone). What changed is <strong>where each lead
 lands</strong>: the <strong>back of a contact plate</strong>, up the
 wire slot through the pocket centre from the cap's outboard face
 (928dfd4, 2026-10-09), never nickel strip on a cell.</p>
@@ -3058,29 +3063,33 @@ BMS.</li>
 <li><strong><code>pack−</code> (18 AWG) from the C4 plate to the
 cartridge XT30 FEMALE; the extension's XT30 MALE <code>−</code> lead
 lands on the BMS <code>B−</code> pad</strong> (<a
-href="#3614a-cartridge-connectors--xt30-for-the-main-leads--5-pin-jst-xh-for-balance-operator-2026-10-24">§3.6.1.4a</a>).
+href="#3614a-cartridge-connectors--xt30-for-the-main-leads--the-bmss-4-pin-balance-cable-operator-2026-10-24">§3.6.1.4a</a>).
 This is the main current-carrying return, not a sense wire — it gets the
 <strong>18 AWG</strong> treatment (<a
 href="Electronics_Soldering_Guide.html#165-bms-wires--gauge-where-each-lands-and-how-to-solder-them">Soldering
 Guide §16.5</a>).</li>
 <li><strong>Solder the sampling leads in ascending order: B1 → B2 → B3 →
-B4</strong>, into the <strong>XH-5 female in pin order 1 <code>B−</code>
-· 2 <code>B1</code> · 3 <code>B2</code> · 4 <code>B3</code> · 5
-<code>B4</code></strong>. <code>B−</code> and <code>B4</code> sense
-solder to their 18 AWG pack lead ~5 mm behind the cartridge XT30 female
-cup (§3.6.1.4a); B1–B3 each onto its link at the link's midpoint (taps
-are taken mid-link, <a
+B+</strong>, using the BMS's own 4-pin balance cable (wires left in its
+plug; socket pins <code>B1</code> · <code>B2</code> · <code>B3</code> ·
+<code>B+</code>, <code>B1</code> beside the big <code>B−</code> pad,
+<code>B+</code> the orange wire). Cuts from the back of the plug:
+<strong>B1 175 · B2 60 · B3 175 · B+ 85 mm</strong> (routed + 30 lift
+slack + 3 strip; confirm with a string at the first build). B1–B3 each
+onto its link at the link's midpoint (taps are taken mid-link, <a
 href="#-both-caps-in-plan--every-contact-link-and-tap-in-place">§3.4 cap
-plan</a>); B4 onto the <code>pack+</code> plate. B1 = link C
-(Cell3−/Cell4+, one cell above pack−: the BMS counts its cells up from
-B−), B2 = link B, B3 = link A (Cell1−/Cell2+), B4 = <code>pack+</code>.
-⚠️ <strong>Order is not a style preference</strong> — see <a
+plan</a>); B+ onto the 18 AWG <code>pack+</code> lead ~5 mm behind the
+cartridge XT30 female cup. B1 = link C (Cell3−/Cell4+, one cell above
+pack−: the BMS counts its cells up from B−), B2 = link B, B3 = link A
+(Cell1−/Cell2+), B+ = <code>pack+</code>. There is no <code>B−</code>
+sense wire. ⚠️ <strong>Order is not a style preference</strong> — see <a
 href="#3610-read-first--the-two-things-that-actually-hurt">§3.6.1.0</a>.</li>
-<li><strong>Measure at the balance connector BEFORE plugging it
-in.</strong> Probe pin-to-pin: B−→B1, B1→B2, B2→B3, B3→B4 must each read
-<strong>2.5–3.65 V</strong> (the LiFePO4 window — <em>not</em> the
-2.8–4.2 V Li-ion window; the Lisolec ships LiFePO4 firmware). B−→B4 must
-equal the pack total from step 2. Any tap reading ~0 V or ~6 V means a
+<li><strong>Measure at the balance plug BEFORE plugging it in.</strong>
+Each pin against pack − (the cartridge XT30 <code>−</code>) must climb
+one cell at a time: B1 ≈ 3.2, B2 ≈ 6.4, B3 ≈ 9.6, B+ ≈ 12.8 V. Then each
+pair (pack − → B1, B1 → B2, B2 → B3, B3 → B+) must read <strong>2.5–3.65
+V</strong> (the LiFePO4 window — <em>not</em> the 2.8–4.2 V Li-ion
+window; the Lisolec ships LiFePO4 firmware), and pack − → B+ must equal
+the pack total from step 2. Any tap reading ~0 V or ~6 V means a
 mis-order — fix it here, because plugging it in wrong is how the BMS
 dies.</li>
 <li><strong>Only now plug the balance connector in.</strong></li>
@@ -3091,9 +3100,9 @@ charge pulse. Briefly present the PD charger on the charge path and
 re-measure.</li>
 </ol>
 <h4
-id="3614a-cartridge-connectors--xt30-for-the-main-leads--5-pin-jst-xh-for-balance-operator-2026-10-24">3.6.1.4a
-Cartridge connectors — XT30 for the main leads + 5-pin JST-XH for
-balance (operator, 2026-10-24)</h4>
+id="3614a-cartridge-connectors--xt30-for-the-main-leads--the-bmss-4-pin-balance-cable-operator-2026-10-24">3.6.1.4a
+Cartridge connectors — XT30 for the main leads + the BMS's 4-pin balance
+cable (operator, 2026-10-24)</h4>
 <p>The cartridge stays removable, so it plugs in rather than being
 soldered to the shell electronics. <strong>Two connectors, two
 jobs:</strong></p>
@@ -3102,15 +3111,17 @@ jobs:</strong></p>
 <tr>
 <th></th>
 <th><strong>XT30</strong> — main current</th>
-<th><strong>JST-XH 5-pin</strong> — balance sense only</th>
+<th><strong>BMS's own 4-pin balance cable</strong> — balance sense
+only</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Nets</td>
 <td><code>pack+</code> (C1 +) · <code>pack−</code> (C4 −)</td>
-<td><code>B−</code> sense · <code>B1</code> · <code>B2</code> ·
-<code>B3</code> · <code>B4</code> sense</td>
+<td><code>B1</code> · <code>B2</code> · <code>B3</code> ·
+<code>B+</code> (no <code>B−</code> wire: the BMS reads pack − through
+its <code>B−</code> pad)</td>
 </tr>
 <tr>
 <td>Gauge</td>
@@ -3118,65 +3129,60 @@ jobs:</strong></p>
 the comfortable size for an XT30 cup, and it fits the cap's 5.0 × 4.0
 wire slot: the cartridge macro sizes that slot for the operator-measured
 Ø2.8–3.3 of our 18 AWG silicone, ≥ 0.7 mm clear; CAD 2026-11-05)</td>
-<td><strong>24 AWG</strong> silicone for B2 / B− / B4. <strong>B1 / B3:
-EITHER 24 AWG with each cap's tap hole HAND-DRILLED to ~Ø3.6, OR 26 AWG
-through the hole as printed</strong> (operator, 2026-10-25; no print
-change, <code>TAP_WIRE_HOLE</code> stays 2.2 in CAD)</td>
+<td><strong>24 AWG</strong>, the cable's own wires. B1 / B3 pass the
+base cap's +X tap hole, <strong>hand-drilled 2.2 → Ø3.6 on both caps,
+both faces deburred, B1 fed first then B3</strong> (no print change,
+<code>TAP_WIRE_HOLE</code> stays 2.2 in CAD)</td>
 </tr>
 <tr>
 <td><strong>Cartridge side</strong></td>
 <td><strong>XT30 FEMALE</strong> (recessed contacts). The cartridge is
 the live source, so its exposed side is the shrouded one; same RC
 battery convention as the bay's pack lead (Power_Bay §16b.1).</td>
-<td><strong>XH-5 FEMALE housing, plugging STRAIGHT into the BMS's own
-5-pin balance header</strong>. No intermediate connector; it replaces
-the vendor's gift cable.</td>
+<td><strong>The cable's own 4-pin plug, STRAIGHT into the BMS's balance
+socket.</strong> No intermediate connector.</td>
 </tr>
 <tr>
 <td><strong>Extension side</strong></td>
 <td><strong>XT30 MALE</strong>: <code>+</code> → <strong>E1</strong>
 (rocker LINE), <code>−</code> → <strong>BMS <code>B−</code>
 pad</strong></td>
-<td>the BMS balance header itself</td>
+<td>the BMS balance socket itself</td>
 </tr>
 <tr>
 <td>Pinout</td>
 <td>XT30 is polarized by its housing. <strong>Meter before first
 mate.</strong></td>
-<td><strong>pin 1 <code>B−</code> · 2 <code>B1</code> · 3
-<code>B2</code> · 4 <code>B3</code> · 5 <code>B4</code></strong>: the
-vendor order (thin black = B− first, then each cell's + in turn, last =
-B+), matching the BMS silk. ⚠️ Confirm against the header's silk on YOUR
-board before crimping.</td>
+<td><strong>pin 1 <code>B1</code> (white, beside the <code>B−</code>
+pad) · 2 <code>B2</code> · 3 <code>B3</code> · 4 <code>B+</code>
+(orange)</strong>, as the board's silk beside the socket reads. Name
+each wire by the socket pin it meets, not by colour.</td>
 </tr>
 <tr>
 <td>Where the sense wires start</td>
 <td>—</td>
 <td><code>B1</code> / <code>B3</code> up the +X valley, <code>B2</code>
-from link B on the top cap (as before). <strong><code>B−</code> and
-<code>B4</code> sense each solder to their 18 AWG pack lead ~5 mm behind
-the cartridge-side XT30 FEMALE cup</strong>, under one heat-shrink with
-it, so no second wire has to share a plate's wire slot or a cup. They
-sit on the pack side of the connector, so they read the pack, not the
-contact.</td>
+from link B on the top cap. <strong><code>B+</code> solders to the 18
+AWG <code>pack+</code> lead ~5 mm behind the cartridge-side XT30 FEMALE
+cup</strong>, under one heat-shrink with it, so no second wire shares a
+plate's wire slot or a cup; it reads the pack, not the contact. Cuts:
+<strong>B1 175 · B2 60 · B3 175 · B+ 85 mm</strong> from the back of the
+plug.</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Mate / unmate order (vendor rule: balance plug
-LAST):</strong> <strong>insert XT30 first, then the XH-5</strong>;
-<strong>remove the XH-5 first, then the XT30.</strong> Both main leads
-go through the one XT30, so with it unplugged there is no load path at
-all. With it plugged, the thin <code>B−</code> sense parallels the 18
-AWG return through the BMS's <code>B−</code> copper (~7 % of the return
-at the 2.6–2.9 A peak, about 0.2 A). That is the vendor's own wiring and
-it is fine.</p>
+LAST):</strong> <strong>insert XT30 first, then the balance
+plug</strong>; <strong>remove the balance plug first, then the
+XT30.</strong> Both main leads go through the one XT30, so with it
+unplugged there is no load path at all.</p>
 <p><strong>Polarity check before EVERY first mate:</strong> cartridge
 XT30 female → meter <strong>+12.8–13.2 V with <code>+</code> on the
 marked contact</strong>. Extension XT30 male → <code>+</code> beeps to
 the rocker LINE and <code>−</code> to the BMS <code>B−</code> pad, with
-no continuity between them. Then the XH-5, pin by pin: 2.5–3.65 V across
-each adjacent pair, before it goes onto the header (§3.6.1.4 step
-5).</p>
+no continuity between them. Then the balance plug, pin by pin: each pin
+one cell higher against pack −, and 2.5–3.65 V across each adjacent
+pair, before it goes onto the socket (§3.6.1.4 step 5).</p>
 <p><strong>Placement (CAD, 2026-11-05):</strong> the mated XT30 hangs
 axially at <strong>165°, r 16</strong>, female end down, <strong>ext Z
 105–136</strong> including the cups and wire bends, with a service loop
@@ -3337,7 +3343,7 @@ changed.</p>
 <td><code>step/lumi_wand_extension_LILYGO_REFERENCE_not_printable.step</code></td>
 <td><strong>35</strong> bodies: both halves (tripod block in −Y),
 retaining ring, tail cap (plate + end ring), cell cartridge, and named
-<code>REF_</code> bodies — BMS + its XH-5 balance plug, PD trigger,
+<code>REF_</code> bodies — BMS + its 4-pin balance plug, PD trigger,
 buck, P− ground bus, KCD1-104 rocker + its flag Fastons, USB perfboard +
 2 jacks, joint stripboard + XHP-6 shell, the cartridge
 <strong>XT30</strong> pair, LiLyGo LCD + its two header rows, the
@@ -3469,7 +3475,7 @@ href="#383-usb-c-sockets-two-m11-at-210-charge-lower-dev-upper">§3.8.3</a>;
 <tr>
 <td>BMS pads</td>
 <td>common-port: <strong>no B+ / P+ pad</strong>. <code>B−</code> (29,
-−6, 123) beside the 5-pin balance plug, end DOWN; <code>P−</code> (29,
+−6, 123) beside the 4-pin balance socket, end DOWN; <code>P−</code> (29,
 6, 165)</td>
 <td>§4.1.1 resolved table
 (<code>lifepo4_bms_lisolec_lead.png</code>)</td>
@@ -5068,9 +5074,9 @@ LED bus.</td>
 <tr>
 <td>E6</td>
 <td><strong>Buck OUT+ (5 V)</strong></td>
-<td>LCD board 5 V input — <strong>LiLyGO (default): its <code>5V</code>
-pin, left row position 12</strong> · <strong>Waveshare (alt):
-<code>VSYS</code>, header pin 39</strong> — ⚠️ see below</td>
+<td>LCD board 5 V input — <strong>LiLyGO: its <code>5V</code> pin, left
+row position 12</strong> · <strong>Waveshare: <code>VSYS</code>, header
+pin 39</strong> — ⚠️ see below</td>
 <td>22 AWG</td>
 <td><strong>Never land this until the buck has been verified at 5.00 V ±
 0.1, loaded.</strong></td>
@@ -5102,9 +5108,9 @@ carries the measured 2.6 A with margin (~7 A).</td>
 </tr>
 <tr>
 <td>E9</td>
-<td>LCD board I²C + 3V3 — <strong>LiLyGO (default): GPIO 17 SDA (right
-6) / GPIO 18 SCL (right 5), 3V3 right 12</strong> (bench-proven,
-<code>config.h</code>) · <strong>Waveshare (alt): GPIO 15 SDA / GPIO 16
+<td>LCD board I²C + 3V3 — <strong>LiLyGO: GPIO 17 SDA (right 6) / GPIO
+18 SCL (right 5), 3V3 right 12</strong> (bench-proven,
+<code>config.h</code>) · <strong>Waveshare: GPIO 15 SDA / GPIO 16
 SCL</strong> (header 14/15, §4.2.1; firmware not yet ported)</td>
 <td>Joint <strong>6-pin plug</strong>, SXH crimped on each wire (no
 extension board): <strong>SDA = pin 3 / SCL = pin 4 / 3.3 V = pin
@@ -5224,8 +5230,8 @@ up)</h5>
 <td><strong>BMS</strong> (0°)</td>
 <td><strong>B− / balance-plug end DOWN</strong> (toward the cartridge),
 <strong>P− end UP</strong></td>
-<td>The LT-4S2355 has <code>B−</code> at one short end beside its 5-pin
-balance connector and <code>P−</code> at the other (listing photo
+<td>The LT-4S2355 has <code>B−</code> at one short end beside its 4-pin
+balance socket and <code>P−</code> at the other (listing photo
 <code>lifepo4_bms_lisolec_lead.png</code>). The B− lead and the balance
 taps come from the cartridge top (Z ≈ 104), so that end faces them.</td>
 </tr>
@@ -5259,7 +5265,7 @@ USB end at the bottom, so USB-up portrait is
 from 0) ⏳ bench-check on the first boot.</td>
 </tr>
 <tr>
-<td><strong>Waveshare</strong> (alt)</td>
+<td><strong>Waveshare</strong></td>
 <td><strong>USB-C end UP</strong>, same rule: its lowest part (the
 straps' bottom legs) <strong>5.0 above the cartridge cap</strong></td>
 <td>Shorter board, so more plug room: at least <strong>23.57 mm</strong>
@@ -5372,8 +5378,8 @@ href="Power_Bay_Design.html">Power_Bay §11.3 "3-pin illuminated rocker —
 pinout + lamp wiring rule"</a>, <a
 href="LumiAI_Hardware_Integration.html#rocker-switches--kcd1-104--kcd1-106-fence-mounted">LumiAI_Hardware_Integration
 KCD1 spec</a>). See "Rocker landings" below.</li>
-<li>✅ <em>RESOLVED 2026-10-24 (operator): XT30 + XH-5,
-§3.6.1.4a.</em></li>
+<li>✅ <em>RESOLVED 2026-10-24 (operator): XT30 + the BMS's own 4-pin
+balance cable, §3.6.1.4a.</em></li>
 </ol>
 <h5
 id="rocker-landings--from-the-fleets-kcd1-spec-power_bay-113-lumiai_hardware_integration">Rocker
@@ -5625,16 +5631,16 @@ pass-through), so <code>VOUT+</code> lands on the <strong>rocker
 LINE</strong> terminal with E1, which is still the unswitched pack+
 node, so charging still bypasses the rocker.</p>
 <p><strong>Totals per extension (LiLyGO):</strong> 18 AWG 0.45 m (PK± +
-E1 + BMS B− 0.29 m, plus 0.16 m) · 22 AWG ≈ 1.0 m · <strong>24 AWG ≈ 0.7
-m</strong> (+0.14 m if B1 / B3 go 24 with drilled holes) · <strong>26
-AWG ≈ 0.7 m</strong> (the E11 / E12 USB-C leads; +0.14 m if B1 / B3 stay
-26). All in stock.</p>
+E1 + BMS B− 0.29 m, plus 0.16 m) · 22 AWG ≈ 1.0 m · <strong>24 AWG ≈ 0.4
+m</strong> from stock (E9 110 + 110 + 90, E13 90 = 400 mm) · <strong>26
+AWG ≈ 0.7 m</strong> (E11 4 × 75 + E12 6 × 60 = 660 mm). The balance
+taps (E17) are the BMS's own 24 AWG cable, not stock: 175 + 60 + 175 +
+85 = 495 mm cut from its 4 × 300 mm. All in stock.</p>
 <blockquote>
 <h3
-id="24-awg-for-the-extension-operator-2026-10-25-every-former-26-awg-run-is-now-24-except-the-usb-c-socket-leads-e11-signals-e12-26-and-b1--b3-24-with-drilled-holes-or-26">24
+id="24-awg-for-the-extension-operator-2026-10-25-every-former-26-awg-run-is-now-24-except-the-usb-c-socket-leads-e11-signals-e12-26">24
 AWG for the extension (operator, 2026-10-25): every former 26 AWG run is
-now 24, EXCEPT the USB-C socket leads (E11 signals, E12: 26) and B1 / B3
-(24 with drilled holes, or 26)</h3>
+now 24, EXCEPT the USB-C socket leads (E11 signals, E12: 26)</h3>
 <p><strong>Stock:</strong> the in-house <strong>multi-AWG silicone kit's
 24 AWG</strong> (Assembly Guide §1.2, preferred: flexible, Ø ≈ 1.4–1.5).
 The <strong>MECCANIXITY 24 AWG bonded roll</strong> (PVC, Ø1.6 per
@@ -5671,6 +5677,15 @@ faces</strong>, then <strong>feed B1, then B3, one at a time</strong> (2
 cell-link plates and link wires</strong> on the outboard face. Margins
 at Ø3.6: the hole edge sits at r 26.8, ~1.2 mm inside the top stop
 ring's Ø56 bore (r 28) and ~4.0 mm from the cells.</li>
+<li><strong>Thread both caps BEFORE soldering the B1 / B3 tap
+joints.</strong> The 4-pin plug can't pass the hole, so the bare ends go
+through in route order: in at the top cap's outside face, out at its
+inside face, then in at the base cap's inside face, out at its outside
+face, at least 100 mm of wire between the caps. Only then solder B1 to
+link C and B3 to link A. At cartridge assembly the wires lie in the +X
+gap between C2 and C3, outside both spacers, and the spare length pulls
+out through the top cap (<a href="Bench_Sheet_Cartridge_BMS_PD.html">bench
+sheet</a> steps 5, 17, 18, 25).</li>
 <li>B2 and B+ do not use that hole.</li>
 </ul></li>
 </ul>
@@ -6692,17 +6707,16 @@ screws through two internal straps into the board's 5 mm studs (32.6 ×
 <tr>
 <td>1</td>
 <td><strong>XT30 connector pair</strong> (male + female; 18 AWG leads) —
-the cartridge's main leads, §3.6.1.4a (2026-10-24). Plus the XH-5 female
-housing + 5 contacts (PEBA kit) for the balance lead</td>
+the cartridge's main leads, §3.6.1.4a (2026-10-24).</td>
 <td>AliExpress / Amazon</td>
 <td>~$0.50</td>
 <td>—</td>
 </tr>
 <tr>
 <td>1</td>
-<td><strong>Waveshare ESP32-S3-LCD-1.9 (With Touch)</strong> — the
-DEFAULT build board is the headered LiLyGO (§3.7); the Waveshare is the
-alternate, <code>LCD_TYPE="waveshare"</code>, SCREW mount. Plus
+<td><strong>Waveshare ESP32-S3-LCD-1.9 (With Touch)</strong> — both
+boards are production builds: the headered LiLyGO (§3.7) and the
+Waveshare (<code>LCD_TYPE="waveshare"</code>, SCREW mount). Plus
 <strong>1× LiLyGO T-Display-S3 NON-TOUCH</strong> as the bench master
 (weeks 1–3) — not installed in the shell. (The LiLyGO
 <strong>TOUCH</strong> unit is FAULTY, retired.)</td>

@@ -4932,6 +4932,19 @@ gate: ≤ 2 A, else the pack charges only with its T plug off the card.
 Standby on the pack = short cuts only; the 8.1 V cut-off is unproven. No
 replacement pack. <a href="Power/Multi_Robot_Power_Rail.html">Power Rail
 §3.5</a>.</li>
+<li>2026-12-11/12 (operator; Electronics, 3dPrint/CAD 4cd4ddf8):
+<strong>cartridge balance sense = the BMS's own 4-pin cable (B1 · B2 ·
+B3 · B+, 24 AWG), plugged straight into the Lisolec's socket; no B−
+sense wire</strong> (the BMS reads pack − at its B− pad); B+ solders to
+the PK+ lead ~5 mm behind the XT30 female. <strong>Cuts from the back of
+the plug: B1 175 · B2 60 · B3 175 · B+ 85 mm</strong> (routed + 30 lift
+slack + 3 strip; string-check at the first build). <strong>The +X tap
+hole is drilled Ø3.6 on both caps</strong> (deburr both faces), and
+<strong>B1 / B3 are threaded through both caps BEFORE their tap
+joints</strong> (top cap outside → inside, base cap inside → outside;
+8c1173e3). No 26 AWG option, no XH-5. <a
+href="Bench_Sheet_Cartridge_BMS_PD.html">Bench sheet</a> steps 5, 7, 17,
+18, 25, 27.</li>
 <li>2026-12-09 (CTO; Electronics, CAD): <strong>Halo iFLYTEK USB ports
 on the common mic top:</strong> sound-card dongle → <strong>HAT USB-A
 2</strong>, R818 UAC → <strong>HAT USB-A 4</strong> (sideways plug,
@@ -5206,7 +5219,8 @@ Cartridge FEMALE; <strong>main leads 18 AWG</strong> (PK± / E1 / BMS B−;
 operator 2026-11-05, 16 AWG is the XT30 cup's limit); <code>B−</code> /
 <code>B4</code> sense soldered to the pack lead ~5 mm behind the cup;
 rocker LINE Faston red-band (18 + 22 AWG). CAD re-fits the position and
-gaps. Operator to confirm XT30 pairs in stock.</li>
+gaps. Operator to confirm XT30 pairs in stock. <em>(superseded
+2026-12-11: 4-pin BMS cable, Ø3.6 drilled, see the top)</em></li>
 <li>2026-11-04 (operator, via Electronics-Assembly): <strong>Halo's
 Mus-14 feed has NO F4 fuse and taps the DROK input screws</strong> — no
 room for the holder in Halo's bay. Two 22 AWG silicone wires, twisted
@@ -5317,12 +5331,14 @@ none). Assembly Guide inventory row + Nova BOM line + Integration order
 note.</li>
 <li>2026-10-25 (operator): <strong>USB-C jack signal leads E11 / E12 =
 26 AWG (spec)</strong>: 24 does not fit the jack legs. The rest of the
-extension stays 24; B1 / B3 stay 24-drilled or 26.</li>
+extension stays 24; B1 / B3 stay 24-drilled or 26. <em>(superseded
+2026-12-11: 4-pin BMS cable, Ø3.6 drilled, see the top)</em></li>
 <li>2026-10-25 (operator): <strong>B1 / B3 cartridge taps: 24 AWG with
 each cap's tap hole HAND-DRILLED to ~Ø3.6</strong> (deburr; off the link
 plates; 1.2 mm inside the stop-ring bore), <strong>or 26 AWG as
 printed</strong>. No print change; CAD <code>TAP_WIRE_HOLE</code> stays
-2.2. Flashlight §4.1.1 / §3.6.1.4a + Soldering §16.5.</li>
+2.2. Flashlight §4.1.1 / §3.6.1.4a + Soldering §16.5. <em>(superseded
+2026-12-11: 4-pin BMS cable, Ø3.6 drilled, see the top)</em></li>
 <li>2026-10-24 (CAD 0ddb2e0 → Electronics): <strong>LiLyGO L11 + L12
 housing fouls the XT60</strong>, so <strong>E6 / E7 are SOLDERED onto
 those header pins</strong> (header stays; 2 joints, sleeved).
@@ -5347,12 +5363,13 @@ fit. Body depth to CAD: 13 / 15.1 (KCD1-104), ~15 (-106), + 4.8 blades,
 <li>2026-10-24 (operator → Electronics): <strong>Cell cartridge
 connectors = XT30 (pack+ / pack−, 16 AWG; FEMALE on the cartridge, the
 live side shrouded) + XH-5 balance sense (B− · B1 · B2 · B3 · B4, 26
-AWG) straight onto the BMS balance header</strong>; B− / B4 sense
-soldered in the XT30 female cups. Mate XT30 first, XH last; polarity
-check before the first mate. Flashlight §3.4 / §3.6.1.4 / new §3.6.1.4a,
-Soldering §16.5 (16 AWG supersedes the 2026-10-09 18 AWG), cut table,
-diagram, BoM, EAG order line. CAD: XT30 mated pair in the clear centre
-at ~135°, r 13, Z 108–134.</li>
+AWG) straight onto the BMS balance header</strong> <em>(balance sense
+replaced 2026-12-11: the BMS's own 4-pin cable, see the top)</em>; B− /
+B4 sense soldered in the XT30 female cups. Mate XT30 first, XH last;
+polarity check before the first mate. Flashlight §3.4 / §3.6.1.4 / new
+§3.6.1.4a, Soldering §16.5 (16 AWG supersedes the 2026-10-09 18 AWG),
+cut table, diagram, BoM, EAG order line. CAD: XT30 mated pair in the
+clear centre at ~135°, r 13, Z 108–134.</li>
 <li>2026-10-24 (operator via peer → Electronics): <strong>Extension ⏳
 positions resolved from the repo's component docs</strong> (BMS
 LT-4S2355 photo, buck pinout, PD trigger views, LiLyGO + Waveshare

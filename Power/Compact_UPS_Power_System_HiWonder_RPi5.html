@@ -9,9 +9,9 @@ out, set via CV pot, 8 A continuous)</strong> that <strong>replaced the
 LY-KREE</strong> (the LY-KREE failed at the 12 V battery-mode input; the
 DROK handles the full input range in both AC and battery modes),
 <strong>LiFePO4 battery pack</strong>, and the <strong>Lumi Wand v2.0
-LED driver assembly</strong> (PCA9685 + 12× PT4115 / 3 W 700 mA buck
-modules) for the gripper-held wand head. Designed for a compact robotic
-arm or ceiling-mounted controller assembly.</p>
+LED driver assembly</strong> (PCA9685 + 12× KESHY 3W 700 mA
+(XL4001E-class) driver modules) for the gripper-held wand head. Designed
+for a compact robotic arm or ceiling-mounted controller assembly.</p>
 <p><strong>⚠️ Charging Voltage Note:</strong> The UPS CH2 outputs 13.8V
 @ 2A, while the LiFePO4 battery requires 14.6V for optimal charging. The
 battery's built-in BMS will manage charging, but charging may be slower
@@ -215,8 +215,8 @@ gripper holds the wand handle</td>
 <td>Custom CNC-machined aluminum, with 2× Ø6 wire pass-throughs</td>
 <td>–</td>
 <td>Mounts the 3 LED stars; bonded with Arctic Silver / 3M TC-2810
-thermal adhesive (printed alignment fixture); also serves as the wand's
-mechanical core</td>
+thermal adhesive (the lens plate locates the stars); also serves as the
+wand's mechanical core</td>
 </tr>
 <tr>
 <td><strong>Wand Handle</strong></td>
@@ -1059,8 +1059,8 @@ IRFZ44N MOSFET driver is retired.</p>
                                                             │
                                                             ▼
                                                     Wand handle (PETG clamshell):
-                                                       PCA9685 (I²C addr 0x40)
-                                                       12× PT4115 buck driver modules
+                                                       PCA9685 (I²C addr 0x41, A0 bridged)
+                                                       12× KESHY 3W 700 mA driver modules
                                                             │
                                                             ▼ 24-wire 26 AWG silicone bundle
                                                     Wand head (CNC heatsink):
@@ -1068,10 +1068,10 @@ IRFZ44N MOSFET driver is retired.</p>
                                                        (12 LEDs total, ~33 W peak)</code></pre>
 <p><strong>Key specs:</strong></p>
 <ul>
-<li><strong>Driver IC per channel:</strong> PT4115 (or 3 W 700 mA
-XL4001E-class equivalent — see <a
-href="../Lumi_Wand_Integration.html">Lumi_Wand_Integration.md</a> §6.2 for
-module-sourcing notes)</li>
+<li><strong>Driver per channel:</strong> KESHY 3W 700 mA module
+(XL4001E-class, factory-set at 700 mA) — see <a
+href="../Lumi_Wand_Integration.html">Lumi_Wand_Integration.md</a>
+§6.2</li>
 <li><strong>Channel current:</strong> 700 mA constant</li>
 <li><strong>Channel count:</strong> 12 (3 stars × R/G/B/W)</li>
 <li><strong>Total peak power:</strong> <strong>~33 W</strong> (<a
@@ -1080,10 +1080,10 @@ href="../Lumi_Wand_Integration.html#53-power-draw-summary"><code>Lumi_Wand_Integ
 even for the retired architecture it describes — same LED-side-current ×
 rail-voltage error)</em></li>
 <li><strong>Supply:</strong> 10.6 V from DROK buck (bumped from the
-legacy 9 V; the higher rail keeps the PT4115 happy at 700 mA over the
-LED Vf)</li>
-<li><strong>Control:</strong> I²C from RPi 5 → PCA9685 PWM → DIM input
-on each PT4115</li>
+legacy 9 V; the higher rail keeps the drivers in regulation at 700 mA
+over the LED Vf)</li>
+<li><strong>Control:</strong> I²C from RPi 5 → PCA9685 PWM → PWM input
+on each KESHY module</li>
 <li><strong>Custom PCB:</strong>
 <code>kicad/Lumi_Wand_12CH_Driver_PROD/</code> (12-channel production
 board, in fab — gerbers in <code>kicad/gerbers_prod_v2/</code>)</li>
@@ -1105,11 +1105,11 @@ mod; the arm grasps the wand's PETG handle inside its 55 mm jaw envelope
 and can drop it for tool-change.</li>
 </ul>
 <p><strong>For mechanical assembly, thermal-bonding the LED stars to the
-CNC heatsink, lens fitment, and the printed alignment fixture, see <a
-href="../Lumi_Wand_Integration.html">Lumi_Wand_Integration.md</a>. For the
-CNC heatsink and base-plate machining, see <a
+CNC heatsink, and lens fitment (the lens plate is the star gauge), see
+<a href="../Lumi_Wand_Integration.html">Lumi_Wand_Integration.md</a>. For
+the CNC heatsink and base-plate machining, see <a
 href="../CNC_Machining_Guide.html">CNC_Machining_Guide.md</a>. For the
-printed parts (handle, head cap, alignment fixture), see <a
+printed parts (handle, head cap), see <a
 href="../3D_Printing_Guide.html">3D_Printing_Guide.md</a>.</strong></p>
 <blockquote>
 <p><strong>Heads up — legacy IRFZ44N section removed.</strong> This doc

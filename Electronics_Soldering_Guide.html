@@ -2630,22 +2630,27 @@ the string un-series as long as possible" are unchanged.</td>
 <td>✅ <a
 href="#165-bms-wires--gauge-where-each-lands-and-how-to-solder-them">§16.5</a>
 — BMS wires</td>
-<td><strong>Still live, new landing.</strong> Gauges (18 AWG pack, 26
-AWG taps) and the connect order — <strong>B− first, B1→B4 ascending,
-balance connector LAST</strong> — are unchanged. What changed is
-<em>where they land</em>: <strong>on the BACK of each contact
-plate</strong>, with the lead brought up from the outboard face through
-a <strong>5.0 (X) × 4.0 (Y) wire slot through the pocket centre</strong>
-(insulated body stops in the slot mouth; strain relief OFF the part —
-RTV-potted slot + tacked service loop, §16.5) — on <strong>both</strong>
-caps (cartridge v3.2, 928dfd4 slot / 6053128, 2026-10-09; detail in
-§16.5). The B1/B3 taps then leave the bottom cap through the
-<strong>Ø2.2 hole at r 25</strong> (insulated through it) and run up the
-outside of the pack. The joint lives under the plate, inside the slot,
-so the cell never bears on it. ✅ <strong>Joint method (Electronics,
-revised 2026-10-09): solder to the back of the plate over the slot,
-plate lifted clear, fillet inside the slot only — no ring
-terminal.</strong> Full call + depth budget in §16.5.</td>
+<td><strong>Still live, new landing.</strong> Gauges: 18 AWG pack leads,
+and the BMS's own <strong>24 AWG 4-pin balance cable</strong> (B1, B2,
+B3, B+; no B− wire, the BMS reads pack − at its B− pad). Connect order:
+<strong>the B− pad lead first, the balance plug onto the BMS
+LAST</strong> (<a href="Bench_Sheet_Cartridge_BMS_PD.html">bench sheet</a>
+steps 29 and 47). What changed is <em>where they land</em>: <strong>on
+the BACK of each contact plate</strong>, with the lead brought up from
+the outboard face through a <strong>5.0 (X) × 4.0 (Y) wire slot through
+the pocket centre</strong> (insulated body stops in the slot mouth;
+strain relief OFF the part — RTV-potted slot + tacked service loop,
+§16.5) — on <strong>both</strong> caps (cartridge v3.2, 928dfd4 slot /
+6053128, 2026-10-09; detail in §16.5). The B1/B3 taps share each cap's
+<strong>+X hole at r 25, drilled out to Ø3.6</strong> (deburr both
+faces), insulated through it, and run up the outside of the pack.
+<strong>Thread them through both caps before soldering their tap
+joints:</strong> the plug can't pass the hole (bench sheet steps 5, 17,
+18). The joint lives under the plate, inside the slot, so the cell never
+bears on it. ✅ <strong>Joint method (Electronics, revised 2026-10-09):
+solder to the back of the plate over the slot, plate lifted clear,
+fillet inside the slot only — no ring terminal.</strong> Full call +
+depth budget in §16.5.</td>
 </tr>
 <tr>
 <td>§16.2, §16.3, §16.4, §16.5a, §16.6, §16.7</td>
@@ -2968,22 +2973,21 @@ supersedes the 2026-10-06 block (22 AWG sized against the Ø2.0 hole,
 flattened-paddle against the 1.2 mm ceiling).</p></li>
 <li><p>✅ <strong>2026-10-24 (operator): pack leads are 18 AWG (operator
 2026-11-05) and end in the cartridge-side <strong>XT30</strong> FEMALE;
-balance sense is a 5-pin XH straight onto the BMS header;
-<code>B−</code> / <code>B4</code> sense solder to their pack lead ~5 mm
-behind the XT30 female cup</strong> (<a
-href="Lumi_Wand_Flashlight_Variant.html#3614a-cartridge-connectors--xt30-for-the-main-leads--5-pin-jst-xh-for-balance-operator-2026-10-24">Flashlight
+balance sense is the BMS's own 4-pin cable (B1, B2, B3, B+) plugged into
+its socket; <code>B+</code> solders to the PK+ lead ~5 mm behind the
+XT30 female cup; there is no B− sense wire</strong> (<a
+href="Lumi_Wand_Flashlight_Variant.html#3614a-cartridge-connectors--xt30-for-the-main-leads--the-bmss-4-pin-balance-cable-operator-2026-10-24">Flashlight
 §3.6.1.4a</a>). 18 AWG silicone fits the 5 × 4 slot with room. XT30
 cups: tin the cup and the wire separately, join at ~380 °C, heat-shrink
 each (§16a).</p></li>
 <li><p><strong>GAUGE: pack leads are 18 AWG silicone</strong> (operator,
 2026-10-09 — the palette power gauge; ~5× margin at the 2.9 A measured
-peak). Balance taps stay 26 AWG. ⚠️ <em>2026-10-25: B2 / B− / B4 sense
-move to 24 AWG (extension stock); <strong>B1 / B3 may be 24 AWG if the
-operator hand-drills each cap's shared tap hole to ~Ø3.6</strong>
-(deburr both faces; keep the wires off the cell-link plates), <strong>or
-stay 26 AWG through the hole as printed</strong> (operator, 2026-10-25).
-No print change; CAD <code>TAP_WIRE_HOLE</code> stays 2.2 (Flashlight
-§4.1.1 gauge box).</em></p></li>
+peak). Balance taps are the BMS's own <strong>24 AWG</strong> cable, cut
+<strong>B1 175 · B2 60 · B3 175 · B+ 85 mm</strong> (bench sheet step
+7). B1 and B3 share each cap's +X hole, hand-drilled from the printed
+Ø2.2 to <strong>Ø3.6</strong> on both caps (deburr both faces; keep the
+wires off the cell-link plates). No print change; CAD
+<code>TAP_WIRE_HOLE</code> stays 2.2.</p></li>
 <li><p><strong>✅ Slot height is 4.0 (18 AWG silicone measures
 Ø1.85–2.00, operator's caliper 2026-11-25: ~2 mm spare, so the RTV mouth
 seal fills a wider gap).</strong> Bare conductor through the wall was
@@ -3104,55 +3108,49 @@ it. Geometry + figures are CAD's (print guide + Flashlight §3.6).</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>pack+ lead</strong> (B+ → rocker LINE)</td>
+<td><strong>PK+ lead</strong></td>
 <td><strong>18 AWG</strong> silicone (in-house kit; operator
 2026-11-05)</td>
-<td>C1 <code>+</code> cap</td>
+<td>C1 <code>+</code> plate → XT30 female <code>+</code></td>
 <td>TOP</td>
 </tr>
 <tr>
-<td><strong>BMS <code>B−</code> lead</strong> (main return)</td>
-<td><strong>18 AWG</strong> silicone — <em>a current-carrying return,
-not a sense wire; if the board's factory lead is heavier, splice to 18
-AWG before the XT30</em></td>
-<td>C4 <code>−</code> cap</td>
+<td><strong>PK− lead</strong></td>
+<td><strong>18 AWG</strong> silicone</td>
+<td>C4 <code>−</code> plate → XT30 female <code>−</code> (the BMS's B−
+pad meets it through the XT30 male)</td>
 <td>TOP</td>
 </tr>
 <tr>
 <td><strong>B1</strong> sense</td>
-<td><strong>26 AWG</strong></td>
-<td>link <strong>C</strong> strap (C3−/C4+), one cell above pack−</td>
-<td>BOTTOM</td>
+<td><strong>24 AWG</strong> (BMS cable), 175 mm</td>
+<td>middle of link <strong>C</strong> (C3−/C4+), one cell above
+pack−</td>
+<td>BOTTOM, via both +X holes</td>
 </tr>
 <tr>
 <td><strong>B2</strong> sense</td>
-<td><strong>26 AWG</strong></td>
-<td>link <strong>B</strong> strap (C2−/C3+)</td>
+<td><strong>24 AWG</strong> (BMS cable), 60 mm</td>
+<td>middle of link <strong>B</strong> (C2−/C3+)</td>
 <td>TOP</td>
 </tr>
 <tr>
 <td><strong>B3</strong> sense</td>
-<td><strong>26 AWG</strong></td>
-<td>link <strong>A</strong> strap (C1−/C2+)</td>
-<td>BOTTOM</td>
+<td><strong>24 AWG</strong> (BMS cable), 175 mm</td>
+<td>middle of link <strong>A</strong> (C1−/C2+)</td>
+<td>BOTTOM, via both +X holes</td>
 </tr>
 <tr>
-<td><strong>B4</strong> sense</td>
-<td><strong>26 AWG</strong></td>
-<td>C1 <code>+</code> — <em>same node as pack+</em></td>
-<td>TOP</td>
-</tr>
-<tr>
-<td><strong>B− sense</strong></td>
-<td><strong>26 AWG</strong></td>
-<td>C4 <code>−</code> — <em>same node as the B− lead</em></td>
+<td><strong>B+</strong> sense</td>
+<td><strong>24 AWG</strong> (BMS cable), 85 mm</td>
+<td>PK+ lead ~5 mm behind the XT30 female <code>+</code> cup</td>
 <td>TOP</td>
 </tr>
 </tbody>
 </table>
-<p>The Lisolec ships with its sampling harness attached. <strong>Use the
-supplied wires</strong> — extend in 26 AWG only if they will not reach,
-and splice away from the pack.</p>
+<p>The Lisolec ships with its 4-pin balance cable (300 mm a wire).
+<strong>Use it as supplied</strong>, cut to the lengths above with the
+plug on; no splices, no extensions.</p>
 <h4
 id="do-the-sense-joints-on-the-strap-before-the-strap-touches-a-cell">Do
 the sense joints on the strap BEFORE the strap touches a cell</h4>
