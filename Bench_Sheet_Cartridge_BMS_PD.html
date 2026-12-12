@@ -33,7 +33,9 @@ same cap.</li>
 balance plug.</li>
 <li><strong>BMS:</strong> the small blue battery-protection board,
 Lisolec LT-4S2355, 5 A. It has two big pads, <strong>B−</strong> and
-<strong>P−</strong>, and a 5-pin balance socket.</li>
+<strong>P−</strong>, and a 4-pin balance socket, marked 4-3-2-1 with
+<strong>1</strong> at the end beside the B− pad. The BMS reads pack −
+through its B− pad, so the balance cable has no B− wire.</li>
 <li><strong>PD trigger:</strong> the small board with the USB-C socket,
 the red 3-way switch block and the green 2-screw terminal (VBUS,
 GND).</li>
@@ -64,8 +66,8 @@ need (all in stock, no purchases)</h2>
 and <strong>4 buttons (5221)</strong> for the base cap. Count them at
 the bench: 4 + 4 needed.</li>
 <li>16 × M1.2 × 3 round-head self-tap screws (2 per plate).</li>
-<li>One Lisolec 5 A BMS, with its own balance cable (5-pin plug, thin
-black wire = pin 1).</li>
+<li>One Lisolec 5 A BMS, with its own balance cable (4-pin plug, one
+orange wire and three white).</li>
 <li>One PD trigger module.</li>
 <li>One XT30 pair (one male, one female).</li>
 <li>18 AWG silicone wire, red and black.</li>
@@ -116,6 +118,11 @@ unscrew it.</li>
 <li><p>Cut these from the BMS's own balance cable. Leave the wires in
 its plug and cut each one to length from the plug. Strip 3 mm at the far
 end.</p>
+<p><strong>Pin 1 is found by position, not colour.</strong> Hold the
+plug against the BMS socket the right way round (the latch shows which
+way). The wire at the socket's <strong>1</strong> end, beside the B−
+pad, is pin 1; on the operator's cable it is the orange one. Mark it
+before you cut. Then pins 2, 3, 4 follow in order.</p>
 <table>
 <thead>
 <tr>
@@ -127,42 +134,38 @@ end.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>1</strong> (thin black)</td>
-<td>B−</td>
-<td>100 mm</td>
-<td>the PK− lead, 5 mm behind the XT30</td>
-</tr>
-<tr>
-<td><strong>2</strong></td>
+<td><strong>1</strong> (the "1" end)</td>
 <td>B1</td>
 <td>70 mm</td>
 <td>the middle of <strong>link C</strong> (base cap)</td>
 </tr>
 <tr>
-<td><strong>3</strong></td>
+<td><strong>2</strong></td>
 <td>B2</td>
 <td>80 mm</td>
 <td>the middle of <strong>link B</strong> (top cap)</td>
 </tr>
 <tr>
-<td><strong>4</strong></td>
+<td><strong>3</strong></td>
 <td>B3</td>
 <td>70 mm</td>
 <td>the middle of <strong>link A</strong> (base cap)</td>
 </tr>
 <tr>
-<td><strong>5</strong></td>
+<td><strong>4</strong></td>
 <td>B4</td>
 <td>100 mm</td>
 <td>the PK+ lead, 5 mm behind the XT30</td>
 </tr>
 </tbody>
 </table>
-<p>⚠️ <strong>Pin 2 goes to link C and pin 4 goes to link A.</strong>
-The BMS counts its cells up from pack −. Pin 2 must sit one cell above
-pack −, and that point is link C (between C3 and C4).</p></li>
+<p>⚠️ <strong>Pin 1 goes to link C and pin 3 goes to link A.</strong>
+The BMS counts its cells up from pack −. Pin 1 must sit one cell above
+pack −, and that point is link C (between C3 and C4). Nothing from the
+balance cable goes on PK−.</p></li>
 <li><p>Put a small tape flag on each tap wire's far end:
-<strong>2</strong>, <strong>3</strong> or <strong>4</strong>.</p></li>
+<strong>1</strong>, <strong>2</strong>, <strong>3</strong> or
+<strong>4</strong>.</p></li>
 </ol>
 <h2 id="part-4-solder-the-cartridge-cells-out">Part 4: Solder the
 cartridge (cells out)</h2>
@@ -203,8 +206,8 @@ other end up the C3 slot, solder to the C3 plate. Meter check at both
 ends.</li>
 <li><strong>Tap on link B:</strong> with the scalpel, open a 4 mm window
 in the link's insulation at its middle. Wrap the bare end of tap wire
-<strong>3</strong> round it and solder. Slide the heat-shrink over the
-joint and shrink it. <strong>Beep: tap 3's plug pin to the C2 plate and
+<strong>2</strong> round it and solder. Slide the heat-shrink over the
+joint and shrink it. <strong>Beep: tap 2's plug pin to the C2 plate and
 to the C3 plate. Pass: beeps to both.</strong></li>
 <li>Seat the four plates in their pockets, wires dressing down their
 slots, and screw each with 2 × M1.2 × 3. Snug, don't strip the
@@ -220,13 +223,13 @@ C4).</strong></li>
 both ends.</li>
 <li><strong>Link C:</strong> C3 plate to C4 plate, the same way. Meter
 check at both ends.</li>
-<li><strong>Taps:</strong> tap wire <strong>4</strong> onto the middle
-of <strong>link A</strong>; tap wire <strong>2</strong> onto the middle
+<li><strong>Taps:</strong> tap wire <strong>3</strong> onto the middle
+of <strong>link A</strong>; tap wire <strong>1</strong> onto the middle
 of <strong>link C</strong>. Same method as step 12. <strong>Beep: plug
-pin 4 to the C1 and C2 plates; pin 2 to the C3 and C4 plates. Pass:
-beeps to each, and pin 2 does NOT beep to the C1 or C2
+pin 3 to the C1 and C2 plates; pin 1 to the C3 and C4 plates. Pass:
+beeps to each, and pin 1 does NOT beep to the C1 or C2
 plate.</strong></li>
-<li>Taps 2 and 4 leave the base cap through the Ø2.2 hole on +X (near
+<li>Taps 1 and 3 leave the base cap through the Ø2.2 hole on +X (near
 the edge), insulated. The BMS cable's wires are 24 AWG: drill the hole
 out to Ø3.6 on <strong>both</strong> caps and deburr. Or swap those two
 wires for 26 AWG (same lengths, same pins), which go through the hole as
@@ -243,10 +246,10 @@ marks, stop and ask Electronics.</p>
 <li>Solder PK+ (red) into the <strong>+</strong> cup and PK− (black)
 into the <strong>−</strong> cup. Tin the cup and the wire separately,
 then join with the iron on the cup.</li>
-<li>Tap wire <strong>5</strong> (B4): strip a 4 mm window in PK+ about 5
-mm behind its cup, wrap and solder. Tap wire <strong>1</strong> (B−,
-thin black) onto PK− the same way. Cover each joint and its cup with one
-piece of heat-shrink.</li>
+<li>Tap wire <strong>4</strong> (B4): strip a 4 mm window in PK+ about 5
+mm behind its cup, wrap and solder. Cover the joint and the cup with one
+piece of heat-shrink. Nothing goes on PK−: slide its heat-shrink over
+its cup.</li>
 <li>Beep: the XT30 <strong>+</strong> contact to the C1 plate (top cap);
 the <strong>−</strong> contact to the C4 plate (top cap). <strong>Pass:
 both beep; + to − open.</strong></li>
@@ -297,41 +300,70 @@ readings from step 2 added together, ± 0.1 V (expect about 12.8–13.6
 V).</strong> If you read about 6.6 V, one cell is in backwards; about 0
 V, two are; about 9.9 V, a cell is bypassed (a link or tap touching the
 wrong plate). Stop and fix it.</p></li>
-<li><p>Meter the balance plug, <strong>not plugged in</strong>, pin to
-pin, probing the metal at the back of the plug:</p>
+<li><p>Meter the balance plug, <strong>not plugged in</strong>, probing
+the metal at the back of the plug. Pack − is the XT30 female's
+<strong>−</strong> contact.</p>
+<p><strong>a. Each pin against pack −</strong> (black probe on the XT30
+<strong>−</strong>, red on each pin in turn):</p>
 <table>
 <thead>
 <tr>
-<th>Pins</th>
+<th>Pin</th>
+<th>Pass (cells at about 3.2 V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>about 3.2 V (one cell)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>about 6.4 V (two cells)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>about 9.6 V (three cells)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>about 12.8 V (four cells), equal to step 26</td>
+</tr>
+</tbody>
+</table>
+<p>Each pin must read one cell higher than the one before. <strong>Any
+pin out of order, a reading that falls, a jump of two cells, or a
+negative reading: stop.</strong></p>
+<p><strong>b. Each cell pair:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Between</th>
 <th>Pass</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1 → 2</td>
+<td>XT30 − → pin 1</td>
 <td>2.5–3.65 V (this is C4)</td>
 </tr>
 <tr>
-<td>2 → 3</td>
+<td>pin 1 → pin 2</td>
 <td>2.5–3.65 V (C3)</td>
 </tr>
 <tr>
-<td>3 → 4</td>
+<td>pin 2 → pin 3</td>
 <td>2.5–3.65 V (C2)</td>
 </tr>
 <tr>
-<td>4 → 5</td>
+<td>pin 3 → pin 4</td>
 <td>2.5–3.65 V (C1)</td>
-</tr>
-<tr>
-<td>1 → 5</td>
-<td>equal to step 26</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Any reading near 0 V, near 6–10 V, or negative means a tap is
-on the wrong pin. Stop. Never plug the balance plug in until all five
-pass.</strong></p></li>
+<p><strong>Any pair near 0 V, near 6–10 V, or negative means a tap is on
+the wrong pin. Stop. Never plug the balance plug in until all eight
+readings pass.</strong></p></li>
 </ol>
 <h2 id="part-6-bench-wiring-bms--pd-trigger">Part 6: Bench wiring (BMS +
 PD trigger)</h2>
@@ -398,16 +430,17 @@ reads step 26's voltage, + on its <strong>+</strong>. The male XT30's
 <strong>+</strong> beeps to Wago A, and its <strong>−</strong> beeps to
 the BMS B− pad.</p></li>
 <li><p>Mate the XT30.</p></li>
-<li><p>Plug the balance plug onto the BMS's 5-pin socket. Pin 1 (thin
-black) goes to the socket's <strong>B−</strong> end.</p></li>
+<li><p>Plug the balance plug onto the BMS's 4-pin socket. Pin 1 (the
+wire marked in step 7) goes to the socket's <strong>1</strong> end,
+beside the <strong>B−</strong> pad.</p></li>
 <li><p>Meter Wago A to Wago B. <strong>Pass: equal to step 26, within
 0.05 V.</strong> If it reads 0 V (or only a few volts), the BMS is
 asleep. Plug the cable into the PD trigger for 2 seconds, pull it out,
 and read again.</p></li>
 <li><p><strong>Write down the open readings:</strong> Wago A to B __ V;
 and each cell pair, by sliding the thin probe tip into the back of the
-balance plug beside each wire until it touches metal: 1→2 __, 2→3 __,
-3→4 __, 4→5 __ V.</p></li>
+balance plug beside each wire until it touches metal: B− pad → 1 __, 1→2
+__, 2→3 __, 3→4 __ V.</p></li>
 <li><p>Load input <strong>ON</strong>, raise to <strong>2.9 A</strong>.
 Run <strong>10 minutes</strong>.</p></li>
 <li><p>At 10 minutes, <strong>write down</strong>:</p>
@@ -438,7 +471,7 @@ reading</strong></td>
 </tr>
 <tr>
 <td>Through the XT30</td>
-<td>balance plug pin 5 to Wago A (pin 5's wire carries no current, so it
+<td>balance plug pin 4 to Wago A (pin 4's wire carries no current, so it
 reads the pack lead just behind the XT30)</td>
 <td>0.05 V or less</td>
 </tr>
@@ -627,8 +660,8 @@ longer.</td>
 <tr>
 <td>0 V at the Wagos after a wake (step 48)</td>
 <td>BMS not seeing the cells</td>
-<td>Check the balance plug is fully seated and pin 1 is at B−; check the
-B− pad joint.</td>
+<td>Check the balance plug is fully seated and pin 1 is at the socket's
+1 end, beside the B− pad; check the B− pad joint.</td>
 </tr>
 <tr>
 <td>BMS cuts the moment the load switches on</td>
@@ -706,8 +739,10 @@ read high.</td>
 </tr>
 <tr>
 <td>27</td>
-<td>1→2 __ 2→3 __ 3→4 __ 4→5 __ 1→5 __ V</td>
-<td>2.5–3.65 V each</td>
+<td>pins to pack −: 1 __ 2 __ 3 __ 4 __ V; pairs: −→1 __ 1→2 __ 2→3 __
+3→4 __ V</td>
+<td>one cell higher each pin, pin 4 = step 26; pairs 2.5–3.65 V
+each</td>
 </tr>
 <tr>
 <td>40</td>
@@ -731,7 +766,7 @@ read high.</td>
 </tr>
 <tr>
 <td>49</td>
-<td>open: out __; pairs __ / __ / __ / __ V</td>
+<td>open: out __; pairs (B−→1, 1→2, 2→3, 3→4) __ / __ / __ / __ V</td>
 <td></td>
 </tr>
 <tr>
