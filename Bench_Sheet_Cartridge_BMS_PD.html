@@ -105,7 +105,11 @@ other.</strong></li>
 you wrote them down.</li>
 <li>Put the cells aside, away from the bench.</li>
 <li>Take both caps off the rod. If any plate is already screwed in,
-unscrew it.</li>
+unscrew it. Then drill the small hole on <strong>+X</strong> (near the
+edge, in the gap between two cell pockets) out to <strong>Ø3.6 on both
+caps</strong>, and deburr <strong>both faces</strong> of each. The
+printed Ø2.2 is too small for the BMS cable's 24 AWG wires, and B1 and
+B3 share this hole.</li>
 </ol>
 <p><strong>Cut the wires</strong></p>
 <ol start="6" type="1">
@@ -122,10 +126,11 @@ them back to these. Strip 3 mm at the far end. Each length is the routed
 path in the extension + 30 mm slack to lift the cartridge out + 3 mm
 strip, rounded up to 5 mm.</p>
 <p><strong>Confirm with a string at the first build:</strong> before
-cutting, lay a string along each wire's route (from the BMS socket,
-through the base cap's +X hole for B1 and B3) and check it is shorter
-than the cut length. If a string is longer, don't cut; tell
-Electronics.</p>
+cutting, lay a string along each wire's route (B1 and B3: from the BMS
+socket, in through the top cap's +X hole, down the +X gap between the
+cells, out through the base cap's +X hole, to the middle of its link)
+and check it is shorter than the cut length. If a string is longer,
+don't cut; tell Electronics.</p>
 <p><strong>Name each wire by the socket pin it meets.</strong> Hold the
 plug against the BMS socket the right way round (the latch shows which
 way) and read the board's marks beside the socket. The white wire at the
@@ -232,17 +237,26 @@ C4).</strong></li>
 both ends.</li>
 <li><strong>Link C:</strong> C3 plate to C4 plate, the same way. Meter
 check at both ends.</li>
+<li><strong>Thread taps 1 and 3 before soldering them.</strong> Their
+plug stays on the BMS side and can't pass the hole, so the bare ends go
+through, in route order. Hold the top cap inside face toward the base
+cap, both +X holes on the same side. Feed tap wire <strong>1</strong>
+(B1) first: bare end in at the top cap's <strong>outside</strong> face,
+out at its inside face; then in at the base cap's
+<strong>inside</strong> face, out at its outside face. Then tap wire
+<strong>3</strong> (B3) the same way, beside it. Pull them through until
+there is <strong>at least 100 mm</strong> of wire between the two caps;
+the plug end hangs above the top cap. The cells and spacers go between
+the caps later (step 25), and the spare length pulls back through the
+top cap then.</li>
 <li><strong>Taps:</strong> tap wire <strong>3</strong> onto the middle
 of <strong>link A</strong>; tap wire <strong>1</strong> onto the middle
-of <strong>link C</strong>. Same method as step 12. <strong>Beep: plug
-pin 3 to the C1 and C2 plates; pin 1 to the C3 and C4 plates. Pass:
-beeps to each, and pin 1 does NOT beep to the C1 or C2
-plate.</strong></li>
-<li>Taps 1 and 3 (B1, B3) leave the base cap through the hole on +X
-(near the edge), insulated. The BMS cable's wires are 24 AWG, too thick
-for the printed Ø2.2: drill the +X hole out to <strong>Ø3.6 on both
-caps</strong>, deburr <strong>both faces</strong>, then feed <strong>B1
-first, then B3</strong>, one at a time.</li>
+of <strong>link C</strong>, each running along the base cap's outside
+face from the +X hole. Same method as step 12. <strong>Beep: plug pin 3
+to the C1 and C2 plates; pin 1 to the C3 and C4 plates. Pass: beeps to
+each, and pin 1 does NOT beep to the C1 or C2 plate.</strong> From here
+on the two caps are joined by these two wires: lay the top cap beside
+the base cap, don't let it hang.</li>
 <li>Seat and screw the four plates, as step 13.</li>
 <li>Beep the base-cap plates. <strong>Pass: C1 ↔︎ C2 beeps (link A), C3 ↔︎
 C4 beeps (link C), C2 ↔︎ C3 open, C1 ↔︎ C4 open.</strong></li>
@@ -302,7 +316,22 @@ cells in and check the pack</h2>
 </tbody>
 </table>
 <p>Order on the rod: base cap, spacer, the four cells, the second
-spacer, top cap. Then run both nuts on until the caps sit flat.</p></li>
+spacer, top cap. Taps 1 and 3 already join the two caps (step 17):</p>
+<ul>
+<li>Put the base cap on the rod, then its spacer. Lay the two tap wires
+straight up from the base cap's +X hole, <strong>outside</strong> the
+spacer, and hold them out to the side.</li>
+<li>Drop the four cells in. Keep the two wires in the <strong>+X gap
+between C2 and C3</strong>, outside the cells: not under a cell, not
+between two cells' sides.</li>
+<li>Fit the second spacer, the wires outside it at +X.</li>
+<li>Slide the top cap down the rod with its +X hole over the wires. As
+it goes down, pull the spare wire out through the top cap from the plug
+side, so no loop is left inside. The two wires should run straight and
+snug from hole to hole.</li>
+</ul>
+<p>Then run both nuts on until the caps sit flat. Look along the +X gap:
+both wires visible, nothing pinched under a spacer or a cap.</p></li>
 <li><p>Meter the XT30 female: red probe on <strong>+</strong>, black on
 <strong>−</strong>. <strong>Write down: __ V. Pass: the four cell
 readings from step 2 added together, ± 0.1 V (expect about 12.8–13.6
