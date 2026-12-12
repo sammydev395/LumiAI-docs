@@ -33,8 +33,9 @@ same cap.</li>
 balance plug.</li>
 <li><strong>BMS:</strong> the small blue battery-protection board,
 Lisolec LT-4S2355, 5 A. It has two big pads, <strong>B−</strong> and
-<strong>P−</strong>, and a 4-pin balance socket, marked 4-3-2-1 with
-<strong>1</strong> at the end beside the B− pad. The BMS reads pack −
+<strong>P−</strong>, and a 4-pin balance socket. Its pins are marked
+<strong>B1, B2, B3, B+</strong> on the board, with <strong>B1</strong>
+at the end beside the big <strong>B−</strong> pad. The BMS reads pack −
 through its B− pad, so the balance cable has no B− wire.</li>
 <li><strong>PD trigger:</strong> the small board with the USB-C socket,
 the red 3-way switch block and the green 2-screw terminal (VBUS,
@@ -66,8 +67,9 @@ need (all in stock, no purchases)</h2>
 and <strong>4 buttons (5221)</strong> for the base cap. Count them at
 the bench: 4 + 4 needed.</li>
 <li>16 × M1.2 × 3 round-head self-tap screws (2 per plate).</li>
-<li>One Lisolec 5 A BMS, with its own balance cable (4-pin plug, one
-orange wire and three white).</li>
+<li>One Lisolec 5 A BMS, with its own balance cable (4-pin plug: three
+white wires and one orange; the orange one is the <strong>B+</strong>
+wire).</li>
 <li>One PD trigger module.</li>
 <li>One XT30 pair (one male, one female).</li>
 <li>18 AWG silicone wire, red and black.</li>
@@ -118,11 +120,12 @@ unscrew it.</li>
 <li><p>Cut these from the BMS's own balance cable. Leave the wires in
 its plug and cut each one to length from the plug. Strip 3 mm at the far
 end.</p>
-<p><strong>Pin 1 is found by position, not colour.</strong> Hold the
+<p><strong>Name each wire by the socket pin it meets.</strong> Hold the
 plug against the BMS socket the right way round (the latch shows which
-way). The wire at the socket's <strong>1</strong> end, beside the B−
-pad, is pin 1; on the operator's cable it is the orange one. Mark it
-before you cut. Then pins 2, 3, 4 follow in order.</p>
+way) and read the board's marks beside the socket. The white wire at the
+<strong>B1</strong> end, beside the big B− pad, is pin 1. The orange
+wire, at the other end, is <strong>B+</strong> (pin 4). Mark them before
+you cut.</p>
 <table>
 <thead>
 <tr>
@@ -134,26 +137,26 @@ before you cut. Then pins 2, 3, 4 follow in order.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>1</strong> (the "1" end)</td>
-<td>B1</td>
+<td><strong>1</strong></td>
+<td>B1 (white, beside B−)</td>
 <td>70 mm</td>
 <td>the middle of <strong>link C</strong> (base cap)</td>
 </tr>
 <tr>
 <td><strong>2</strong></td>
-<td>B2</td>
+<td>B2 (white)</td>
 <td>80 mm</td>
 <td>the middle of <strong>link B</strong> (top cap)</td>
 </tr>
 <tr>
 <td><strong>3</strong></td>
-<td>B3</td>
+<td>B3 (white)</td>
 <td>70 mm</td>
 <td>the middle of <strong>link A</strong> (base cap)</td>
 </tr>
 <tr>
 <td><strong>4</strong></td>
-<td>B4</td>
+<td>B+ (orange)</td>
 <td>100 mm</td>
 <td>the PK+ lead, 5 mm behind the XT30</td>
 </tr>
@@ -246,10 +249,10 @@ marks, stop and ask Electronics.</p>
 <li>Solder PK+ (red) into the <strong>+</strong> cup and PK− (black)
 into the <strong>−</strong> cup. Tin the cup and the wire separately,
 then join with the iron on the cup.</li>
-<li>Tap wire <strong>4</strong> (B4): strip a 4 mm window in PK+ about 5
-mm behind its cup, wrap and solder. Cover the joint and the cup with one
-piece of heat-shrink. Nothing goes on PK−: slide its heat-shrink over
-its cup.</li>
+<li>Tap wire <strong>4</strong> (B+, orange): strip a 4 mm window in PK+
+about 5 mm behind its cup, wrap and solder. Cover the joint and the cup
+with one piece of heat-shrink. Nothing goes on PK−: slide its
+heat-shrink over its cup.</li>
 <li>Beep: the XT30 <strong>+</strong> contact to the C1 plate (top cap);
 the <strong>−</strong> contact to the C4 plate (top cap). <strong>Pass:
 both beep; + to − open.</strong></li>
@@ -430,9 +433,10 @@ reads step 26's voltage, + on its <strong>+</strong>. The male XT30's
 <strong>+</strong> beeps to Wago A, and its <strong>−</strong> beeps to
 the BMS B− pad.</p></li>
 <li><p>Mate the XT30.</p></li>
-<li><p>Plug the balance plug onto the BMS's 4-pin socket. Pin 1 (the
-wire marked in step 7) goes to the socket's <strong>1</strong> end,
-beside the <strong>B−</strong> pad.</p></li>
+<li><p>Plug the balance plug onto the BMS's 4-pin socket. The orange
+wire goes to the socket's <strong>B+</strong> end; pin 1 (white, marked
+in step 7) goes to the <strong>B1</strong> end, beside the big
+<strong>B−</strong> pad.</p></li>
 <li><p>Meter Wago A to Wago B. <strong>Pass: equal to step 26, within
 0.05 V.</strong> If it reads 0 V (or only a few volts), the BMS is
 asleep. Plug the cable into the PD trigger for 2 seconds, pull it out,
@@ -660,8 +664,9 @@ longer.</td>
 <tr>
 <td>0 V at the Wagos after a wake (step 48)</td>
 <td>BMS not seeing the cells</td>
-<td>Check the balance plug is fully seated and pin 1 is at the socket's
-1 end, beside the B− pad; check the B− pad joint.</td>
+<td>Check the balance plug is fully seated, pin 1 at the socket's B1 end
+beside the B− pad and the orange wire at B+; check the B− pad
+joint.</td>
 </tr>
 <tr>
 <td>BMS cuts the moment the load switches on</td>
