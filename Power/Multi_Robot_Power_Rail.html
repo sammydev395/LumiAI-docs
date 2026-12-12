@@ -527,7 +527,7 @@ pack charges only with its T plug off the switch, and the operator keeps
 a hand on the pack for the first 5 minutes. Why: the switch's common
 ground ties the DROK's IN− and OUT− together outside the DROK, which can
 defeat its current limit. Install, settings and the proof steps: <a
-href="https://github.com/sammydev395/Multi-Robot/blob/7ce860b/docs/Rosmaster_Backup_Switch_Bench_Sheet.md">Rosmaster
+href="https://github.com/sammydev395/Multi-Robot/blob/1031909/docs/Rosmaster_Backup_Switch_Bench_Sheet.md">Rosmaster
 backup switch bench sheet</a> (Multi-Robot repo).</li>
 </ul>
 <pre><code>fuse block [10 A] ── rail drop 1, 16 AWG ──────────► V1+ (1) / GND (2) ─┐
@@ -601,8 +601,12 @@ Jetson Orin Nano and its peripherals.</p>
 at the Kohree fuse block negative bus.</p>
 <p><strong>Connectors at the robot end:</strong></p>
 <ul>
-<li><strong>Board main:</strong> bare 16 AWG into the switch module's
-screw terminals; T-type plugs to the pack and the board.</li>
+<li><strong>Board main:</strong> rail drop 1 ends in a female XT60, into
+an XT60 male pigtail on the switch module's main input. The pack plugs
+into a Deans (T) male pigtail on the standby input, and a Deans female
+pigtail on the output plugs into the board. Every connection to the
+module is a plug. A short XT60 male → Deans female adapter runs the
+board straight off the rail when the module is out.</li>
 <li><strong>Pack charge:</strong> 4.0 mm × 1.7 mm 180° barrel connector
 (the pack's 4017 charge port) with 16 AWG pigtail, from the DROK
 output.</li>
